@@ -35,6 +35,16 @@ details.full[open]>summary .hi::after{content:" — बंद करें"}deta
 .fbody .src{display:inline-block;margin-top:4px;font-size:13px;color:#666;text-decoration:none;border-bottom:1px dotted #999}
 .gk{display:inline-block;margin:4px 0 10px;font-size:14px;font-weight:700;color:#b45309;text-decoration:none;border-bottom:2px dotted #b45309}
 .src{font-size:13px;color:#666;text-decoration:none;border-bottom:1px dotted #999}
+/*ENGTOGGLE*/
+.entg{display:inline-flex;align-items:center;gap:6px;margin:6px 0 8px;padding:5px 12px;border:1.5px solid #1d4ed8;border-radius:999px;background:#fff;color:#1d4ed8;font:600 14px Hind,sans-serif;cursor:pointer}
+.entg::after{content:"▼";font-size:10px}.show-en>.entg::after,.entg.on::after{transform:rotate(180deg)}
+.entg.on{background:#1d4ed8;color:#fff}
+html[data-lang=hi] .show-en p.en,html[data-lang=hi] .show-en div.en,html[data-lang=hi] .show-en li.en{display:block!important;color:#1e3a8a;background:#eff6ff;border-left:3px solid #1d4ed8;padding:6px 10px;border-radius:0 6px 6px 0;margin:4px 0 10px;font-size:.95em}
+html[data-lang=hi] .show-en span.en{display:block!important;color:#1d4ed8;font-size:.78em;font-weight:600;margin-top:2px}
+html[data-lang=hi] .show-en summary span.en,html[data-lang=hi] .show-en a span.en,html[data-lang=hi] .show-en .entg span.en{display:none!important}
+html[data-lang=hi] .show-en .fbody div.en p{background:none;border:0;padding:0;margin:0 0 8px}
+html[data-lang=en] .entg{display:none}
+/*ENGTOGGLE-END*/
 </style>
 </head>
 <body>
@@ -585,6 +595,21 @@ footer p{margin:0 0 6px}
   bHi.addEventListener('click',()=>set('hi'));bEn.addEventListener('click',()=>set('en'));
   try{const s=localStorage.getItem('ds-lang');if(s==='en'||s==='hi')set(s)}catch(e){}
 }
+</script>
+<script>/*ENGTOGGLE*/
+(function(){
+ const SEL='.lead,.brief,article,.box';
+ const blocks=e=>e.querySelectorAll('p.en,div.en,li.en');
+ document.querySelectorAll(SEL).forEach(c=>{
+  if(c.parentElement&&c.parentElement.closest(SEL))return;          // outer box covers inner ones
+  if(!blocks(c).length)return;
+  const b=document.createElement('button');b.type='button';b.className='entg';
+  b.innerHTML='English में पढ़ें';
+  b.onclick=()=>{const on=c.classList.toggle('show-en');b.classList.toggle('on',on);b.firstChild.textContent=on?'English छिपाएं':'English में पढ़ें'};
+  const first=c.querySelector('p.hi,div.hi:not(.fbody div.hi)');      // place after the first Hindi paragraph
+  if(first&&!first.closest('details'))first.after(b);else{const h=c.querySelector('h1,h2,h3');(h||c.firstChild).after?((h||c.firstElementChild).after(b)):c.prepend(b)}
+ });
+})();
 </script>
 </body>
 </html>
