@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>समाचार संग्रह</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a reading-room shelf — calm, orderly, every edition findable in two taps
+   IDEA: a newspaper archive register: dated ledger rows, each opening into the day's paper
+   PICTURE: the calendar strip of the selected week/month at the top, filled days coloured
+   COLOUR and TYPE: white + ink, saffron accent (same family as the daily paper); Khand + Hind
+   LAYOUT: masthead, view tabs, period picker + calendar strip, then date-wise day cards; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12141a);--paper:light-dark(#f8f7f3,#1a1d25);--ink:light-dark(#16181d,#eceef3);--mute:light-dark(#555b66,#a8aebb);--rule:light-dark(#dedad2,#323745);--c:light-dark(#d2400f,#ff7a45);--blue:light-dark(#0b5cc7,#5aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Hind,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Khand,"Noto Sans Devanagari",sans-serif;font-weight:700;line-height:1.12;margin:0 0 .4em;text-wrap:balance}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(3vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.mast{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;padding:20px 0 12px;border-bottom:4px double var(--ink)}
+.mast h1{font-size:clamp(40px,7vw,68px);margin:0}.mast h1 b{color:var(--c)}
+.mast p{margin:0;color:var(--mute);font-size:15px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.quick a{color:var(--ink);flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:22px;border:2px solid var(--ink);min-height:40px;display:inline-flex;align-items:center}
+.navbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--rule);box-shadow:0 3px 10px rgba(0,0,0,.08);margin-bottom:12px}
+#slot .bar{margin:0 0 8px}#slot .toc{margin:0 0 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:8px 0}
+.tabs a{flex:none;text-decoration:none;color:#fff;background:var(--c);font-weight:700;font-size:16px;padding:8px 16px;border-radius:22px;min-height:42px;display:inline-flex;align-items:center;opacity:.6}
+.tabs a[aria-current=page]{opacity:1}
+.tabs a:focus-visible,.quick a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+<div class="wrap">
+  <header class="mast">
+    <h1>समाचार <b>संग्रह</b></h1>
+    <p id="span">लोड हो रहा है…</p>
+  </header>
+  <div class="quick">
+    <a href="../">आज का अख़बार</a>
+    <a href="../reports.html">आज की रिपोर्ट्स</a>
+    <a href="https://drive.google.com/drive/folders/18lZ_vIBfABjFziYE3bb_74ydVFUOWZyc">Google Drive (PDF)</a>
+  </div>
+</div>
+<div class="navbar" id="navbar"><div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="दृश्य">
+    <a href="#padhen">पूरा पढ़ें</a><a href="#suchi">सूची</a><a href="#series">सीरीज़</a><a href="#search">खोजें</a>
+  </nav>
+  <div id="slot"></div>
+</div></div>
+
+<style>
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar label{font-weight:700}
+select,input[type=search]{font:16px Hind,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:8px;padding:9px 12px;min-height:44px}
+input[type=search]{flex:1;min-width:min(100%,260px)}
+.btn{font:700 16px Hind,sans-serif;background:var(--c);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:4px 0 18px}
+.cal div{text-align:center;padding:8px 2px;border-radius:8px;background:var(--paper);border:1px solid var(--rule);font-size:14px;color:var(--mute)}
+.cal div.has{background:var(--c);color:#fff;border-color:var(--c);font-weight:700;cursor:pointer}
+.cal div.hd{background:none;border:0;font-weight:700;color:var(--ink)}
+.day{border:1px solid var(--rule);border-left:6px solid var(--c);border-radius:10px;padding:14px 16px;margin-bottom:14px;background:var(--paper)}
+.day h2{font-size:clamp(24px,3.4vw,32px);margin:0}
+.day .lead{font-weight:700;margin:4px 0 10px}
+.open{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.open a{flex:none;text-decoration:none;color:#fff;background:var(--ink);font-weight:700;font-size:15px;padding:7px 14px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.open a.r{background:var(--blue)}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:700;color:var(--c);min-height:36px;display:flex;align-items:center}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 22px;margin-top:8px}
+.secs h3{font-size:19px;margin:0 0 4px}
+.secs ul{margin:0;padding-left:18px;font-size:15px}
+.secs a{color:inherit}
+.rp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rp a{color:var(--ink);font-size:14px;text-decoration:none;border:1px solid var(--rule);border-radius:16px;padding:4px 10px;background:var(--bg)}
+.empty{color:var(--mute);padding:20px 0}
+.hit{padding:10px 0;border-bottom:1px solid var(--rule)}
+.hit mark{background:color-mix(in srgb,var(--c) 30%,transparent);color:inherit}
+.full h2.dh{position:sticky;top:var(--nh,60px);z-index:2;background:var(--c);color:#fff;margin:22px 0 0;padding:10px 14px;border-radius:10px 10px 0 0;font-size:clamp(22px,3vw,30px)}
+.full .lab{font:700 18px Khand,sans-serif;color:var(--mute);margin:10px 0 4px}
+.full iframe{display:block;width:100%;border:1px solid var(--rule);border-radius:0 0 10px 10px;min-height:600px;background:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.toc a{color:var(--ink);font-size:14px;border:1px solid var(--rule);border-radius:16px;padding:4px 10px;text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--rule);padding:7px 6px;text-align:left;vertical-align:top}td.n{white-space:nowrap;font-weight:700;color:var(--c)}
+</style>
+<main class="wrap" id="view" aria-live="polite"><p class="empty">संग्रह लोड हो रहा है…</p></main>
+<p class="wrap" style="color:var(--mute);font-size:14px;padding-bottom:30px">हर दिन का अख़बार और रिपोर्ट्स यहां सुरक्षित रहते हैं। हफ़्ता रविवार से शनिवार तक गिना जाता है।</p>
+
+<script>
+{
+  const M=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  const W=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
+  const RP=[['current-affairs','क्विज़'],['topic','आज का विषय'],['words','शब्द'],['money','पैसा'],['schemes','योजना'],['tech','टेक'],['health','सेहत'],['sports','खेल'],['history','इतिहास'],['science','विज्ञान'],['country','देश'],['aaj-itihas','इतिहास में आज'],['samjhiye','शब्द समझिए']];
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const hdate=s=>{const d=D(s);return W[d.getDay()]+'वार, '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()};
+  const weekStart=s=>{const d=D(s);d.setDate(d.getDate()-d.getDay());return iso(d)};
+  const view=document.getElementById('view'),slot=document.getElementById('slot'),nav=document.getElementById('navbar');
+  const nh=()=>document.documentElement.style.setProperty('--nh',nav.offsetHeight+'px');new ResizeObserver(nh).observe(nav);
+  let days=[],sel={week:null,month:null};
+
+  function card(d){
+    const secs=(d.sections||[]).map(s=>'<div><h3>'+esc(s.name)+'</h3><ul>'+s.items.map(t=>'<li><a href="'+esc(d.news)+'#'+esc(s.id)+'">'+esc(t)+'</a></li>').join('')+'</ul></div>').join('');
+    const rp=RP.filter(([id])=>d.panels&&d.panels[id]).map(([id,n])=>'<a href="'+esc(d.reports)+'#'+id+'" title="'+esc(d.panels[id])+'">'+n+'</a>').join('');
+    return '<article class="day" id="d-'+d.date+'"><h2>'+hdate(d.date)+'</h2><p class="lead">'+esc(d.lead)+'</p><div class="open"><a href="'+esc(d.news)+'">अख़बार खोलें</a><a class="r" href="'+esc(d.reports)+'">रिपोर्ट्स खोलें</a></div><div class="rp">'+rp+'</div><details><summary>इस दिन की सभी ख़बरें</summary><div class="secs">'+secs+'</div></details></article>';
+  }
+  const st={scope:'all',key:null};
+  const keyOf=(sc,d)=>sc==='week'?weekStart(d.date):sc==='month'?d.date.slice(0,7):sc==='date'?d.date:'all';
+  const labOf=(sc,k)=>{if(sc==='month'){const [y,m]=k.split('-');return M[+m-1]+' '+y}if(sc==='date')return hdate(k);if(sc==='week'){const s=D(k),e=new Date(s);e.setDate(s.getDate()+6);return s.getDate()+' '+M[s.getMonth()]+' – '+e.getDate()+' '+M[e.getMonth()]+' '+e.getFullYear()}return 'सब कुछ'};
+  function picker(mode){
+    const sc=st.scope;const keys=sc==='all'?[]:[...new Set(days.map(d=>keyOf(sc,d)))].sort().reverse();
+    if(sc!=='all'&&!keys.includes(st.key))st.key=keys[0];
+    const list=sc==='all'?days:days.filter(d=>keyOf(sc,d)===st.key);
+    const bar='<div class="bar"><label for="sc">दिखाएं:</label><select id="sc">'+[['all','सब कुछ'],['week','हफ़्ता'],['month','महीना'],['date','तारीख़']].map(([v,n])=>'<option value="'+v+'"'+(v===sc?' selected':'')+'>'+n+'</option>').join('')+'</select>'+(sc==='all'?'':'<select id="pk" aria-label="चुनें">'+keys.map(k=>'<option value="'+k+'"'+(k===st.key?' selected':'')+'>'+labOf(sc,k)+'</option>').join('')+'</select>')+'<span style="color:var(--mute)">'+list.length+' दिन</span></div>';
+    return [bar,list];
+  }
+  function bind(mode){
+    document.getElementById('sc').onchange=e=>{st.scope=e.target.value;st.key=null;render(mode)};
+    const pk=document.getElementById('pk');if(pk)pk.onchange=e=>{st.key=e.target.value;render(mode)};
+  }
+  function fit(f,css){
+    const go=()=>{try{const doc=f.contentDocument;if(css&&!doc.getElementById('fx')){const x=doc.createElement('style');x.id='fx';x.textContent=css;doc.head.appendChild(x)}
+      const set=()=>{f.style.height=(doc.documentElement.scrollHeight+4)+'px'};set();
+      const ro=new (f.contentWindow.ResizeObserver||ResizeObserver)(set);ro.observe(doc.body);setTimeout(set,1500);setTimeout(set,4000)}catch(e){f.style.height='2400px'}};
+    f.addEventListener('load',go);
+  }
+  function render(mode){
+    const [bar,list0]=picker(mode);
+    const list=st.scope==='all'?[...list0].reverse():list0;
+    if(mode==='list'){
+      let cal='';
+      if(st.scope==='week')cal=calendar(list,st.key,7);
+      if(st.scope==='month'){const [y,m]=st.key.split('-').map(Number);cal=calendar(list,st.key+'-01',new Date(y,m,0).getDate())}
+      slot.innerHTML=bar;view.innerHTML=cal+[...list0].reverse().map(card).join('');
+      view.querySelectorAll('.cal .has').forEach(c=>c.onclick=()=>{const t=document.getElementById('d-'+c.dataset.go);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-nav.offsetHeight-4,behavior:'smooth'})});
+    }else{
+      slot.innerHTML=bar+'<div class="toc">'+list.map(d=>'<a href="#padhen" data-j="j-'+d.date+'">'+D(d.date).getDate()+' '+M[D(d.date).getMonth()]+'</a>').join('')+'</div>';
+      view.innerHTML='<div class="full"><p style="color:var(--mute);margin:0 0 6px">हर दिन का पूरा अख़बार और सभी रिपोर्ट्स, एक के बाद एक — बस नीचे स्क्रॉल करते जाइए। ऊपर की पट्टी से किसी भी दिन पर सीधे जाएं।</p>'+
+        list.map(d=>'<section id="j-'+d.date+'"><h2 class="dh">'+hdate(d.date)+'</h2><div class="lab">अख़बार</div><iframe loading="lazy" title="अख़बार '+d.date+'" src="'+esc(d.news)+'"></iframe><div class="lab">रिपोर्ट्स</div><iframe loading="lazy" data-r="1" title="रिपोर्ट्स '+d.date+'" src="'+esc(d.reports)+'"></iframe></section>').join('')+'</div>';
+      view.querySelectorAll('iframe').forEach(f=>fit(f,f.dataset.r?'.panel{display:block!important;margin-bottom:24px}.tabs{display:none!important}':''));
+      slot.querySelectorAll('.toc a').forEach(x=>x.onclick=e=>{e.preventDefault();const t=document.getElementById(x.dataset.j);window.scrollTo({top:t.getBoundingClientRect().top+scrollY-nav.offsetHeight-4,behavior:'smooth'})});
+    }
+    bind(mode);
+  }
+  function calendar(list,startIso,len){
+    const have=new Set(list.map(d=>d.date));let h=W.map(w=>'<div class="hd">'+w+'</div>').join('');
+    const s=D(startIso);for(let i=0;i<s.getDay();i++)h+='<div></div>';
+    for(let i=0;i<len;i++){const x=new Date(s);x.setDate(s.getDate()+i);const k=iso(x);h+='<div class="'+(have.has(k)?'has':'')+'" data-go="'+k+'">'+x.getDate()+'</div>'}
+    return '<div class="cal">'+h+'</div>';
+  }
+  function series(){slot.innerHTML='';
+    const hist=days.filter(d=>d.panels&&d.panels.history).map(d=>'<tr><td class="n">'+(d.history_no??'')+'</td><td><a href="'+esc(d.reports)+'#history">'+esc(d.panels.history.replace(/^.*?:\s*/,''))+'</a></td><td>'+hdate(d.date)+'</td></tr>').join('');
+    const cty=days.filter(d=>d.panels&&d.panels.country).map(d=>'<tr><td class="n">'+(d.country_no??'')+'</td><td><a href="'+esc(d.reports)+'#country">'+esc(d.panels.country.replace(/^.*?:\s*/,''))+'</a></td><td>'+hdate(d.date)+'</td></tr>').join('');
+    const sci=days.filter(d=>d.panels&&d.panels.science).map(d=>'<tr><td class="n">•</td><td><a href="'+esc(d.reports)+'#science">'+esc(d.panels.science.replace(/^विज्ञान:\s*/,''))+'</a></td><td>'+hdate(d.date)+'</td></tr>').join('');
+    view.innerHTML='<h2 style="font-size:30px;color:#7f1d1d">इतिहास की कड़ियां (क्रम से)</h2><table><tbody>'+hist+'</tbody></table><h2 style="font-size:30px;color:#b45309;margin-top:22px">100 दिन 100 देश</h2><table><tbody>'+cty+'</tbody></table><h2 style="font-size:30px;color:#1e40af;margin-top:22px">विज्ञान के विषय</h2><table><tbody>'+sci+'</tbody></table>';
+  }
+  function search(){slot.innerHTML='';
+    view.innerHTML='<div class="bar"><input type="search" id="q" placeholder="जैसे: GDP, वेतन आयोग, बांग्लादेश" aria-label="खोजें"><button class="btn" id="deep">पूरे पाठ में खोजें</button></div><div id="res"><p class="empty">शब्द लिखते ही सुर्ख़ियों में खोज होगी। "पूरे पाठ में खोजें" दबाने पर हर अंक का पूरा पाठ देखा जाएगा।</p></div>';
+    const q=document.getElementById('q'),res=document.getElementById('res');
+    const mk=(t,w)=>esc(t).replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>'<mark>'+m+'</mark>');
+    q.oninput=()=>{const w=q.value.trim();if(!w){res.innerHTML='';return}const out=[];
+      days.forEach(d=>{(d.sections||[]).forEach(s=>s.items.forEach(t=>{if(t.toLowerCase().includes(w.toLowerCase()))out.push('<div class="hit"><b>'+hdate(d.date)+'</b> · '+esc(s.name)+'<br><a href="'+esc(d.news)+'#'+esc(s.id)+'">'+mk(t,w)+'</a></div>')}));Object.entries(d.panels||{}).forEach(([id,t])=>{if(t.toLowerCase().includes(w.toLowerCase()))out.push('<div class="hit"><b>'+hdate(d.date)+'</b> · रिपोर्ट<br><a href="'+esc(d.reports)+'#'+id+'">'+mk(t,w)+'</a></div>')})});
+      res.innerHTML=out.length?out.slice(-200).reverse().join(''):'<p class="empty">सुर्ख़ियों में नहीं मिला — "पूरे पाठ में खोजें" आज़माएं।</p>'};
+    document.getElementById('deep').onclick=async()=>{const w=q.value.trim();if(!w)return;res.innerHTML='<p class="empty">खोज रहे हैं… 0/'+days.length+'</p>';const out=[];let n=0;
+      for(const d of [...days].reverse()){for(const [f,label] of [[d.news,'अख़बार'],[d.reports,'रिपोर्ट्स']]){try{const r=await fetch(f);const t=(new DOMParser().parseFromString(await r.text(),'text/html').body.innerText||'').replace(/\s+/g,' ');let i=t.toLowerCase().indexOf(w.toLowerCase()),c=0;while(i>=0&&c<3){out.push('<div class="hit"><b>'+hdate(d.date)+'</b> · '+label+'<br><a href="'+esc(f)+'">…'+mk(t.slice(Math.max(0,i-70),i+w.length+90),w)+'…</a></div>');i=t.toLowerCase().indexOf(w.toLowerCase(),i+1);c++}}catch(e){}}
+        n++;res.firstElementChild&&res.firstElementChild.classList.contains('empty')&&(res.firstElementChild.textContent='खोज रहे हैं… '+n+'/'+days.length)}
+      res.innerHTML=out.length?out.join(''):'<p class="empty">कहीं नहीं मिला।</p>'};
+    q.focus();
+  }
+  const routes={padhen:()=>render('full'),suchi:()=>render('list'),saptahik:()=>{st.scope='week';st.key=null;render('full')},masik:()=>{st.scope='month';st.key=null;render('full')},series,search};
+  function route(){const h=location.hash.slice(1);const k=routes[h]?h:'padhen';document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+(k==='saptahik'||k==='masik'?'padhen':k)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));routes[k]()}
+  fetch('data/days.json').then(r=>r.json()).then(j=>{days=j;document.getElementById('span').textContent=days.length+' अंक · '+(days.length?hdate(days[0].date)+' से '+hdate(days[days.length-1].date)+' तक':'');route()}).catch(()=>{view.innerHTML='<p class="empty">संग्रह लोड नहीं हो सका। पेज दोबारा खोलें।</p>'});
+  window.addEventListener('hashchange',route);
+}
+</script>
+</body>
+</html>
