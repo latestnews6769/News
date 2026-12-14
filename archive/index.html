@@ -48,7 +48,7 @@ h1,h2,h3{font-family:Khand,"Noto Sans Devanagari",sans-serif;font-weight:700;lin
 </div>
 <div class="navbar" id="navbar"><div class="wrap">
   <nav class="tabs" id="tabs" aria-label="दृश्य">
-    <a href="#padhen">पूरा पढ़ें</a><a href="topics/" style="background:#d4111c;color:#fff;border-radius:999px">विषयवार</a><a href="#suchi">सूची</a><a href="#series">सीरीज़</a><a href="#search">खोजें</a>
+    <a href="#padhen">पूरा पढ़ें</a><a href="topics/all.html" style="background:#d4111c;color:#fff;border-radius:999px">विषयवार</a><a href="#suchi">सूची</a><a href="#series">सीरीज़</a><a href="#search">खोजें</a>
   </nav>
   <div id="slot"></div>
 </div></div>
@@ -89,7 +89,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px
 <main class="wrap" id="view" aria-live="polite"><p class="empty">संग्रह लोड हो रहा है…</p></main>
 <p class="wrap" style="color:var(--mute);font-size:14px;padding-bottom:30px">हर दिन का अख़बार और रिपोर्ट्स यहां सुरक्षित रहते हैं। हफ़्ता रविवार से शनिवार तक गिना जाता है।</p>
 
-<script>
+<script>/*TOPICREDIRECT*/(function(){if(!/github\.io$/.test(location.hostname))return;if(new URLSearchParams(location.search).has('dates'))return;var h=location.hash.slice(1),m={'':'topics/all.html','padhen':'topics/all.html','sab':'topics/all.html','saptahik':'topics/week.html','masik':'topics/month.html'};if(h in m)location.replace(m[h]);})();</script><script>
 {
   const M=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
   const W=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
