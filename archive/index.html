@@ -139,9 +139,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px
       view.querySelectorAll('.cal .has').forEach(c=>c.onclick=()=>{const t=document.getElementById('d-'+c.dataset.go);if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-nav.offsetHeight-4,behavior:'smooth'})});
     }else{
       slot.innerHTML=bar+'<div class="toc">'+list.map(d=>'<a href="#padhen" data-j="j-'+d.date+'">'+D(d.date).getDate()+' '+M[D(d.date).getMonth()]+'</a>').join('')+'</div>';
-      view.innerHTML='<div class="full"><p style="color:var(--mute);margin:0 0 6px">हर दिन का पूरा अख़बार और सभी रिपोर्ट्स, एक के बाद एक — बस नीचे स्क्रॉल करते जाइए। ऊपर की पट्टी से किसी भी दिन पर सीधे जाएं।</p>'+
+      view.innerHTML='<div class="full"><p style="color:var(--mute);margin:0 0 6px">हर दिन का पूरा अख़बार और उसकी रिपोर्ट — रिपोर्ट में ऊपर के टैब से एक बार में एक ही रिपोर्ट दिखेगी। ऊपर की पट्टी से किसी भी दिन पर सीधे जाएं।</p>'+
         list.map(d=>'<section id="j-'+d.date+'"><h2 class="dh">'+hdate(d.date)+'</h2><div class="lab">अख़बार</div><iframe loading="lazy" title="अख़बार '+d.date+'" src="'+esc(d.news)+'"></iframe><div class="lab">रिपोर्ट्स</div><iframe loading="lazy" data-r="1" title="रिपोर्ट्स '+d.date+'" src="'+esc(d.reports)+'"></iframe></section>').join('')+'</div>';
-      view.querySelectorAll('iframe').forEach(f=>fit(f,f.dataset.r?'.panel{display:block!important;margin-bottom:24px}.tabs{display:none!important}':''));
+      view.querySelectorAll('iframe').forEach(f=>fit(f,f.dataset.r?'.tabs{position:static!important}':''));
       slot.querySelectorAll('.toc a').forEach(x=>x.onclick=e=>{e.preventDefault();const t=document.getElementById(x.dataset.j);window.scrollTo({top:t.getBoundingClientRect().top+scrollY-nav.offsetHeight-4,behavior:'smooth'})});
     }
     bind(mode);
