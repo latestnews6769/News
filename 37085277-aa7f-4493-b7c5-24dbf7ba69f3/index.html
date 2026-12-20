@@ -108,6 +108,13 @@ figure.pf .fsl{margin:0 auto}
         <a href="#csb02"><b>C# Basics · Development Environment · Variables &amp; Data Types</b><small class="nw">New</small></a>
         <a href="#csa02"><b>C# Advanced · Thread visual handbook (Hindi) · Thread Pool &amp; Threads</b><small class="nw">New</small></a>
         <a href="#dp01"><b>Design Patterns · Singleton (new source)</b><small class="nw">New</small></a>
+        <a href="#dpp01"><b>Design Principles · SOLID</b><small class="nw">New</small></a>
+        <a href="#ml01"><b>Machine Learning · Descriptive Statistics</b><small class="nw">New</small></a>
+        <a href="#dsa01"><b>DSA · Min Cost Climbing Stairs (DP)</b><small class="nw">New</small></a>
+        <a href="#kf01"><b>Kafka · 01 Prerequisites</b><small class="nw">New</small></a>
+        <a href="#cas01"><b>Cassandra · Course overview</b><small class="nw">New</small></a>
+        <a href="#dk01"><b>Docker · 01 Prerequisites</b><small class="nw">New</small></a>
+        <a href="#cl01"><b>Claude &amp; AI · The CRAFT prompting framework</b><small class="nw">New</small></a>
 <div class="tocgrp">CARRIED OVER · अभी टिक नहीं किए</div>
         <a href="#url"><b>What Happens When You Type a URL &amp; Hit Enter</b><small>Carried over</small></a>
         <a href="#scale"><b>Vertical vs Horizontal Scaling</b><small>Carried over</small></a>
@@ -12952,6 +12959,637 @@ class Program
 </article>
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
+<style>/*TECHNEW*/
+#dpp.secband{background:linear-gradient(90deg,#ffe8dc,#fff3e6)!important}#ml.secband{background:linear-gradient(90deg,#d6f5e8,#e8f8ff)!important}#dsa.secband{background:linear-gradient(90deg,#e6ecff,#efe6ff)!important}#kf.secband{background:linear-gradient(90deg,#e3f1ff,#efe6ff)!important}#cas.secband{background:linear-gradient(90deg,#e7f8f1,#e6f0ff)!important}#dk.secband{background:linear-gradient(90deg,#dff3ff,#e6f8f6)!important}#cl.secband{background:linear-gradient(90deg,#fdeee6,#f3e8ff)!important}
+</style>
+<div class="pane" data-pane="dpp">
+<div class="wrap secband" id="dpp"><h2>Design Principles</h2><span>New this week · from your Tech folder (Test.txt line 13) · SOLID — the rules under every pattern</span></div>
+<article class="wrap story dpx" id="dpp01">
+  <header>
+    <div class="kicker">Design Principles · SOLID · A beginner’s visual guide · New</div>
+    <h2>SOLID — The 5 Principles of Clean Code</h2>
+    <p class="dek">Five simple rules that make software easy to read, change and grow — each with a definition, a plain-English version, an everyday picture, and a small C# example.</p>
+    <div class="src"><span>From: Tech / 07_DesignPattern_Principles</span><a href="https://drive.google.com/file/d/14TguaE7lj3rVVo5BFnoqQgac33I2q3Fu/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1ex_6FRoZeenVyyaCrqUAawYc4b0Ir2qv">Open folder ↗</a></div>
+    <label class="rd" data-pdf="14TguaE7lj3rVVo5BFnoqQgac33I2q3Fu" data-title="SOLID Principles"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <h3>The five letters</h3>
+    <ul>
+      <li><strong>S — Single Responsibility</strong> · one job per class</li>
+      <li><strong>O — Open / Closed</strong> · add new, don’t edit old</li>
+      <li><strong>L — Liskov Substitution</strong> · swap child for parent safely</li>
+      <li><strong>I — Interface Segregation</strong> · small, focused interfaces</li>
+      <li><strong>D — Dependency Inversion</strong> · depend on abstractions</li>
+    </ul>
+    <div class="hindi hi"><b>हिंदी में</b>SOLID पाँच नियम हैं जो code को पढ़ने, बदलने और बढ़ाने में आसान बनाते हैं: एक class का एक काम, नया जोड़ो पर पुराना मत छेड़ो, child को parent की जगह सुरक्षित रखो, छोटे interfaces, और concrete चीज़ों के बजाय abstraction पर निर्भर रहो।</div>
+
+    <h3>S · Single Responsibility Principle</h3>
+    <p><strong>Definition:</strong> a class should have only one reason to change. <strong>Plainly:</strong> don’t let one class do everything — give each class a single, clear job so it stays small and easy to fix.</p>
+    <div class="box"><b>Think of it like…</b>A kitchen team: the chef cooks, the waiter serves, the cashier bills. If billing changes, only the cashier is affected — not the chef.</div>
+    <p>Before: one <code>UserManager</code> saves to the database, sends email, builds reports and validates input. After: split by responsibility into <code>UserRepository</code> (saves data), <code>EmailService</code> (sends email) and <code>ReportMaker</code> (builds reports).</p>
+    <pre>class UserRepository { public void Save(User u) { /* database */ } }
+class EmailService   { public void SendWelcome(User u) { /* email */ } }
+class ReportMaker    { public string Build(User u) => $"User: {u.Name}"; }</pre>
+    <div class="hindi hi"><b>हिंदी में</b>हर class का सिर्फ़ एक काम और बदलने की सिर्फ़ एक वजह होनी चाहिए। जैसे रसोई में chef, waiter और cashier — billing बदले तो सिर्फ़ cashier पर असर।</div>
+    <p class="one">Remember: one class · one job.</p>
+
+    <h3>O · Open / Closed Principle</h3>
+    <p><strong>Definition:</strong> open for extension, closed for modification. <strong>Plainly:</strong> add new behaviour by plugging in new code, not by editing old, tested code and risking breaking it.</p>
+    <div class="box"><b>Think of it like…</b>A phone: you add features by installing apps. You never open the phone and rewire it.</div>
+    <p>An <code>AreaCalculator</code> works through a <code>Shape</code> interface with <code>Area()</code>. Circle, Square, Triangle plug in — adding a Star needs zero changes to the calculator.</p>
+    <pre>interface IShape { double Area(); }
+class Circle : IShape { public double R; public double Area() =&gt; Math.PI * R * R; }
+class Square : IShape { public double S; public double Area() =&gt; S * S; }
+
+class AreaCalculator {
+    public double Total(IEnumerable&lt;IShape&gt; shapes) =&gt; shapes.Sum(s =&gt; s.Area());
+}   // never edited when a new shape appears</pre>
+    <div class="hindi hi"><b>हिंदी में</b>Code नई features जोड़ने के लिए खुला हो पर चल रहे code को बदलने के लिए बंद। जैसे phone में नए apps डालते हैं, phone खोलकर wiring नहीं बदलते।</div>
+    <p class="one">Remember: add new · don’t edit old.</p>
+
+    <h3>L · Liskov Substitution Principle</h3>
+    <p><strong>Definition:</strong> you should be able to replace a parent with any child without breaking the program. <strong>Plainly:</strong> every child type must keep its parent’s promises — no surprises when you swap it in.</p>
+    <div class="box"><b>Think of it like…</b>A payment slot that accepts any method — card, UPI or PayPal. Swap one for another and checkout still works.</div>
+    <div class="box"><b>Watch out · a broken child</b>If <code>Bird</code> promises <code>Fly()</code>, a <code>Penguin</code> that can’t fly breaks the rule. Fix the design (e.g. a separate <code>IFlyingBird</code>) instead of throwing an exception in the child.</div>
+    <pre>abstract class PaymentMethod { public abstract void Pay(decimal amount); }
+class CreditCard : PaymentMethod { public override void Pay(decimal a) =&gt; Console.WriteLine($"Card {a}"); }
+class Upi        : PaymentMethod { public override void Pay(decimal a) =&gt; Console.WriteLine($"UPI {a}"); }
+
+void Checkout(PaymentMethod m) =&gt; m.Pay(499m);   // any child works here</pre>
+    <div class="hindi hi"><b>हिंदी में</b>Parent की जगह कोई भी child रखें तो program टूटना नहीं चाहिए। हर child parent के वादे निभाए — जैसे payment में card, UPI या PayPal कोई भी चले।</div>
+    <p class="one">Remember: swap child for parent — safely.</p>
+
+    <h3>I · Interface Segregation Principle</h3>
+    <p><strong>Definition:</strong> prefer many small, specific interfaces over one big “do-everything” interface. <strong>Plainly:</strong> don’t make a class implement methods it will never use — split fat interfaces by role.</p>
+    <div class="box"><b>Think of it like…</b>A basic printer only needs a Print button. Don’t force Scan and Fax buttons onto a machine that can’t do them.</div>
+    <pre>interface IPrinter { void Print(string doc); }
+interface IScanner { void Scan(); }
+interface IFax     { void Fax(string number); }
+
+class SimplePrinter : IPrinter { public void Print(string d) =&gt; Console.WriteLine(d); }
+class OfficeMachine : IPrinter, IScanner, IFax { /* does all three */ }</pre>
+    <div class="hindi hi"><b>हिंदी में</b>एक बड़े interface के बजाय कई छोटे, काम के हिसाब से interfaces बनाएँ, ताकि किसी class को ऐसे methods न लिखने पड़ें जो वह कर ही नहीं सकती।</div>
+    <p class="one">Remember: many small interfaces &gt; one big one.</p>
+
+    <h3>D · Dependency Inversion Principle</h3>
+    <p><strong>Definition:</strong> high-level code should depend on a stable contract, not on a specific low-level implementation. <strong>Plainly:</strong> talk to an interface in the middle, not directly to one exact tool — then you can swap the tool anytime.</p>
+    <div class="box"><b>Think of it like…</b>A wall socket: your lamp plugs into a standard socket, not wired straight into the power plant. Swap lamps freely.</div>
+    <p>Before: <code>OrderService</code> is wired directly to <code>MySQLDatabase</code>. After: both depend on <code>IDatabase.Save()</code>, so MySQL, Postgres or MongoDB can be swapped and <code>OrderService</code> never changes.</p>
+    <pre>interface IDatabase { void Save(Order o); }
+class MySqlDatabase : IDatabase { public void Save(Order o) { /* ... */ } }
+
+class OrderService {
+    private readonly IDatabase _db;
+    public OrderService(IDatabase db) =&gt; _db = db;   // injected
+    public void Place(Order o) =&gt; _db.Save(o);
+}</pre>
+    <div class="hindi hi"><b>हिंदी में</b>ऊपरी level का code किसी ख़ास tool से सीधे न जुड़े, बल्कि बीच के interface से बात करे। जैसे lamp socket में लगता है, power plant से सीधा नहीं — tool कभी भी बदला जा सकता है।</div>
+    <p class="one">Remember: depend on the plug, not the wiring.</p>
+
+    <h3>The SOLID cheat sheet</h3>
+    <table class="stack"><thead><tr><th>Letter</th><th>Rule</th><th>Hook</th></tr></thead><tbody>
+      <tr><td data-l="Letter">S</td><td data-l="Rule">One class should have just one job</td><td data-l="Hook">One job per class</td></tr>
+      <tr><td data-l="Letter">O</td><td data-l="Rule">Add new features without editing old code</td><td data-l="Hook">Extend, don’t modify</td></tr>
+      <tr><td data-l="Letter">L</td><td data-l="Rule">A child must work wherever its parent works</td><td data-l="Hook">Swap safely</td></tr>
+      <tr><td data-l="Letter">I</td><td data-l="Rule">Keep interfaces small and focused</td><td data-l="Hook">Small interfaces</td></tr>
+      <tr><td data-l="Letter">D</td><td data-l="Rule">Depend on abstractions, not concrete details</td><td data-l="Hook">Abstractions, not details</td></tr>
+    </tbody></table>
+    <div class="box"><b>Goal of all five</b>Code that is easy to read, safe to change and simple to grow. Your Design Patterns shelf (Singleton, Factory, Builder…) builds directly on these rules.</div>
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="14TguaE7lj3rVVo5BFnoqQgac33I2q3Fu" data-title="SOLID Principles"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+<nav class="wrap pnav" aria-label="Section navigation"></nav>
+</div>
+<div class="pane" data-pane="ml">
+<div class="wrap secband" id="ml"><h2>Machine Learning</h2><span>New this week · from your Tech folder (Test.txt line 13) · Math foundations first: statistics</span></div>
+<article class="wrap story py" id="ml01">
+  <header>
+    <div class="kicker">Machine Learning · Math Foundations · Statistics · New</div>
+    <h2>Descriptive Statistics — Mean, Median, Mode, Variance &amp; Standard Deviation</h2>
+    <p class="dek">Intuition, not proofs: what each number tells you about your data, where it misleads, and the NumPy one-liners that compute it — the first foundation of your ML folder.</p>
+    <div class="src"><span>From: Tech / 04_ML / 01_Foundations</span><a href="https://drive.google.com/file/d/1-1ytIEtxX6Doa5g-RV7zaVWF7LdCY9hS/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/13m2kzLmHaYbu9BPy7JZwhbC7F7TjyicS">Open folder ↗</a></div>
+    <label class="rd" data-pdf="1-1ytIEtxX6Doa5g-RV7zaVWF7LdCY9hS" data-title="ML · Descriptive Statistics"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <h3>1 · The mean</h3>
+    <p>The mean is the <strong>balance point</strong> of your data: add every value and divide by how many there are. If each value were a weight on a ruler, the mean is where the ruler balances. It answers “if everything were shared out equally, how much would each get?” — which is why it suits totals like pay, rainfall or scores.</p>
+    <pre>import numpy as np
+data = np.array([4, 8, 15, 16, 23, 42])
+print(np.mean(data))                       # 18.0
+
+scores  = np.array([90, 80, 70])
+credits = np.array([4, 1, 1])              # weights
+print(np.average(scores, weights=credits)) # 85.0 (plain mean is 80.0)</pre>
+    <p>A <strong>weighted mean</strong> lets some values count more — a final exam over a quiz, a big holding over a small one.</p>
+    <div class="box"><b>Watch out · outliers</b>The mean feels every value. Salaries 40, 42, 45, 47, 50 average 44.8; add a CEO at 500 and the “typical” salary jumps to about 121 — a number nobody earns. For skewed data, use the median.</div>
+    <p>Two handy tricks: <code>np.mean(x, axis=0)</code> averages each column of a table, and the mean of 0/1 flags is the proportion of ones.</p>
+    <div class="hindi hi"><b>हिंदी में</b>Mean यानी औसत — सब values जोड़कर गिनती से भाग दो। यह data का balance point है। Weighted mean में कुछ values ज़्यादा गिनी जाती हैं। लेकिन एक बहुत बड़ी value (outlier) mean को बहुत खींच लेती है।</div>
+
+    <h3>2 · The median</h3>
+    <p>The median is the <strong>middle value</strong> once the data is sorted — half below, half above. With an even count, average the two middle values. It only cares about position, not size, so extreme values barely move it.</p>
+    <pre>house = np.array([200, 220, 250, 270, 300, 5000])   # one mansion
+print(np.mean(house))     # 1040.0
+print(np.median(house))   # 260.0</pre>
+    <div class="box"><b>Intuition</b>The mean is a tug-of-war — every point pulls with its full weight. The median is a headcount — only which side of the middle a point falls on. That’s why median income and median house price are the honest “typical” figures.</div>
+    <p>The median is the 50th percentile. Quartiles split further: Q1 (25%), Q2 (median), Q3 (75%). <strong>IQR = Q3 − Q1</strong> is a robust measure of spread.</p>
+    <pre>d = np.arange(1, 11)
+q1, q2, q3 = np.percentile(d, [25, 50, 75])   # 3.25, 5.5, 7.75
+print(q3 - q1)                                 # IQR 4.5</pre>
+    <div class="hindi hi"><b>हिंदी में</b>Median — sort करने पर बीच वाली value। आधी values इससे नीचे, आधी ऊपर। Outlier इसे ज़्यादा नहीं हिलाता, इसलिए income या घर की क़ीमत के लिए median ज़्यादा सच्चा “typical” आँकड़ा है।</div>
+
+    <h3>3 · The mode</h3>
+    <p>The mode is the <strong>most frequent value</strong> — the only summary that works for categories like favourite colour or best-selling size. NumPy has no direct mode function, so count with <code>np.unique</code>.</p>
+    <pre>vals = np.array([1, 2, 2, 3, 3, 3, 4])
+u, counts = np.unique(vals, return_counts=True)
+print(u[np.argmax(counts)])                    # 3
+
+colors = np.array(["red", "blue", "red", "green", "blue", "red"])
+uc, cc = np.unique(colors, return_counts=True)
+print(uc[np.argmax(cc)])                       # red</pre>
+    <p>Data can have several modes (a tie). For continuous measurements every value is usually unique, so bin them with <code>np.histogram</code> and take the tallest bin.</p>
+    <div class="box"><b>Skew detector</b>Mean, median and mode agree for symmetric data but split apart when it’s skewed. <strong>mode &lt; median &lt; mean</strong> points to a right (positive) skew.</div>
+    <div class="hindi hi"><b>हिंदी में</b>Mode — सबसे ज़्यादा बार आने वाली value। यह categories (जैसे रंग) पर भी काम करता है। Continuous data में values को bins में बाँटकर सबसे ऊँचा bin देखते हैं।</div>
+
+    <h3>4 · Variance</h3>
+    <p>Averages give the centre; <strong>variance gives the spread</strong> — the average of the squared distances from the mean. Squaring makes every deviation positive and punishes big misses more than small ones.</p>
+    <pre>x = np.array([2, 4, 6, 8, 10])          # mean 6
+# deviations -4 -2 0 2 4 → squared 16 4 0 4 16
+print(np.var(x))            # 8.0  population (divide by n)
+print(np.var(x, ddof=1))    # 10.0 sample (divide by n − 1)</pre>
+    <p>Use <strong>n − 1</strong> (Bessel’s correction, <code>ddof=1</code>) when your data is a sample standing in for a bigger population, so you don’t underestimate the spread.</p>
+    <ul>
+      <li>Shifting every value by a constant leaves variance unchanged.</li>
+      <li>Scaling by a constant <em>k</em> multiplies variance by <em>k²</em> — <code>var(10*x) = 100 * var(x)</code>.</li>
+    </ul>
+    <div class="box"><b>Watch out</b>Variance is in squared units — metres become metres². That awkwardness is exactly why the standard deviation exists.</div>
+    <div class="hindi hi"><b>हिंदी में</b>Variance बताता है कि data कितना फैला है — mean से दूरी का square लेकर औसत। Sample के लिए n − 1 से भाग देते हैं (ddof=1)। इसकी units squared होती हैं, इसलिए आगे standard deviation लेते हैं।</div>
+
+    <h3>5 · Standard deviation</h3>
+    <p>The standard deviation is the <strong>square root of the variance</strong>. That one step brings you back to the data’s own units, so it reads as a typical distance from the mean.</p>
+    <pre>x = np.array([50, 60, 70, 80, 90])
+z = (x - np.mean(x)) / np.std(x)
+print(np.round(z, 3))       # [-1.414 -0.707 0. 0.707 1.414]</pre>
+    <p>A <strong>z-score</strong> says how many standard deviations a value is from the mean. Standardised data always has mean 0 and standard deviation 1, so different scales become comparable — a routine step before many ML algorithms.</p>
+    <div class="box"><b>Empirical rule</b>For roughly bell-shaped data, about <strong>68%</strong> of values lie within 1 SD of the mean, <strong>95%</strong> within 2, and <strong>99.7%</strong> within 3.</div>
+    <p>The <strong>coefficient of variation</strong> (std ÷ mean) compares spread across very different scales — an SD of 5 is huge for shoe sizes but tiny for house prices.</p>
+    <div class="hindi hi"><b>हिंदी में</b>Standard deviation = variance का square root, इसलिए units वापस असली हो जाती हैं। z-score बताता है कि कोई value mean से कितने SD दूर है। Bell curve में लगभग 68% data 1 SD के अंदर, 95% 2 SD के अंदर और 99.7% 3 SD के अंदर रहता है।</div>
+
+    <h3>Quick reference</h3>
+    <table class="stack"><thead><tr><th>Operation</th><th>NumPy</th></tr></thead><tbody>
+      <tr><td data-l="Operation">Mean · weighted mean</td><td data-l="NumPy"><code>np.mean(x)</code> · <code>np.average(x, weights=w)</code></td></tr>
+      <tr><td data-l="Operation">Median · percentiles</td><td data-l="NumPy"><code>np.median(x)</code> · <code>np.percentile(x, [25, 50, 75])</code></td></tr>
+      <tr><td data-l="Operation">Mode (counts)</td><td data-l="NumPy"><code>np.unique(x, return_counts=True)</code></td></tr>
+      <tr><td data-l="Operation">Variance · std (sample)</td><td data-l="NumPy"><code>np.var(x, ddof=1)</code> · <code>np.std(x, ddof=1)</code></td></tr>
+      <tr><td data-l="Operation">Z-scores</td><td data-l="NumPy"><code>(x - np.mean(x)) / np.std(x)</code></td></tr>
+      <tr><td data-l="Operation">Ignore missing values</td><td data-l="NumPy"><code>np.nanmean(x)</code>, <code>np.nanstd(x)</code></td></tr>
+    </tbody></table>
+    <div class="ex"><h4>Exercise · running mean</h4><p>Print the average after each new value arrives for <code>data = [3, 6, 9, 12]</code>.</p><details><summary>Show solution</summary><pre>cummean = np.cumsum(data) / np.arange(1, len(data) + 1)
+print(cummean)   # [3.  4.5 6.  7.5]</pre></details></div>
+    <div class="ex"><h4>Exercise · mean that survives missing data</h4><p><code>x = [5.0, nan, 7.0, 9.0]</code> — why does <code>np.mean</code> give <code>nan</code>, and what fixes it?</p><details><summary>Show solution</summary><pre>np.nanmean(x)    # 7.0 — skips the NaN; one NaN poisons np.mean</pre></details></div>
+    <p class="one">One-line summary: mean and median give the centre (median resists outliers), mode the most common value, variance and SD the spread — and z-scores put everything on one scale.</p>
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="1-1ytIEtxX6Doa5g-RV7zaVWF7LdCY9hS" data-title="ML · Descriptive Statistics"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+<nav class="wrap pnav" aria-label="Section navigation"></nav>
+</div>
+<div class="pane" data-pane="dsa">
+<div class="wrap secband" id="dsa"><h2>Data Structures &amp; Algorithms</h2><span>New this week · from your Tech folder (Test.txt line 13) · Dynamic programming, problem 1</span></div>
+<article class="wrap story cs" id="dsa01">
+  <header>
+    <div class="kicker">Data Structures &amp; Algorithms · Dynamic Programming · Problem 1 · New</div>
+    <h2>Min Cost Climbing Stairs — Choice Recursion</h2>
+    <p class="dek">The first step into dynamic programming: think from the current stair, make two choices, write the recursion in C#, and see exactly why it repeats work that DP will later save.</p>
+    <div class="src"><span>From: Tech / 05_DS</span><a href="https://drive.google.com/file/d/1p97U-xgwNlTE_lQ9LK_RErlOtGEYI3dT/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1mGoEdJI4RwcTrdk7HDVogsGIZcOajBHR">Open folder ↗</a></div>
+    <label class="rd" data-pdf="1p97U-xgwNlTE_lQ9LK_RErlOtGEYI3dT" data-title="DP · Min Cost Climbing Stairs"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <h3>The problem</h3>
+    <p>You get an array <code>cost</code>. <code>cost[i]</code> is what you pay when you step on stair <em>i</em>. From any stair you may climb <strong>1 or 2</strong> stairs. You may start on stair 0 or stair 1, and the <strong>top</strong> is one step past the last stair. Find the minimum total cost to reach the top.</p>
+    <table class="stack"><thead><tr><th>Input</th><th>Best path</th><th>Output</th></tr></thead><tbody>
+      <tr><td data-l="Input"><code>[10, 15, 20]</code></td><td data-l="Best path">Start on 15, jump 2 to the top</td><td data-l="Output">15</td></tr>
+      <tr><td data-l="Input"><code>[1,100,1,1,1,100,1,1,100,1]</code></td><td data-l="Best path">Step only on the 1s</td><td data-l="Output">6</td></tr>
+      <tr><td data-l="Input"><code>[5, 8]</code></td><td data-l="Best path">Start on 5, jump 2 to the top</td><td data-l="Output">5</td></tr>
+    </tbody></table>
+    <div class="hindi hi"><b>हिंदी में</b>हर stair पर पैर रखने का cost देना है। एक बार में 1 या 2 stair चढ़ सकते हैं, और शुरुआत stair 0 या 1 से कर सकते हैं। सबसे कम cost में top (आख़िरी stair के बाद) तक पहुँचना है।</div>
+
+    <h3>How to think: from here to the top</h3>
+    <p>Instead of asking “how do I reach the top?”, ask: <strong>“if I am standing on stair <em>i</em>, what is the minimum cost from here?”</strong> That is the recursive question. Call it <code>MinCost(i)</code>.</p>
+    <p>On stair <em>i</em> you must first pay <code>cost[i]</code>, then choose the cheaper of the two moves — that is why it’s called <strong>choice recursion</strong>: every call branches into two.</p>
+    <pre>MinCost(i) = cost[i] + min( MinCost(i+1), MinCost(i+2) )</pre>
+    <p><strong>Base case:</strong> if <code>i &gt;= n</code> you are already at the top — return 0. <strong>Final answer:</strong> you may start on 0 or 1, so the answer is <code>min(MinCost(0), MinCost(1))</code>.</p>
+    <div class="hindi hi"><b>हिंदी में</b>सोचिए: “अगर मैं stair i पर खड़ा हूँ तो यहाँ से top तक कम से कम कितना cost लगेगा?” पहले <code>cost[i]</code> दो, फिर i+1 और i+2 में से सस्ता रास्ता चुनो। top पर पहुँचे (i ≥ n) तो cost 0।</div>
+
+    <h3>Walk through the recursion tree</h3>
+    <p>For <code>cost = [10, 15, 20]</code>:</p>
+    <pre>MinCost(2) = 20 + min(0, 0)              = 20
+MinCost(1) = 15 + min(MinCost(2)=20, 0)  = 15
+MinCost(0) = 10 + min(15, 20)            = 25
+Answer     = min(MinCost(0), MinCost(1)) = min(25, 15) = 15</pre>
+    <div class="box"><b>Notice the repeat</b><code>MinCost(2)</code> is computed once on the path 0 → 2 and again on 0 → 1 → 2. The same work is done again and again — that overlap is exactly what makes this a dynamic-programming problem.</div>
+
+    <h3>Recursive C# code</h3>
+    <pre>using System;
+
+public class MinCostClimbingStairs
+{
+    static int MinCost(int[] cost, int index)
+    {
+        if (index &gt;= cost.Length)          // base case: at the top
+            return 0;
+
+        int oneStep  = MinCost(cost, index + 1);
+        int twoSteps = MinCost(cost, index + 2);
+        return cost[index] + Math.Min(oneStep, twoSteps);
+    }
+
+    public static void Main()
+    {
+        int[] cost = { 10, 15, 20 };
+        int answer = Math.Min(MinCost(cost, 0), MinCost(cost, 1));
+        Console.WriteLine(answer);         // 15
+    }
+}</pre>
+    <table class="stack"><thead><tr><th>Measure</th><th>Value</th><th>Why</th></tr></thead><tbody>
+      <tr><td data-l="Measure">Time</td><td data-l="Value">O(2ⁿ)</td><td data-l="Why">Every call makes two more calls</td></tr>
+      <tr><td data-l="Measure">Space</td><td data-l="Value">O(n)</td><td data-l="Why">Deepest chain of calls on the stack</td></tr>
+    </tbody></table>
+    <div class="hindi hi"><b>हिंदी में</b>हर call दो नई calls बनाती है, इसलिए time O(2ⁿ) — बहुत धीमा। Stack की गहराई n तक जाती है, इसलिए space O(n)। एक ही subproblem (जैसे MinCost(2)) बार-बार निकलता है — इसी को DP बचाएगा।</div>
+
+    <h3>Common beginner mistakes</h3>
+    <ul>
+      <li><strong>Returning <code>cost[index]</code> at the top.</strong> The top has no cost — return 0.</li>
+      <li><strong>Starting only from index 0.</strong> You may start on 0 or 1, so take <code>min(MinCost(0), MinCost(1))</code>.</li>
+      <li><strong>Forgetting the current stair.</strong> It’s <code>cost[i] + min(...)</code>, not just <code>min(...)</code>.</li>
+    </ul>
+    <div class="box"><b>Interview tip</b>Say the recursive question out loud first (“min cost from stair i”), then the base case, then point at the repeated subproblem — that leads naturally to memoization and then tabulation, the next steps in your 05_DS folder.</div>
+    <p class="one">One-line summary: MinCost(i) = cost[i] + min(next one, next two); plain recursion is O(2ⁿ) because subproblems repeat — DP stores them.</p>
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="1p97U-xgwNlTE_lQ9LK_RErlOtGEYI3dT" data-title="DP · Min Cost Climbing Stairs"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+<nav class="wrap pnav" aria-label="Section navigation"></nav>
+</div>
+<div class="pane" data-pane="kf">
+<div class="wrap secband" id="kf"><h2>Kafka</h2><span>New this week · from your Tech folder (Test.txt line 13) · Booklet 1 of 10</span></div>
+<article class="wrap story sd" id="kf01">
+  <header>
+    <div class="kicker">Kafka · Booklet 1 of 10 · Prerequisites · New</div>
+    <h2>Kafka for Absolute Beginners · 01 Prerequisites</h2>
+    <p class="dek">The five small skills to have before you learn Kafka: the Linux command line, Java or Docker, one programming language, networking basics and JSON.</p>
+    <div class="src"><span>From: Tech / 09_Kafka</span><a href="https://drive.google.com/file/d/1kT8PlTNfGPO7jSU5r29kfa6PFXyuCqis/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1vAmDcdqw9_zzuQVXG7VK7YY7JUuaIhnw">Open folder ↗</a></div>
+    <label class="rd" data-pdf="1kT8PlTNfGPO7jSU5r29kfa6PFXyuCqis" data-title="Kafka 01 · Prerequisites"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <h3>Before you begin</h3>
+    <p>Kafka is a tool that moves streams of data between computer systems, fast and reliably. Before learning Kafka itself, it helps to be comfortable with five everyday skills. You do not need to be an expert in any of them — think of it as packing a small bag before a trip.</p>
+    <ul>
+      <li><strong>Linux command line</strong> — where Kafka’s tools run.</li>
+      <li><strong>Java or Docker</strong> — what Kafka needs to start.</li>
+      <li><strong>One programming language</strong> — Java, Python or Go, to send and read data.</li>
+      <li><strong>Networking</strong> — host and port, so your program can find Kafka.</li>
+      <li><strong>JSON</strong> — the most common format for the data you send.</li>
+    </ul>
+    <div class="hindi hi"><b>हिंदी में</b>Kafka सीखने से पहले पाँच basic चीज़ें आनी चाहिए: Linux command line, Java या Docker, कोई एक programming language, networking (host और port) और JSON। इनमें expert बनने की ज़रूरत नहीं — बस basic समझ काफ़ी है।</div>
+
+    <h3>1 · Linux command line</h3>
+    <p>Almost every Kafka server runs on Linux, and Kafka ships with small helper scripts (ending in <code>.sh</code>) that you run by typing commands. A <strong>terminal</strong> is the window where you type; the <strong>shell</strong> (bash or zsh) reads your command and asks the operating system to run it.</p>
+    <div class="box"><b>Analogy</b>The terminal is a restaurant’s order counter, the shell is the waiter who takes your order, and the operating system is the kitchen that cooks it.</div>
+    <p>Linux keeps everything in a tree of folders. The top is <code>/</code> (root) and your home folder is <code>~</code>. Kafka is usually installed under <code>/opt/kafka</code>, with scripts in <code>bin/</code> and settings in <code>config/</code>.</p>
+    <table class="stack"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+      <tr><td data-l="Command"><code>pwd</code></td><td data-l="What it does">Show which folder you are in</td></tr>
+      <tr><td data-l="Command"><code>ls</code> / <code>cd folder</code></td><td data-l="What it does">List files / move into a folder (<code>cd ..</code> goes up)</td></tr>
+      <tr><td data-l="Command"><code>cat</code> / <code>less file</code></td><td data-l="What it does">Print a file / read a long file page by page</td></tr>
+      <tr><td data-l="Command"><code>tail -f file</code></td><td data-l="What it does">Watch a log file live as it grows</td></tr>
+      <tr><td data-l="Command"><code>nano file</code></td><td data-l="What it does">Edit a file in a simple editor</td></tr>
+      <tr><td data-l="Command"><code>chmod +x file</code></td><td data-l="What it does">Make a script runnable</td></tr>
+      <tr><td data-l="Command"><code>ps aux | grep kafka</code></td><td data-l="What it does">Check whether Kafka is running</td></tr>
+      <tr><td data-l="Command">Ctrl + C</td><td data-l="What it does">Stop the command running now</td></tr>
+    </tbody></table>
+    <p>A Kafka command reads like any other: the program, an action, then options that start with <code>--</code>.</p>
+    <pre>bin/kafka-topics.sh --create --topic orders --bootstrap-server localhost:9092</pre>
+    <p>The pipe <code>|</code> sends one command’s output into the next, and an environment variable is a named setting the shell remembers, such as <code>export KAFKA_HOME=/opt/kafka</code>.</p>
+    <div class="box"><b>On Windows?</b>Use WSL (Windows Subsystem for Linux) or Docker Desktop — both give you a real Linux terminal. On macOS the built-in Terminal app works fine.</div>
+    <div class="box"><b>Try it</b>Run <code>pwd</code>, <code>ls</code>, <code>mkdir kafka-lab</code>, <code>cd kafka-lab</code>. Create a note with <code>nano hello.txt</code> and read it back with <code>cat hello.txt</code>.</div>
+    <div class="hindi hi"><b>हिंदी में</b>Kafka ज़्यादातर Linux servers पर चलता है और उसके tools <code>.sh</code> scripts हैं, जिन्हें terminal में command लिखकर चलाते हैं। आप command लिखते हैं, shell उसे पढ़ता है और OS उसे चलाता है। शुरुआत के लिए <code>ls</code>, <code>cd</code>, <code>cat</code>, <code>tail -f</code>, <code>nano</code> और Ctrl+C काफ़ी हैं। Windows पर WSL या Docker Desktop इस्तेमाल करें।</div>
+    <p class="one">One-line summary: Kafka lives on Linux, so learn to move around folders and run a script.</p>
+
+    <h3>2 · Java and Docker</h3>
+    <p>Kafka is written in Java and Scala, so it needs Java to run. Java programs run on the <strong>JVM</strong> (Java Virtual Machine), which translates compiled bytecode (<code>.jar</code> files) for your system — so a Kafka server is really a JVM process, and the same <code>.jar</code> runs on Linux, macOS or Windows.</p>
+    <ul>
+      <li>Current Kafka (4.x) servers need <strong>Java 17 or newer</strong> — check with <code>java -version</code>.</li>
+      <li><code>JAVA_HOME</code> points to where Java is installed.</li>
+      <li>Heap memory (what the JVM may use) is set with <code>KAFKA_HEAP_OPTS</code>, for example <code>-Xmx1G</code>.</li>
+      <li>You don’t need to write Java to use Kafka unless you pick Java as your language.</li>
+    </ul>
+    <p><strong>Docker</strong> is the easier route: it packages Kafka with Java inside. An <strong>image</strong> is a ready-made package; a <strong>container</strong> is a running copy of it.</p>
+    <div class="box"><b>Analogy</b>An image is a cake recipe on a card; a container is a cake baked from it. You can bake many cakes from one card, and throwing one away doesn’t harm the recipe.</div>
+    <table class="stack"><thead><tr><th>Command</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td data-l="Command"><code>docker pull apache/kafka</code></td><td data-l="Meaning">Download the official Kafka image</td></tr>
+      <tr><td data-l="Command"><code>docker run -p 9092:9092 apache/kafka</code></td><td data-l="Meaning">Start Kafka and open port 9092</td></tr>
+      <tr><td data-l="Command"><code>docker ps</code></td><td data-l="Meaning">List running containers</td></tr>
+      <tr><td data-l="Command"><code>docker logs &lt;name&gt;</code></td><td data-l="Meaning">See what the container printed</td></tr>
+      <tr><td data-l="Command"><code>docker exec -it &lt;name&gt; bash</code></td><td data-l="Meaning">Open a terminal inside it</td></tr>
+      <tr><td data-l="Command"><code>docker stop &lt;name&gt;</code></td><td data-l="Meaning">Stop it</td></tr>
+      <tr><td data-l="Command"><code>docker compose up -d</code></td><td data-l="Meaning">Start several containers from a file</td></tr>
+    </tbody></table>
+    <p>Port mapping <code>-p laptop_port:container_port</code> connects your laptop’s <code>localhost:9092</code> to Kafka listening inside the container.</p>
+    <div class="box"><b>Recommended for beginners</b>Start with Docker. It avoids Java version problems and lets you reset everything by deleting a container. Learn the direct install later, when you want to understand the files and settings.</div>
+    <div class="hindi hi"><b>हिंदी में</b>Kafka Java में लिखा है, इसलिए यह JVM पर चलता है; Kafka 4.x के लिए Java 17 या नया version चाहिए। Docker आसान रास्ता है: image एक तैयार package है और container उसकी चलती हुई copy। <code>docker run -p 9092:9092 apache/kafka</code> से Kafka तुरंत चालू हो जाता है। शुरुआत Docker से करना सबसे अच्छा है।</div>
+    <p class="one">One-line summary: Kafka is a JVM program — run it in Docker first to skip the setup pain.</p>
+
+    <h3>3 · One programming language</h3>
+    <p>Kafka itself is a server. To send data into it or read data out, you write a small program that uses a Kafka <strong>client library</strong>. The library handles connecting, batching, retrying and turning data into bytes; you just call functions like <code>send()</code> and <code>poll()</code>.</p>
+    <table class="stack"><thead><tr><th>Language</th><th>Library</th><th>Good for</th></tr></thead><tbody>
+      <tr><td data-l="Language">Java</td><td data-l="Library">Official <code>kafka-clients</code></td><td data-l="Good for">Most features and tutorials, Kafka Streams; common in companies</td></tr>
+      <tr><td data-l="Language">Python</td><td data-l="Library"><code>confluent-kafka</code></td><td data-l="Good for">Easiest to learn, quick experiments, data work</td></tr>
+      <tr><td data-l="Language">Go</td><td data-l="Library"><code>confluent-kafka-go</code>, <code>franz-go</code></td><td data-l="Good for">Fast backend services, cloud tools</td></tr>
+    </tbody></table>
+    <div class="box"><b>Simple rule</b>Already know one of these? Use it. Starting fresh? Pick Python to learn concepts quickly, or Java if you’re aiming for backend jobs that use Kafka.</div>
+    <p>The skills you actually need are basic: variables, if/else and loops; functions and error handling; installing a library (pip, Maven, go get); reading settings from a dictionary; working with JSON and strings; and a loop that runs forever — the <strong>poll loop</strong> every consumer uses.</p>
+    <p>Every producer follows the same four steps — settings, create the producer, produce (send), flush (finish):</p>
+    <pre>from confluent_kafka import Producer
+
+p = Producer({"bootstrap.servers": "localhost:9092"})
+p.produce("orders", key="user-1",
+          value='{"item": "book", "qty": 1}')
+p.flush()   # wait until it is sent</pre>
+    <div class="hindi hi"><b>हिंदी में</b>Kafka एक server है; उसमें data भेजने या पढ़ने के लिए आप एक छोटा program लिखते हैं जो client library इस्तेमाल करता है। Library connection, retry, batching और data को bytes में बदलने का काम खुद करती है। Java, Python या Go में से कोई एक चुनें — नए हैं तो Python आसान है, नौकरी के लिए Java ज़्यादा common है।</div>
+    <p class="one">One-line summary: one language plus its Kafka client library is enough — the library does the hard parts.</p>
+
+    <h3>4 · Networking basics</h3>
+    <p>Your program and Kafka talk over a network, even on the same laptop. Most beginner errors — “connection refused”, “timeout” — are networking problems, not Kafka problems.</p>
+    <p>A <strong>host</strong> is a computer on the network (an IP like <code>192.168.1.20</code> or a name like <code>kafka1.mycompany.com</code>). A <strong>port</strong> is a numbered door on it; each program listens on its own port. The address is written <code>host:port</code>.</p>
+    <div class="box"><b>Analogy</b>A host is a building’s street address; a port is the flat number. Mail for Kafka goes to flat 9092.</div>
+    <table class="stack"><thead><tr><th>Port</th><th>Used for</th></tr></thead><tbody>
+      <tr><td data-l="Port">9092</td><td data-l="Used for">Default port where clients connect to a broker</td></tr>
+      <tr><td data-l="Port">9093</td><td data-l="Used for">Often the KRaft controller (Kafka’s internal coordination)</td></tr>
+      <tr><td data-l="Port">8081</td><td data-l="Used for">Schema Registry (later topic)</td></tr>
+      <tr><td data-l="Port">8083</td><td data-l="Used for">Kafka Connect REST API (later topic)</td></tr>
+    </tbody></table>
+    <p><code>localhost</code> (127.0.0.1) means “this same computer”. The address you give your program is the <strong>bootstrap server</strong> — the first contact. Your program connects there once, Kafka replies with the addresses of all its brokers, and your program then talks directly to the broker that holds your data.</p>
+    <table class="stack"><thead><tr><th>Error</th><th>Usual cause</th></tr></thead><tbody>
+      <tr><td data-l="Error">Connection refused</td><td data-l="Usual cause">Kafka not running, or wrong port</td></tr>
+      <tr><td data-l="Error">Timeout</td><td data-l="Usual cause">Firewall blocks the port, or wrong IP</td></tr>
+      <tr><td data-l="Error">Unknown host</td><td data-l="Usual cause">Typo in the hostname, or no DNS entry</td></tr>
+    </tbody></table>
+    <p>Handy checks: <code>docker ps</code> (is Kafka running?), <code>nc -zv localhost 9092</code> (is the port open?), <code>ping hostname</code> (can I reach the host?).</p>
+    <div class="box"><b>Common beginner trap</b>Kafka in Docker may tell your app to reconnect at an address that only works inside Docker. The setting is <code>advertised.listeners</code>. If the first connection works but sending fails, this is usually why.</div>
+    <div class="hindi hi"><b>हिंदी में</b>Host एक computer है (IP या नाम से पहचाना जाता है) और port उस computer का numbered दरवाज़ा। Kafka का default port 9092 है। localhost का मतलब है यही computer। Bootstrap server वह पहला address है जिससे program जुड़ता है; Kafka वहाँ से पूरे cluster की list दे देता है। “Connection refused” या “timeout” अक्सर network की गलती होती है, Kafka की नहीं।</div>
+    <p class="one">One-line summary: host = which building, port = which door; Kafka listens on 9092 and the bootstrap server is your first contact.</p>
+
+    <h3>5 · JSON data format</h3>
+    <p>Kafka stores and moves <strong>bytes</strong>; it doesn’t care what they mean. You choose the format, and JSON is the usual first choice because people can read it. JSON writes data as <code>key: value</code> pairs in curly braces; values can be text, numbers, true/false, lists <code>[ ]</code> or another object <code>{ }</code>.</p>
+    <pre>{
+  "orderId": "A-1001",
+  "userId": 42,
+  "paid": true,
+  "items": ["book", "pen"],
+  "address": { "city": "Bengaluru" }
+}</pre>
+    <p>Before sending, your program turns its object into bytes — <strong>serialize</strong>. The reader turns the bytes back into an object — <strong>deserialize</strong>. Writer and reader must agree on the format.</p>
+    <div class="box"><b>Later in your journey</b>JSON is easy but loose: nothing stops someone sending <code>"userId": "forty-two"</code>. Later you’ll meet Avro and Protobuf, which enforce a fixed structure (a schema).</div>
+    <div class="box"><b>Try it</b>Write a JSON object describing yourself — name, age, a list of hobbies and a nested address — and check it in any online JSON validator.</div>
+    <div class="hindi hi"><b>हिंदी में</b>Kafka सिर्फ़ bytes रखता है; data का format आप तय करते हैं। JSON सबसे आसान है क्योंकि इंसान इसे पढ़ सकते हैं। भेजने से पहले object को bytes में बदलना serialize कहलाता है और पढ़ते समय वापस object बनाना deserialize। भेजने और पढ़ने वाले दोनों एक ही format इस्तेमाल करें।</div>
+    <p class="one">One-line summary: Kafka only sees bytes — serializers and deserializers convert your JSON at each end.</p>
+
+    <h3>Ready-to-start checklist</h3>
+    <ul>
+      <li>I can move around folders and run a script.</li>
+      <li>I can start Kafka with Docker (or have Java 17+).</li>
+      <li>I can write a small program in one language.</li>
+      <li>I know what host:port and localhost mean.</li>
+      <li>I can read and write a JSON object, and I know Kafka only stores bytes.</li>
+    </ul>
+    <div class="box"><b>Next</b>If you can tick most of these, you’re ready for Booklet 2: Why Kafka Exists.</div>
+  </div>
+  <aside class="side">
+    <h4>Quick glossary</h4>
+    <dl>
+      <dt>Broker</dt><dd>One Kafka server.</dd>
+      <dt>Bootstrap server</dt><dd>The first address your program contacts.</dd>
+      <dt>JVM</dt><dd>Java Virtual Machine — runs Kafka.</dd>
+      <dt>Image / container</dt><dd>A ready-made package / a running copy of it.</dd>
+      <dt>Port 9092</dt><dd>Kafka’s default client port.</dd>
+      <dt>advertised.listeners</dt><dd>The address Kafka tells clients to reconnect at.</dd>
+      <dt>Serialize</dt><dd>Turn an object into bytes before sending.</dd>
+    </dl>
+  </aside>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="1kT8PlTNfGPO7jSU5r29kfa6PFXyuCqis" data-title="Kafka 01 · Prerequisites"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+<nav class="wrap pnav" aria-label="Section navigation"></nav>
+</div>
+<div class="pane" data-pane="cas">
+<div class="wrap secband" id="cas"><h2>Cassandra</h2><span>New this week · from your Tech folder (Test.txt line 13) · Lesson 1 of 50</span></div>
+<article class="wrap story sd" id="cas01">
+  <header>
+    <div class="kicker">Cassandra · Lesson 1 of 50 · Course overview · New</div>
+    <h2>Introduction to Apache Cassandra — What This Course Covers</h2>
+    <p class="dek">A short map of the road ahead: Cassandra’s leaderless distributed design, how its data modelling differs from SQL, and the CQL commands you’ll practise. Your folder holds the full course as 50 lesson printouts.</p>
+    <div class="src"><span>From: Tech / 08_Cassandra / Unmerged</span><a href="https://drive.google.com/file/d/1o60TcTpH3wpYsCf4z8G1orUlZBq2M5wZ/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1qOIdAh6ozDZkv-Y7wY_vNr_f4k7HEaHc">Open folder ↗</a></div>
+    <label class="rd" data-pdf="1o60TcTpH3wpYsCf4z8G1orUlZBq2M5wZ" data-title="Cassandra 01 · Course overview"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>About this source</b>These lessons are printouts of an online course (Educative). As with your other Educative printouts, the report gives a short summary in its own words and links to the PDF — read the original for the full lesson.</div>
+    <h3>Who it’s for</h3>
+    <p>Beginners with no Cassandra or NoSQL experience. Basic database knowledge is enough; knowing some SQL helps, because the course keeps comparing Cassandra with relational databases. The examples follow one running scenario — an online learning platform where instructors publish courses — and the hands-on parts run on a three-node cluster.</p>
+
+    <h3>The three big themes</h3>
+    <ul>
+      <li><strong>Distributed architecture</strong> — Cassandra is peer-to-peer and <strong>leaderless</strong>: no single master node. Data is split across nodes (<strong>partitioning</strong>) and copied to several of them (<strong>replication</strong>), which is what gives high availability and fault tolerance.</li>
+      <li><strong>Data modelling</strong> — you design tables around the queries you need to run, not around normalised entities as in SQL. Expect duplication on purpose.</li>
+      <li><strong>CQL (Cassandra Query Language)</strong> — looks like SQL. DDL to create, alter, describe, drop and truncate tables; DML to select, insert, update and delete.</li>
+    </ul>
+
+    <h3>What you’ll be able to do by the end</h3>
+    <table class="stack"><thead><tr><th>Topic</th><th>In one line</th></tr></thead><tbody>
+      <tr><td data-l="Topic">History &amp; features</td><td data-l="In one line">Why Cassandra was built and what makes it a leading NoSQL database</td></tr>
+      <tr><td data-l="Topic">Primary keys</td><td data-l="In one line">Partition key decides which node holds a row; clustering columns sort rows inside a partition</td></tr>
+      <tr><td data-l="Topic">Secondary indexes</td><td data-l="In one line">When they help, and the CQL to create and drop them</td></tr>
+      <tr><td data-l="Topic">Data types</td><td data-l="In one line">Native types, collections, user-defined types and tuples</td></tr>
+      <tr><td data-l="Topic">Tunable consistency</td><td data-l="In one line">Pick per query how many replicas must answer — trading accuracy for speed and availability</td></tr>
+      <tr><td data-l="Topic">Read &amp; write paths</td><td data-l="In one line">The internal storage structures that keep reads and writes fast at scale</td></tr>
+    </tbody></table>
+    <div class="box"><b>Links to what you’ve read</b>You’ve already met these ideas in System Design: Consistent Hashing (how partitions map to nodes), CAP &amp; Consistency Models (tunable consistency) and Replication — Cassandra is a real system built on all three.</div>
+    <div class="hindi hi"><b>हिंदी में</b>Cassandra एक NoSQL database है जिसमें कोई master node नहीं होता (leaderless, peer-to-peer)। Data nodes में बाँटा जाता है (partitioning) और कई nodes पर copy होता है (replication), इसलिए system हमेशा उपलब्ध रहता है। Tables queries के हिसाब से बनाई जाती हैं, और CQL लगभग SQL जैसी दिखती है। Partition key तय करती है कि row किस node पर जाएगी।</div>
+    <p class="one">One-line summary: Cassandra = leaderless cluster + query-first data modelling + SQL-like CQL; the next 49 lessons fill in each piece.</p>
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="1o60TcTpH3wpYsCf4z8G1orUlZBq2M5wZ" data-title="Cassandra 01 · Course overview"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+<nav class="wrap pnav" aria-label="Section navigation"></nav>
+</div>
+<div class="pane" data-pane="dk">
+<div class="wrap secband" id="dk"><h2>Docker</h2><span>New this week · from your Tech folder (Test.txt line 13) · Booklet 1 of 11</span></div>
+<article class="wrap story sd" id="dk01">
+  <header>
+    <div class="kicker">Docker · Booklet 1 of 11 · Prerequisites · New</div>
+    <h2>Docker for Absolute Beginners · 01 Prerequisites</h2>
+    <p class="dek">The command line, processes and networking basics you need before touching Docker — because a container is just a walled-off process you drive from the terminal and reach through a port.</p>
+    <div class="src"><span>From: Tech / 10_Docker</span><a href="https://drive.google.com/file/d/1nUrqhOjkZu4UdLIEdulXbY7eylBM5k2c/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1kSWl6svr8JMBIX4lRPXFp1guRKnbSm1y">Open folder ↗</a></div>
+    <label class="rd" data-pdf="1nUrqhOjkZu4UdLIEdulXbY7eylBM5k2c" data-title="Docker 01 · Prerequisites"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <h3>Before you start</h3>
+    <p>Docker packs an application together with everything it needs, so it runs the same way on any computer. Before opening Docker itself you need three small foundations — almost every Docker command touches one of them:</p>
+    <ul>
+      <li><strong>Command line</strong> — you drive Docker by typing commands such as <code>docker run</code>.</li>
+      <li><strong>Processes</strong> — a container is, underneath, just a process running on your computer, with walls around it.</li>
+      <li><strong>Networking</strong> — to reach a web app inside a container you connect to a port, for example <code>localhost:8080</code>.</li>
+    </ul>
+    <div class="box"><b>Tip</b>Read with a terminal open. Every command here is safe to try on Linux, a Mac, or Windows using WSL.</div>
+    <div class="hindi hi"><b>हिंदी में</b>यह booklet Docker सीखने से पहले की तैयारी है: command line, process और networking की basics। Docker के commands terminal में चलते हैं, container असल में एक process ही है, और container के अंदर की app तक हम port के ज़रिए पहुँचते हैं।</div>
+
+    <h3>1 · The command line</h3>
+    <p>The command line is a text window where you type instructions and the computer replies in text. Docker, servers and cloud machines are mostly controlled this way, often with no mouse at all. You type a command, the <strong>shell</strong> (bash on most Linux, zsh on macOS) reads it, and asks the <strong>kernel</strong> — the core of the operating system — to work on files and processes.</p>
+    <div class="box"><b>Analogy</b>You (the customer) speak to the waiter (the shell); the waiter carries your order to the kitchen (the kernel). You never walk into the kitchen yourself.</div>
+    <p>A command line has three parts: the <strong>command</strong> (what to do), <strong>options</strong> (how, usually starting with <code>-</code>) and <strong>arguments</strong> (what to do it on). In <code>ls -l /tmp</code>, <code>ls</code> is the command, <code>-l</code> the option and <code>/tmp</code> the argument. Press <strong>Tab</strong> to auto-complete and the <strong>Up arrow</strong> to bring back your last command.</p>
+    <h4>Moving around folders</h4>
+    <table class="stack"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+      <tr><td data-l="Command"><code>pwd</code></td><td data-l="What it does">Print the folder you are in</td></tr>
+      <tr><td data-l="Command"><code>ls</code> / <code>ls -la</code></td><td data-l="What it does">List the folder / list everything, with hidden files and details</td></tr>
+      <tr><td data-l="Command"><code>cd projects</code> · <code>cd ..</code> · <code>cd ~</code></td><td data-l="What it does">Go in · go up one level · go home</td></tr>
+    </tbody></table>
+    <p>A path starting with <code>/</code> is <strong>absolute</strong> (the full address from root); without it, it’s <strong>relative</strong> to where you are. Linux is case-sensitive — <code>Projects</code> and <code>projects</code> are different folders — and spaces in names cause trouble, so prefer <code>my-app</code>.</p>
+    <h4>Working with files</h4>
+    <pre>$ mkdir demo &amp;&amp; cd demo
+$ echo "hello" &gt; notes.txt    # write text
+$ cat notes.txt              # show it
+hello
+$ cp notes.txt backup.txt
+$ mv backup.txt old.txt      # move or rename
+$ rm old.txt                 # delete — no recycle bin</pre>
+    <div class="box"><b>Careful</b><code>rm</code> deletes immediately. <code>rm -rf folder</code> deletes a whole folder without asking. Always double-check the path first.</div>
+    <h4>Permissions</h4>
+    <p>Every file has an owner, a group, and three permissions — read (r = 4), write (w = 2) and execute (x = 1) — set separately for the owner, the group and everyone else. <code>-rwxr-x---</code> means the owner can do everything, the group can read and run, others get nothing: 750 in numbers.</p>
+    <pre>$ ls -l run.sh
+-rw-r--r-- 1 arjun arjun 52 run.sh
+$ chmod +x run.sh     # allow running it
+$ ./run.sh
+$ sudo apt update     # run one command as administrator</pre>
+    <div class="box"><b>Analogy</b>Permissions are like a housing society: the owner has keys to everything, family (group) can enter some rooms, visitors (others) only see the gate. You’ll meet <code>sudo</code> when installing Docker, and “permission denied” is a common early Docker error.</div>
+    <h4>Environment variables</h4>
+    <p>An environment variable is a named value a program reads when it starts, such as <code>HOME=/home/arjun</code>. It lets you change a program’s settings without editing its code — Docker uses them constantly to configure containers.</p>
+    <pre>$ echo $HOME
+/home/arjun
+$ export APP_PORT=8080     # set for this session
+$ env | grep APP
+APP_PORT=8080</pre>
+    <p><code>PATH</code> is the list of folders the shell searches for commands. “command not found” means the program isn’t installed or isn’t on your PATH.</p>
+    <div class="box"><b>Try it</b>Run <code>export GREETING=namaste</code>, then <code>echo $GREETING</code>. Open a new terminal and try again — it’s gone, because <code>export</code> only lasts for that session.</div>
+    <div class="hindi hi"><b>हिंदी में</b>Command line में हम commands type करते हैं और shell उन्हें Linux kernel तक पहुँचाता है। <code>pwd</code>, <code>ls</code>, <code>cd</code> से folders में घूमते हैं और <code>mkdir</code>, <code>cp</code>, <code>mv</code>, <code>rm</code> से files सँभालते हैं — <code>rm</code> से delete हुई file वापस नहीं आती। हर file की permissions (read, write, execute) owner, group और others के लिए अलग होती हैं। Environment variables वे settings हैं जो program शुरू होते समय पढ़ता है।</div>
+    <p class="one">One-line summary: commands go terminal → shell → kernel; learn to navigate, handle files, set permissions and read env variables.</p>
+
+    <h3>2 · Processes: how an app runs</h3>
+    <p>A <strong>program</strong> is a file on disk; a <strong>process</strong> is that program running in memory. A Docker container is a process with extra walls around it — understand processes and containers will feel natural.</p>
+    <div class="box"><b>Analogy</b>A recipe in a cookbook is the program; cooking it on the stove is the process. You can cook the same recipe on three stoves at once — three processes, three PIDs.</div>
+    <p>Each process gets a unique <strong>PID</strong>. The kernel tracks what it owns — its memory, open files, network ports, environment variables and the user it runs as. Docker later gives each container its own private view of these. Processes form a family tree: PID 1 starts first, and when you run a command, the shell is the parent and your command the child.</p>
+    <p>When you type <code>python3 app.py</code>: the shell finds the program via PATH; the kernel creates a process with memory and a PID; the program runs; and it exits with an <strong>exit code</strong> — 0 means success, anything else an error (<code>echo $?</code> shows the last one). Long-running processes such as web servers are called <strong>services</strong> or <strong>daemons</strong>.</p>
+    <table class="stack"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+      <tr><td data-l="Command"><code>ps aux</code> · <code>top</code> / <code>htop</code></td><td data-l="What it does">List all processes · live view sorted by CPU</td></tr>
+      <tr><td data-l="Command"><code>ps aux | grep nginx</code> · <code>pgrep nginx</code></td><td data-l="What it does">Find a process · just its PIDs</td></tr>
+      <tr><td data-l="Command"><code>kill PID</code></td><td data-l="What it does">SIGTERM (15): please stop and clean up</td></tr>
+      <tr><td data-l="Command"><code>kill -9 PID</code></td><td data-l="What it does">SIGKILL (9): stop now, no clean-up — last resort</td></tr>
+      <tr><td data-l="Command"><code>pkill nginx</code> · Ctrl+C</td><td data-l="What it does">Stop by name · polite stop (SIGINT) for the foreground program</td></tr>
+    </tbody></table>
+    <div class="box"><b>Careful</b><code>kill -9</code> gives the program no chance to save its work; a database killed this way may need recovery. Docker itself first sends SIGTERM, waits about 10 seconds, then sends SIGKILL.</div>
+    <p>A <strong>foreground</strong> process holds your terminal until it ends; add <code>&amp;</code> to run it in the <strong>background</strong> and get the prompt back. In Booklet 03 you’ll run <code>docker run -d nginx</code> — <code>-d</code> (detached) is Docker’s version of background.</p>
+    <div class="box"><b>Try it</b>Run <code>sleep 300 &amp;</code>, note the PID, see it with <code>ps</code>, stop it with <code>kill PID</code>, then run <code>ps</code> again.</div>
+    <div class="hindi hi"><b>हिंदी में</b>Program disk पर पड़ी file है, और process वही program है जो memory में चल रहा है। हर process का एक PID होता है, और काम ख़त्म होने पर वह exit code देता है (0 मतलब success)। <code>ps aux</code> से चलते processes देखते हैं और <code>kill</code> से signal भेजकर रोकते हैं — पहले SIGTERM, ज़रूरत हो तो SIGKILL। Docker container भी असल में एक process ही है।</div>
+    <p class="one">One-line summary: a container is a process — it has a PID, an exit code, and stops on SIGTERM, then SIGKILL.</p>
+
+    <h3>3 · Networking basics</h3>
+    <p>Most things you run in Docker are servers — web apps, databases — and you reach them over the network with two things: the machine’s <strong>IP address</strong> and the program’s <strong>port</strong>.</p>
+    <div class="box"><b>Analogy</b>An IP address is a building’s street address; a port is the flat number. The postman needs both.</div>
+    <p>An IP looks like <code>192.168.1.5</code>. Addresses starting <code>192.168.</code>, <code>10.</code> or <code>172.16–31.</code> are <strong>private</strong> — they work only inside your home or office network, behind a router with one public IP. Docker creates its own private network for containers, often <code>172.17.x.x</code>. See yours with <code>hostname -I</code> or <code>ip addr</code>.</p>
+    <p>A port is a number from 0 to 65535 that tells the machine which program gets the traffic: 22 ssh, 80 http, 443 https, 3306 MySQL, 5432 Postgres, 8080 a typical dev app. Address and port are written together, like <code>192.168.1.20:80</code>.</p>
+    <div class="box"><b>Careful</b>Two programs can’t listen on the same port on the same address. “address already in use” or “port is already allocated” means something else has it — pick another port or stop the other program.</div>
+    <p><code>localhost</code> (127.0.0.1) always means this same computer; traffic to it never leaves your machine. From a friend’s laptop, localhost means <em>their</em> laptop.</p>
+    <h4>What a server listens on</h4>
+    <ul>
+      <li><code>127.0.0.1:8080</code> — only programs on the same machine can connect.</li>
+      <li><code>0.0.0.0:8080</code> — listen on every network address, so other machines can connect too.</li>
+    </ul>
+    <pre>$ ss -tlnp                 # who is listening (Linux)
+LISTEN 0.0.0.0:80  users:(("nginx",pid=1201))
+$ curl http://localhost:80  # quickest test that a server answers</pre>
+    <div class="box"><b>The classic Docker puzzle</b>An app inside a container that listens on 127.0.0.1 can only be reached from inside that container. Apps in containers should usually listen on 0.0.0.0.</div>
+    <div class="box"><b>Try it</b>Run <code>python3 -m http.server 8000</code> in a folder, open <code>http://localhost:8000</code> in a browser, then stop it with Ctrl+C.</div>
+    <div class="hindi hi"><b>हिंदी में</b>IP address से network पर machine पहचानते हैं और port से उस machine पर सही program तक पहुँचते हैं। localhost (127.0.0.1) हमेशा अपना ही computer है। Server किसी address और port पर listen करता है: 127.0.0.1 पर सिर्फ़ local connections आते हैं, 0.0.0.0 पर बाहर से भी। एक port पर एक समय में एक ही program listen कर सकता है।</div>
+    <p class="one">One-line summary: IP finds the machine, port finds the program — and container apps should listen on 0.0.0.0.</p>
+
+    <h3>Recap</h3>
+    <p>Docker containers are isolated processes you control from the command line and reach through ports. Command line: <code>pwd, ls, cd, cp, rm, chmod, export</code>. Processes: PID, <code>ps</code>, <code>kill</code>, exit codes, <code>&amp;</code> for background. Networking: IP, port, localhost, 0.0.0.0.</p>
+    <div class="box"><b>Next</b>Booklet 02 — Docker Core Concepts: what problem Docker solves, containers vs VMs, images and layers.</div>
+  </div>
+  <aside class="side">
+    <h4>Glossary</h4>
+    <dl>
+      <dt>Shell</dt><dd>Program that reads your commands (bash, zsh).</dd>
+      <dt>Path</dt><dd>Address of a file or folder, e.g. /home/arjun.</dd>
+      <dt>sudo</dt><dd>Run one command as the administrator (root).</dd>
+      <dt>PID</dt><dd>Unique number of a running process.</dd>
+      <dt>Exit code</dt><dd>Number a process returns; 0 = success.</dd>
+      <dt>Signal</dt><dd>Message to a process, e.g. SIGTERM, SIGKILL.</dd>
+      <dt>Daemon</dt><dd>Long-running background process.</dd>
+      <dt>Listen</dt><dd>Wait for connections on an address and port.</dd>
+    </dl>
+  </aside>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="1nUrqhOjkZu4UdLIEdulXbY7eylBM5k2c" data-title="Docker 01 · Prerequisites"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+<nav class="wrap pnav" aria-label="Section navigation"></nav>
+</div>
+<div class="pane" data-pane="cl">
+<div class="wrap secband" id="cl"><h2>Claude &amp; AI</h2><span>New this week · from your Tech folder (Test.txt line 13) · Prompting basics</span></div>
+<article class="wrap story sd" id="cl01">
+  <header>
+    <div class="kicker">Claude &amp; AI · Beginner · Prompting · New</div>
+    <h2>Prompting Claude Well — the CRAFT Framework</h2>
+    <p class="dek">Five ingredients that turn a vague request into a useful answer: Context, Role, Action, Format and Tone — with a before-and-after and the habits that fix most weak replies.</p>
+    <div class="src"><span>From: Tech / 06_Claud</span><a href="https://drive.google.com/file/d/1r4HNyxOqq-U45Gsfj82FcePVsouX56qz/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1J0iw4umYSfMHo2n05QQF5AO6od0zuhtn">Open folder ↗</a></div>
+    <label class="rd" data-pdf="1r4HNyxOqq-U45Gsfj82FcePVsouX56qz" data-title="Claude · CRAFT prompting"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>About this source</b>Your PDF is a published guide with a framework page and 50 ready-made prompt templates for marketing, sales, HR and more. This page explains the framework in the report’s own words; open the original for the full template library.</div>
+
+    <h3>The idea in one line</h3>
+    <p>Claude can only work with what you tell it. Most disappointing answers come from a prompt that leaves out one of five things — and you can usually tell which one by looking at what went wrong.</p>
+
+    <h3>The five ingredients</h3>
+    <table class="stack"><thead><tr><th>Letter</th><th>Ask yourself</th><th>Weak → stronger</th></tr></thead><tbody>
+      <tr><td data-l="Letter"><strong>C</strong> · Context</td><td data-l="Ask yourself">What’s the situation, who’s involved, what do I already know?</td><td data-l="Weak → stronger">“Write an email about the project” → say who you are, what happened and who will read it</td></tr>
+      <tr><td data-l="Letter"><strong>R</strong> · Role</td><td data-l="Ask yourself">Who should Claude be while answering?</td><td data-l="Weak → stronger">“Help with this code” → “act as a senior C# reviewer looking for thread-safety bugs”</td></tr>
+      <tr><td data-l="Letter"><strong>A</strong> · Action</td><td data-l="Ask yourself">Exactly what should be produced?</td><td data-l="Weak → stronger">“Tell me about Kafka” → “compare Kafka and RabbitMQ on ordering, retention and replay”</td></tr>
+      <tr><td data-l="Letter"><strong>F</strong> · Format</td><td data-l="Ask yourself">What shape and length?</td><td data-l="Weak → stronger">“Summarise this” → “3 bullet points, each under 20 words, no intro”</td></tr>
+      <tr><td data-l="Letter"><strong>T</strong> · Tone</td><td data-l="Ask yourself">What voice suits the reader?</td><td data-l="Weak → stronger">“Message the team” → “warm and direct, like a friendly manager, no jargon”</td></tr>
+    </tbody></table>
+    <div class="hindi hi"><b>हिंदी में</b>CRAFT के पाँच हिस्से: Context (पूरी स्थिति बताओ), Role (Claude किस भूमिका में जवाब दे), Action (ठीक-ठीक क्या चाहिए), Format (जवाब का आकार और लंबाई), Tone (कैसी आवाज़ — formal, friendly वग़ैरह)। जवाब कमज़ोर लगे तो देखो इनमें से कौन-सा हिस्सा छूट गया।</div>
+
+    <h3>Before and after</h3>
+    <p><strong>Before (vague):</strong> “Write an email to my team about the project delay.”</p>
+    <pre>[C] I lead a 5-person backend team. Our payment service release slips
+    by two weeks because load tests failed at 2,000 requests/sec.
+[R] Write as me, to my team.
+[A] Explain the delay, thank them for the load-test work, and list the
+    new dates for fixes, retest and release.
+[F] Under 180 words, short paragraphs, no bullet points.
+[T] Honest and encouraging — a trusted lead, not a press release.</pre>
+    <p>You don’t have to type the letters — they just remind you what to include.</p>
+
+    <h3>Habits that fix most weak replies</h3>
+    <ul>
+      <li><strong>Start with Context + Action.</strong> You don’t need all five every time; add the others when the answer misses.</li>
+      <li><strong>Show an example.</strong> One sample of what you want beats a paragraph of description.</li>
+      <li><strong>Be explicit about length</strong> — “200 words”, “3 bullets”.</li>
+      <li><strong>Invite questions:</strong> “If anything is unclear, ask me before guessing” cuts made-up details.</li>
+      <li><strong>Long documents first, instructions last</strong> in the prompt.</li>
+      <li><strong>Iterate.</strong> Treat the first prompt as a draft; use the reply to sharpen the next one.</li>
+    </ul>
+    <div class="box"><b>Try it</b>Take a question you asked an AI this week. Rewrite it with all five CRAFT parts and compare the two answers.</div>
+    <div class="hindi hi"><b>हिंदी में</b>शुरुआत Context और Action से करो। एक उदाहरण देना लंबी व्याख्या से बेहतर है। लंबाई साफ़ बताओ। “पक्का न हो तो पहले पूछो” लिखने से गलत अनुमान कम होते हैं। लंबे documents ऊपर और निर्देश नीचे रखो, और पहले prompt को draft मानकर सुधारते रहो।</div>
+    <p class="one">One-line summary: Context, Role, Action, Format, Tone — when a reply misses, find the missing letter.</p>
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="1r4HNyxOqq-U45Gsfj82FcePVsouX56qz" data-title="Claude · CRAFT prompting"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+<nav class="wrap pnav" aria-label="Section navigation"></nav>
+</div>
 <div class="pane" data-pane="quiz">
 <section class="wrap desk" id="quiz">
   <h2>Quiz desk</h2>
@@ -16316,7 +16954,19 @@ const mcq=[
 ["World GK", "Vasco da Gama reached Calicut in…", ["1492", "1498", "1526", "1600"], 1, "Opening the sea route from Europe to India."],
 ["World GK", "The first artificial satellite was…", ["Explorer 1", "Sputnik 1", "Aryabhata", "Vostok 1"], 1, "4 October 1957."],
 ["World GK", "Who won Nobel Prizes in two different sciences?", ["Albert Einstein", "Marie Curie", "Niels Bohr", "C. V. Raman"], 1, "Physics 1903, Chemistry 1911."],
-["World GK", "About what share of the world’s volcanoes lie on the Pacific Ring of Fire?", ["25%", "50%", "75%", "95%"], 2, "Active and dormant together."]];
+["World GK", "About what share of the world’s volcanoes lie on the Pacific Ring of Fire?", ["25%", "50%", "75%", "95%"], 2, "Active and dormant together."],
+["SOLID", "Which principle says a class should have only one reason to change?", ["Open/Closed", "Single Responsibility", "Liskov Substitution", "Dependency Inversion"], 1, "One class, one job — like a kitchen where only the cashier changes when billing changes."],
+["SOLID", "A Penguin that can’t Fly() breaking a Bird type violates…", ["Interface Segregation", "Liskov Substitution", "Open/Closed", "Single Responsibility"], 1, "A child must work anywhere its parent works."],
+["Statistics", "Which summary barely moves when one huge outlier is added?", ["Mean", "Median", "Variance", "Standard deviation"], 1, "The median only cares about position, not size."],
+["Statistics", "For bell-shaped data, about what share lies within 2 standard deviations of the mean?", ["68%", "95%", "99.7%", "50%"], 1, "68–95–99.7: one, two and three SDs."],
+["DSA", "In Min Cost Climbing Stairs, what does MinCost(i) return when i ≥ n?", ["cost[i]", "0", "−1", "n"], 1, "You are already at the top, and the top has no cost."],
+["DSA", "Plain choice recursion for Min Cost Climbing Stairs runs in…", ["O(n)", "O(n log n)", "O(2ⁿ)", "O(1)"], 2, "Each call branches into two — DP removes the repeats."],
+["Kafka", "What is Kafka’s default client port?", ["8080", "9092", "5432", "22"], 1, "Clients connect to a broker on 9092."],
+["Kafka", "The bootstrap server is…", ["The only broker", "The first address a client contacts", "A backup broker", "The schema registry"], 1, "It returns the list of all brokers."],
+["Docker", "Which signal does Docker send first when stopping a container?", ["SIGKILL", "SIGTERM", "SIGINT", "SIGHUP"], 1, "SIGTERM, then SIGKILL after about 10 seconds."],
+["Docker", "An app in a container should usually listen on…", ["127.0.0.1", "0.0.0.0", "localhost only", "192.168.1.1"], 1, "127.0.0.1 is reachable only from inside the container."],
+["Cassandra", "Cassandra’s architecture is best described as…", ["Single master with replicas", "Peer-to-peer and leaderless", "Client–server with one leader", "Sharded SQL"], 1, "No master node — every node is a peer."],
+["Claude", "In CRAFT prompting, what does the F stand for?", ["Facts", "Format", "Focus", "Feedback"], 1, "Context, Role, Action, Format, Tone."]];
 const openq=[
 ["URL journey","You open a site for the second time and it loads noticeably faster. Name three stages where caching or reuse could explain it.","DNS answers are cached (TTL) in the OS, browser and resolver, so the hierarchy walk is skipped; the TCP/TLS connection can be reused (keep-alive) or the TLS session resumed; and the server or a CDN can serve cached results, cutting processing time."],
 ["URL journey","Explain the restaurant analogy for client–server, and say how one machine can be both a client and a server.","You (client) ask the waiter for a dish; the kitchen (server) prepares it and sends it back; you don’t need to know how the kitchen works. A web server that asks a database for data is a client in that exchange — “client” and “server” are roles, not machine types."],
@@ -16374,7 +17024,7 @@ if(window.claude&&window.claude.use){window.claude.use('db').then(d=>{if(!d)retu
 
 /* tabs: Report / Summary */
 const PANES=[...document.querySelectorAll('#report>.pane')];
-const PNAME={front:'Front page',sd:'System Design',py:'Python',dh:'Dharam',pu:'Puranas',hs:'History',gg:'Geography',sdi:'SD Intermediate',sda:'SD Advanced',sdr:'SD Real Systems',ew:'English',gk:'GK',sp:'Spiritual',bk:'Bhaktamar',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',quiz:'Quiz desk',library:'Library',progress:'Progress'};
+const PNAME={front:'Front page',sd:'System Design',py:'Python',dh:'Dharam',pu:'Puranas',hs:'History',gg:'Geography',sdi:'SD Intermediate',sda:'SD Advanced',sdr:'SD Real Systems',ew:'English',gk:'GK',sp:'Spiritual',bk:'Bhaktamar',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',quiz:'Quiz desk',library:'Library',progress:'Progress'};
 PANES.forEach((p,i)=>{const n=p.querySelector('.pnav');if(!n)return;const pv=PANES[i-1],nx=PANES[i+1];n.innerHTML=(pv?`<a href="#${pv.dataset.pane}">← ${PNAME[pv.dataset.pane]||''}</a>`:'<span></span>')+(nx?`<a href="#${nx.dataset.pane}">${PNAME[nx.dataset.pane]||''} →</a>`:'')});
 const SCARDS=[...document.querySelectorAll('#summary .scard')];
 let lastSum=SCARDS[0]?SCARDS[0].id:'';
@@ -16386,7 +17036,7 @@ const route=()=>{const id=decodeURIComponent(location.hash.slice(1));const rv=['
  else if(rv){key='revise';}
  else{const el=id&&document.getElementById(id);const pane=(el&&el.closest('#report>.pane'))||PANES[0];PANES.forEach(p=>p.classList.toggle('on',p===pane));key=pane.dataset.pane;}
  document.querySelectorAll('.rail a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));
- {const G={tech:['sd','sdi','sda','sdr','py','csb','csa','dp'],nt:['hs','gg','ew','gk'],spi:['sp','bk','pu','dh'],tools:['summary','revise','quiz','progress','library']};document.querySelectorAll('.rail a[data-g]').forEach(a=>a.classList.toggle('cur',G[a.dataset.g].includes(key)));document.querySelectorAll('.subrail [data-g]').forEach(d=>{d.hidden=!G[d.dataset.g].includes(key);});const SDX=['sd','sdi','sda','sdr'];document.querySelectorAll('.subrail [data-g3]').forEach(d=>{d.hidden=!SDX.includes(key);});document.querySelectorAll('.subrail a[data-g2]').forEach(a=>a.classList.toggle('cur',SDX.includes(key)));document.querySelectorAll('.subrail2 a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));}
+ {const G={tech:['sd','sdi','sda','sdr','py','csb','csa','dp','dpp','ml','dsa','kf','cas','dk','cl'],nt:['hs','gg','ew','gk'],spi:['sp','bk','pu','dh'],tools:['summary','revise','quiz','progress','library']};document.querySelectorAll('.rail a[data-g]').forEach(a=>a.classList.toggle('cur',G[a.dataset.g].includes(key)));document.querySelectorAll('.subrail [data-g]').forEach(d=>{d.hidden=!G[d.dataset.g].includes(key);});const SDX=['sd','sdi','sda','sdr'];document.querySelectorAll('.subrail [data-g3]').forEach(d=>{d.hidden=!SDX.includes(key);});document.querySelectorAll('.subrail a[data-g2]').forEach(a=>a.classList.toggle('cur',SDX.includes(key)));document.querySelectorAll('.subrail2 a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));}
  {const c=document.querySelector('.rail a.cur'),r=c&&c.parentElement;if(r){r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth/2+c.offsetWidth/2);}}
  const tgt=id&&document.getElementById(id);
  requestAnimationFrame(()=>{if(tgt&&!['summary','revise',key].includes(id)&&!(sum&&id.startsWith('s-')))tgt.scrollIntoView();else window.scrollTo(0,0);});};
@@ -16539,10 +17189,10 @@ const roots=[
 {name:"03_System Design / Beginner",id:"1R26YQ4ih91TAFdRy_LKzDO1b8Sm7tW_J",subs:[["Beginner guides (pane: SD Beginner + Real Systems)","1R26YQ4ih91TAFdRy_LKzDO1b8Sm7tW_J",12]]},
 {name:"03_System Design / Intermediate",id:"1PqGyeYASmvuQ8Lh6zKIuYTblO-vY_Tnd",subs:[["Intermediate guides (pane: SD Intermediate)","1PqGyeYASmvuQ8Lh6zKIuYTblO-vY_Tnd",15]]},
 {name:"Design_Pattern_01 (new this week)",id:"15ePFQSKgw3xRNZS1jLXtzMJex6ZFBQTO",subs:[["Creational (5 books in one), Behavioral, Structural, Adapter (Hindi)","15ePFQSKgw3xRNZS1jLXtzMJex6ZFBQTO",4]]},
-{name:"Tech (G:\My Drive\Tech)",id:"1-Cwb4IQMyE1WngDGjI6k7k7T8SaEvWh9",subs:[["Sorted into the separate Gyan Kosh report (not repeated here)","1-Cwb4IQMyE1WngDGjI6k7k7T8SaEvWh9",0]]}];
+{name:"Tech (whole folder — Test.txt line 13)",id:"1-Cwb4IQMyE1WngDGjI6k7k7T8SaEvWh9",note:"28 subfolders · 1,300+ files · ",subs:[["01_C# — C# Basics / Advanced panes", "1-JchboZ9Wr8A18Ee2dmXKspcnP6CeGMd", 19, " items (top level)"], ["02_Python — Python pane", "1-IGNvuJKO7SgXl288_JA3JiBKFbnJK2w", 55, " PDFs"], ["03_System Design — SD panes", "1YQ0JvSLV_t6OW0UEnyWtNfvv0A7c3wCx", 316, " PDFs"], ["04_ML — NEW: Machine Learning pane", "13m2kzLmHaYbu9BPy7JZwhbC7F7TjyicS", 301, "+ files"], ["05_DS — NEW: DSA pane", "1mGoEdJI4RwcTrdk7HDVogsGIZcOajBHR", 210, "+ files"], ["06_Claud — NEW: Claude &amp; AI pane", "1J0iw4umYSfMHo2n05QQF5AO6od0zuhtn", 3, " PDFs"], ["07_DesignPattern_Principles — NEW: Design Principles pane", "1ex_6FRoZeenVyyaCrqUAawYc4b0Ir2qv", 50, " files"], ["08_Cassandra — NEW: Cassandra pane", "1qOIdAh6ozDZkv-Y7wY_vNr_f4k7HEaHc", 51, " PDFs"], ["09_Kafka — NEW: Kafka pane", "1vAmDcdqw9_zzuQVXG7VK7YY7JUuaIhnw", 10, " PDFs"], ["10_Docker — NEW: Docker pane", "1kSWl6svr8JMBIX4lRPXFp1guRKnbSm1y", 11, " PDFs"], ["Claud (prompt notes, .md)", "1CPUqXvBWCn7Nup0GBivYzFtpUVBC2RSl", 40, " files"], ["30_Day_Plan", "1EmH9IPWXGLBDGTbHEqSdNEbTwtz_pnW2", 90, " PDFs"], ["Study Plans", "16irsgnAkZgDL7RoMMchfWEdr_4v8_e9a", 145, "+ files"], ["Extras", "1d8cVlxn7BUvckPCXuOCEs0Un8rGy_D0l", 85, " files"], ["Daily (practice code)", "1f4Fi7XRXeMM_HpjdS9g5WlTrHXq5HXQN", 73, " files"], ["Rev", "1_qswdG0q3OgDXaoZVYejHC73K6YuD0Jc", 26, " PDFs"], ["MS_Material", "1qaxs3ofdb-qq0jcCopOEYkp-vQsdI2-U", 18, " PDFs"], ["Complete Guide", "1Jap96X2WJkwSxwScK-5-gWb2DfcFnSDD", 6, " PDFs"], ["Complete Guides", "11dVjjWi7S-oDhfQ7lzjx0-a6Qm8l5a6T", 2, " PDFs"], ["CheatSheet", "1yYXn2joUC76y-uJYkvgLLHV0vIVshtug", 3, " PDFs"], ["Roadmaps", "1EGo71VBB7-kyEFY6TwABRKIlpSErN7yw", 4, " files"], ["Study Atlas", "1T3Pa7gMifX6qusPxcQz_VV4zzPTVbJwm", 4, " files"], ["Done", "1tnN-Doytab91nEQwcBScnWd2XLhuEkaX", 4, " PDFs"], ["y_Done", "1AMqVDmMD0VnrJU07a7_tozvK30vH-EWI", 4, " PDFs"], ["excalidraw", "1aVUgPcroqIysm7BkUpYnV0cF3w8dk9Do", 4, " drawings"], ["Random", "1O9NKgtRQ03Q6nneaOFLbWNQZ3C_AK-so", 1, " PDF"], ["SublimeText", "1DMHSom57yi-NrcXOYif5jgV6sXDo373e", 1, " file"], ["Exercise only (empty)", "1_nMX4qO6VbURfIEBemq2bRfDef-14pUb", 0, ""]]}];
 const lists=[["CSharp_Basics_Intermediate.txt","1wCczqSTKIof061s8P2SfV3cy9-xH-yAs",60,"C# Basics · guides 1–3 shown"],["CSharp_Advanced.txt","1xG28zcLiKUMNkHJj6t_yF1QDORrg4r_g",60,"C# Advanced · guides 1–3 shown"],["SystemDesign_RealSystems.txt","1bW7_QITHfm4cIvmNLnKPS9yEp0Z2-Cau",102,"Real Systems · 5 shown; Educative printouts are link-only"]];
 const fl=id=>'https://drive.google.com/drive/folders/'+id;
-document.getElementById('lib').innerHTML=lists.map(l=>`<div class="root"><h3><a href="https://drive.google.com/file/d/${l[1]}/view">${esc(l[0])}</a></h3><div class="n">${l[2]} PDF links · read in order</div><ul><li>${esc(l[3])}<span>${l[2]} PDFs</span></li></ul></div>`).join('')+roots.map(r=>{const n=r.subs.reduce((a,s)=>a+s[2],0);return `<div class="root"><h3><a href="${fl(r.id)}">${esc(r.name)}</a></h3><div class="n">${n?n+' PDFs · ':''}line ${roots.indexOf(r)+1} of Test.txt</div><ul>${r.subs.map(s=>`<li><a href="${fl(s[1])}">${esc(s[0])}</a><span>${s[2]?s[2]+' PDFs':'see Gyan Kosh'}</span></li>`).join('')}</ul></div>`}).join('');
+document.getElementById('lib').innerHTML=lists.map(l=>`<div class="root"><h3><a href="https://drive.google.com/file/d/${l[1]}/view">${esc(l[0])}</a></h3><div class="n">${l[2]} PDF links · read in order</div><ul><li>${esc(l[3])}<span>${l[2]} PDFs</span></li></ul></div>`).join('')+roots.map(r=>{const n=r.subs.reduce((a,s)=>a+s[2],0);return `<div class="root"><h3><a href="${fl(r.id)}">${esc(r.name)}</a></h3><div class="n">${r.note||(n?n+' PDFs · ':'')}line ${roots.indexOf(r)+1} of Test.txt</div><ul>${r.subs.map(s=>`<li><a href="${fl(s[1])}">${esc(s[0])}</a><span>${s[2]?s[2]+(s[3]||' PDFs'):(s[3]===''?'empty':'see Gyan Kosh')}</span></li>`).join('')}</ul></div>`}).join('');
 }
 </script>
 <style>
@@ -16585,7 +17235,7 @@ function score(t){let cs=0,py=0;
  if(/;[ \t]*(\/\/.*)?$/m.test(t))cs+=2;if(/\b(public|private|protected|static|void|namespace|Console\.|using System|var [a-z_]\w* =|new [A-Z]\w*[(<\[])/.test(t))cs+=2;if(/[{}][ \t]*$/m.test(t))cs+=1;if(/\/\/ /.test(t))cs+=1;
  if(/^[ \t]*(def|class|import|from)[ \t]/m.test(t))py+=2;if(/:[ \t]*(#.*)?$/m.test(t))py+=1;if(/(\bprint\(|\bself\.|\belif\b|\bNone\b|\bTrue\b|\bFalse\b)/.test(t))py+=2;if(/^[ \t]*#/m.test(t))py+=1;if(/^[ \t]*@\w/m.test(t))py+=1;
  return {cs,py};}
-const DEF={py:'py',csb:'cs',csa:'cs',dp:'cs'};
+const DEF={py:'py',csb:'cs',csa:'cs',dp:'cs',dpp:'cs',dsa:'cs',ml:'py'};
 window.tgCodeHL=root=>{(root||document).querySelectorAll('#report pre, #summary pre').forEach(pre=>{
  if(pre.classList.contains('hl')||pre.closest('.kpage,svg'))return;const t=pre.textContent;if(!t.trim())return;
  const pane=pre.closest('.pane');const d=pane?DEF[pane.dataset.pane]:null;
@@ -16850,7 +17500,7 @@ body.penon #report,body.penon #summary{cursor:var(--pencur),text}
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const LK='tg-hl-v1';let H=J(LK,{});let hdb=null;const saveH=()=>S(LK,H);
-const PN={front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',hs:'History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress'};
+const PN={front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',hs:'History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress'};
 const PORDER=[...document.querySelectorAll('#report>.pane')].map(p=>p.dataset.pane).concat(['summary']);
 const AREA='#report article, #report .kpage, #summary .scard';
 const box=n=>{const e=n&&(n.nodeType===1?n:n.parentElement);return e&&(e.closest('.kpage')||e.closest('.pgw')||e.closest('#report article[id], #summary .scard[id]'))};
@@ -17034,8 +17684,8 @@ html.gtbhid #gtbar{display:none!important}html.gtbhid #gmdrop{top:58px}
 const $=id=>document.getElementById(id);
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const NAME={front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',hs:'History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress & highlights'};
-const GROUPS=[['Tech',['sd','sdi','sda','sdr','py','csb','csa','dp'],true],['Non-Tech',['hs','gg','ew','gk']],['Spiritual',['sp','bk','pu','dh']],['Study tools',['quiz','progress','library']]];
+const NAME={front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',hs:'History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress & highlights'};
+const GROUPS=[['Tech',['sd','sdi','sda','sdr','py','csb','csa','dp','dpp','ml','dsa','kf','cas','dk','cl'],true],['Non-Tech',['hs','gg','ew','gk']],['Spiritual',['sp','bk','pu','dh']],['Study tools',['quiz','progress','library']]];
 const GOF={};GROUPS.forEach(g=>g[1].forEach(p=>GOF[p]=g[0]));
 const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.rd,.en,.ewhi,input,.entg,.memsum,.cz').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 
