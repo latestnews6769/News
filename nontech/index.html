@@ -6796,4 +6796,77 @@ const go=dir=>{const r=matchMedia('(prefers-reduced-motion:reduce)').matches;scr
 u.onclick=()=>go(-1);d.onclick=()=>go(1);u.addEventListener('mousedown',e=>e.preventDefault());d.addEventListener('mousedown',e=>e.preventDefault());
 const upd=()=>{u.disabled=scrollY<=2;d.disabled=innerHeight+scrollY>=document.documentElement.scrollHeight-2};
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);if(window.ResizeObserver)new ResizeObserver(upd).observe(document.body);document.addEventListener('click',()=>setTimeout(upd,450));upd()})();</script>
+<!--SIDEDOCK-->
+<style>/*SIDEDOCK*/
+#sdock{position:fixed;right:max(8px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:62;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 6px 10px;background:rgba(255,255,255,.94);border:1px solid #d9dae6;border-radius:18px;box-shadow:0 6px 22px rgba(20,22,40,.16);max-height:calc(100vh - 150px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#sdock::-webkit-scrollbar{display:none}
+#sdock.empty{display:none}
+#sdock .dkh{width:40px;height:26px;border:0;border-radius:99px;background:#eef0ff;color:#3c3f58;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px;font:700 13px/1 system-ui,sans-serif;padding:0;flex:none}
+#sdock .dkh:hover{background:#dfe3ff}#sdock .dkh svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#sdock .dkall{border:0;background:none;color:#5b5bd6;font:600 10.5px/1.2 system-ui,sans-serif;cursor:pointer;padding:2px 0;text-align:center;flex:none}
+#sdock.col{padding:6px;gap:0}#sdock.col>.dki,#sdock.col .dkall{display:none!important}
+#sdock>.dki{position:static!important;transform:none!important;inset:auto!important;margin:0!important;flex:none}
+#sdock>#rptab{border-radius:14px}
+#sdock>#solonav{gap:8px}#sdock>#solonav button{width:42px;height:42px}
+#sdock>#rdtm{flex-direction:column;gap:2px;padding:5px 4px;max-width:64px;text-align:center}#sdock>#rdtm .tx{display:flex;flex-direction:column;gap:2px;font-size:10px}
+#sdock>#rdtm.min{padding:2px}
+.dki{touch-action:none;-webkit-user-select:none;user-select:none;pointer-events:auto!important}
+.dki.dkf{position:fixed!important;transform:none!important;right:auto!important;bottom:auto!important;margin:0!important;z-index:63!important}
+.dki.dkdrag{opacity:.85;box-shadow:0 10px 30px rgba(20,22,40,.35)!important;cursor:grabbing!important;transition:none!important}
+#sdock.dkover{outline:3px dashed #5b5bd6;outline-offset:2px}
+body.dkdragging{cursor:grabbing}
+@media print{#sdock{display:none!important}}
+</style>
+<script>/*SIDEDOCK*/
+(()=>{
+/* the side tools, top to bottom, as they are grouped by default */
+const IDS=['rptab','solonav','rdtm','rdpct'];
+const K='tg-dock-v1';
+const J=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}};
+const st=Object.assign({col:false,fl:{}},J());st.fl=st.fl||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const SV=p=>'<svg viewBox="0 0 24 24"><path d="'+p+'"/></svg>';
+const dock=document.createElement('div');dock.id='sdock';dock.setAttribute('aria-label','Side tools');
+const h=document.createElement('button');h.type='button';h.className='dkh';
+const all=document.createElement('button');all.type='button';all.className='dkall';all.textContent='Dock all';all.title='Put every tool back in this group';
+dock.append(h);document.body.appendChild(dock);
+const setCol=c=>{st.col=c;dock.classList.toggle('col',c);h.innerHTML=c?SV('M15 6l-6 6 6 6'):SV('M9 6l6 6-6 6');h.title=c?'Show side tools':'Hide side tools';h.setAttribute('aria-label',h.title);save();refresh()};
+h.onclick=()=>setCol(!st.col);
+all.onclick=()=>{for(const id of IDS){delete st.fl[id];const e=document.getElementById(id);if(e)toDock(e)}save();refresh()};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const place=(e,x,y)=>{const r=e.getBoundingClientRect();x=clamp(x,4,innerWidth-r.width-4);y=clamp(y,4,innerHeight-r.height-4);e.style.setProperty('left',x+'px','important');e.style.setProperty('top',y+'px','important')};
+function toDock(e){e.classList.remove('dkf');e.style.removeProperty('left');e.style.removeProperty('top');
+ /* keep the default order */
+ const i=IDS.indexOf(e.id);let before=all.parentNode===dock?all:null;for(const id of IDS.slice(i+1)){const n=document.getElementById(id);if(n&&n.parentNode===dock&&!n.classList.contains('dkf')){before=n;break}}
+ dock.insertBefore(e,before)}
+function toFloat(e,x,y){if(e.parentNode!==document.body)document.body.appendChild(e);e.classList.add('dkf');place(e,x,y)}
+const shown=e=>e&&getComputedStyle(e).display!=='none';
+function refresh(){const anyF=IDS.some(id=>st.fl[id]);if(anyF&&all.parentNode!==dock)dock.appendChild(all);if(!anyF&&all.parentNode)all.remove();
+ const vis=IDS.some(id=>{const e=document.getElementById(id);return e&&e.parentNode===dock&&shown(e)});dock.classList.toggle('empty',!vis&&!anyF&&!st.col)}
+/* drag: press on a tool and move it at least 8px; a plain tap still works as before */
+let drag=null,justDragged=0;
+function down(ev){if(ev.button>0)return;const e=ev.currentTarget;drag={e,x0:ev.clientX,y0:ev.clientY,on:false,id:ev.pointerId}}
+function move(ev){if(!drag||ev.pointerId!==drag.id)return;const {e}=drag;
+ if(!drag.on){if(Math.hypot(ev.clientX-drag.x0,ev.clientY-drag.y0)<8)return;const r=e.getBoundingClientRect();drag.on=true;drag.dx=drag.x0-r.left;drag.dy=drag.y0-r.top;
+  if(e.parentNode===dock)toFloat(e,r.left,r.top);e.classList.add('dkdrag');document.body.classList.add('dkdragging');try{e.setPointerCapture(ev.pointerId)}catch(_){}}
+ ev.preventDefault();place(e,ev.clientX-drag.dx,ev.clientY-drag.dy);
+ const d=dock.getBoundingClientRect();dock.classList.toggle('dkover',ev.clientX>=d.left-12&&ev.clientX<=d.right+12&&ev.clientY>=d.top-12&&ev.clientY<=d.bottom+12)}
+function up(ev){if(!drag||ev.pointerId!==drag.id)return;const {e,on}=drag;drag=null;if(!on)return;
+ justDragged=Date.now();e.classList.remove('dkdrag');document.body.classList.remove('dkdragging');
+ if(dock.classList.contains('dkover')){dock.classList.remove('dkover');delete st.fl[e.id];toDock(e)}
+ else{const r=e.getBoundingClientRect();st.fl[e.id]=[r.left/innerWidth,r.top/innerHeight]}
+ save();refresh()}
+/* a drag must not also count as a click on the tool */
+document.addEventListener('click',ev=>{if(Date.now()-justDragged<350&&ev.target.closest&&ev.target.closest('.dki')){ev.stopPropagation();ev.preventDefault()}},true);
+addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const adopt=id=>{const e=document.getElementById(id);if(!e||e.classList.contains('dki'))return!!e;e.classList.add('dki');
+ e.addEventListener('pointerdown',down);e.addEventListener('dragstart',ev=>ev.preventDefault());
+ const f=st.fl[id];if(f){document.body.appendChild(e);e.classList.add('dkf');requestAnimationFrame(()=>place(e,f[0]*innerWidth,f[1]*innerHeight))}else toDock(e);return true};
+setCol(!!st.col);
+/* some tools are created by other scripts a moment later */
+let tries=0;const t=setInterval(()=>{const ok=IDS.map(adopt).every(Boolean);refresh();if(ok||++tries>40)clearInterval(t)},150);
+addEventListener('resize',()=>{for(const id of IDS){const e=document.getElementById(id),f=st.fl[id];if(e&&f)place(e,f[0]*innerWidth,f[1]*innerHeight)}});
+setInterval(refresh,1200);document.addEventListener('click',()=>setTimeout(refresh,200));addEventListener('hashchange',()=>setTimeout(refresh,200));
+})();
+</script>
 </body></html>
