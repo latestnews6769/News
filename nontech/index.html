@@ -1,4 +1,78 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/*SDNUM*/
+<!doctype html><html><head>
+<!--GYANSYNC-->
+<script>/*GYANSYNC — progress sync through the same private GitHub repo as the weekly report*/
+(()=>{
+const CFG='gs-sync',REPO_DEF='latestnews6769/6769261226-d',FILE='gyan-progress.json';
+const KEYS=['tg-read-v1','tg-time-v1','tg-qc-v1','tg-day-v1','tg-done-v1','tg-goal-v1','tg-hl-v1','tg-cm-v1','tg-mem-v1','tg-pct-v1'];
+const BASE='tg-sync-base',META='tg-sync-meta';
+const LJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const LS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* a one-time link #sync=<key> sets this device up (same as the weekly report) */
+try{const m=location.hash.match(/^#sync=([A-Za-z0-9_\-]+)$/);if(m){const t=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));if(/^[\w]{20,}$/.test(t))localStorage.setItem(CFG,JSON.stringify({token:t,repo:REPO_DEF}));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+const cfg=()=>{const c=LJ(CFG,null);return c&&c.token?c:null};
+const enc=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const api=(c,method,body)=>fetch('https://api.github.com/repos/'+(c.repo||REPO_DEF)+'/contents/'+FILE+(method?'':'?t='+Date.now()),{method:method||'GET',cache:'no-store',keepalive:!!body&&JSON.stringify(body).length<60000,
+ headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:body?JSON.stringify(body):undefined});
+const S={busy:false,sha:null,status:'',ok:false,last:0,timer:null,loadedAt:Date.now(),touched:false};
+['scroll','keydown','pointerdown','touchstart'].forEach(e=>addEventListener(e,()=>{if(Date.now()-S.loadedAt>800)S.touched=true},{passive:true,once:true}));
+const say=(t,ok)=>{S.status=t;S.ok=!!ok;const m=LJ(META,{});m.status=t;m.ok=!!ok;if(ok)m.at=Date.now();LS(META,m);document.dispatchEvent(new CustomEvent('gyan-sync',{detail:{t,ok}}))};
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+function mergeVal(a,b){if(a===undefined)return b;if(b===undefined)return a;if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);
+ if(isObj(a)&&isObj(b)){const o=Object.assign({},a);for(const k in b)o[k]=mergeVal(a[k],b[k]);return o}return b}
+/* three-way merge of one saved map: base = what both sides had at the last sync */
+function merge3(base,local,remote,tomb,now){base=isObj(base)?base:{};local=isObj(local)?local:{};remote=isObj(remote)?remote:{};
+ for(const id in base)if(!(id in local))tomb[id]=now;            /* removed on this device since the last sync */
+ const out={};const ids=new Set([...Object.keys(local),...Object.keys(remote)]);
+ for(const id of ids){const inL=id in local,inR=id in remote,inB=id in base;
+  if(tomb[id]){if(inL&&!inB)delete tomb[id];else continue}        /* removed somewhere, unless added again here */
+  if(inL&&inR){const lc=!same(local[id],base[id]),rc=!same(remote[id],base[id]);out[id]=(lc&&rc)?mergeVal(remote[id],local[id]):(lc?local[id]:remote[id])}
+  else if(inL){if(inB&&same(local[id],base[id]))continue;out[id]=local[id]}   /* gone from the other side = removed there */
+  else out[id]=remote[id]}
+ return out}
+async function pull(c){const r=await api(c);if(r.status===404){S.sha=null;return {v:1,keys:{},del:{}}}
+ if(!r.ok)throw new Error(r.status===401||r.status===403?'key not accepted':'GitHub error '+r.status);
+ const j=await r.json();S.sha=j.sha;let d={};try{d=JSON.parse(dec(j.content||''))}catch(e){d={}}
+ if(!j.content&&j.download_url){try{d=await (await fetch(j.download_url+'&t='+Date.now(),{cache:'no-store',headers:{'Authorization':'Bearer '+c.token}})).json()}catch(e){}}
+ d.keys=d.keys||{};d.del=d.del||{};return d}
+let reloadAsked=false;
+async function sync(){const c=cfg();if(!c){say('Sync is off on this device',false);return}if(S.busy)return;S.busy=true;
+ try{for(let n=0;n<4;n++){const remote=await pull(c);const base=LJ(BASE,{});const now=Date.now();let changedLocal=[],changedRemote=false;const out={v:1,keys:{},del:remote.del};
+   for(const k of KEYS){const local=LJ(k,undefined),rv=remote.keys[k];out.del[k]=out.del[k]||{};
+    let m;if(k==='tg-goal-v1'){m=!same(local,base[k])&&local!==undefined?local:(rv!==undefined?rv:local)}
+    else m=merge3(base[k],local,rv,out.del[k],now);
+    /* forget removals older than 60 days */
+    for(const id in out.del[k])if(now-out.del[k][id]>5184e6)delete out.del[k][id];
+    if(m!==undefined){out.keys[k]=m;if(!same(m,local)){LS(k,m);changedLocal.push(k)}if(!same(m,rv))changedRemote=true}}
+   if(!same(out.del,remote.del))changedRemote=true;
+   if(changedRemote){const r=await api(c,'PUT',{message:'sync '+new Date().toISOString(),content:enc(JSON.stringify(out)),...(S.sha?{sha:S.sha}:{})});
+    if(!r.ok){if(r.status===409||r.status===422)continue;throw new Error(r.status===401||r.status===403?'key not accepted':'GitHub error '+r.status)}
+    const j=await r.json();S.sha=j.content&&j.content.sha}
+   LS(BASE,out.keys);S.last=Date.now();say('Synced '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),true);
+   if(changedLocal.length)onRemote(changedLocal);break}}
+ catch(e){say('Not synced: '+e.message,false)}finally{S.busy=false}}
+/* fresh progress from another device: reload quietly if the page has only just opened, otherwise offer a refresh */
+function onRemote(keys){window.dispatchEvent(new CustomEvent('gyan-synced',{detail:{keys}}));if(document.documentElement.dataset.gyanLive)return;
+ const vis=keys.some(k=>['tg-read-v1','tg-hl-v1','tg-cm-v1','tg-mem-v1','tg-qc-v1'].includes(k));if(!vis)return;
+ let last=0;try{last=+sessionStorage.getItem('tg-sync-reload')||0}catch(e){}
+ if(!S.touched&&Date.now()-S.loadedAt<6000&&Date.now()-last>60000){try{sessionStorage.setItem('tg-sync-reload',Date.now())}catch(e){}location.reload();return}
+ if(reloadAsked)return;reloadAsked=true;const b=document.createElement('button');b.type='button';b.textContent='↻ New progress from your other device — tap to refresh';
+ b.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:99;border:0;border-radius:99px;padding:10px 16px;background:#2c2f6b;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';
+ b.onclick=()=>location.reload();(document.body||document.documentElement).appendChild(b)}
+/* push soon after local changes */
+let lastSnap='';const snap=()=>KEYS.map(k=>localStorage.getItem(k)||'').join('|').length+':'+KEYS.map(k=>(localStorage.getItem(k)||'').slice(-40)).join('');
+setInterval(()=>{if(!cfg())return;const s=snap();if(s!==lastSnap){lastSnap=s;clearTimeout(S.timer);S.timer=setTimeout(sync,2500)}},2000);
+setInterval(()=>{if(cfg()&&document.visibilityState==='visible'&&Date.now()-S.last>30000)sync()},10000);
+addEventListener('focus',()=>{if(cfg())sync()});addEventListener('pageshow',()=>{if(cfg())sync()});
+document.addEventListener('visibilitychange',()=>{if(cfg())sync()});
+window.gyanSync={on:()=>!!cfg(),status:()=>Object.assign({},S,LJ(META,{})),now:sync,
+ set:(token,repo)=>{localStorage.setItem(CFG,JSON.stringify({token:token.trim(),repo:(repo||REPO_DEF).trim()}));sync()},
+ off:()=>{localStorage.removeItem(CFG);say('Sync is off on this device',false)},link:()=>{const c=cfg();return c?location.origin+'/News/learn/#sync='+btoa(c.token).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):''}};
+lastSnap=snap();if(cfg())sync();
+})();
+</script>
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/*SDNUM*/
 .sdn{display:inline-block;min-width:2.2em;margin-inline-end:.12em;padding:.08em .45em;border-radius:7px;background:#eef0ff;color:#3b3fb6;font:700 .62em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:center;vertical-align:.18em;letter-spacing:0}
 .sdns{background:#3b3fb6;color:#fff;min-width:1.6em}
 .toc .sdn{font-size:.78em;vertical-align:.08em}
@@ -5729,7 +5803,7 @@ document.getElementById('openq').innerHTML=openq.map(q=>`<details><summary>${esc
 /* read checkboxes: saved to the page's database (Claude reads it when making the next report), with a local copy */
 const KEY='tg-read-v1';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
 const boxes=[...document.querySelectorAll('.rd')];
-const paint=()=>{boxes.forEach(l=>{const on=!!st[l.dataset.pdf];l.querySelector('input').checked=on;l.classList.toggle('on',on)});const n=new Set(boxes.filter(l=>st[l.dataset.pdf]).map(l=>l.dataset.pdf)).size;const rs=document.getElementById('readstat');if(rs)rs.textContent='Read: '+n+' of '+new Set(boxes.map(l=>l.dataset.pdf)).size+' ticked. Unticked topics come back in the next report.'+(dbs?'':' (Saved on this device only — open the report on claude.ai so the next report can see your ticks.)');};
+const paint=()=>{boxes.forEach(l=>{const on=!!st[l.dataset.pdf];l.querySelector('input').checked=on;l.classList.toggle('on',on)});const n=new Set(boxes.filter(l=>st[l.dataset.pdf]).map(l=>l.dataset.pdf)).size;const rs=document.getElementById('readstat');if(rs)rs.textContent='Read: '+n+' of '+new Set(boxes.map(l=>l.dataset.pdf)).size+' ticked. Unticked topics come back in the next report.';};
 let dbs=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 document.addEventListener('change',async e=>{const l=e.target.closest('.rd');if(!l)return;const id=l.dataset.pdf,on=e.target.checked;if(on)st[id]={title:l.dataset.title,at:new Date().toString()};else delete st[id];save();paint();
@@ -6780,6 +6854,100 @@ document.addEventListener('click',()=>setTimeout(upd,120));document.addEventList
 })();
 </script>
 <script src="maps.js?v=6"></script>
+<!--QCHECK-->
+<style>/*QCHECK*/
+.qchk{grid-column:1/-1;margin:26px 0 8px;border:1.5px solid #d9dcf5;border-radius:16px;background:linear-gradient(180deg,#f7f8ff,#fff);padding:4px 18px 14px}
+.qchk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0 8px;font:700 17px/1.3 Inter,system-ui,sans-serif;color:#2c2f6b}
+.qchk>summary::-webkit-details-marker{display:none}.qchk>summary::before{content:"▸";color:#5b5bd6;transition:transform .15s}.qchk[open]>summary::before{transform:rotate(90deg)}
+.qchk .qsc{margin-left:auto;font:600 12.5px/1 system-ui,sans-serif;padding:5px 10px;border-radius:99px;background:#eef0ff;color:#4b4fc4}
+.qchk .qsc.good{background:#e3f7ea;color:#16794a}.qchk .qsc.mid{background:#fff4dd;color:#9a6200}
+.qchk .qhint{margin:0 0 10px;color:#6b6f86;font-size:14px}
+.qq{margin:14px 0 4px;padding-top:12px;border-top:1px dashed #e1e3f0}.qq:first-of-type{border-top:0;padding-top:0}
+.qq .qp{font-weight:600;margin:0 0 8px;font-size:16px;line-height:1.5}.qq .qp em{font-style:normal;color:#5b5bd6}
+.qq .qo{display:grid;gap:7px}
+.qq button{all:unset;box-sizing:border-box;display:block;cursor:pointer;padding:10px 14px;border:1.5px solid #e1e3f0;border-radius:12px;background:#fff;font-size:15px;line-height:1.45;color:#25273a}
+.qq button:hover:not([disabled]){border-color:#8f92e6;background:#f7f7ff}
+.qq button.ok{border-color:#2fa56a;background:#e8f8ef}.qq button.no{border-color:#e05a5a;background:#fdecec}
+.qq button[disabled]{cursor:default}.qq .qf{margin:6px 2px 0;font-size:14px;font-weight:600}.qq .qf.ok{color:#16794a}.qq .qf.no{color:#c0392b}
+.qchk .qbar{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.qchk .qbar button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;border:1.5px solid #c9ccf3;color:#3c3f9a;font:600 13.5px/1 system-ui,sans-serif;background:#fff}
+.qchk .qbar button:hover{background:#eef0ff}.qchk .qres{font-weight:700;color:#2c2f6b}
+@media print{.qchk{display:none}}
+</style>
+<script>/*QCHECK*/
+(()=>{
+const R=document.getElementById('report');if(!R)return;
+const K='tg-qc-v1';const J=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}};
+const save=(id,v)=>{const o=J();o[id]=v;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){};document.dispatchEvent(new CustomEvent('tg-qc',{detail:{id}}))};
+window.tgQuick=J;
+const SKIP='.dr,.sp,.pu,.bk';
+const arts=[...R.querySelectorAll('.pane>article[id]')].filter(a=>a.querySelector('h2')&&!a.matches(SKIP));
+const txt=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.en,.sdn,small.ewtag,button,.ewpron').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const clip=(s,n)=>s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s;
+/* seeded shuffle so the same topic shows the same questions until you ask for new ones */
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rnd=seed=>()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pairs(a){const out=[];
+ a.querySelectorAll('dl').forEach(dl=>{dl.querySelectorAll('dt').forEach(dt=>{const dd=dt.nextElementSibling;if(dd&&dd.tagName==='DD'){const t=txt(dt),d=txt(dd);if(t&&d&&t.length<=48&&d.length>=6)out.push([t,clip(d,150)])}})});
+ a.querySelectorAll('.body h3').forEach(h=>{const c=h.nextElementSibling;if(c&&c.classList.contains('ewcard')){const m=[...c.querySelectorAll('p')].find(p=>/^\s*Meaning/i.test(p.textContent));if(m){out.push([txt(h),clip(txt(m).replace(/^Meaning:\s*/i,''),150)])}}});
+ a.querySelectorAll('.body table').forEach(tb=>{const rows=[...tb.querySelectorAll('tbody tr')].filter(r=>r.cells.length>=2);if(rows.length<3)return;
+  rows.forEach(r=>{const t=txt(r.cells[0]),d=txt(r.cells[1]);if(t.length>=2&&t.length<=42&&d.length>=8&&d.length<=170&&!/^\d+$/.test(t)&&t!==d)out.push([t,d])})});
+ a.querySelectorAll('.body p, .body li').forEach(p=>{if(p.closest('pre,table,.en,.qchk,.kpage'))return;const f=p.firstElementChild;if(!f||!/^(B|STRONG)$/.test(f.tagName))return;
+  const full=txt(p),t=txt(f).replace(/[:：—–-]\s*$/,'').trim();if(!t||t.length>40||!full.startsWith(txt(f)))return;const d=full.slice(txt(f).length).replace(/^\s*[:：—–-]\s*/,'').trim();
+  if(d.length>=12&&d.length<=170&&/^\s*[:：—–-]|[:：]$/.test(full.slice(txt(f).length,txt(f).length+3)+txt(f).slice(-1)))out.push([t,d])});
+ const BAD=/^(हिंदी में|हिन्दी में|english|meaning|example|examples|note|tip|why|how|what|key idea|answer|output|result|#|step \d+)$/i;
+ const seen=new Set();return out.filter(([t,d])=>{const k=t.toLowerCase();if(seen.has(k)||BAD.test(t.trim())||/[:：]$/.test(t))return false;seen.add(k);return true})}
+function nums(a){const out=[];a.querySelectorAll('.body p:not(.en), .body li').forEach(p=>{if(p.closest('pre,table,.en,.qchk,.kpage,.gkhi')||p.querySelector('p'))return;const full=txt(p);if(full.length<35||full.length>300)return;
+  const m=full.match(/\b(1[0-9]{3}|20[0-9]{2}|[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+(?:\.[0-9]+)?)(\s?%| ?(?:km|crore|lakh|million|billion|किमी|करोड़|लाख))?/);if(!m||m[0].length<2)return;
+  out.push([m[0],full.slice(0,m.index)+'_____'+full.slice(m.index+m[0].length)])});return out}
+function clozes(a){const out=[];
+ a.querySelectorAll('.body p, .body li').forEach(p=>{if(p.closest('pre,table,.en,.qchk,.ewsent,.kpage,figure'))return;
+  const full=txt(p);if(full.length<40||full.length>420)return;
+  p.querySelectorAll('strong, b').forEach(b=>{if(b===p.firstElementChild&&/[:：—–-]\s*$/.test(txt(b)))return;const term=txt(b);if(term.length<2||term.length>40||term.split(' ').length>5||/[:：]$/.test(term)||term.length>full.length*.45)return;
+   const i=full.indexOf(term);if(i<0)return;out.push([term,full.slice(0,i)+'_____'+full.slice(i+term.length)])})});
+ const seen=new Set();return out.filter(([t])=>{const k=t.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
+const paneOf=a=>a.closest('.pane');
+const pool=new Map();
+function paneTerms(p){if(!pool.has(p)){const T=[],D=[];[...p.querySelectorAll(':scope>article[id]')].forEach(x=>{if(x.matches(SKIP))return;pairs(x).forEach(([t,d])=>{T.push(t);D.push(d)});clozes(x).forEach(([t])=>T.push(t))});pool.set(p,{T,D})}return pool.get(p)}
+function build(a,round){const r=rnd(hash(a.id+'#'+round));const P=shuf(pairs(a),r),C=shuf(clozes(a),r);
+ const PT=P.map(x=>x[0]),PD=P.map(x=>x[1]),CT=C.map(x=>x[0]);const pp=paneTerms(paneOf(a));
+ const opts=(right,local,more)=>{let o=[...new Set(local.filter(x=>x!==right))];o=shuf(o,r).slice(0,3);if(o.length<3)o=o.concat(shuf([...new Set(more.filter(x=>x!==right&&!o.includes(x)))],r).slice(0,3-o.length));return o.length>=2?shuf([right,...o],r):null};
+ const qs=[];let pi=0,ci=0;
+ while(qs.length<3&&(pi<P.length||ci<C.length)){
+  const wantP=(qs.length%2===0&&pi<P.length)||ci>=C.length;
+  if(wantP&&pi<P.length){const [t,d]=P[pi++];if(qs.length===1){const o=opts(t,PT,pp.T);if(o)qs.push({p:(HI.test(d)?'किस शब्द का यह अर्थ है: ':'Which term matches: ')+'<em>'+esc(d)+'</em>',o,a:t})}else{const o=opts(d,PD,pp.D);if(o)qs.push({p:HI.test(t)?'<em>'+esc(t)+'</em> — इसका सही अर्थ क्या है?':'What does <em>'+esc(t)+'</em> mean?',o,a:d})}}
+  else if(ci<C.length){const [t,s]=C[ci++];const o=opts(t,CT.concat(PT),pp.T);if(o)qs.push({p:(HI.test(s)?'रिक्त स्थान भरें: ':'Fill the blank: ')+esc(s).replace('_____','<em>_____</em>'),o,a:t})}}
+ if(qs.length<3){const N=shuf(nums(a),r);const NT=N.map(x=>x[0]);for(const [t,sx] of N){if(qs.length>=3)break;
+  let o=[...new Set(NT.filter(x=>x!==t))];if(o.length<3){const v=parseFloat(t.replace(/,/g,''));if(!isNaN(v)){const suf=t.replace(/^[0-9.,]+/,'');for(const k of [v+ (v>1000?10:Math.max(1,Math.round(v*.2))), v-(v>1000?25:Math.max(2,Math.round(v*.35))), v+(v>1000?50:Math.max(3,Math.round(v*.5)))]){if(k>0)o.push((Number.isInteger(v)?Math.round(k):k.toFixed(1))+suf)}}}
+  o=shuf([...new Set(o.filter(x=>x!==t))],r).slice(0,3);if(o.length>=2)qs.push({p:(HI.test(sx)?'रिक्त स्थान भरें: ':'Fill the blank: ')+esc(sx).replace('_____','<em>_____</em>'),o:shuf([t,...o],r),a:t})}}
+ return qs}
+const HI=/[\u0900-\u097F]/;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function badge(el,v){el.className='qsc';if(!v){el.textContent='Not tried';return}const pc=v.s/v.t;el.textContent=v.s+' / '+v.t+' correct';el.classList.add(pc>=.99?'good':pc>=.5?'mid':'x')}
+function render(box,a){const st=J()[a.id];const round=(st&&st.r)||0;const qs=build(a,round);const body=box.querySelector('.qbody');
+ if(!qs.length){box.remove();return}
+ body.innerHTML='<p class="qhint">'+qs.length+' quick questions from this topic. Answer them before you tick it as read — if one feels shaky, re-read that part.</p>';
+ let done=0,score=0;
+ qs.forEach((q,qi)=>{const d=document.createElement('div');d.className='qq';d.innerHTML='<p class="qp">'+(qi+1)+'. '+q.p+'</p><div class="qo"></div><div class="qf"></div>';
+  const oc=d.querySelector('.qo'),f=d.querySelector('.qf');
+  q.o.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{if(b.disabled)return;const ok=o===q.a;
+   oc.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
+   f.className='qf '+(ok?'ok':'no');f.textContent=ok?'Correct ✓':'Not quite — the answer is highlighted in green.';done++;if(ok)score++;
+   if(done===qs.length){const v={s:score,t:qs.length,at:new Date().toISOString(),r:round};save(a.id,v);badge(box.querySelector('.qsc'),v);res.textContent='You got '+score+' of '+qs.length+'.'+(score===qs.length?' Great — tick it as read.':' Re-read the parts you missed, then try new questions.')}};oc.appendChild(b)});
+  body.appendChild(d)});
+ const bar=document.createElement('div');bar.className='qbar';const nb=document.createElement('button');nb.type='button';nb.textContent='↻ New questions';const res=document.createElement('span');res.className='qres';
+ nb.onclick=()=>{const o=J();o[a.id]=Object.assign({},o[a.id]||{},{r:round+1});try{localStorage.setItem(K,JSON.stringify(o))}catch(e){};render(box,a)};
+ bar.append(nb,res);body.appendChild(bar)}
+for(const a of arts){const box=document.createElement('details');box.className='qchk';box.innerHTML='<summary>✅ Quick check<span class="qsc"></span></summary><div class="qbody"></div>';
+ badge(box.querySelector('.qsc'),J()[a.id]);
+ const end=a.querySelector(':scope>div>label.rd.big2');const host=end?end.parentElement:null;
+ if(host)a.insertBefore(box,host);else a.appendChild(box);
+ box.addEventListener('toggle',()=>{if(box.open&&!box.dataset.built){box.dataset.built=1;render(box,a)}})}
+/* drop the box on topics where no questions can be made (checked lazily, the first time the box comes near the screen) */
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const a=e.target.closest('article');if(!build(a,0).length)e.target.remove()}),{rootMargin:'600px'});document.querySelectorAll('.qchk').forEach(b=>io.observe(b))}
+})();
+</script>
 <!--PGUPDN-->
 <button type="button" id="pgup" class="pgb" title="Page up" aria-label="Page up"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M7 18l5-5 5 5"/></svg></button><button type="button" id="pgdn" class="pgb" title="Page down" aria-label="Page down"><svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 12l5 5 5-5"/></svg></button>
 <style>.pgb{position:fixed;z-index:60;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid #d9dae6;background:#fff;color:#3c3f58;box-shadow:0 2px 10px rgba(20,22,40,.15);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:opacity .2s}
@@ -6796,6 +6964,49 @@ const go=dir=>{const r=matchMedia('(prefers-reduced-motion:reduce)').matches;scr
 u.onclick=()=>go(-1);d.onclick=()=>go(1);u.addEventListener('mousedown',e=>e.preventDefault());d.addEventListener('mousedown',e=>e.preventDefault());
 const upd=()=>{u.disabled=scrollY<=2;d.disabled=innerHeight+scrollY>=document.documentElement.scrollHeight-2};
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);if(window.ResizeObserver)new ResizeObserver(upd).observe(document.body);document.addEventListener('click',()=>setTimeout(upd,450));upd()})();</script>
+<!--ACTIVITY-->
+<style>/*ACTIVITY*/
+#tgstreak{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:46px;padding:6px 4px;border-radius:12px;border:1px solid #f1d9b5;background:#fff8ee;color:#8a4b00;text-decoration:none;font:700 13px/1.1 system-ui,sans-serif;box-shadow:0 2px 8px rgba(20,22,40,.1)}
+#tgstreak small{font:600 10px/1.2 system-ui,sans-serif;color:#9a6a2a}
+#tgstreak.met{background:#eaf8ef;border-color:#bfe8cf;color:#16794a}#tgstreak.met small{color:#2b7a50}
+body:not(:has(#sdock)) #tgstreak{position:fixed;right:14px;top:96px;z-index:60}
+@media print{#tgstreak{display:none}}
+</style>
+<script>/*ACTIVITY*/
+(()=>{
+/* which report is this page (tech / nontech) */
+const REP=/\/nontech\//.test(location.pathname)?'nontech':'tech';
+const R=document.getElementById('report');if(!R)return;
+const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const day=(t=new Date())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+window.tgDay=day;
+/* ---- 1. reading time per day (and per topic per day) ---- */
+const DK='tg-day-v1';let D=J(DK,{});let dirty=false,last=Date.now();
+['scroll','mousemove','keydown','touchstart','click','wheel'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
+const arts=[...R.querySelectorAll('.pane>article[id]')].filter(a=>a.querySelector('h2'));
+function cur(){const s=document.querySelector('#report .pane>article.solo-on');if(document.body.classList.contains('solo')&&s)return s;
+ const p=R.querySelector(':scope>.pane.on');if(!p)return null;let c=null;const lim=innerHeight*.35;for(const a of arts){if(a.closest('.pane')!==p||!a.offsetParent)continue;if(a.getBoundingClientRect().top<=lim)c=a;else if(c)break}return c}
+setInterval(()=>{if(document.visibilityState!=='visible'||!document.hasFocus()||Date.now()-last>120000)return;const k=day();D=J(DK,D);const o=D[k]=D[k]||{s:0,a:{},r:{}};o.s+=5;o.r=o.r||{};o.r[REP]=(o.r[REP]||0)+5;const a=cur();if(a){o.a[a.id]=(o.a[a.id]||0)+5}dirty=true},5000);
+const flush=()=>{if(!dirty)return;dirty=false;const keys=Object.keys(D).sort();while(keys.length>400)delete D[keys.shift()];S(DK,D)};
+setInterval(flush,30000);addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+/* ---- 2. which report each tick belongs to, and when ---- */
+const DONE='tg-done-v1';
+document.addEventListener('change',e=>{const l=e.target.closest&&e.target.closest('.rd');if(!l)return;const a=l.closest('article[id]');const o=J(DONE,{});
+ if(e.target.checked)o[l.dataset.pdf]={d:day(),r:REP,id:a?a.id:'',t:l.dataset.title||''};else delete o[l.dataset.pdf];S(DONE,o);setTimeout(chip,60)});
+/* ---- 3. daily goal + streak chip ---- */
+const mine=new Set([...R.querySelectorAll('.rd[data-pdf]')].map(l=>l.dataset.pdf));
+window.tgCountDay=function(k){const rd=J('tg-read-v1',{}),dn=J(DONE,{});const c={tech:0,nontech:0};
+ for(const id in rd){const at=rd[id]&&rd[id].at;if(!at)continue;const dd=dn[id]?dn[id].d:day(new Date(at));if(dd!==k)continue;const r=dn[id]?dn[id].r:(mine.has(id)?REP:null);if(r)c[r]++}return c};
+function streak(){const g=J('tg-goal-v1',{tech:1,nontech:2});const met=k=>{const c=tgCountDay(k);return c.tech>=(+g.tech||0)&&c.nontech>=(+g.nontech||0)&&((+g.tech||0)+(+g.nontech||0))>0};
+ let n=0;const d=new Date();const todayMet=met(day(d));if(todayMet)n=1;d.setDate(d.getDate()-1);for(let i=0;i<730;i++){if(!met(day(d)))break;n++;d.setDate(d.getDate()-1)}return {n,todayMet,g,c:tgCountDay(day())}}
+const el=document.createElement('a');el.id='tgstreak';el.href='../learn/';el.title='Daily goal and streak — open your progress home';document.body.appendChild(el);
+function chip(){const s=streak();const done=s.c.tech+s.c.nontech,goal=(+s.g.tech||0)+(+s.g.nontech||0);el.classList.toggle('met',s.todayMet);
+ el.innerHTML='<span>'+(s.todayMet?'✅':'🔥')+' '+s.n+'</span><small>'+Math.min(done,goal)+'/'+goal+' today</small>';
+ el.title='Streak: '+s.n+' day'+(s.n===1?'':'s')+'. Today: '+s.c.tech+' tech + '+s.c.nontech+' non-tech read (goal '+s.g.tech+' + '+s.g.nontech+'). Tap for your progress home.'}
+chip();setInterval(chip,20000);addEventListener('storage',chip);
+})();
+</script>
 <!--SIDEDOCK-->
 <style>/*SIDEDOCK*/
 #sdock{position:fixed;right:max(8px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:62;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 6px 10px;background:rgba(255,255,255,.94);border:1px solid #d9dae6;border-radius:18px;box-shadow:0 6px 22px rgba(20,22,40,.16);max-height:calc(100vh - 150px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
@@ -6820,7 +7031,7 @@ body.dkdragging{cursor:grabbing}
 <script>/*SIDEDOCK*/
 (()=>{
 /* the side tools, top to bottom, as they are grouped by default */
-const IDS=['rptab','solonav','rdtm','rdpct'];
+const IDS=['tgstreak','rptab','solonav','rdtm','rdpct'];
 const K='tg-dock-v1';
 const J=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}};
 const st=Object.assign({col:false,fl:{}},J());st.fl=st.fl||{};

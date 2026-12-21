@@ -1,0 +1,35 @@
+# Rules for updating the Gyan reports in this repo
+
+Read this before changing anything under `tech/`, `nontech/` or `learn/`.
+
+## Fixed addresses (never change them)
+
+| Page | Path | Live link |
+|---|---|---|
+| Tech report | `tech/index.html` (+ `tech/img/`) | https://latestnews6769.github.io/News/tech/ |
+| Non-tech report | `nontech/index.html` (+ `nontech/img/`, `nontech/maps.js`) | https://latestnews6769.github.io/News/nontech/ |
+| Home (goal, streak, continue, backup) | `learn/index.html` | https://latestnews6769.github.io/News/learn/ |
+| Detailed progress | `learn/progress.html` (+ `learn/gyan.js`) | https://latestnews6769.github.io/News/learn/progress.html |
+
+- A new edition **overwrites** `tech/index.html` / `nontech/index.html` in place. Never create a new folder with a new name for an edition.
+- The old folders `37085277-…/` and `d1229708-…/` only redirect to the fixed paths. Keep them.
+- Tech subjects (System Design, Python, C#, Design Patterns, Machine Learning, DSA, Kafka, Cassandra, Docker, Claude) go to `tech/`.
+  Non-tech subjects (History, Geography, Countries, Science, English, GK, Current affairs, Today in History, Stotras, Bhaktamar, Puranas, Dharam) go to `nontech/`.
+- The weekly Hindi newspaper (`index.html`, `reports.html`, `gyan.html`, `archive/`, `pdf/`) is separate. Its sync must never delete or change `tech/`, `nontech/`, `learn/` or the two redirect folders.
+
+## Build each new edition from the current page
+
+Use the current `tech/index.html` / `nontech/index.html` as the template. Change only the content (panes, articles, front-page index, summary/revise data). Keep every script and style block, in particular these marked blocks just before `</body>` — copy them byte for byte:
+
+`<!--QCHECK-->` (quick check at the end of each topic), `<!--PGUPDN-->` (page up / page down buttons), `<!--SDALL-->` (tech only: "System Design · all topics" page, pane `sdall`), `<!--ACTIVITY-->` (reading time per day, daily goal + streak chip), `<!--SIDEDOCK-->` (the grouped side tools), plus the `/*RSTAT*/` timer and % read pills, the highlighter, collapse, full forms, English toggle, top bar, ☰ menu, solo topic view and right-hand panel.
+
+Content rules the reader asked for:
+- No category/kicker line above topic titles in the tech report (`<div class="kicker">…</div>` is not used in tech articles).
+- Headings in English only where they were changed: "Glossary" (not "Glossary · शब्दावली").
+- Keep article ids and each read tick's `data-pdf` stable for carried-over topics, so ticks, highlights, reading time and quick-check scores stay attached.
+- Every article: `<article class="wrap story …" id="…">` with a `<header>` holding the `<h2>` (with `<span class="sdn">N.M</span>`) and the read tick `<label class="rd" data-pdf="…">`.
+- In `tech/`, the pane `sdall` stays first in the Tech group (`GROUPS`, `PN`, `NAME`, `PNAME` maps) and the front-page index keeps its "System Design — all N topics →" link (update N).
+
+## Saved progress (browser storage, same site)
+
+`tg-read-v1` ticks · `tg-time-v1` seconds per topic · `tg-day-v1` reading per day · `tg-done-v1` tick day + report · `tg-qc-v1` quick-check scores · `tg-goal-v1` daily goal · `tg-hl-v1` highlights · `tg-dock-v1` side tools. Never rename these keys.

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.dataset.gyanLive=1</script>
+<!--GYANSYNC-->
+<script>/*GYANSYNC — progress sync through the same private GitHub repo as the weekly report*/
+(()=>{
+const CFG='gs-sync',REPO_DEF='latestnews6769/6769261226-d',FILE='gyan-progress.json';
+const KEYS=['tg-read-v1','tg-time-v1','tg-qc-v1','tg-day-v1','tg-done-v1','tg-goal-v1','tg-hl-v1','tg-cm-v1','tg-mem-v1','tg-pct-v1'];
+const BASE='tg-sync-base',META='tg-sync-meta';
+const LJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const LS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* a one-time link #sync=<key> sets this device up (same as the weekly report) */
+try{const m=location.hash.match(/^#sync=([A-Za-z0-9_\-]+)$/);if(m){const t=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));if(/^[\w]{20,}$/.test(t))localStorage.setItem(CFG,JSON.stringify({token:t,repo:REPO_DEF}));history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+const cfg=()=>{const c=LJ(CFG,null);return c&&c.token?c:null};
+const enc=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const api=(c,method,body)=>fetch('https://api.github.com/repos/'+(c.repo||REPO_DEF)+'/contents/'+FILE+(method?'':'?t='+Date.now()),{method:method||'GET',cache:'no-store',keepalive:!!body&&JSON.stringify(body).length<60000,
+ headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:body?JSON.stringify(body):undefined});
+const S={busy:false,sha:null,status:'',ok:false,last:0,timer:null,loadedAt:Date.now(),touched:false};
+['scroll','keydown','pointerdown','touchstart'].forEach(e=>addEventListener(e,()=>{if(Date.now()-S.loadedAt>800)S.touched=true},{passive:true,once:true}));
+const say=(t,ok)=>{S.status=t;S.ok=!!ok;const m=LJ(META,{});m.status=t;m.ok=!!ok;if(ok)m.at=Date.now();LS(META,m);document.dispatchEvent(new CustomEvent('gyan-sync',{detail:{t,ok}}))};
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+function mergeVal(a,b){if(a===undefined)return b;if(b===undefined)return a;if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);
+ if(isObj(a)&&isObj(b)){const o=Object.assign({},a);for(const k in b)o[k]=mergeVal(a[k],b[k]);return o}return b}
+/* three-way merge of one saved map: base = what both sides had at the last sync */
+function merge3(base,local,remote,tomb,now){base=isObj(base)?base:{};local=isObj(local)?local:{};remote=isObj(remote)?remote:{};
+ for(const id in base)if(!(id in local))tomb[id]=now;            /* removed on this device since the last sync */
+ const out={};const ids=new Set([...Object.keys(local),...Object.keys(remote)]);
+ for(const id of ids){const inL=id in local,inR=id in remote,inB=id in base;
+  if(tomb[id]){if(inL&&!inB)delete tomb[id];else continue}        /* removed somewhere, unless added again here */
+  if(inL&&inR){const lc=!same(local[id],base[id]),rc=!same(remote[id],base[id]);out[id]=(lc&&rc)?mergeVal(remote[id],local[id]):(lc?local[id]:remote[id])}
+  else if(inL){if(inB&&same(local[id],base[id]))continue;out[id]=local[id]}   /* gone from the other side = removed there */
+  else out[id]=remote[id]}
+ return out}
+async function pull(c){const r=await api(c);if(r.status===404){S.sha=null;return {v:1,keys:{},del:{}}}
+ if(!r.ok)throw new Error(r.status===401||r.status===403?'key not accepted':'GitHub error '+r.status);
+ const j=await r.json();S.sha=j.sha;let d={};try{d=JSON.parse(dec(j.content||''))}catch(e){d={}}
+ if(!j.content&&j.download_url){try{d=await (await fetch(j.download_url+'&t='+Date.now(),{cache:'no-store',headers:{'Authorization':'Bearer '+c.token}})).json()}catch(e){}}
+ d.keys=d.keys||{};d.del=d.del||{};return d}
+let reloadAsked=false;
+async function sync(){const c=cfg();if(!c){say('Sync is off on this device',false);return}if(S.busy)return;S.busy=true;
+ try{for(let n=0;n<4;n++){const remote=await pull(c);const base=LJ(BASE,{});const now=Date.now();let changedLocal=[],changedRemote=false;const out={v:1,keys:{},del:remote.del};
+   for(const k of KEYS){const local=LJ(k,undefined),rv=remote.keys[k];out.del[k]=out.del[k]||{};
+    let m;if(k==='tg-goal-v1'){m=!same(local,base[k])&&local!==undefined?local:(rv!==undefined?rv:local)}
+    else m=merge3(base[k],local,rv,out.del[k],now);
+    /* forget removals older than 60 days */
+    for(const id in out.del[k])if(now-out.del[k][id]>5184e6)delete out.del[k][id];
+    if(m!==undefined){out.keys[k]=m;if(!same(m,local)){LS(k,m);changedLocal.push(k)}if(!same(m,rv))changedRemote=true}}
+   if(!same(out.del,remote.del))changedRemote=true;
+   if(changedRemote){const r=await api(c,'PUT',{message:'sync '+new Date().toISOString(),content:enc(JSON.stringify(out)),...(S.sha?{sha:S.sha}:{})});
+    if(!r.ok){if(r.status===409||r.status===422)continue;throw new Error(r.status===401||r.status===403?'key not accepted':'GitHub error '+r.status)}
+    const j=await r.json();S.sha=j.content&&j.content.sha}
+   LS(BASE,out.keys);S.last=Date.now();say('Synced '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),true);
+   if(changedLocal.length)onRemote(changedLocal);break}}
+ catch(e){say('Not synced: '+e.message,false)}finally{S.busy=false}}
+/* fresh progress from another device: reload quietly if the page has only just opened, otherwise offer a refresh */
+function onRemote(keys){window.dispatchEvent(new CustomEvent('gyan-synced',{detail:{keys}}));if(document.documentElement.dataset.gyanLive)return;
+ const vis=keys.some(k=>['tg-read-v1','tg-hl-v1','tg-cm-v1','tg-mem-v1','tg-qc-v1'].includes(k));if(!vis)return;
+ let last=0;try{last=+sessionStorage.getItem('tg-sync-reload')||0}catch(e){}
+ if(!S.touched&&Date.now()-S.loadedAt<6000&&Date.now()-last>60000){try{sessionStorage.setItem('tg-sync-reload',Date.now())}catch(e){}location.reload();return}
+ if(reloadAsked)return;reloadAsked=true;const b=document.createElement('button');b.type='button';b.textContent='↻ New progress from your other device — tap to refresh';
+ b.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:99;border:0;border-radius:99px;padding:10px 16px;background:#2c2f6b;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';
+ b.onclick=()=>location.reload();(document.body||document.documentElement).appendChild(b)}
+/* push soon after local changes */
+let lastSnap='';const snap=()=>KEYS.map(k=>localStorage.getItem(k)||'').join('|').length+':'+KEYS.map(k=>(localStorage.getItem(k)||'').slice(-40)).join('');
+setInterval(()=>{if(!cfg())return;const s=snap();if(s!==lastSnap){lastSnap=s;clearTimeout(S.timer);S.timer=setTimeout(sync,2500)}},2000);
+setInterval(()=>{if(cfg()&&document.visibilityState==='visible'&&Date.now()-S.last>30000)sync()},10000);
+addEventListener('focus',()=>{if(cfg())sync()});addEventListener('pageshow',()=>{if(cfg())sync()});
+document.addEventListener('visibilitychange',()=>{if(cfg())sync()});
+window.gyanSync={on:()=>!!cfg(),status:()=>Object.assign({},S,LJ(META,{})),now:sync,
+ set:(token,repo)=>{localStorage.setItem(CFG,JSON.stringify({token:token.trim(),repo:(repo||REPO_DEF).trim()}));sync()},
+ off:()=>{localStorage.removeItem(CFG);say('Sync is off on this device',false)},link:()=>{const c=cfg();return c?location.origin+'/News/learn/#sync='+btoa(c.token).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):''}};
+lastSnap=snap();if(cfg())sync();
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progress · Gyan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--page:#f6f7fb;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--rule:#e4e6f0;
+ --series-1:#257de0;--good:#0aac23;--warn:#fbb315;--idle:#cfd3e3;--acc:#4b4fc4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+header.top h1{font-weight:800;font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em}
+header.top nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+header.top nav a{padding:7px 12px;border-radius:99px;text-decoration:none;color:#3c3f58;font-weight:600;font-size:14px;border:1px solid var(--rule);background:#fff}
+header.top nav a.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+.tabs{display:flex;gap:6px;margin:20px 0 6px}
+.tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:99px;border:1.5px solid #d6d9ee;background:#fff;font-weight:600;font-size:14px;color:#3c3f58}
+.tabs button.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+.card{background:var(--surface-1);border:1px solid var(--rule);border-radius:18px;padding:18px 20px}
+h2.sec{font-weight:800;font-size:20px;line-height:1.3;margin:30px 0 12px}
+.sub{color:var(--ink2);font-size:14px;margin:-6px 0 12px}
+.hero{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;margin-top:12px}
+.donutc{display:flex;flex-direction:column;align-items:center;gap:12px}
+.donutc svg{width:210px;height:210px}
+.lg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:14px;color:var(--ink)}
+.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:var(--surface-1);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.tile .tl{font-size:13px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.tile .tv{font-weight:800;font-size:32px;line-height:1;letter-spacing:-.02em}.tile .tv small{font-size:14px;font-weight:600;color:var(--ink2);margin-left:4px}
+.tile .tm{font-size:13.5px;color:var(--ink2)}
+.tile .dots{display:flex;gap:5px;margin-top:2px}.tile .dots i{width:14px;height:14px;border-radius:4px;background:#eceef6;display:inline-block}.tile .dots i.y{background:var(--good)}
+.meter{height:10px;border-radius:99px;background:#eceef6;overflow:hidden;display:flex;gap:2px}.meter i{display:block;height:100%}
+.chartbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.chartbar .rng{display:flex;gap:6px;margin-left:auto}
+.chartbar button{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;border:1.5px solid #d6d9ee;font-size:13px;font-weight:600;color:#3c3f58;background:#fff}
+.chartbar button.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .tip{position:absolute;pointer-events:none;background:#191919;color:#fff;font-size:13px;line-height:1.4;padding:7px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.reps{display:grid;gap:14px}
+.rep h3{margin:0 0 4px;font-size:16px}.rep .pc{font-weight:800;font-size:26px;line-height:1}
+.rep .meta{font-size:13.5px;color:var(--ink2);margin-top:6px}
+.fams{display:grid;gap:0;padding:6px 0}
+.fam{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 120px 22px;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid #f0f1f7;cursor:pointer}
+.fam:last-child{border-bottom:0}.fam:hover{background:#fafbff}
+.fam b{font-size:15.5px}.fam .rp{font-size:11.5px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;display:block}
+.fam .num{text-align:right;font-size:14px;font-weight:700}.fam .num small{display:block;font-weight:500;color:var(--ink2);font-size:12.5px}
+.fam .go{color:#9a9db4;font-size:20px}
+#detail{scroll-margin-top:84px}.detail{margin-top:14px}
+.detail .dh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.detail .dh h3{margin:0;font-size:20px}
+.detail .dh button{all:unset;cursor:pointer;padding:7px 12px;border-radius:99px;border:1.5px solid #d6d9ee;background:#fff;font-weight:600;font-size:13.5px}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.flt button{all:unset;cursor:pointer;padding:7px 13px;border-radius:99px;border:1.5px solid #d6d9ee;background:#fff;font-weight:600;font-size:13.5px;color:#3c3f58}
+.flt button.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+.psec{background:#fff;border:1px solid var(--rule);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.psec>header{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:14px;align-items:center;padding:12px 18px;background:#fafbff;border-bottom:1px solid #eef0f7}
+.psec>header b{font-size:16px}
+.psec ul{list-style:none;margin:0;padding:2px 0}
+.psec li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 18px;border-bottom:1px solid #f3f4f9}
+.psec li:last-child{border-bottom:0}
+.psec li a{color:#1f2140;text-decoration:none;font-weight:600}.psec li a:hover{text-decoration:underline}
+.psec li.dn a{color:#6c7088}
+.st{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12px;padding:5px 8px;border-radius:99px;white-space:nowrap;justify-self:start}
+.st.d{background:#e6f7ea;color:#16794a}.st.r{background:#fff4d9;color:#8a5a00}.st.n{background:#f0f1f6;color:#666}
+.mm{font-size:12.5px;color:var(--ink2);text-align:right;white-space:nowrap}
+.sdn{font:700 11px/1 ui-monospace,monospace;color:#4b4fc4;background:#eef0ff;border-radius:5px;padding:3px 5px;margin-right:7px;vertical-align:2px}
+.tile[data-p]{cursor:pointer;transition:border-color .15s}.tile[data-p]:hover{border-color:#9fa3e6}.tile.on{border-color:#2c2f6b;box-shadow:0 0 0 2px #2c2f6b inset}
+.plist{list-style:none;margin:0;padding:0}.plist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid #f1f2f8}.plist li a{color:#1f2140;text-decoration:none;font-weight:600;font-size:14.5px}.plist li a:hover{text-decoration:underline}
+@media(max-width:600px){.plist li{grid-template-columns:auto minmax(0,1fr)}.plist li .mm{grid-column:2;text-align:left}}
+.note{font-size:13px;color:var(--ink2);margin:26px 0 40px}
+.loading{padding:60px 0;text-align:center;color:var(--ink2)}
+table.tv{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}table.tv th,table.tv td{border-bottom:1px solid #eee;padding:5px 8px;text-align:right}table.tv th:first-child,table.tv td:first-child{text-align:left}
+details.tbl summary{cursor:pointer;font-size:13px;color:var(--acc);margin-top:8px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.fam{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px}.fam .meter{grid-column:1/-1;order:3}.fam .go{display:none}
+ .psec>header{grid-template-columns:minmax(0,1fr) auto}.psec>header .meter{grid-column:1/-1;order:3}.psec li{grid-template-columns:auto minmax(0,1fr);padding:9px 14px}.psec li .mm{grid-column:2;text-align:left}
+ .tile .tv{font-size:26px}header.top nav{margin-left:0}}
+</style>
+</head>
+<body class="viz-root">
+<header class="top"><div class="wrap"><h1>📊 Your progress</h1><nav><a href="./">Home</a><a href="progress.html" class="on">Progress</a><a href="../tech/">Tech</a><a href="../nontech/">Non-tech</a></nav></div></header>
+<main class="wrap" id="app"><div class="loading">Loading your progress…</div></main>
+<script src="gyan.js"></script>
+<script>
+(async()=>{
+const G=window.Gyan;const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cat=await G.catalog(c=>{cat=c;draw()});
+let rep='all',range=7,openFam=null,filt='all',openP=null;
+const C={d:'#0aac23',r:'#fbb315',n:'#cfd3e3'};const LBL={d:'✓ Done',r:'▸ Reading',n:'○ Not started'};
+const pc=(a,b)=>b?a*100/b:0;const f1=x=>(Math.round(x*10)/10).toString();
+function dayOffset(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d}
+function draw(){
+ const st=G.state();const T=cat.topics.filter(t=>rep==='all'||t.rep===rep);
+ /* de-duplicate topics that share one tick (e.g. two parts of one PDF) */
+ const uniq=[];const seen=new Set();T.forEach(t=>{if(seen.has(t.pdf))return;seen.add(t.pdf);uniq.push(t)});
+ const tot=uniq.length;const sOf=t=>G.status(t,st);let d=0,r=0;uniq.forEach(t=>{const s=sOf(t);if(s==='d')d++;else if(s==='r')r++});const n=tot-d-r;
+ const doneOn=k=>uniq.filter(t=>G.doneDay(t,st)===k).length;
+ const minOn=k=>rep==='all'?G.minutes(st,k):G.minutes(st,k,rep);
+ const period=(days,label,from)=>{let topics=0,mins=0,met=0;const keys=[];for(let i=0;i<days;i++){const k=G.day(dayOffset(i));keys.push(k);topics+=doneOn(k);mins+=minOn(k);if(G.goalMet(cat,st,k))met++}return {label,topics,mins,met,days,keys,pct:pc(topics,tot)}};
+ const now=new Date();const dow=(now.getDay()+6)%7;const dom=now.getDate();
+ const P=[period(1,'Today'),period(5,'Last 5 days'),period(dow+1,'This week'),period(dom,'This month')];
+ let h='<div class="tabs" role="tablist">'+[['all','Everything'],['tech','Tech'],['nontech','Non-tech']].map(([k,l])=>'<button type="button" data-r="'+k+'" class="'+(rep===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
+ /* hero: donut + period tiles */
+ h+='<div class="hero"><div class="card donutc"><b style="align-self:flex-start">Overall</b>'+donut([[d,C.d,'Done'],[r,C.r,'Reading'],[n,C.n,'Not started']],Math.round(pc(d,tot))+'%',d+' of '+tot+' done')+
+  '<div class="lg"><span><i style="background:'+C.d+'"></i>✓ Done '+d+'</span><span><i style="background:'+C.r+'"></i>▸ Reading '+r+'</span><span><i style="background:'+C.n+'"></i>○ Not started '+n+'</span></div></div>'+
+  '<div><div class="tiles">'+P.map((p,pi)=>'<div class="tile'+(openP===pi?' on':'')+'" data-p="'+pi+'" role="button" tabindex="0" title="Show the topics finished in this period"><span class="tl">'+p.label+' ›</span><span class="tv">+'+f1(p.pct)+'%<small>of all topics</small></span><span class="tm"><b>'+p.topics+'</b> topic'+(p.topics===1?'':'s')+' finished · <b>'+G.fmtMin(p.mins)+'</b> reading</span>'+
+   (p.days>1?'<span class="tm">Daily goal met on <b>'+p.met+' of '+p.days+'</b> days</span><span class="dots" aria-hidden="true">'+p.keys.slice(0,31).reverse().map(k=>'<i class="'+(G.goalMet(cat,st,k)?'y':'')+'" title="'+k+'"></i>').join('')+'</span>':'<span class="tm">'+(G.goalMet(cat,st,p.keys[0])?'✅ Daily goal met':'Goal: '+st.goal.tech+' tech + '+st.goal.nontech+' non-tech topics')+'</span>')+'</div>').join('')+'</div>'+
+  (openP!=null?periodPanel(P[openP],uniq,st):'')+'<div class="card" style="margin-top:12px"><div class="chartbar"><b>Reading time per day</b><div class="rng">'+[[5,'5 days'],[7,'7 days'],[30,'30 days']].map(([k,l])=>'<button type="button" data-rg="'+k+'" class="'+(range===k?'on':'')+'">'+l+'</button>').join('')+'</div></div><div class="chart" id="c1"></div>'+daytable(range,doneOn,minOn)+'</div></div></div>';
+ /* weekly + report split */
+ const W=[];for(let w=7;w>=0;w--){let tp=0,mn=0;const start=dayOffset(dow+7*w);for(let i=0;i<7;i++){const dd=new Date(start);dd.setDate(start.getDate()+i);if(dd>now)break;const k=G.day(dd);tp+=doneOn(k);mn+=minOn(k)}W.push({label:(start.getDate())+' '+start.toLocaleString('en',{month:'short'}),v:tp,m:mn})}
+ const M=[];for(let mo=5;mo>=0;mo--){const first=new Date(now.getFullYear(),now.getMonth()-mo,1);const last=new Date(now.getFullYear(),now.getMonth()-mo+1,0);let tp=0,mn=0;for(let dd=new Date(first);dd<=last&&dd<=now;dd.setDate(dd.getDate()+1)){const k=G.day(dd);tp+=doneOn(k);mn+=minOn(k)}M.push({label:first.toLocaleString('en',{month:'short'}),v:tp,m:mn})}
+ h+='<div class="two" style="margin-top:16px"><div class="card"><div class="chartbar"><b>Topics finished per week</b><span class="sub" style="margin:0">last 8 weeks, week starting Monday</span></div><div class="chart" id="c2"></div></div><div class="card"><div class="chartbar"><b>Topics finished per month</b><span class="sub" style="margin:0">last 6 months</span></div><div class="chart" id="c3"></div></div></div><div class="two" style="margin-top:16px"><div class="card reps"><b>By report</b>'+
+  G.REPORTS.map(R=>{const ts=[];const s2=new Set();cat.topics.filter(t=>t.rep===R.key).forEach(t=>{if(!s2.has(t.pdf)){s2.add(t.pdf);ts.push(t)}});let dd=0,rr=0;ts.forEach(t=>{const s=G.status(t,st);if(s==='d')dd++;else if(s==='r')rr++});const left=ts.filter(t=>G.status(t,st)!=='d').reduce((a,t)=>a+t.min,0);
+   return '<div class="rep"><h3><a href="'+R.url+'">'+R.name+'</a></h3><div class="pc">'+Math.round(pc(dd,ts.length))+'%</div>'+meter(dd,rr,ts.length-dd-rr)+'<div class="meta">'+dd+' of '+ts.length+' done · '+rr+' reading · about '+G.fmtMin(left)+' left</div></div>'}).join('')+'</div>'+overallCard(uniq,st)+'</div>';
+ /* families */
+ const fams=[];const fm=new Map();T.forEach(t=>{const k=t.rep+'|'+t.fam;if(!fm.has(k)){const o={k,rep:t.rep,fam:t.fam,topics:[]};fm.set(k,o);fams.push(o)}fm.get(k).topics.push(t)});
+ h+='<h2 class="sec">By section</h2><p class="sub">Tap a section to see every topic in it, done and not done.</p><div class="card fams" style="padding:0">'+fams.map(f=>{let dd=0,rr=0;f.topics.forEach(t=>{const s=G.status(t,st);if(s==='d')dd++;else if(s==='r')rr++});const nn=f.topics.length-dd-rr;
+  return '<div class="fam" data-f="'+esc(f.k)+'" role="button" tabindex="0"><div><span class="rp">'+(f.rep==='tech'?'Tech':'Non-tech')+'</span><b>'+esc(f.fam)+'</b></div>'+meter(dd,rr,nn)+'<div class="num">'+Math.round(pc(dd,f.topics.length))+'%<small>'+dd+' / '+f.topics.length+' done</small></div><span class="go">›</span></div>'}).join('')+'</div>';
+ h+='<div id="detail"></div>';
+ h+='<p class="note">How this works: a topic is <b>Done</b> when you tick it as read, <b>Reading</b> once you have spent a minute on it or tried its quick check, otherwise <b>Not started</b>. Reading time is counted while a report is open in front of you and you were active in the last 2 minutes. With sync on (see <a href="./#backup">Sync across your devices</a> on the home page) the same progress shows on every phone, laptop and browser.</p>';
+ app.innerHTML=h;
+ bars(document.getElementById('c1'),[...Array(range)].map((_,i)=>{const dd=dayOffset(range-1-i);const k=G.day(dd);return {label:range>7?String(dd.getDate()):dd.toLocaleString('en',{weekday:'short'}),v:Math.round(minOn(k)),tip:dd.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+' · '+G.fmtMin(minOn(k))+' · '+doneOn(k)+' topic'+(doneOn(k)===1?'':'s')+' finished'}}),'min');
+ bars(document.getElementById('c2'),W.map(w=>({label:w.label,v:w.v,tip:'Week of '+w.label+' · '+w.v+' topic'+(w.v===1?'':'s')+' · '+G.fmtMin(w.m)})),'topics');
+ bars(document.getElementById('c3'),M.map(m=>({label:m.label,v:m.v,tip:m.label+' · '+m.v+' topic'+(m.v===1?'':'s')+' · '+G.fmtMin(m.m)})),'topics');
+ app.querySelectorAll('.tile[data-p]').forEach(t=>{const go=()=>{const i=+t.dataset.p;openP=openP===i?null:i;draw()};t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ app.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{ovTab=b.dataset.ov;draw()});
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{rep=b.dataset.r;openFam=null;openP=null;draw()});
+ app.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{range=+b.dataset.rg;draw()});
+ app.querySelectorAll('.fam').forEach(el=>{const go=()=>{openFam=el.dataset.f;filt='all';detail(fams.find(f=>f.k===openFam),st);document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'})};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+ if(openFam){const f=fams.find(x=>x.k===openFam);if(f)detail(f,st)}
+}
+function detail(f,st){const box=document.getElementById('detail');if(!f){box.innerHTML='';return}
+ const panes=[];const pm=new Map();f.topics.forEach(t=>{if(!pm.has(t.pane)){const p=cat.panes.find(x=>x.key===t.pane&&x.rep===t.rep);const o={name:p?p.name:t.pane,topics:[]};pm.set(t.pane,o);panes.push(o)}pm.get(t.pane).topics.push(t)});
+ let dd=0;f.topics.forEach(t=>{if(G.status(t,st)==='d')dd++});
+ let h='<h2 class="sec">'+esc(f.fam)+' · every topic</h2><div class="detail"><div class="dh"><span class="sub" style="margin:0">'+dd+' of '+f.topics.length+' done. Read the ones marked ○ Not started next.</span><button type="button" id="dclose">Close ✕</button></div>'+
+  '<div class="flt">'+[['all','All'],['todo','Not done'],['r','Reading'],['d','Done']].map(([k,l])=>'<button type="button" data-ft="'+k+'" class="'+(filt===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
+ panes.forEach(p=>{const rows=p.topics.map(t=>({t,s:G.status(t,st)}));const d=rows.filter(x=>x.s==='d').length,r=rows.filter(x=>x.s==='r').length;const vis=rows.filter(x=>filt==='all'||(filt==='todo'?x.s!=='d':x.s===filt));
+  h+='<section class="psec"><header><b>'+esc(p.name)+'</b>'+meter(d,r,rows.length-d-r)+'<span class="num" style="font-weight:700;font-size:14px">'+d+' / '+rows.length+' done</span></header><ul>'+
+   (vis.length?vis.map(({t,s})=>{const q=st.qc[t.id];const sp=st.time[t.id]||0;return '<li class="'+(s==='d'?'dn':'')+'"><span class="st '+s+'">'+LBL[s]+'</span><a href="'+esc(t.url)+'">'+(t.num?'<span class="sdn">'+esc(t.num)+'</span>':'')+esc(t.title)+'</a><span class="mm">~'+t.min+' min'+(sp>=60?' · spent '+G.fmtMin(sp/60):'')+(q&&q.t?' · check '+q.s+'/'+q.t:'')+(G.doneDay(t,st)?' · done '+G.doneDay(t,st):'')+'</span></li>'}).join(''):'<li><span></span><span class="mm" style="text-align:left">Nothing here for this filter.</span></li>')+'</ul></section>'});
+ box.innerHTML=h+'</div>';
+ box.querySelector('#dclose').onclick=()=>{openFam=null;box.innerHTML=''};
+ box.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{filt=b.dataset.ft;detail(f,st)})}
+let ovTab='n';
+function periodPanel(p,uniq,st){const ks=new Set(p.keys);const list=uniq.filter(t=>ks.has(G.doneDay(t,st)));const studied=new Set();p.keys.forEach(k=>{const a=(st.days[k]||{}).a||{};Object.keys(a).forEach(id=>studied.add(id))});
+ const reading=uniq.filter(t=>studied.has(t.id)&&G.status(t,st)!=='d');
+ return '<div class="card" style="margin-top:12px"><div class="chartbar"><b>'+p.label+': '+list.length+' finished · '+reading.length+' opened but not finished</b></div>'+
+  (list.length?'<ul class="plist">'+list.map(t=>'<li><span class="st d">✓ Done</span><a href="'+esc(t.url)+'">'+esc(t.title)+'</a><span class="mm">'+esc(t.fam)+' · '+G.doneDay(t,st)+'</span></li>').join('')+'</ul>':'<p class="sub" style="margin:0">No topic ticked as read in this period yet.</p>')+
+  (reading.length?'<p class="sub" style="margin:12px 0 4px">Opened in this period but not finished:</p><ul class="plist">'+reading.map(t=>'<li><span class="st r">▸ Reading</span><a href="'+esc(t.url)+'">'+esc(t.title)+'</a><span class="mm">'+esc(t.fam)+'</span></li>').join('')+'</ul>':'')+'</div>'}
+function overallCard(uniq,st){const groups={d:[],r:[],n:[]};uniq.forEach(t=>groups[G.status(t,st)].push(t));const L={n:'Not done',r:'Reading',d:'Done'};
+ const list=groups[ovTab];
+ return '<div class="card"><div class="chartbar"><b>All topics</b><div class="rng">'+['n','r','d'].map(k=>'<button type="button" data-ov="'+k+'" class="'+(ovTab===k?'on':'')+'">'+L[k]+' '+groups[k].length+'</button>').join('')+'</div></div><ul class="plist" style="max-height:340px;overflow:auto">'+
+  (list.length?list.map(t=>'<li><span class="st '+ovTab+'">'+(ovTab==='d'?'✓':ovTab==='r'?'▸':'○')+'</span><a href="'+esc(t.url)+'">'+esc(t.title)+'</a><span class="mm">'+esc(t.fam)+' · ~'+t.min+' min</span></li>').join(''):'<li><span></span><span class="mm" style="text-align:left">Nothing here.</span></li>')+'</ul></div>'}
+function meter(d,r,n){const t=d+r+n||1;return '<span class="meter" role="img" aria-label="'+d+' done, '+r+' reading, '+n+' not started">'+(d?'<i style="flex:'+d+';background:'+C.d+'"></i>':'')+(r?'<i style="flex:'+r+';background:'+C.r+'"></i>':'')+(n?'<i style="flex:'+n+';background:'+C.n+'"></i>':'')+'</span>'}
+function donut(parts,big,small){const tot=parts.reduce((a,p)=>a+p[0],0)||1;const R=80,W=26,c=2*Math.PI*R;let off=0;const gap=parts.filter(p=>p[0]>0).length>1?3:0;
+ const segs=parts.map(([v,col,l])=>{if(!v)return'';const len=v/tot*c;const s='<circle r="'+R+'" cx="105" cy="105" fill="none" stroke="'+col+'" stroke-width="'+W+'" stroke-dasharray="'+Math.max(0,len-gap)+' '+(c-Math.max(0,len-gap))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 105 105)"><title>'+l+': '+v+' ('+Math.round(v*100/tot)+'%)</title></circle>';off+=len;return s}).join('');
+ return '<svg viewBox="0 0 210 210" role="img" aria-label="'+parts.map(p=>p[2]+' '+p[0]).join(', ')+'"><circle r="'+R+'" cx="105" cy="105" fill="none" stroke="#eceef6" stroke-width="'+W+'"/>'+segs+'<text x="105" y="104" text-anchor="middle" font-size="34" font-weight="800" fill="#191919">'+big+'</text><text x="105" y="128" text-anchor="middle" font-size="13" fill="#666">'+small+'</text></svg>'}
+function bars(el,data,unit){const W=640,H=220,L=34,B=26,T=12;const mx=Math.max(1,...data.map(d=>d.v));const nice=mx<=5?5:mx<=10?10:Math.ceil(mx/10)*10;const bw=(W-L)/data.length;const w=Math.max(4,Math.min(40,bw*.62));
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart, '+unit+'">';
+ [0,.5,1].forEach(f=>{const y=T+(H-T-B)*(1-f);s+='<line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e7e7e7"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#666">'+Math.round(nice*f)+'</text>'});
+ data.forEach((d,i)=>{const x=L+bw*i+(bw-w)/2;const h=(H-T-B)*d.v/nice;const y=H-B-h;
+  if(d.v>0)s+='<path d="M'+x+','+(H-B)+'V'+(y+Math.min(4,h))+'q0,-4 4,-4h'+(w-8)+'q4,0 4,4V'+(H-B)+'Z" fill="#257de0"/>';
+  s+='<rect class="hit" data-i="'+i+'" x="'+(L+bw*i)+'" y="'+T+'" width="'+bw+'" height="'+(H-T)+'" fill="transparent"/>';
+  if(data.length<=10||i%Math.ceil(data.length/10)===0||i===data.length-1)s+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#666">'+d.label+'</text>'});
+ s+='<text x="'+L+'" y="8" font-size="11" fill="#666">'+unit+'</text></svg><div class="tip"></div>';el.innerHTML=s;
+ const tip=el.querySelector('.tip');el.querySelectorAll('.hit').forEach(r=>{const show=()=>{const d=data[+r.dataset.i];const box=el.getBoundingClientRect(),rb=r.getBoundingClientRect();tip.textContent=d.tip;tip.style.left=(rb.left-box.left+rb.width/2)+'px';tip.style.top=((H-B-(H-T-B)*d.v/nice)/H*box.height)+'px';tip.style.opacity=1;r.setAttribute('fill','rgba(37,125,224,.08)')};
+  r.addEventListener('mouseenter',show);r.addEventListener('touchstart',show,{passive:true});r.addEventListener('mouseleave',()=>{tip.style.opacity=0;r.setAttribute('fill','transparent')})})}
+function daytable(range,doneOn,minOn){let rows='';for(let i=0;i<range;i++){const dd=dayOffset(i);const k=G.day(dd);rows+='<tr><td>'+dd.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+'</td><td>'+Math.round(minOn(k))+'</td><td>'+doneOn(k)+'</td></tr>'}
+ return '<details class="tbl"><summary>Show as a table</summary><table class="tv"><thead><tr><th>Day</th><th>Minutes</th><th>Topics finished</th></tr></thead><tbody>'+rows+'</tbody></table></details>'}
+draw();
+addEventListener('storage',draw);addEventListener('gyan-synced',()=>draw());
+})();
+</script>
+</body>
+</html>
