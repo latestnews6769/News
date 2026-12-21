@@ -3,7 +3,7 @@
 <script>/*GYANSYNC — progress sync through the same private GitHub repo as the weekly report*/
 (()=>{
 const CFG='gs-sync',REPO_DEF='latestnews6769/6769261226-d',FILE='gyan-progress.json';
-const KEYS=['tg-read-v1','tg-time-v1','tg-qc-v1','tg-day-v1','tg-done-v1','tg-goal-v1','tg-hl-v1','tg-cm-v1','tg-mem-v1','tg-pct-v1'];
+const KEYS=['tg-read-v1','tg-time-v1','tg-qc-v1','tg-day-v1','tg-done-v1','tg-goal-v1','tg-hl-v1','tg-cm-v1','tg-mem-v1','tg-pct-v1','tg-rev'];
 const BASE='tg-sync-base',META='tg-sync-meta';
 const LJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const LS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
