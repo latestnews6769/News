@@ -7,7 +7,7 @@
   const FAM = {
     sd: 'System Design', sdi: 'System Design', sda: 'System Design', sdr: 'System Design', sdeb: 'System Design', sder: 'System Design',
     py: 'Python', csb: 'C#', csa: 'C#', dp: 'Design Patterns', dpp: 'Design Patterns', ml: 'Machine Learning', dsa: 'DSA',
-    kf: 'Kafka', cas: 'Cassandra', dk: 'Docker', cl: 'Claude & AI',
+    kf: 'Kafka', cas: 'Cassandra', dk: 'Docker', cl: 'Claude & AI', ms: 'Microsoft & Azure',
     hs: 'History', gg: 'Geography', cty: 'Countries', sci: 'Science', ew: 'English words', gk: 'GK', ca: 'Current affairs',
     itd: 'Today in History', sp: 'Stotras', bk: 'Bhaktamar', pu: 'Puranas', dh: 'Dharam'
   };
@@ -29,7 +29,7 @@
       arts.forEach(a => {
         const l = a.querySelector('.rd[data-pdf]'); const n = a.querySelector('h2 .sdn');
         const words = (a.textContent || '').split(/\s+/).length;
-        const t = { id: a.id, pdf: l ? l.dataset.pdf : a.id, num: n ? n.textContent.trim() : '', title: clean(a.querySelector('h2')), min: Math.max(1, Math.round(words / 180)), rep: rep.key, pane: key, fam: pn.fam, url: rep.url + '#' + a.id, isNew: isNew.has(a.id) };
+        const t = { id: a.id, pdf: l ? l.dataset.pdf : a.id, num: n ? n.textContent.trim() : '', title: clean(a.querySelector('h2')), min: Math.max(1, Math.round(words / 180 + a.querySelectorAll('img.cspage').length * 1.2)), rep: rep.key, pane: key, fam: pn.fam, url: rep.url + '#' + a.id, isNew: isNew.has(a.id) };
         topics.push(t); pn.ids.push(a.id);
       });
       panes.push(pn);

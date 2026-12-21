@@ -135,7 +135,7 @@ figure.pf .fsl{margin:0 auto}
 @media(max-width:900px){.rail{position:static}}
 </style>
 <header class="wrap mast">
-  <div class="meta"><span>Edition 2 · Monday, 14 December 2026</span><span>Source: your “Test” folder → Test.txt (15 links)</span><span>102 topics in this edition · 25 new + carried over · tick “I’ve read this” on each one</span></div>
+  <div class="meta"><span>Edition 2 · Monday, 14 December 2026</span><span>Source: your “Test” folder → Test.txt (15 links)</span><span>120 topics in this edition · 25 new + carried over · tick “I’ve read this” on each one</span></div>
   <h1>Tech <span>Gyan</span></h1>
 </header>
 <div class="wrap tabs" role="tablist"><a href="#front" id="t-rep" class="on">Report</a><a href="#summary" id="t-sum">Summary</a><a href="#revise" id="t-rev">Revise</a></div>
@@ -170,6 +170,8 @@ figure.pf .fsl{margin:0 auto}
       <h2>Rate limits, gateways and retries</h2>
       <p class="dek">Six new System Design guides (rate limiting, API gateways, microservices, probabilistic data structures, multi-region, idempotency), three Python guides, two C# topics each way and the new Design Patterns shelf. Everything you have not ticked from last week is carried over below.</p>
       <div class="toc">
+        <a href="#alltopics" class="tocall"><b>All topics — done &amp; not done →</b><small>Every one of the 120 topics in this report on one page</small></a>
+
         <a href="#sdall" class="tocall"><b>System Design — all 57 topics →</b><small>One page with every System Design topic, done and not done</small></a>
 <div class="tocgrp">NEW THIS WEEK · इस हफ़्ते नया</div>
         <a href="#sdi07"><b><span class="sdn">2.6</span> Rate Limiting</b><small class="nw">New</small></a>
@@ -275,6 +277,25 @@ figure.pf .fsl{margin:0 auto}
         <a href="#mlrnn"><b><span class="sdn">12.20</span> Recurrent Neural Networks (RNNs)</b><small>Deep learning</small></a>
         <a href="#mltl"><b><span class="sdn">12.21</span> Transfer Learning</b><small>Deep learning</small></a>
         <a href="#mltf"><b><span class="sdn">12.22</span> Transformers</b><small>Deep learning</small></a>
+<div class="tocgrp">MICROSOFT &amp; AZURE</div>
+        <a href="#msase"><b><span class="sdn">18.1</span> Azure Stack Edge — beginner’s guide</b><small>Azure guides</small></a>
+        <a href="#msdbx"><b><span class="sdn">18.2</span> Azure Data Box — beginner’s guide</b><small>Azure guides</small></a>
+        <a href="#msie"><b><span class="sdn">18.3</span> Azure Import/Export — beginner’s guide</b><small>Azure guides</small></a>
+        <a href="#ms-asedoc"><b><span class="sdn">18.4</span> ASE documentation</b><small>Work documents</small></a>
+        <a href="#ms-azdocs"><b><span class="sdn">18.5</span> Azure Docs — authoring workflow</b><small>Work documents</small></a>
+        <a href="#ms-bcdr"><b><span class="sdn">18.6</span> BCDR · ASE</b><small>Work documents</small></a>
+        <a href="#ms-mec"><b><span class="sdn">18.7</span> MEC</b><small>Work documents</small></a>
+        <a href="#ms-od"><b><span class="sdn">18.8</span> OneDrive notes (21 Feb 2024)</b><small>Work documents</small></a>
+        <a href="#ms-pres"><b><span class="sdn">18.9</span> Presentations</b><small>Work documents</small></a>
+        <a href="#ms-rp"><b><span class="sdn">18.10</span> RP</b><small>Work documents</small></a>
+        <a href="#ms-support"><b><span class="sdn">18.11</span> Support</b><small>Work documents</small></a>
+        <a href="#ms-tests"><b><span class="sdn">18.12</span> Test specs</b><small>Work documents</small></a>
+        <a href="#ms-trans"><b><span class="sdn">18.13</span> Transition</b><small>Work documents</small></a>
+        <a href="#ms-spdocs"><b><span class="sdn">18.14</span> Support package docs</b><small>Work documents</small></a>
+        <a href="#ms-kv"><b><span class="sdn">18.15</span> KeyVault</b><small>Work documents</small></a>
+        <a href="#ms-lic"><b><span class="sdn">18.16</span> Licensing</b><small>Work documents</small></a>
+        <a href="#ms-suppty"><b><span class="sdn">18.17</span> Supportability</b><small>Work documents</small></a>
+        <a href="#ms-cert"><b><span class="sdn">18.18</span> Appliance certificate rotation</b><small>Work documents</small></a>
 </div>
     </div>
     <div>
@@ -490,6 +511,11 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </style>
 
 
+<nav class="wrap pnav" aria-label="Section navigation"></nav>
+</div>
+<div class="pane" data-pane="allt">
+<div class="wrap secband" id="alltopics"><h2>All topics</h2><span>Every topic in this report on one page — done ✓, reading ▸ and not started ○ — so you never re-read what you have finished</span></div>
+<section class="wrap alov" id="alov" aria-live="polite"></section>
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
 <div class="pane" data-pane="sdall">
@@ -27982,6 +28008,522 @@ $ curl http://localhost:80  # quickest test that a server answers</pre>
 </article>
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
+<div class="pane" data-pane="ms">
+<div class="wrap secband" id="ms"><h2><span class="sdn sdns">18</span> Microsoft &amp; Azure</h2><span>3 Azure beginner guides (English + हिंदी) · 15 work documents kept in your Drive</span></div>
+<article class="wrap story cs" id="msase">
+  <header>
+    <h2><span class="sdn">18.1</span> Azure Stack Edge — beginner’s guide</h2>
+    <p class="dek">Microsoft’s edge appliance (formerly Data Box Edge): storage, compute and AI in your building — explained from zero with block diagrams and हिंदी सारांश.</p>
+    <div class="src"><span>From: Tech / MS_Material / Azure Services · 90 pages</span><a href="https://drive.google.com/file/d/17Wnle2BGLMxPDKstSbF9o_Q9Gfb0XxfL/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1qaxs3ofdb-qq0jcCopOEYkp-vQsdI2-U">Open folder ↗</a></div>
+    <label class="rd" data-pdf="17Wnle2BGLMxPDKstSbF9o_Q9Gfb0XxfL" data-title="Azure Stack Edge — beginner’s guide"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+<h3>About this guide</h3>
+<img class="cspage" loading="lazy" src="img/msase-001.webp" alt="Azure Stack Edge — beginner’s guide — page 1">
+<img class="cspage" loading="lazy" src="img/msase-002.webp" alt="Azure Stack Edge — beginner’s guide — page 2">
+<img class="cspage" loading="lazy" src="img/msase-003.webp" alt="Azure Stack Edge — beginner’s guide — page 3">
+<img class="cspage" loading="lazy" src="img/msase-004.webp" alt="Azure Stack Edge — beginner’s guide — page 4">
+<img class="cspage" loading="lazy" src="img/msase-005.webp" alt="Azure Stack Edge — beginner’s guide — page 5">
+<img class="cspage" loading="lazy" src="img/msase-006.webp" alt="Azure Stack Edge — beginner’s guide — page 6">
+<h3>1. What is Azure Stack Edge?</h3>
+<img class="cspage" loading="lazy" src="img/msase-007.webp" alt="Azure Stack Edge — beginner’s guide — page 7">
+<img class="cspage" loading="lazy" src="img/msase-008.webp" alt="Azure Stack Edge — beginner’s guide — page 8">
+<img class="cspage" loading="lazy" src="img/msase-009.webp" alt="Azure Stack Edge — beginner’s guide — page 9">
+<img class="cspage" loading="lazy" src="img/msase-010.webp" alt="Azure Stack Edge — beginner’s guide — page 10">
+<img class="cspage" loading="lazy" src="img/msase-011.webp" alt="Azure Stack Edge — beginner’s guide — page 11">
+<img class="cspage" loading="lazy" src="img/msase-012.webp" alt="Azure Stack Edge — beginner’s guide — page 12">
+<h3>2. Words you must know</h3>
+<img class="cspage" loading="lazy" src="img/msase-013.webp" alt="Azure Stack Edge — beginner’s guide — page 13">
+<img class="cspage" loading="lazy" src="img/msase-014.webp" alt="Azure Stack Edge — beginner’s guide — page 14">
+<img class="cspage" loading="lazy" src="img/msase-015.webp" alt="Azure Stack Edge — beginner’s guide — page 15">
+<img class="cspage" loading="lazy" src="img/msase-016.webp" alt="Azure Stack Edge — beginner’s guide — page 16">
+<h3>3. The four device models</h3>
+<img class="cspage" loading="lazy" src="img/msase-017.webp" alt="Azure Stack Edge — beginner’s guide — page 17">
+<img class="cspage" loading="lazy" src="img/msase-018.webp" alt="Azure Stack Edge — beginner’s guide — page 18">
+<img class="cspage" loading="lazy" src="img/msase-019.webp" alt="Azure Stack Edge — beginner’s guide — page 19">
+<h3>4. Building blocks and key capabilities</h3>
+<img class="cspage" loading="lazy" src="img/msase-020.webp" alt="Azure Stack Edge — beginner’s guide — page 20">
+<img class="cspage" loading="lazy" src="img/msase-021.webp" alt="Azure Stack Edge — beginner’s guide — page 21">
+<img class="cspage" loading="lazy" src="img/msase-022.webp" alt="Azure Stack Edge — beginner’s guide — page 22">
+<img class="cspage" loading="lazy" src="img/msase-023.webp" alt="Azure Stack Edge — beginner’s guide — page 23">
+<h3>5. Requirements</h3>
+<img class="cspage" loading="lazy" src="img/msase-024.webp" alt="Azure Stack Edge — beginner’s guide — page 24">
+<img class="cspage" loading="lazy" src="img/msase-025.webp" alt="Azure Stack Edge — beginner’s guide — page 25">
+<img class="cspage" loading="lazy" src="img/msase-026.webp" alt="Azure Stack Edge — beginner’s guide — page 26">
+<img class="cspage" loading="lazy" src="img/msase-027.webp" alt="Azure Stack Edge — beginner’s guide — page 27">
+<img class="cspage" loading="lazy" src="img/msase-028.webp" alt="Azure Stack Edge — beginner’s guide — page 28">
+<img class="cspage" loading="lazy" src="img/msase-029.webp" alt="Azure Stack Edge — beginner’s guide — page 29">
+<h3>6. Limits and data upload rules</h3>
+<img class="cspage" loading="lazy" src="img/msase-030.webp" alt="Azure Stack Edge — beginner’s guide — page 30">
+<img class="cspage" loading="lazy" src="img/msase-031.webp" alt="Azure Stack Edge — beginner’s guide — page 31">
+<img class="cspage" loading="lazy" src="img/msase-032.webp" alt="Azure Stack Edge — beginner’s guide — page 32">
+<img class="cspage" loading="lazy" src="img/msase-033.webp" alt="Azure Stack Edge — beginner’s guide — page 33">
+<h3>7. The deployment journey</h3>
+<img class="cspage" loading="lazy" src="img/msase-034.webp" alt="Azure Stack Edge — beginner’s guide — page 34">
+<img class="cspage" loading="lazy" src="img/msase-035.webp" alt="Azure Stack Edge — beginner’s guide — page 35">
+<img class="cspage" loading="lazy" src="img/msase-036.webp" alt="Azure Stack Edge — beginner’s guide — page 36">
+<img class="cspage" loading="lazy" src="img/msase-037.webp" alt="Azure Stack Edge — beginner’s guide — page 37">
+<h3>8. Order and prepare in Azure</h3>
+<img class="cspage" loading="lazy" src="img/msase-038.webp" alt="Azure Stack Edge — beginner’s guide — page 38">
+<img class="cspage" loading="lazy" src="img/msase-039.webp" alt="Azure Stack Edge — beginner’s guide — page 39">
+<img class="cspage" loading="lazy" src="img/msase-040.webp" alt="Azure Stack Edge — beginner’s guide — page 40">
+<img class="cspage" loading="lazy" src="img/msase-041.webp" alt="Azure Stack Edge — beginner’s guide — page 41">
+<h3>9. Install and connect</h3>
+<img class="cspage" loading="lazy" src="img/msase-042.webp" alt="Azure Stack Edge — beginner’s guide — page 42">
+<img class="cspage" loading="lazy" src="img/msase-043.webp" alt="Azure Stack Edge — beginner’s guide — page 43">
+<img class="cspage" loading="lazy" src="img/msase-044.webp" alt="Azure Stack Edge — beginner’s guide — page 44">
+<img class="cspage" loading="lazy" src="img/msase-045.webp" alt="Azure Stack Edge — beginner’s guide — page 45">
+<h3>10. Network, device settings, certificates</h3>
+<img class="cspage" loading="lazy" src="img/msase-046.webp" alt="Azure Stack Edge — beginner’s guide — page 46">
+<img class="cspage" loading="lazy" src="img/msase-047.webp" alt="Azure Stack Edge — beginner’s guide — page 47">
+<img class="cspage" loading="lazy" src="img/msase-048.webp" alt="Azure Stack Edge — beginner’s guide — page 48">
+<img class="cspage" loading="lazy" src="img/msase-049.webp" alt="Azure Stack Edge — beginner’s guide — page 49">
+<img class="cspage" loading="lazy" src="img/msase-050.webp" alt="Azure Stack Edge — beginner’s guide — page 50">
+<img class="cspage" loading="lazy" src="img/msase-051.webp" alt="Azure Stack Edge — beginner’s guide — page 51">
+<h3>11. Activate and configure compute</h3>
+<img class="cspage" loading="lazy" src="img/msase-052.webp" alt="Azure Stack Edge — beginner’s guide — page 52">
+<img class="cspage" loading="lazy" src="img/msase-053.webp" alt="Azure Stack Edge — beginner’s guide — page 53">
+<img class="cspage" loading="lazy" src="img/msase-054.webp" alt="Azure Stack Edge — beginner’s guide — page 54">
+<img class="cspage" loading="lazy" src="img/msase-055.webp" alt="Azure Stack Edge — beginner’s guide — page 55">
+<h3>12. Moving data</h3>
+<img class="cspage" loading="lazy" src="img/msase-056.webp" alt="Azure Stack Edge — beginner’s guide — page 56">
+<img class="cspage" loading="lazy" src="img/msase-057.webp" alt="Azure Stack Edge — beginner’s guide — page 57">
+<img class="cspage" loading="lazy" src="img/msase-058.webp" alt="Azure Stack Edge — beginner’s guide — page 58">
+<img class="cspage" loading="lazy" src="img/msase-059.webp" alt="Azure Stack Edge — beginner’s guide — page 59">
+<img class="cspage" loading="lazy" src="img/msase-060.webp" alt="Azure Stack Edge — beginner’s guide — page 60">
+<img class="cspage" loading="lazy" src="img/msase-061.webp" alt="Azure Stack Edge — beginner’s guide — page 61">
+<h3>13. Running workloads: VMs</h3>
+<img class="cspage" loading="lazy" src="img/msase-062.webp" alt="Azure Stack Edge — beginner’s guide — page 62">
+<img class="cspage" loading="lazy" src="img/msase-063.webp" alt="Azure Stack Edge — beginner’s guide — page 63">
+<img class="cspage" loading="lazy" src="img/msase-064.webp" alt="Azure Stack Edge — beginner’s guide — page 64">
+<img class="cspage" loading="lazy" src="img/msase-065.webp" alt="Azure Stack Edge — beginner’s guide — page 65">
+<h3>14. Running workloads: Kubernetes</h3>
+<img class="cspage" loading="lazy" src="img/msase-066.webp" alt="Azure Stack Edge — beginner’s guide — page 66">
+<img class="cspage" loading="lazy" src="img/msase-067.webp" alt="Azure Stack Edge — beginner’s guide — page 67">
+<img class="cspage" loading="lazy" src="img/msase-068.webp" alt="Azure Stack Edge — beginner’s guide — page 68">
+<img class="cspage" loading="lazy" src="img/msase-069.webp" alt="Azure Stack Edge — beginner’s guide — page 69">
+<img class="cspage" loading="lazy" src="img/msase-070.webp" alt="Azure Stack Edge — beginner’s guide — page 70">
+<h3>15. Security</h3>
+<img class="cspage" loading="lazy" src="img/msase-071.webp" alt="Azure Stack Edge — beginner’s guide — page 71">
+<img class="cspage" loading="lazy" src="img/msase-072.webp" alt="Azure Stack Edge — beginner’s guide — page 72">
+<img class="cspage" loading="lazy" src="img/msase-073.webp" alt="Azure Stack Edge — beginner’s guide — page 73">
+<h3>16. Troubleshooting</h3>
+<img class="cspage" loading="lazy" src="img/msase-074.webp" alt="Azure Stack Edge — beginner’s guide — page 74">
+<img class="cspage" loading="lazy" src="img/msase-075.webp" alt="Azure Stack Edge — beginner’s guide — page 75">
+<img class="cspage" loading="lazy" src="img/msase-076.webp" alt="Azure Stack Edge — beginner’s guide — page 76">
+<img class="cspage" loading="lazy" src="img/msase-077.webp" alt="Azure Stack Edge — beginner’s guide — page 77">
+<img class="cspage" loading="lazy" src="img/msase-078.webp" alt="Azure Stack Edge — beginner’s guide — page 78">
+<h3>17. Support, billing and returning</h3>
+<img class="cspage" loading="lazy" src="img/msase-079.webp" alt="Azure Stack Edge — beginner’s guide — page 79">
+<img class="cspage" loading="lazy" src="img/msase-080.webp" alt="Azure Stack Edge — beginner’s guide — page 80">
+<img class="cspage" loading="lazy" src="img/msase-081.webp" alt="Azure Stack Edge — beginner’s guide — page 81">
+<img class="cspage" loading="lazy" src="img/msase-082.webp" alt="Azure Stack Edge — beginner’s guide — page 82">
+<img class="cspage" loading="lazy" src="img/msase-083.webp" alt="Azure Stack Edge — beginner’s guide — page 83">
+<h3>18. Quick revision cheat sheet</h3>
+<img class="cspage" loading="lazy" src="img/msase-084.webp" alt="Azure Stack Edge — beginner’s guide — page 84">
+<img class="cspage" loading="lazy" src="img/msase-085.webp" alt="Azure Stack Edge — beginner’s guide — page 85">
+<img class="cspage" loading="lazy" src="img/msase-086.webp" alt="Azure Stack Edge — beginner’s guide — page 86">
+<img class="cspage" loading="lazy" src="img/msase-087.webp" alt="Azure Stack Edge — beginner’s guide — page 87">
+<h3>19. All original links</h3>
+<img class="cspage" loading="lazy" src="img/msase-088.webp" alt="Azure Stack Edge — beginner’s guide — page 88">
+<img class="cspage" loading="lazy" src="img/msase-089.webp" alt="Azure Stack Edge — beginner’s guide — page 89">
+<img class="cspage" loading="lazy" src="img/msase-090.webp" alt="Azure Stack Edge — beginner’s guide — page 90">
+  </div>
+</article>
+<article class="wrap story cs" id="msdbx">
+  <header>
+    <h2><span class="sdn">18.2</span> Azure Data Box — beginner’s guide</h2>
+    <p class="dek">Moving terabytes to Azure offline: the Data Box family, ordering, copying, shipping and verifying — with diagrams and हिंदी सारांश.</p>
+    <div class="src"><span>From: Tech / MS_Material / Azure Services · 91 pages</span><a href="https://drive.google.com/file/d/15ioS05LkcYyIPi9vDjjoUZbqdEvZ5Pu9/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1qaxs3ofdb-qq0jcCopOEYkp-vQsdI2-U">Open folder ↗</a></div>
+    <label class="rd" data-pdf="15ioS05LkcYyIPi9vDjjoUZbqdEvZ5Pu9" data-title="Azure Data Box — beginner’s guide"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+<h3>About this guide</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-001.webp" alt="Azure Data Box — beginner’s guide — page 1">
+<img class="cspage" loading="lazy" src="img/msdatabox-002.webp" alt="Azure Data Box — beginner’s guide — page 2">
+<img class="cspage" loading="lazy" src="img/msdatabox-003.webp" alt="Azure Data Box — beginner’s guide — page 3">
+<img class="cspage" loading="lazy" src="img/msdatabox-004.webp" alt="Azure Data Box — beginner’s guide — page 4">
+<img class="cspage" loading="lazy" src="img/msdatabox-005.webp" alt="Azure Data Box — beginner’s guide — page 5">
+<img class="cspage" loading="lazy" src="img/msdatabox-006.webp" alt="Azure Data Box — beginner’s guide — page 6">
+<img class="cspage" loading="lazy" src="img/msdatabox-007.webp" alt="Azure Data Box — beginner’s guide — page 7">
+<h3>1. What is Azure Data Box?</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-008.webp" alt="Azure Data Box — beginner’s guide — page 8">
+<img class="cspage" loading="lazy" src="img/msdatabox-009.webp" alt="Azure Data Box — beginner’s guide — page 9">
+<img class="cspage" loading="lazy" src="img/msdatabox-010.webp" alt="Azure Data Box — beginner’s guide — page 10">
+<img class="cspage" loading="lazy" src="img/msdatabox-011.webp" alt="Azure Data Box — beginner’s guide — page 11">
+<h3>2. Online or offline?</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-012.webp" alt="Azure Data Box — beginner’s guide — page 12">
+<img class="cspage" loading="lazy" src="img/msdatabox-013.webp" alt="Azure Data Box — beginner’s guide — page 13">
+<img class="cspage" loading="lazy" src="img/msdatabox-014.webp" alt="Azure Data Box — beginner’s guide — page 14">
+<h3>3. Words you must know</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-015.webp" alt="Azure Data Box — beginner’s guide — page 15">
+<img class="cspage" loading="lazy" src="img/msdatabox-016.webp" alt="Azure Data Box — beginner’s guide — page 16">
+<img class="cspage" loading="lazy" src="img/msdatabox-017.webp" alt="Azure Data Box — beginner’s guide — page 17">
+<h3>4. The Data Box family</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-018.webp" alt="Azure Data Box — beginner’s guide — page 18">
+<img class="cspage" loading="lazy" src="img/msdatabox-019.webp" alt="Azure Data Box — beginner’s guide — page 19">
+<img class="cspage" loading="lazy" src="img/msdatabox-020.webp" alt="Azure Data Box — beginner’s guide — page 20">
+<img class="cspage" loading="lazy" src="img/msdatabox-021.webp" alt="Azure Data Box — beginner’s guide — page 21">
+<h3>5. How it works</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-022.webp" alt="Azure Data Box — beginner’s guide — page 22">
+<img class="cspage" loading="lazy" src="img/msdatabox-023.webp" alt="Azure Data Box — beginner’s guide — page 23">
+<img class="cspage" loading="lazy" src="img/msdatabox-024.webp" alt="Azure Data Box — beginner’s guide — page 24">
+<img class="cspage" loading="lazy" src="img/msdatabox-025.webp" alt="Azure Data Box — beginner’s guide — page 25">
+<h3>6. Requirements</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-026.webp" alt="Azure Data Box — beginner’s guide — page 26">
+<img class="cspage" loading="lazy" src="img/msdatabox-027.webp" alt="Azure Data Box — beginner’s guide — page 27">
+<img class="cspage" loading="lazy" src="img/msdatabox-028.webp" alt="Azure Data Box — beginner’s guide — page 28">
+<img class="cspage" loading="lazy" src="img/msdatabox-029.webp" alt="Azure Data Box — beginner’s guide — page 29">
+<h3>7. Limits and naming rules</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-030.webp" alt="Azure Data Box — beginner’s guide — page 30">
+<img class="cspage" loading="lazy" src="img/msdatabox-031.webp" alt="Azure Data Box — beginner’s guide — page 31">
+<img class="cspage" loading="lazy" src="img/msdatabox-032.webp" alt="Azure Data Box — beginner’s guide — page 32">
+<img class="cspage" loading="lazy" src="img/msdatabox-033.webp" alt="Azure Data Box — beginner’s guide — page 33">
+<h3>8. Order a Data Box</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-034.webp" alt="Azure Data Box — beginner’s guide — page 34">
+<img class="cspage" loading="lazy" src="img/msdatabox-035.webp" alt="Azure Data Box — beginner’s guide — page 35">
+<img class="cspage" loading="lazy" src="img/msdatabox-036.webp" alt="Azure Data Box — beginner’s guide — page 36">
+<img class="cspage" loading="lazy" src="img/msdatabox-037.webp" alt="Azure Data Box — beginner’s guide — page 37">
+<img class="cspage" loading="lazy" src="img/msdatabox-038.webp" alt="Azure Data Box — beginner’s guide — page 38">
+<h3>9. Set up the device</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-039.webp" alt="Azure Data Box — beginner’s guide — page 39">
+<img class="cspage" loading="lazy" src="img/msdatabox-040.webp" alt="Azure Data Box — beginner’s guide — page 40">
+<img class="cspage" loading="lazy" src="img/msdatabox-041.webp" alt="Azure Data Box — beginner’s guide — page 41">
+<h3>10. Copy data to the device</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-042.webp" alt="Azure Data Box — beginner’s guide — page 42">
+<img class="cspage" loading="lazy" src="img/msdatabox-043.webp" alt="Azure Data Box — beginner’s guide — page 43">
+<img class="cspage" loading="lazy" src="img/msdatabox-044.webp" alt="Azure Data Box — beginner’s guide — page 44">
+<img class="cspage" loading="lazy" src="img/msdatabox-045.webp" alt="Azure Data Box — beginner’s guide — page 45">
+<img class="cspage" loading="lazy" src="img/msdatabox-046.webp" alt="Azure Data Box — beginner’s guide — page 46">
+<img class="cspage" loading="lazy" src="img/msdatabox-047.webp" alt="Azure Data Box — beginner’s guide — page 47">
+<img class="cspage" loading="lazy" src="img/msdatabox-048.webp" alt="Azure Data Box — beginner’s guide — page 48">
+<img class="cspage" loading="lazy" src="img/msdatabox-049.webp" alt="Azure Data Box — beginner’s guide — page 49">
+<h3>11. Prepare to ship and return</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-050.webp" alt="Azure Data Box — beginner’s guide — page 50">
+<img class="cspage" loading="lazy" src="img/msdatabox-051.webp" alt="Azure Data Box — beginner’s guide — page 51">
+<img class="cspage" loading="lazy" src="img/msdatabox-052.webp" alt="Azure Data Box — beginner’s guide — page 52">
+<h3>12. Upload and verify</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-053.webp" alt="Azure Data Box — beginner’s guide — page 53">
+<img class="cspage" loading="lazy" src="img/msdatabox-054.webp" alt="Azure Data Box — beginner’s guide — page 54">
+<img class="cspage" loading="lazy" src="img/msdatabox-055.webp" alt="Azure Data Box — beginner’s guide — page 55">
+<img class="cspage" loading="lazy" src="img/msdatabox-056.webp" alt="Azure Data Box — beginner’s guide — page 56">
+<h3>13. Getting data out of Azure</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-057.webp" alt="Azure Data Box — beginner’s guide — page 57">
+<img class="cspage" loading="lazy" src="img/msdatabox-058.webp" alt="Azure Data Box — beginner’s guide — page 58">
+<img class="cspage" loading="lazy" src="img/msdatabox-059.webp" alt="Azure Data Box — beginner’s guide — page 59">
+<img class="cspage" loading="lazy" src="img/msdatabox-060.webp" alt="Azure Data Box — beginner’s guide — page 60">
+<img class="cspage" loading="lazy" src="img/msdatabox-061.webp" alt="Azure Data Box — beginner’s guide — page 61">
+<h3>14. Data Box Disk, start to finish</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-062.webp" alt="Azure Data Box — beginner’s guide — page 62">
+<img class="cspage" loading="lazy" src="img/msdatabox-063.webp" alt="Azure Data Box — beginner’s guide — page 63">
+<img class="cspage" loading="lazy" src="img/msdatabox-064.webp" alt="Azure Data Box — beginner’s guide — page 64">
+<img class="cspage" loading="lazy" src="img/msdatabox-065.webp" alt="Azure Data Box — beginner’s guide — page 65">
+<img class="cspage" loading="lazy" src="img/msdatabox-066.webp" alt="Azure Data Box — beginner’s guide — page 66">
+<img class="cspage" loading="lazy" src="img/msdatabox-067.webp" alt="Azure Data Box — beginner’s guide — page 67">
+<img class="cspage" loading="lazy" src="img/msdatabox-068.webp" alt="Azure Data Box — beginner’s guide — page 68">
+<img class="cspage" loading="lazy" src="img/msdatabox-069.webp" alt="Azure Data Box — beginner’s guide — page 69">
+<h3>15. Security</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-070.webp" alt="Azure Data Box — beginner’s guide — page 70">
+<img class="cspage" loading="lazy" src="img/msdatabox-071.webp" alt="Azure Data Box — beginner’s guide — page 71">
+<img class="cspage" loading="lazy" src="img/msdatabox-072.webp" alt="Azure Data Box — beginner’s guide — page 72">
+<img class="cspage" loading="lazy" src="img/msdatabox-073.webp" alt="Azure Data Box — beginner’s guide — page 73">
+<h3>16. Managing your order and device</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-074.webp" alt="Azure Data Box — beginner’s guide — page 74">
+<img class="cspage" loading="lazy" src="img/msdatabox-075.webp" alt="Azure Data Box — beginner’s guide — page 75">
+<img class="cspage" loading="lazy" src="img/msdatabox-076.webp" alt="Azure Data Box — beginner’s guide — page 76">
+<img class="cspage" loading="lazy" src="img/msdatabox-077.webp" alt="Azure Data Box — beginner’s guide — page 77">
+<h3>17. Troubleshooting and support</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-078.webp" alt="Azure Data Box — beginner’s guide — page 78">
+<img class="cspage" loading="lazy" src="img/msdatabox-079.webp" alt="Azure Data Box — beginner’s guide — page 79">
+<img class="cspage" loading="lazy" src="img/msdatabox-080.webp" alt="Azure Data Box — beginner’s guide — page 80">
+<img class="cspage" loading="lazy" src="img/msdatabox-081.webp" alt="Azure Data Box — beginner’s guide — page 81">
+<img class="cspage" loading="lazy" src="img/msdatabox-082.webp" alt="Azure Data Box — beginner’s guide — page 82">
+<h3>18. Pricing and FAQ highlights</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-083.webp" alt="Azure Data Box — beginner’s guide — page 83">
+<img class="cspage" loading="lazy" src="img/msdatabox-084.webp" alt="Azure Data Box — beginner’s guide — page 84">
+<img class="cspage" loading="lazy" src="img/msdatabox-085.webp" alt="Azure Data Box — beginner’s guide — page 85">
+<h3>19. Quick revision cheat sheet</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-086.webp" alt="Azure Data Box — beginner’s guide — page 86">
+<img class="cspage" loading="lazy" src="img/msdatabox-087.webp" alt="Azure Data Box — beginner’s guide — page 87">
+<img class="cspage" loading="lazy" src="img/msdatabox-088.webp" alt="Azure Data Box — beginner’s guide — page 88">
+<h3>20. All original links</h3>
+<img class="cspage" loading="lazy" src="img/msdatabox-089.webp" alt="Azure Data Box — beginner’s guide — page 89">
+<img class="cspage" loading="lazy" src="img/msdatabox-090.webp" alt="Azure Data Box — beginner’s guide — page 90">
+<img class="cspage" loading="lazy" src="img/msdatabox-091.webp" alt="Azure Data Box — beginner’s guide — page 91">
+  </div>
+</article>
+<article class="wrap story cs" id="msie">
+  <header>
+    <h2><span class="sdn">18.3</span> Azure Import/Export — beginner’s guide</h2>
+    <p class="dek">Shipping your own disks to and from an Azure datacenter: journals, BitLocker, jobs, tracking and logs — with diagrams and हिंदी सारांश.</p>
+    <div class="src"><span>From: Tech / MS_Material / Azure Services · 80 pages</span><a href="https://drive.google.com/file/d/1llk0FuXBfpw0aN6OVHouW97X90JWM1ny/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1qaxs3ofdb-qq0jcCopOEYkp-vQsdI2-U">Open folder ↗</a></div>
+    <label class="rd" data-pdf="1llk0FuXBfpw0aN6OVHouW97X90JWM1ny" data-title="Azure Import/Export — beginner’s guide"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+<h3>About this guide</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-001.webp" alt="Azure Import/Export — beginner’s guide — page 1">
+<img class="cspage" loading="lazy" src="img/msimpexp-002.webp" alt="Azure Import/Export — beginner’s guide — page 2">
+<img class="cspage" loading="lazy" src="img/msimpexp-003.webp" alt="Azure Import/Export — beginner’s guide — page 3">
+<img class="cspage" loading="lazy" src="img/msimpexp-004.webp" alt="Azure Import/Export — beginner’s guide — page 4">
+<img class="cspage" loading="lazy" src="img/msimpexp-005.webp" alt="Azure Import/Export — beginner’s guide — page 5">
+<h3>1. What is Azure Import/Export?</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-006.webp" alt="Azure Import/Export — beginner’s guide — page 6">
+<img class="cspage" loading="lazy" src="img/msimpexp-007.webp" alt="Azure Import/Export — beginner’s guide — page 7">
+<img class="cspage" loading="lazy" src="img/msimpexp-008.webp" alt="Azure Import/Export — beginner’s guide — page 8">
+<img class="cspage" loading="lazy" src="img/msimpexp-009.webp" alt="Azure Import/Export — beginner’s guide — page 9">
+<img class="cspage" loading="lazy" src="img/msimpexp-010.webp" alt="Azure Import/Export — beginner’s guide — page 10">
+<h3>2. Words you must know</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-011.webp" alt="Azure Import/Export — beginner’s guide — page 11">
+<img class="cspage" loading="lazy" src="img/msimpexp-012.webp" alt="Azure Import/Export — beginner’s guide — page 12">
+<img class="cspage" loading="lazy" src="img/msimpexp-013.webp" alt="Azure Import/Export — beginner’s guide — page 13">
+<img class="cspage" loading="lazy" src="img/msimpexp-014.webp" alt="Azure Import/Export — beginner’s guide — page 14">
+<h3>3. The three building blocks</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-015.webp" alt="Azure Import/Export — beginner’s guide — page 15">
+<img class="cspage" loading="lazy" src="img/msimpexp-016.webp" alt="Azure Import/Export — beginner’s guide — page 16">
+<h3>4. How it works: import and export flows</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-017.webp" alt="Azure Import/Export — beginner’s guide — page 17">
+<img class="cspage" loading="lazy" src="img/msimpexp-018.webp" alt="Azure Import/Export — beginner’s guide — page 18">
+<img class="cspage" loading="lazy" src="img/msimpexp-019.webp" alt="Azure Import/Export — beginner’s guide — page 19">
+<img class="cspage" loading="lazy" src="img/msimpexp-020.webp" alt="Azure Import/Export — beginner’s guide — page 20">
+<img class="cspage" loading="lazy" src="img/msimpexp-021.webp" alt="Azure Import/Export — beginner’s guide — page 21">
+<h3>5. Requirements: OS, storage, disks</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-022.webp" alt="Azure Import/Export — beginner’s guide — page 22">
+<img class="cspage" loading="lazy" src="img/msimpexp-023.webp" alt="Azure Import/Export — beginner’s guide — page 23">
+<img class="cspage" loading="lazy" src="img/msimpexp-024.webp" alt="Azure Import/Export — beginner’s guide — page 24">
+<img class="cspage" loading="lazy" src="img/msimpexp-025.webp" alt="Azure Import/Export — beginner’s guide — page 25">
+<img class="cspage" loading="lazy" src="img/msimpexp-026.webp" alt="Azure Import/Export — beginner’s guide — page 26">
+<img class="cspage" loading="lazy" src="img/msimpexp-027.webp" alt="Azure Import/Export — beginner’s guide — page 27">
+<h3>6. Tutorial: Import data into Blob Storage</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-028.webp" alt="Azure Import/Export — beginner’s guide — page 28">
+<img class="cspage" loading="lazy" src="img/msimpexp-029.webp" alt="Azure Import/Export — beginner’s guide — page 29">
+<img class="cspage" loading="lazy" src="img/msimpexp-030.webp" alt="Azure Import/Export — beginner’s guide — page 30">
+<img class="cspage" loading="lazy" src="img/msimpexp-031.webp" alt="Azure Import/Export — beginner’s guide — page 31">
+<img class="cspage" loading="lazy" src="img/msimpexp-032.webp" alt="Azure Import/Export — beginner’s guide — page 32">
+<img class="cspage" loading="lazy" src="img/msimpexp-033.webp" alt="Azure Import/Export — beginner’s guide — page 33">
+<img class="cspage" loading="lazy" src="img/msimpexp-034.webp" alt="Azure Import/Export — beginner’s guide — page 34">
+<img class="cspage" loading="lazy" src="img/msimpexp-035.webp" alt="Azure Import/Export — beginner’s guide — page 35">
+<img class="cspage" loading="lazy" src="img/msimpexp-036.webp" alt="Azure Import/Export — beginner’s guide — page 36">
+<img class="cspage" loading="lazy" src="img/msimpexp-037.webp" alt="Azure Import/Export — beginner’s guide — page 37">
+<img class="cspage" loading="lazy" src="img/msimpexp-038.webp" alt="Azure Import/Export — beginner’s guide — page 38">
+<img class="cspage" loading="lazy" src="img/msimpexp-039.webp" alt="Azure Import/Export — beginner’s guide — page 39">
+<img class="cspage" loading="lazy" src="img/msimpexp-040.webp" alt="Azure Import/Export — beginner’s guide — page 40">
+<h3>7. Tutorial: Import data into Azure Files</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-041.webp" alt="Azure Import/Export — beginner’s guide — page 41">
+<img class="cspage" loading="lazy" src="img/msimpexp-042.webp" alt="Azure Import/Export — beginner’s guide — page 42">
+<img class="cspage" loading="lazy" src="img/msimpexp-043.webp" alt="Azure Import/Export — beginner’s guide — page 43">
+<img class="cspage" loading="lazy" src="img/msimpexp-044.webp" alt="Azure Import/Export — beginner’s guide — page 44">
+<img class="cspage" loading="lazy" src="img/msimpexp-045.webp" alt="Azure Import/Export — beginner’s guide — page 45">
+<img class="cspage" loading="lazy" src="img/msimpexp-046.webp" alt="Azure Import/Export — beginner’s guide — page 46">
+<img class="cspage" loading="lazy" src="img/msimpexp-047.webp" alt="Azure Import/Export — beginner’s guide — page 47">
+<h3>8. Tutorial: Export data from Blob Storage</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-048.webp" alt="Azure Import/Export — beginner’s guide — page 48">
+<img class="cspage" loading="lazy" src="img/msimpexp-049.webp" alt="Azure Import/Export — beginner’s guide — page 49">
+<img class="cspage" loading="lazy" src="img/msimpexp-050.webp" alt="Azure Import/Export — beginner’s guide — page 50">
+<img class="cspage" loading="lazy" src="img/msimpexp-051.webp" alt="Azure Import/Export — beginner’s guide — page 51">
+<img class="cspage" loading="lazy" src="img/msimpexp-052.webp" alt="Azure Import/Export — beginner’s guide — page 52">
+<img class="cspage" loading="lazy" src="img/msimpexp-053.webp" alt="Azure Import/Export — beginner’s guide — page 53">
+<img class="cspage" loading="lazy" src="img/msimpexp-054.webp" alt="Azure Import/Export — beginner’s guide — page 54">
+<h3>9. Security and customer-managed keys</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-055.webp" alt="Azure Import/Export — beginner’s guide — page 55">
+<img class="cspage" loading="lazy" src="img/msimpexp-056.webp" alt="Azure Import/Export — beginner’s guide — page 56">
+<img class="cspage" loading="lazy" src="img/msimpexp-057.webp" alt="Azure Import/Export — beginner’s guide — page 57">
+<img class="cspage" loading="lazy" src="img/msimpexp-058.webp" alt="Azure Import/Export — beginner’s guide — page 58">
+<img class="cspage" loading="lazy" src="img/msimpexp-059.webp" alt="Azure Import/Export — beginner’s guide — page 59">
+<h3>10. Tracking job and drive status</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-060.webp" alt="Azure Import/Export — beginner’s guide — page 60">
+<img class="cspage" loading="lazy" src="img/msimpexp-061.webp" alt="Azure Import/Export — beginner’s guide — page 61">
+<img class="cspage" loading="lazy" src="img/msimpexp-062.webp" alt="Azure Import/Export — beginner’s guide — page 62">
+<img class="cspage" loading="lazy" src="img/msimpexp-063.webp" alt="Azure Import/Export — beginner’s guide — page 63">
+<img class="cspage" loading="lazy" src="img/msimpexp-064.webp" alt="Azure Import/Export — beginner’s guide — page 64">
+<h3>11. Reading the logs</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-065.webp" alt="Azure Import/Export — beginner’s guide — page 65">
+<img class="cspage" loading="lazy" src="img/msimpexp-066.webp" alt="Azure Import/Export — beginner’s guide — page 66">
+<img class="cspage" loading="lazy" src="img/msimpexp-067.webp" alt="Azure Import/Export — beginner’s guide — page 67">
+<img class="cspage" loading="lazy" src="img/msimpexp-068.webp" alt="Azure Import/Export — beginner’s guide — page 68">
+<img class="cspage" loading="lazy" src="img/msimpexp-069.webp" alt="Azure Import/Export — beginner’s guide — page 69">
+<h3>12. Pricing, privacy and regions</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-070.webp" alt="Azure Import/Export — beginner’s guide — page 70">
+<img class="cspage" loading="lazy" src="img/msimpexp-071.webp" alt="Azure Import/Export — beginner’s guide — page 71">
+<img class="cspage" loading="lazy" src="img/msimpexp-072.webp" alt="Azure Import/Export — beginner’s guide — page 72">
+<img class="cspage" loading="lazy" src="img/msimpexp-073.webp" alt="Azure Import/Export — beginner’s guide — page 73">
+<h3>13. Getting help from Microsoft</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-074.webp" alt="Azure Import/Export — beginner’s guide — page 74">
+<img class="cspage" loading="lazy" src="img/msimpexp-075.webp" alt="Azure Import/Export — beginner’s guide — page 75">
+<h3>14. Quick revision cheat sheet</h3>
+<img class="cspage" loading="lazy" src="img/msimpexp-076.webp" alt="Azure Import/Export — beginner’s guide — page 76">
+<img class="cspage" loading="lazy" src="img/msimpexp-077.webp" alt="Azure Import/Export — beginner’s guide — page 77">
+<img class="cspage" loading="lazy" src="img/msimpexp-078.webp" alt="Azure Import/Export — beginner’s guide — page 78">
+<img class="cspage" loading="lazy" src="img/msimpexp-079.webp" alt="Azure Import/Export — beginner’s guide — page 79">
+<img class="cspage" loading="lazy" src="img/msimpexp-080.webp" alt="Azure Import/Export — beginner’s guide — page 80">
+  </div>
+</article>
+<article class="wrap story cs" id="ms-asedoc">
+  <header>
+    <h2><span class="sdn">18.4</span> ASE documentation</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="1_ccpiMjG_xuiZb6L9aJ78IxoG7wJwOHM" data-title="MS · ASE documentation"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1_ccpiMjG_xuiZb6L9aJ78IxoG7wJwOHM/view" target="_blank" rel="noopener">Open “ASE documentation” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-azdocs">
+  <header>
+    <h2><span class="sdn">18.5</span> Azure Docs — authoring workflow</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="1b7gBHGpwIQDB3ASvh2BwyJfVToNwoUBQ" data-title="MS · Azure Docs — authoring workflow"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1b7gBHGpwIQDB3ASvh2BwyJfVToNwoUBQ/view" target="_blank" rel="noopener">Open “Azure Docs — authoring workflow” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-bcdr">
+  <header>
+    <h2><span class="sdn">18.6</span> BCDR · ASE</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="1pWnl3qgx4Pw9G7YTLlDj2-8r2w7sih8s" data-title="MS · BCDR · ASE"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1pWnl3qgx4Pw9G7YTLlDj2-8r2w7sih8s/view" target="_blank" rel="noopener">Open “BCDR · ASE” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-mec">
+  <header>
+    <h2><span class="sdn">18.7</span> MEC</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="1Jxn2godIkvKf7MvTWxjui0oPp5eREbeN" data-title="MS · MEC"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1Jxn2godIkvKf7MvTWxjui0oPp5eREbeN/view" target="_blank" rel="noopener">Open “MEC” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-od">
+  <header>
+    <h2><span class="sdn">18.8</span> OneDrive notes (21 Feb 2024)</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="1agz-PNlTcP2dvtrJCp-3qIswZcz91syT" data-title="MS · OneDrive notes (21 Feb 2024)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1agz-PNlTcP2dvtrJCp-3qIswZcz91syT/view" target="_blank" rel="noopener">Open “OneDrive notes (21 Feb 2024)” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-pres">
+  <header>
+    <h2><span class="sdn">18.9</span> Presentations</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="18Wieg9xlgjlVvG5hcfXEXrB5NgEAFugC" data-title="MS · Presentations"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/18Wieg9xlgjlVvG5hcfXEXrB5NgEAFugC/view" target="_blank" rel="noopener">Open “Presentations” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-rp">
+  <header>
+    <h2><span class="sdn">18.10</span> RP</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="1mSuq7w-Lp5373nRZPuzCNhKKOsdf68Te" data-title="MS · RP"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1mSuq7w-Lp5373nRZPuzCNhKKOsdf68Te/view" target="_blank" rel="noopener">Open “RP” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-support">
+  <header>
+    <h2><span class="sdn">18.11</span> Support</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="17sOLRb-TCBItDpulx4OzZFRuCg7n780c" data-title="MS · Support"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/17sOLRb-TCBItDpulx4OzZFRuCg7n780c/view" target="_blank" rel="noopener">Open “Support” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-tests">
+  <header>
+    <h2><span class="sdn">18.12</span> Test specs</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="1dDZ5iCLQ0KojYx3cmJ29L_kn95BCBSnF" data-title="MS · Test specs"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1dDZ5iCLQ0KojYx3cmJ29L_kn95BCBSnF/view" target="_blank" rel="noopener">Open “Test specs” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-trans">
+  <header>
+    <h2><span class="sdn">18.13</span> Transition</h2>
+    <p class="dek">Work document from MS_Material.</p>
+    <label class="rd" data-pdf="1kSICEkSpRBG5mrRJnH13xfZwAqYcNzeq" data-title="MS · Transition"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1kSICEkSpRBG5mrRJnH13xfZwAqYcNzeq/view" target="_blank" rel="noopener">Open “Transition” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-spdocs">
+  <header>
+    <h2><span class="sdn">18.14</span> Support package docs</h2>
+    <p class="dek">Work document from MS_Material / My Work.</p>
+    <label class="rd" data-pdf="11_GF_oSz7MpFdBQh57t-M4QyufKXQj2D" data-title="MS · Support package docs"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/11_GF_oSz7MpFdBQh57t-M4QyufKXQj2D/view" target="_blank" rel="noopener">Open “Support package docs” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-kv">
+  <header>
+    <h2><span class="sdn">18.15</span> KeyVault</h2>
+    <p class="dek">Work document from MS_Material / My Work.</p>
+    <label class="rd" data-pdf="1Myt4sODTTako_-xlvtexfYZU6RmfKnbI" data-title="MS · KeyVault"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1Myt4sODTTako_-xlvtexfYZU6RmfKnbI/view" target="_blank" rel="noopener">Open “KeyVault” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-lic">
+  <header>
+    <h2><span class="sdn">18.16</span> Licensing</h2>
+    <p class="dek">Work document from MS_Material / My Work.</p>
+    <label class="rd" data-pdf="11LRCurPQ1kIyqewtC6qSLpu5ntu4xB7L" data-title="MS · Licensing"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/11LRCurPQ1kIyqewtC6qSLpu5ntu4xB7L/view" target="_blank" rel="noopener">Open “Licensing” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-suppty">
+  <header>
+    <h2><span class="sdn">18.17</span> Supportability</h2>
+    <p class="dek">Work document from MS_Material / My Work.</p>
+    <label class="rd" data-pdf="1u7rlhxEZorEaSxMBcYb2tTrRMrHoUS0A" data-title="MS · Supportability"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/1u7rlhxEZorEaSxMBcYb2tTrRMrHoUS0A/view" target="_blank" rel="noopener">Open “Supportability” in Google Drive ↗</a></p>
+  </div>
+</article>
+<article class="wrap story cs" id="ms-cert">
+  <header>
+    <h2><span class="sdn">18.18</span> Appliance certificate rotation</h2>
+    <p class="dek">Work document from MS_Material / My Work.</p>
+    <label class="rd" data-pdf="14IX1FomaV8N6Z_YNFJUgn3Quqj_wSviN" data-title="MS · Appliance certificate rotation"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+    <div class="box"><b>Read it in your Drive</b>This is an internal work document, so it stays in your Google Drive and is not copied onto this public site. Only you (and people you share it with) can open the link. Tick it here when you have read it, and it counts in your progress.</div>
+    <p><a href="https://drive.google.com/file/d/14IX1FomaV8N6Z_YNFJUgn3Quqj_wSviN/view" target="_blank" rel="noopener">Open “Appliance certificate rotation” in Google Drive ↗</a></p>
+  </div>
+</article>
+<nav class="wrap pnav" aria-label="Section navigation"></nav>
+</div>
 <div class="pane" data-pane="quiz">
 <section class="wrap desk" id="quiz">
   <h2>Quiz desk</h2>
@@ -30377,7 +30919,7 @@ if(window.claude&&window.claude.use){window.claude.use('db').then(d=>{if(!d)retu
 
 /* tabs: Report / Summary */
 const PANES=[...document.querySelectorAll('#report>.pane')];
-const PNAME={sdall:'System Design · all topics',front:'Front page',sd:'System Design',py:'Python',dh:'Dharam',pu:'Puranas',hs:'History',gg:'Geography',sdi:'SD Intermediate',sda:'SD Advanced',sdr:'SD Real Systems',sdeb:'SD · Educative · Building Blocks',sder:'SD · Educative · Real Systems',ew:'English',gk:'GK',sp:'Spiritual',bk:'Bhaktamar',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',quiz:'Quiz desk',library:'Library',progress:'Progress'};
+const PNAME={allt:'All topics',sdall:'System Design · all topics',front:'Front page',sd:'System Design',py:'Python',dh:'Dharam',pu:'Puranas',hs:'History',gg:'Geography',sdi:'SD Intermediate',sda:'SD Advanced',sdr:'SD Real Systems',sdeb:'SD · Educative · Building Blocks',sder:'SD · Educative · Real Systems',ew:'English',gk:'GK',sp:'Spiritual',bk:'Bhaktamar',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',ms:'Microsoft & Azure',quiz:'Quiz desk',library:'Library',progress:'Progress'};
 PANES.forEach((p,i)=>{const n=p.querySelector('.pnav');if(!n)return;const pv=PANES[i-1],nx=PANES[i+1];n.innerHTML=(pv?`<a href="#${pv.dataset.pane}">← ${PNAME[pv.dataset.pane]||''}</a>`:'<span></span>')+(nx?`<a href="#${nx.dataset.pane}">${PNAME[nx.dataset.pane]||''} →</a>`:'')});
 const SCARDS=[...document.querySelectorAll('#summary .scard')];
 let lastSum=SCARDS[0]?SCARDS[0].id:'';
@@ -30389,7 +30931,7 @@ const route=()=>{const id=decodeURIComponent(location.hash.slice(1));const rv=['
  else if(rv){key='revise';}
  else{const el=id&&document.getElementById(id);const pane=(el&&el.closest('#report>.pane'))||PANES[0];PANES.forEach(p=>p.classList.toggle('on',p===pane));key=pane.dataset.pane;}
  document.querySelectorAll('.rail a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));
- {const G={tech:['sd','sdi','sda','sdr','sdeb','sder','py','csb','csa','dp','dpp','ml','dsa','kf','cas','dk','cl'],tools:['summary','revise','quiz','progress','library']};document.querySelectorAll('.rail a[data-g]').forEach(a=>a.classList.toggle('cur',G[a.dataset.g].includes(key)));document.querySelectorAll('.subrail [data-g]').forEach(d=>{d.hidden=!G[d.dataset.g].includes(key);});const SDX=['sd','sdi','sda','sdr'];document.querySelectorAll('.subrail [data-g3]').forEach(d=>{d.hidden=!SDX.includes(key);});document.querySelectorAll('.subrail a[data-g2]').forEach(a=>a.classList.toggle('cur',SDX.includes(key)));document.querySelectorAll('.subrail2 a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));}
+ {const G={tech:['sd','sdi','sda','sdr','sdeb','sder','py','csb','csa','dp','dpp','ml','dsa','kf','cas','dk','cl','ms'],tools:['summary','revise','quiz','progress','library']};document.querySelectorAll('.rail a[data-g]').forEach(a=>a.classList.toggle('cur',G[a.dataset.g].includes(key)));document.querySelectorAll('.subrail [data-g]').forEach(d=>{d.hidden=!G[d.dataset.g].includes(key);});const SDX=['sd','sdi','sda','sdr'];document.querySelectorAll('.subrail [data-g3]').forEach(d=>{d.hidden=!SDX.includes(key);});document.querySelectorAll('.subrail a[data-g2]').forEach(a=>a.classList.toggle('cur',SDX.includes(key)));document.querySelectorAll('.subrail2 a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));}
  {const c=document.querySelector('.rail a.cur'),r=c&&c.parentElement;if(r){r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth/2+c.offsetWidth/2);}}
  const tgt=id&&document.getElementById(id);
  requestAnimationFrame(()=>{if(tgt&&!['summary','revise',key].includes(id)&&!(sum&&id.startsWith('s-')))tgt.scrollIntoView();else window.scrollTo(0,0);});};
@@ -30835,7 +31377,7 @@ body.penon #report,body.penon #summary{cursor:var(--pencur),text}
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const LK='tg-hl-v1';let H=J(LK,{});let hdb=null;const saveH=()=>S(LK,H);
-const PN={sdall:'System Design · all topics',front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',sdeb:'System Design · Educative · Building Blocks',sder:'System Design · Educative · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',hs:'History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress'};
+const PN={allt:'All topics',sdall:'System Design · all topics',front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',sdeb:'System Design · Educative · Building Blocks',sder:'System Design · Educative · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',ms:'Microsoft & Azure',hs:'History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress'};
 const PORDER=[...document.querySelectorAll('#report>.pane')].map(p=>p.dataset.pane).concat(['summary']);
 const AREA='#report article, #report .kpage, #summary .scard';
 const box=n=>{const e=n&&(n.nodeType===1?n:n.parentElement);return e&&(e.closest('.kpage')||e.closest('.pgw')||e.closest('#report article[id], #summary .scard[id]'))};
@@ -31019,8 +31561,8 @@ html.gtbhid #gtbar{display:none!important}html.gtbhid #gmdrop{top:58px}
 const $=id=>document.getElementById(id);
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const NAME={sdall:'System Design · all topics',front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',sdeb:'System Design · Educative · Building Blocks',sder:'System Design · Educative · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',hs:'History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress & highlights'};
-const GROUPS=[['Tech',['sdall','sd','sdi','sda','sdr','sdeb','sder','py','csb','csa','dp','dpp','ml','dsa','kf','cas','dk','cl'],true],['Study tools',['quiz','progress','library']]];
+const NAME={allt:'All topics',sdall:'System Design · all topics',front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',sdeb:'System Design · Educative · Building Blocks',sder:'System Design · Educative · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',ms:'Microsoft & Azure',hs:'History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress & highlights'};
+const GROUPS=[['Tech',['allt','sdall','sd','sdi','sda','sdr','sdeb','sder','py','csb','csa','dp','dpp','ml','dsa','kf','cas','dk','cl','ms'],true],['Study tools',['quiz','progress','library']]];
 const GOF={};GROUPS.forEach(g=>g[1].forEach(p=>GOF[p]=g[0]));
 const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.rd,.en,.ewhi,input,.entg,.memsum,.cz').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 
@@ -31585,7 +32127,7 @@ const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('
 const secs=KEYS.map(k=>document.querySelector('#report>.pane[data-pane="'+k+'"]')).filter(Boolean).map(p=>{
  const band=p.querySelector('.secband h2');const arts=[...p.querySelectorAll(':scope>article[id]')].filter(a=>a.querySelector('h2'));
  return {key:p.dataset.pane,name:clean(band),topics:arts.map(a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');
-  return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round((a.textContent.split(/\s+/).length)/180))}})}}).filter(s=>s.topics.length);
+  return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round((a.textContent.split(/\s+/).length)/180+a.querySelectorAll('img.cspage').length*1.2))}})}}).filter(s=>s.topics.length);
 let filt='all',q='';const shut=new Set(J('tg-sdall-shut',[]));
 const fmt=s=>s<60?'0m':s<3600?Math.round(s/60)+'m':(s/3600).toFixed(1)+'h';
 function status(t,R,T,Q){if(R[t.pdf])return 'd';if((T[t.id]||0)>=60||Q[t.id])return 'r';return 'n'}
@@ -31609,6 +32151,82 @@ function render(){const R=J('tg-read-v1',{}),T=J('tg-time-v1',{}),Q=J('tg-qc-v1'
 }
 render();
 addEventListener('hashchange',()=>{if(location.hash==='#sdall')render()});addEventListener('storage',render);document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.rd'))setTimeout(render,80)});document.addEventListener('tg-qc',render);
+})();
+</script>
+<!--ALLTOPICS-->
+<style>/*ALLTOPICS*/
+#alltopics.secband{background:linear-gradient(90deg,#e7e9ff,#f3f0ff)!important}
+.alov{padding:8px 0 30px}
+.alov .ovhero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid #e3e5f3;border-radius:18px;padding:18px 20px;margin:10px 0 16px}
+.alov .ovbig{font:800 46px/1 Inter,system-ui,sans-serif;color:#2c2f6b}.alov .ovbig small{display:block;font:600 13px/1.3 system-ui,sans-serif;color:#666;margin-top:6px}
+.alov .seg{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#eceef6;gap:2px}
+.alov .seg i{display:block;height:100%}.alov .seg .d{background:#0aac23}.alov .seg .r{background:#fbb315}.alov .seg .n{background:#cfd3e3}
+.alov .lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:14px;color:#333}.alov .lg span{display:inline-flex;align-items:center;gap:6px}
+.alov .lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.alov .ovmeta{margin-top:8px;font-size:13.5px;color:#666}
+.alov .ovbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.alov .ovbar button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;border:1.5px solid #d6d9ee;background:#fff;font:600 13.5px/1 system-ui,sans-serif;color:#3c3f58}
+.alov .ovbar button.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+.alov .ovbar input{flex:1;min-width:160px;padding:9px 12px;border:1.5px solid #d6d9ee;border-radius:99px;font:inherit;font-size:14px}
+.alov .ovsec{background:#fff;border:1px solid #e3e5f3;border-radius:16px;margin:0 0 14px;overflow:hidden}
+.alov .ovsec>header{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;background:#fafbff;border-bottom:1px solid #eef0f7}
+.alov .ovsec>header b{font:700 17px/1.3 Inter,system-ui,sans-serif;color:#25273a}
+.alov .ovsec>header .pc{font:700 14px/1 system-ui,sans-serif;color:#2c2f6b;min-width:84px;text-align:right}
+.alov .mt{height:9px;border-radius:99px;background:#eceef6;overflow:hidden;display:flex;gap:2px}.alov .mt i{display:block;height:100%}
+.alov .ovsec.shut>header{border-bottom:0}.alov .ovsec.shut ul{display:none}
+.alov ul{list-style:none;margin:0;padding:4px 0}
+.alov li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 18px;border-bottom:1px solid #f1f2f8}
+.alov li:last-child{border-bottom:0}
+.alov li a{color:#1f2140;text-decoration:none;font-weight:600;font-size:15.5px;line-height:1.4}.alov li a:hover{color:#4b4fc4;text-decoration:underline}
+.alov li .sdn{margin-right:6px}
+.alov .st{display:inline-flex;align-items:center;gap:5px;font:700 12px/1 system-ui,sans-serif;padding:5px 8px;border-radius:99px;white-space:nowrap}
+.alov .st.d{background:#e6f7ea;color:#16794a}.alov .st.r{background:#fff4d9;color:#8a5a00}.alov .st.n{background:#f0f1f6;color:#666}
+.alov li.dn a{color:#6c7088}.alov .mm{font-size:12.5px;color:#777;text-align:right;white-space:nowrap}
+.alov .none{padding:14px 18px;color:#777;font-size:14px}
+@media(max-width:640px){.alov .ovhero{grid-template-columns:1fr}.alov .ovsec>header{grid-template-columns:minmax(0,1fr) auto}.alov .ovsec>header .mt{grid-column:1/-1;order:3}
+ .alov li{grid-template-columns:auto minmax(0,1fr);padding:10px 14px}.alov li .mm{grid-column:2;text-align:left}}
+</style>
+<style>.alov li.sub{display:flex;justify-content:space-between;background:#f7f8fd;padding:8px 18px;font-size:13.5px;color:#3c3f58}.alov li.sub b{font-size:13.5px}#alltopics.secband{background:linear-gradient(90deg,#e3f4ea,#eef0ff)!important}</style>
+<script>/*ALLTOPICS*/
+(()=>{
+const box=document.getElementById('alov');if(!box)return;
+const SKIP=new Set(['front','quiz','library','progress','sdall','allt','summary','revise']);
+const FAM={sd:'System Design',sdi:'System Design',sda:'System Design',sdr:'System Design',sdeb:'System Design',sder:'System Design',py:'Python',csb:'C#',csa:'C#',dp:'Design Patterns',dpp:'Design Patterns',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',ms:'Microsoft & Azure',hs:'History',gg:'Geography',cty:'Countries',sci:'Science',ew:'English words',gk:'GK',ca:'Current affairs',itd:'Today in History',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam'};
+const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.rd,.en,input,.entg,.sdn,.cz,button,.ewhi').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+const fams=[];const fm=new Map();
+document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if(SKIP.has(k))return;const arts=[...p.querySelectorAll(':scope>article[id]')].filter(a=>a.querySelector('h2'));if(!arts.length)return;
+ const pname=clean(p.querySelector('.secband h2'))||k;const f=FAM[k]||pname;if(!fm.has(f)){const o={name:f,key:k,parts:[]};fm.set(f,o);fams.push(o)}
+ fm.get(f).parts.push({key:k,name:pname,topics:arts.map(a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round(a.textContent.split(/\s+/).length/180+a.querySelectorAll('img.cspage').length*1.2))}})})});
+let filt='all',q='';const SK='tg-allt-open';const open=new Set(J(SK,[]));
+const fmt=s=>s<60?'0m':s<3600?Math.round(s/60)+'m':(s/3600).toFixed(1)+'h';
+const status=(t,R,T,Q)=>R[t.pdf]?'d':((T[t.id]||0)>=60||Q[t.id])?'r':'n';
+const LBL={d:'✓ Done',r:'▸ Reading',n:'○ Not started'};
+const seg=(d,r,n,cls)=>'<span class="'+cls+'" role="img" aria-label="'+d+' done, '+r+' reading, '+n+' not started">'+(d?'<i style="flex:'+d+';background:#0aac23"></i>':'')+(r?'<i style="flex:'+r+';background:#fbb315"></i>':'')+(n?'<i style="flex:'+n+';background:#cfd3e3"></i>':'')+'</span>';
+function render(){const R=J('tg-read-v1',{}),T=J('tg-time-v1',{}),Q=J('tg-qc-v1',{});
+ const seen=new Set();let tot=0,cd=0,cr=0,spent=0,left=0;
+ fams.forEach(f=>f.parts.forEach(p=>p.topics.forEach(t=>{if(seen.has(t.pdf))return;seen.add(t.pdf);tot++;const st=status(t,R,T,Q);if(st==='d')cd++;else{left+=t.min;if(st==='r')cr++}spent+=T[t.id]||0})));
+ const cn=tot-cd-cr,pc=tot?Math.round(cd*100/tot):0;
+ let h='<div class="ovhero"><div class="ovbig">'+pc+'%<small>'+cd+' of '+tot+' topics done</small></div><div>'+seg(cd,cr,cn,'seg')+
+  '<div class="lg"><span><i style="background:#0aac23"></i>✓ Done '+cd+'</span><span><i style="background:#fbb315"></i>▸ Reading '+cr+'</span><span><i style="background:#cfd3e3"></i>○ Not started '+cn+'</span></div>'+
+  '<div class="ovmeta">Time spent in this report: <b>'+fmt(spent)+'</b> · About <b>'+(left>=60?(left/60).toFixed(1)+' h':left+' min')+'</b> of reading left · <a href="../learn/progress.html">Full progress →</a></div></div></div>';
+ h+='<div class="ovbar">'+[['all','All'],['todo','Not done'],['r','Reading'],['d','Done']].map(([k,l])=>'<button type="button" data-f="'+k+'" class="'+(filt===k?'on':'')+'">'+l+'</button>').join('')+'<button type="button" data-x="open">Open all</button><button type="button" data-x="close">Close all</button><input type="search" placeholder="Search all topics" value="'+q.replace(/"/g,'&quot;')+'"></div>';
+ fams.forEach(f=>{let d=0,r=0,n=0;const rows=[];f.parts.forEach(p=>p.topics.forEach(t=>{const st=status(t,R,T,Q);if(st==='d')d++;else if(st==='r')r++;else n++;rows.push({t,st,p})}));
+  const vis=rows.filter(x=>(filt==='all'||(filt==='todo'?x.st!=='d':x.st===filt))&&(!q||x.t.title.toLowerCase().includes(q)));
+  if(q&&!vis.length)return;
+  const isOpen=q?true:open.has(f.name);const multi=f.parts.length>1;
+  let ul='';let lastPart=null;
+  vis.forEach(({t,st,p})=>{if(multi&&p!==lastPart){lastPart=p;const pd=p.topics.filter(x=>status(x,R,T,Q)==='d').length;ul+='<li class="sub"><b>'+p.name+'</b><span class="mm">'+pd+' / '+p.topics.length+' done</span></li>'}
+   const qc=Q[t.id];ul+='<li class="'+(st==='d'?'dn':'')+'"><span class="st '+st+'">'+LBL[st]+'</span><a href="#'+t.id+'"><span class="sdn">'+t.num+'</span>'+t.title+'</a><span class="mm">~'+t.min+' min'+(T[t.id]?' · spent '+fmt(T[t.id]):'')+(qc&&qc.t?' · check '+qc.s+'/'+qc.t:'')+'</span></li>'});
+  h+='<section class="ovsec'+(isOpen?'':' shut')+'" data-k="'+f.name.replace(/"/g,'&quot;')+'"><header title="Open or close"><b>'+f.name+'</b>'+seg(d,r,n,'mt')+'<span class="pc">'+d+' / '+rows.length+' done</span></header><ul>'+(ul||'<li class="none">Nothing here for this filter.</li>')+'</ul></section>'});
+ box.innerHTML=h;
+ box.querySelectorAll('.ovbar button[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;if(filt!=='all')fams.forEach(f=>open.add(f.name));render()});
+ box.querySelectorAll('.ovbar button[data-x]').forEach(b=>b.onclick=()=>{if(b.dataset.x==='open')fams.forEach(f=>open.add(f.name));else open.clear();try{localStorage.setItem(SK,JSON.stringify([...open]))}catch(e){};render()});
+ const inp=box.querySelector('.ovbar input');inp.oninput=()=>{q=inp.value.trim().toLowerCase();const pos=inp.selectionStart;render();const n=box.querySelector('.ovbar input');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+ box.querySelectorAll('.ovsec>header').forEach(hd=>hd.onclick=()=>{const k=hd.parentElement.dataset.k;open.has(k)?open.delete(k):open.add(k);try{localStorage.setItem(SK,JSON.stringify([...open]))}catch(e){};hd.parentElement.classList.toggle('shut')});
+}
+render();
+addEventListener('hashchange',()=>{if(location.hash==='#alltopics')render()});addEventListener('storage',render);document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.rd'))setTimeout(render,80)});document.addEventListener('tg-qc',render);addEventListener('gyan-synced',render);
 })();
 </script>
 <!--ACTIVITY-->
