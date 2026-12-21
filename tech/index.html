@@ -31519,6 +31519,14 @@ for(const a of arts){const box=document.createElement('details');box.className='
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const a=e.target.closest('article');if(!build(a,0).length)e.target.remove()}),{rootMargin:'600px'});document.querySelectorAll('.qchk').forEach(b=>io.observe(b))}
 })();
 </script>
+<!--HOMEBTN-->
+<script>/*HOMEBTN*/
+(()=>{const add=()=>{const m=document.getElementById('gmbtn');if(!m||document.getElementById('ghome'))return!!m;
+ const a=document.createElement('a');a.id='ghome';a.className='ib';a.href='../learn/';a.title='Home';a.setAttribute('aria-label','Home');
+ a.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5"/></svg>';m.after(a);return true};
+ if(!add()){let n=0;const t=setInterval(()=>{if(add()||++n>40)clearInterval(t)},150)}})();
+</script>
+<style>#ghome{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}#ghome svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}</style>
 <!--PGUPDN-->
 <button type="button" id="pgup" class="pgb" title="Page up" aria-label="Page up"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M7 18l5-5 5 5"/></svg></button><button type="button" id="pgdn" class="pgb" title="Page down" aria-label="Page down"><svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 12l5 5 5-5"/></svg></button>
 <style>.pgb{position:fixed;z-index:60;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid #d9dae6;background:#fff;color:#3c3f58;box-shadow:0 2px 10px rgba(20,22,40,.15);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:opacity .2s}
