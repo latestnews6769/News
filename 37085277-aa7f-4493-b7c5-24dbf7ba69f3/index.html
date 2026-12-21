@@ -60,7 +60,7 @@ figure.pf .fsl{margin:0 auto}
 @media(max-width:900px){.rail{position:static}}
 </style>
 <header class="wrap mast">
-  <div class="meta"><span>Edition 2 · Monday, 14 December 2026</span><span>Source: your “Test” folder → Test.txt (13 links)</span><span>85 topics in this edition · 22 new + carried over · tick “I’ve read this” on each one</span></div>
+  <div class="meta"><span>Edition 2 · Monday, 14 December 2026</span><span>Source: your “Test” folder → Test.txt (15 links)</span><span>91 topics in this edition · 28 new + carried over · tick “I’ve read this” on each one</span></div>
   <h1>Tech <span>Gyan</span></h1>
 </header>
 <div class="wrap tabs" role="tablist"><a href="#front" id="t-rep" class="on">Report</a><a href="#summary" id="t-sum">Summary</a><a href="#revise" id="t-rev">Revise</a></div>
@@ -118,6 +118,12 @@ figure.pf .fsl{margin:0 auto}
         <a href="#dpp01"><b><span class="sdn">11.1</span> Design Principles · SOLID</b><small class="nw">New</small></a>
         <a href="#ml01"><b><span class="sdn">12.1</span> Machine Learning · Descriptive Statistics</b><small class="nw">New</small></a>
         <a href="#dsa01"><b><span class="sdn">13.1</span> DSA · Min Cost Climbing Stairs (DP)</b><small class="nw">New</small></a>
+        <a href="#dsa-lib"><b><span class="sdn">13.2</span> DSA Practice Library · 930 problems in C#</b><small class="nw">New</small></a>
+        <a href="#dsa-g01"><b><span class="sdn">13.3</span> DSA · Greedy 01 · Fractional Knapsack</b><small class="nw">New</small></a>
+        <a href="#dsa-g02"><b><span class="sdn">13.4</span> DSA · Greedy 02 · Min Cost to Make Array Size 1</b><small class="nw">New</small></a>
+        <a href="#dsa-g03"><b><span class="sdn">13.5</span> DSA · Greedy 03 · Min Rotations for a Circular Lock</b><small class="nw">New</small></a>
+        <a href="#dsa-g04"><b><span class="sdn">13.6</span> DSA · Greedy 04 · Max Composite Numbers to Make n</b><small class="nw">New</small></a>
+        <a href="#dsa-g05"><b><span class="sdn">13.7</span> DSA · Greedy 05 · Smallest Subset with a Greater Sum</b><small class="nw">New</small></a>
         <a href="#kf01"><b><span class="sdn">14.1</span> Kafka · 01 Prerequisites</b><small class="nw">New</small></a>
         <a href="#cas01"><b><span class="sdn">15.1</span> Cassandra · Course overview</b><small class="nw">New</small></a>
         <a href="#dk01"><b><span class="sdn">16.1</span> Docker · 01 Prerequisites</b><small class="nw">New</small></a>
@@ -17691,7 +17697,7 @@ print(cummean)   # [3.  4.5 6.  7.5]</pre></details></div>
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
 <div class="pane" data-pane="dsa">
-<div class="wrap secband" id="dsa"><h2><span class="sdn sdns">13</span> Data Structures &amp; Algorithms</h2><span>New this week · from your Tech folder (Test.txt line 13) · Dynamic programming, problem 1</span></div>
+<div class="wrap secband" id="dsa"><h2><span class="sdn sdns">13</span> Data Structures &amp; Algorithms</h2><span>New source: Test.txt line 13 (DSAlgo) · DSA Practice Library — 930 problems in C# · this week: library map + Greedy Easy 01–05 · plus DP problem 1 from your Tech folder</span></div>
 <article class="wrap story cs" id="dsa01">
   <header>
     <div class="kicker">Data Structures &amp; Algorithms · Dynamic Programming · Problem 1 · New</div>
@@ -17763,6 +17769,442 @@ public class MinCostClimbingStairs
     <p class="one">One-line summary: MinCost(i) = cost[i] + min(next one, next two); plain recursion is O(2ⁿ) because subproblems repeat — DP stores them.</p>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1p97U-xgwNlTE_lQ9LK_RErlOtGEYI3dT" data-title="DP · Min Cost Climbing Stairs"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+
+<article class="wrap story cs" id="dsa-lib">
+  <header>
+    <div class="kicker">Data Structures &amp; Algorithms · DSA Practice Library · Overview · New</div>
+    <h2><span class="sdn">13.2</span> DSA Practice Library — 930 problems in C#</h2>
+    <p class="dek">Your new DSAlgo folder: 18 topic books, from Greedy to Trie, every problem solved from brute force to optimal in beginner-friendly C#. Here is the map, and the plan for working through it.</p>
+    <div class="src"><span>From: DSAlgo / DSA Practice Library</span><a href="https://drive.google.com/file/d/1phq5nUCqYTE24oTrAceh60oQaZ0yQABK/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F">Open folder ↗</a></div>
+    <label class="rd" data-pdf="1phq5nUCqYTE24oTrAceh60oQaZ0yQABK:dsa-lib" data-title="DSA Practice Library · overview"><input type="checkbox"> <span>I’ve solved this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+
+    <h3>What is in the folder</h3>
+    <table class="stack"><thead><tr><th>Volume</th><th>What it holds</th><th>Size</th><th>Open</th></tr></thead><tbody>
+<tr><td data-l="Volume">Easy</td><td data-l="What it holds">17 books · 274 easy problems</td><td data-l="Size">≈2,000 pages</td><td data-l="Open"><a href="https://drive.google.com/file/d/16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD/view">Open ↗</a></td></tr>
+<tr><td data-l="Volume">Medium</td><td data-l="What it holds">18 books · 389 medium problems</td><td data-l="Size">≈2,900 pages</td><td data-l="Open"><a href="https://drive.google.com/file/d/1vwgpsTb8HW46GnZ0U_dXqEY3gLx15XrF/view">Open ↗</a></td></tr>
+<tr><td data-l="Volume">Hard</td><td data-l="What it holds">18 books · 267 hard problems</td><td data-l="Size">≈2,100 pages</td><td data-l="Open"><a href="https://drive.google.com/file/d/191saAHI40ZXl_cblawo1nOy64iohmZxg/view">Open ↗</a></td></tr>
+<tr><td data-l="Volume">All 18 Books · Large Print</td><td data-l="What it holds">the same 930 problems in one book, bigger text</td><td data-l="Size">≈6,000 pages</td><td data-l="Open"><a href="https://drive.google.com/file/d/1phq5nUCqYTE24oTrAceh60oQaZ0yQABK/view">Open ↗</a></td></tr>
+</tbody></table>
+    <p>The three volumes split one library by difficulty; the large-print book is the whole library in one file. Problems keep their original numbers in every volume, so <em>Greedy 12</em> is the same problem wherever you meet it.</p>
+    <div class="hindi hi"><b>हिंदी में</b>DSAlgo folder में 930 DSA problems हैं, सब C# में हल किए हुए। Easy, Medium और Hard अलग-अलग किताबें हैं, और चौथी किताब में सारे 930 problems बड़े अक्षरों में एक साथ हैं।</div>
+
+    <h3>How every problem is laid out</h3>
+    <p>Statement → examples → the key idea → two or three approaches from <strong>brute force</strong> to <strong>better</strong> to <strong>optimal</strong>, each with a flowchart, a dry run where it helps, its time and space, fully commented C# code and the program’s output. A link under each title opens the original GeeksforGeeks question.</p>
+
+    <h3>The 18 books, by difficulty</h3>
+    <table class="stack"><thead><tr><th>#</th><th>Book</th><th>Easy</th><th>Medium</th><th>Hard</th><th>All</th></tr></thead><tbody>
+<tr><td data-l="#">01</td><td data-l="Book">Greedy Algorithms</td><td data-l="Easy">24</td><td data-l="Medium">38</td><td data-l="Hard">18</td><td data-l="All"><b>80</b></td></tr>
+<tr><td data-l="#">02</td><td data-l="Book">Graph Algorithms</td><td data-l="Easy">10</td><td data-l="Medium">47</td><td data-l="Hard">31</td><td data-l="All"><b>88</b></td></tr>
+<tr><td data-l="#">03</td><td data-l="Book">Dynamic Programming</td><td data-l="Easy">32</td><td data-l="Medium">26</td><td data-l="Hard">23</td><td data-l="All"><b>81</b></td></tr>
+<tr><td data-l="#">04</td><td data-l="Book">Sorting</td><td data-l="Easy">23</td><td data-l="Medium">31</td><td data-l="Hard">13</td><td data-l="All"><b>67</b></td></tr>
+<tr><td data-l="#">05</td><td data-l="Book">Bitwise Algorithms</td><td data-l="Easy">19</td><td data-l="Medium">28</td><td data-l="Hard">20</td><td data-l="All"><b>67</b></td></tr>
+<tr><td data-l="#">06</td><td data-l="Book">Binary Tree</td><td data-l="Easy">18</td><td data-l="Medium">30</td><td data-l="Hard">18</td><td data-l="All"><b>66</b></td></tr>
+<tr><td data-l="#">07</td><td data-l="Book">Linked List</td><td data-l="Easy">22</td><td data-l="Medium">20</td><td data-l="Hard">12</td><td data-l="All"><b>54</b></td></tr>
+<tr><td data-l="#">08</td><td data-l="Book">Strings</td><td data-l="Easy">19</td><td data-l="Medium">22</td><td data-l="Hard">12</td><td data-l="All"><b>53</b></td></tr>
+<tr><td data-l="#">09</td><td data-l="Book">Hashing</td><td data-l="Easy">18</td><td data-l="Medium">19</td><td data-l="Hard">14</td><td data-l="All"><b>51</b></td></tr>
+<tr><td data-l="#">10</td><td data-l="Book">Array</td><td data-l="Easy">21</td><td data-l="Medium">10</td><td data-l="Hard">19</td><td data-l="All"><b>50</b></td></tr>
+<tr><td data-l="#">11</td><td data-l="Book">Binary Search Tree</td><td data-l="Easy">15</td><td data-l="Medium">21</td><td data-l="Hard">12</td><td data-l="All"><b>48</b></td></tr>
+<tr><td data-l="#">12</td><td data-l="Book">Stack</td><td data-l="Easy">17</td><td data-l="Medium">19</td><td data-l="Hard">9</td><td data-l="All"><b>45</b></td></tr>
+<tr><td data-l="#">13</td><td data-l="Book">Searching</td><td data-l="Easy">17</td><td data-l="Medium">17</td><td data-l="Hard">7</td><td data-l="All"><b>41</b></td></tr>
+<tr><td data-l="#">14</td><td data-l="Book">Heap</td><td data-l="Easy">5</td><td data-l="Medium">18</td><td data-l="Hard">16</td><td data-l="All"><b>39</b></td></tr>
+<tr><td data-l="#">15</td><td data-l="Book">Backtracking</td><td data-l="Easy">6</td><td data-l="Medium">12</td><td data-l="Hard">15</td><td data-l="All"><b>33</b></td></tr>
+<tr><td data-l="#">16</td><td data-l="Book">Segment Tree</td><td data-l="Easy">—</td><td data-l="Medium">17</td><td data-l="Hard">17</td><td data-l="All"><b>34</b></td></tr>
+<tr><td data-l="#">17</td><td data-l="Book">Queue</td><td data-l="Easy">7</td><td data-l="Medium">4</td><td data-l="Hard">7</td><td data-l="All"><b>18</b></td></tr>
+<tr><td data-l="#">18</td><td data-l="Book">Trie</td><td data-l="Easy">1</td><td data-l="Medium">10</td><td data-l="Hard">4</td><td data-l="All"><b>15</b></td></tr>
+<tr><td data-l="#"></td><td data-l="Book"><b>Total</b></td><td data-l="Easy"><b>274</b></td><td data-l="Medium"><b>389</b></td><td data-l="Hard"><b>267</b></td><td data-l="All"><b>930</b></td></tr>
+</tbody></table>
+
+    <div class="box"><b>How this report will walk through it</b>One step at a time, starting at the front of the Easy volume: this week Greedy problems 01–05, next week 06–11, then Greedy Medium. Tick each problem when you can solve it without looking — it drops out and the next one takes its place.</div>
+    <div class="box"><b>Running the code</b><code>dotnet new console</code>, paste into <code>Program.cs</code>, then <code>dotnet run</code>. Programs that use <code>PriorityQueue</code> need .NET 6 or newer.</div>
+    <p class="one">One-line summary: 930 problems in 18 topic books, each solved brute force → optimal in C#; this report feeds them to you a few at a time, Easy first.</p>
+
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="1phq5nUCqYTE24oTrAceh60oQaZ0yQABK:dsa-lib" data-title="DSA Practice Library · overview"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+
+<article class="wrap story cs" id="dsa-g01">
+  <header>
+    <div class="kicker">Data Structures &amp; Algorithms · DSA Practice Library · Greedy · Easy · Problem 01 · New</div>
+    <h2><span class="sdn">13.3</span> Fractional Knapsack</h2>
+    <p class="dek">Fill a bag for the most value when you’re allowed to cut items — the classic example of why sorting by value per kg is exactly right.</p>
+    <div class="src"><span>From: DSAlgo / DSA Practice Library · p. 8</span><a href="https://drive.google.com/file/d/16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F">Open folder ↗</a></div>
+    <label class="rd" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g01" data-title="Greedy 01 · Fractional Knapsack"><input type="checkbox"> <span>I’ve solved this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+
+    <h3>The problem</h3>
+    <p>There are <em>n</em> items; item <em>i</em> is worth <code>val[i]</code> and weighs <code>wt[i]</code>. A bag holds at most <code>capacity</code> kg. Unlike 0/1 knapsack, you may <strong>cut</strong> an item and take part of it — a fraction <em>f</em> gives <em>f × val</em> value for <em>f × wt</em> weight. Find the largest total value.</p>
+    <table class="stack"><thead><tr><th>Input</th><th>Best choice</th><th>Output</th></tr></thead><tbody>
+<tr><td data-l="Input"><code>val=[60,100,120]</code>, <code>wt=[10,20,30]</code>, cap 50</td><td data-l="Best choice">items 0 and 1 whole, then 20 of item 2’s 30 kg</td><td data-l="Output">240.00</td></tr>
+<tr><td data-l="Input"><code>val=[60,100]</code>, <code>wt=[10,20]</code>, cap 50</td><td data-l="Best choice">everything fits (30 ≤ 50)</td><td data-l="Output">160.00</td></tr>
+</tbody></table>
+    <div class="hindi hi"><b>हिंदी में</b>Bag में सीमित वज़न आता है। चीज़ों को काटकर उनका हिस्सा भी ले सकते हैं। सबसे ज़्यादा कुल value कैसे मिले?</div>
+
+    <h3>The key idea</h3>
+    <p>Rank items by <strong>value per kg</strong> (<code>val / wt</code>). Fill the bag with the best-ratio item first, then the next, and cut the last one to fill whatever space is left. Because cutting is allowed, no space is ever wasted, so this greedy order is always optimal.</p>
+    <table class="stack"><thead><tr><th>Pick</th><th>Item</th><th>Ratio</th><th>Taken</th><th>Space left</th><th>Total</th></tr></thead><tbody>
+<tr><td data-l="Pick">1</td><td data-l="Item">item 0</td><td data-l="Ratio">6.0</td><td data-l="Taken">10 kg (all)</td><td data-l="Space left">40</td><td data-l="Total">60</td></tr>
+<tr><td data-l="Pick">2</td><td data-l="Item">item 1</td><td data-l="Ratio">5.0</td><td data-l="Taken">20 kg (all)</td><td data-l="Space left">20</td><td data-l="Total">160</td></tr>
+<tr><td data-l="Pick">3</td><td data-l="Item">item 2</td><td data-l="Ratio">4.0</td><td data-l="Taken">20 of 30 kg</td><td data-l="Space left">0</td><td data-l="Total">240</td></tr>
+</tbody></table>
+
+    <h3>Three approaches</h3>
+    <table class="stack"><thead><tr><th>Approach</th><th>How</th><th>Time</th><th>Space</th></tr></thead><tbody>
+<tr><td data-l="Approach">Brute force</td><td data-l="How">try every order of items (permutations), fill in that order</td><td data-l="Time">O(n! × n)</td><td data-l="Space">O(n)</td></tr>
+<tr><td data-l="Approach">Better</td><td data-l="How">each round, scan for the unused item with the best ratio</td><td data-l="Time">O(n²)</td><td data-l="Space">O(n)</td></tr>
+<tr><td data-l="Approach">Optimal</td><td data-l="How">sort once by ratio, then fill in one pass</td><td data-l="Time">O(n log n)</td><td data-l="Space">O(n)</td></tr>
+</tbody></table>
+
+    <h3>Optimal solution in C#</h3>
+    <p><code>Array.Sort(ratio, idx)</code> sorts the ratios and moves the item numbers along with them, so <code>idx</code> stays matched; reversing <code>idx</code> puts the best ratio first.</p>
+    <pre>using System;
+
+class Program
+{
+    static double FractionalKnapsack(int[] val, int[] wt, int capacity)
+    {
+        int n = val.Length;
+
+        // Step 1: value-per-weight for every item.
+        double[] ratio = new double[n];
+        int[] idx = new int[n];              // remembers item numbers
+        for (int i = 0; i &lt; n; i++)
+        {
+            ratio[i] = (double)val[i] / wt[i];
+            idx[i] = i;
+        }
+
+        // Step 2: sort by ratio; idx[] moves with it.
+        Array.Sort(ratio, idx);              // smallest ratio first
+        Array.Reverse(idx);                  // now largest ratio first
+
+        // Step 3: fill the bag greedily.
+        double total = 0;
+        int spaceLeft = capacity;
+        foreach (int i in idx)
+        {
+            if (wt[i] &lt;= spaceLeft)
+            {
+                total = total + val[i];      // whole item
+                spaceLeft = spaceLeft - wt[i];
+            }
+            else
+            {
+                // Fraction of the item that still fits.
+                total = total + (double)val[i] * spaceLeft / wt[i];
+                break;                       // bag is full
+            }
+        }
+        return total;
+    }
+
+    static void Main()
+    {
+        int[] val = { 60, 100, 120 };
+        int[] wt = { 10, 20, 30 };
+        double answer = FractionalKnapsack(val, wt, 50);
+        Console.WriteLine(&quot;Maximum value = &quot; + answer.ToString(&quot;F2&quot;));
+    }
+}
+// Output: Maximum value = 240.00</pre>
+    <div class="hindi hi"><b>हिंदी में</b>हर चीज़ का "प्रति kg value" निकालो, सबसे अच्छे ratio वाली चीज़ पहले भरो। आख़िरी चीज़ को काटकर बची जगह भर दो। Sorting की वजह से time O(n log n)।</div>
+    <div class="box"><b>Watch out</b>This works only because items can be cut. In <strong>0/1 knapsack</strong> (take all or nothing) the same greedy can fail — that version needs Dynamic Programming.</div>
+    <p class="one">One-line summary: sort by val/wt, take whole items while they fit, cut the next one to fill the bag — O(n log n).</p>
+
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g01" data-title="Greedy 01 · Fractional Knapsack"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+
+<article class="wrap story cs" id="dsa-g02">
+  <header>
+    <div class="kicker">Data Structures &amp; Algorithms · DSA Practice Library · Greedy · Easy · Problem 02 · New</div>
+    <h2><span class="sdn">13.4</span> Min Cost to Make Array Size 1</h2>
+    <p class="dek">Delete the larger of two neighbours and pay the smaller, until one number is left — a puzzle that collapses to one multiplication.</p>
+    <div class="src"><span>From: DSAlgo / DSA Practice Library · p. 26</span><a href="https://drive.google.com/file/d/16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F">Open folder ↗</a></div>
+    <label class="rd" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g02" data-title="Greedy 02 · Min Cost to Make Array Size 1"><input type="checkbox"> <span>I’ve solved this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+
+    <h3>The problem</h3>
+    <p>An array has <em>n</em> distinct numbers. One operation: pick two <strong>neighbouring</strong> elements, delete the larger, and pay the smaller as the cost. Repeat until one element is left. What is the smallest total cost?</p>
+    <table class="stack"><thead><tr><th>Input</th><th>Operations</th><th>Output</th></tr></thead><tbody>
+<tr><td data-l="Input"><code>[4, 3, 2]</code></td><td data-l="Operations">(3,2): delete 3, pay 2 → [4,2]; (4,2): delete 4, pay 2</td><td data-l="Output">4</td></tr>
+<tr><td data-l="Input"><code>[3, 4]</code></td><td data-l="Operations">(3,4): delete 4, pay 3</td><td data-l="Output">3</td></tr>
+</tbody></table>
+    <div class="hindi hi"><b>हिंदी में</b>दो पड़ोसी numbers चुनो, बड़ा हटाओ और छोटे जितना cost दो। जब तक एक number न बचे, यही करते रहो। कम-से-कम कुल cost कितना?</div>
+
+    <h3>The key idea</h3>
+    <p>Two facts settle it. Every operation removes exactly one element, so there are always <strong>n − 1</strong> operations. And no operation can ever cost less than the array’s <strong>minimum</strong>. If the minimum keeps pairing with a neighbour, it is never deleted and every operation costs exactly the minimum — so the answer is <code>min × (n − 1)</code>.</p>
+
+    <h3>Three approaches</h3>
+    <table class="stack"><thead><tr><th>Approach</th><th>How</th><th>Time</th><th>Space</th></tr></thead><tbody>
+<tr><td data-l="Approach">Brute force</td><td data-l="How">recursively try every neighbouring pair at every step</td><td data-l="Time">≈ O(n!)</td><td data-l="Space">O(n²)</td></tr>
+<tr><td data-l="Approach">Better</td><td data-l="How">simulate: find the minimum, delete one neighbour, add the minimum</td><td data-l="Time">O(n²)</td><td data-l="Space">O(n)</td></tr>
+<tr><td data-l="Approach">Optimal</td><td data-l="How">one pass to find the minimum, return min × (n − 1)</td><td data-l="Time">O(n)</td><td data-l="Space">O(1)</td></tr>
+</tbody></table>
+
+    <h3>Optimal solution in C#</h3>
+    <pre>using System;
+
+class Program
+{
+    static long MinCost(int[] arr)
+    {
+        // Find the smallest element in one pass.
+        int smallest = arr[0];
+        for (int i = 1; i &lt; arr.Length; i++)
+        {
+            if (arr[i] &lt; smallest)
+            {
+                smallest = arr[i];
+            }
+        }
+
+        // n - 1 operations, each costs &#x27;smallest&#x27;.
+        // long so that big answers do not overflow.
+        long n = arr.Length;
+        return smallest * (n - 1);
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;Minimum cost = &quot; + MinCost(new int[] { 4, 3, 2 }));
+        Console.WriteLine(&quot;Minimum cost = &quot; + MinCost(new int[] { 3, 4 }));
+    }
+}
+// Output: Minimum cost = 4
+//         Minimum cost = 3</pre>
+    <div class="hindi hi"><b>हिंदी में</b>हर operation में एक element हटता है, तो कुल n − 1 operations होंगे। सबसे सस्ता operation minimum जितना है, और minimum को हमेशा साथ रखकर हर बार वही cost दे सकते हैं। Answer = min × (n − 1)।</div>
+    <div class="box"><b>Interview tip</b>Count how many operations <em>must</em> happen, then ask what the cheapest possible single operation is. If one choice hits that cheapest cost every time, that choice is the greedy answer.</div>
+    <p class="one">One-line summary: n − 1 deletions, each can cost the minimum and none can cost less — answer = min × (n − 1), O(n).</p>
+
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g02" data-title="Greedy 02 · Min Cost to Make Array Size 1"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+
+<article class="wrap story cs" id="dsa-g03">
+  <header>
+    <div class="kicker">Data Structures &amp; Algorithms · DSA Practice Library · Greedy · Easy · Problem 03 · New</div>
+    <h2><span class="sdn">13.5</span> Min Rotations for a Circular Lock</h2>
+    <p class="dek">Turn number wheels from the current number to the code in as few clicks as possible — the trick for any distance on a circle.</p>
+    <div class="src"><span>From: DSAlgo / DSA Practice Library · p. 40</span><a href="https://drive.google.com/file/d/16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F">Open folder ↗</a></div>
+    <label class="rd" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g03" data-title="Greedy 03 · Min Rotations for a Circular Lock"><input type="checkbox"> <span>I’ve solved this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+
+    <h3>The problem</h3>
+    <p>A lock has several wheels, each showing a digit 0–9 arranged in a <strong>circle</strong> (after 9 comes 0). One rotation turns one wheel by one step, up or down. Given the number now on the lock and the code that opens it (same number of digits), find the fewest rotations.</p>
+    <table class="stack"><thead><tr><th>Input</th><th>Per wheel</th><th>Output</th></tr></thead><tbody>
+<tr><td data-l="Input">now <code>28756</code>, code <code>98234</code></td><td data-l="Per wheel">2→9: 3 · 8→8: 0 · 7→2: 5 · 5→3: 2 · 6→4: 2</td><td data-l="Output">12</td></tr>
+<tr><td data-l="Input">now <code>1234</code>, code <code>5678</code></td><td data-l="Per wheel">each wheel needs 4</td><td data-l="Output">16</td></tr>
+</tbody></table>
+    <div class="hindi hi"><b>हिंदी में</b>Lock के हर पहिये पर 0–9 गोल घेरे में हैं। एक बार घुमाने पर एक अंक आगे या पीछे होता है। Code तक पहुँचने के लिए कम-से-कम कितनी बार घुमाना पड़ेगा?</div>
+
+    <h3>The key idea</h3>
+    <p>Wheels don’t affect each other, so solve each one alone and add up. For digits <em>a</em> and <em>b</em> with <code>d = |a − b|</code>, you can turn the direct way (<em>d</em> steps) or go round the other side (<em>10 − d</em> steps). Take <code>min(d, 10 − d)</code>. Example: 2 → 9 has d = 7, but going down 2→1→0→9 takes only 3.</p>
+
+    <h3>Two approaches</h3>
+    <table class="stack"><thead><tr><th>Approach</th><th>How</th><th>Time</th><th>Space</th></tr></thead><tbody>
+<tr><td data-l="Approach">Brute force</td><td data-l="How">for each wheel, count steps turning up, count steps turning down, keep the smaller</td><td data-l="Time">O(10 × digits)</td><td data-l="Space">O(1)</td></tr>
+<tr><td data-l="Approach">Optimal</td><td data-l="How">for each wheel, add min(d, 10 − d) directly</td><td data-l="Time">O(digits)</td><td data-l="Space">O(1)</td></tr>
+</tbody></table>
+
+    <h3>Optimal solution in C#</h3>
+    <pre>using System;
+
+class Program
+{
+    static int MinRotations(int current, int code)
+    {
+        int total = 0;
+        // Work on the last digit of both numbers, then drop it.
+        while (current &gt; 0 || code &gt; 0)
+        {
+            int a = current % 10;               // digit on the lock
+            int b = code % 10;                  // digit we need
+            int d = Math.Abs(a - b);            // direct distance
+            total = total + Math.Min(d, 10 - d);
+
+            current = current / 10;
+            code = code / 10;
+        }
+        return total;
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(&quot;Rotations = &quot; + MinRotations(28756, 98234));
+        Console.WriteLine(&quot;Rotations = &quot; + MinRotations(1234, 5678));
+    }
+}
+// Output: Rotations = 12
+//         Rotations = 16</pre>
+    <div class="hindi hi"><b>हिंदी में</b>हर पहिया अलग से हल करो। सीधा रास्ता d कदम, घूमकर 10 − d कदम — जो छोटा हो वही लो, और सबको जोड़ दो।</div>
+    <div class="box"><b>Watch out</b>If a code can start with 0 (like 0123), read both numbers as <strong>strings</strong>, not <code>int</code> — an int silently loses the leading zero and its wheel.</div>
+    <p class="one">One-line summary: on a circle of size 10, distance = min(d, 10 − d); add it up wheel by wheel — O(digits).</p>
+
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g03" data-title="Greedy 03 · Min Rotations for a Circular Lock"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+
+<article class="wrap story cs" id="dsa-g04">
+  <header>
+    <div class="kicker">Data Structures &amp; Algorithms · DSA Practice Library · Greedy · Easy · Problem 04 · New</div>
+    <h2><span class="sdn">13.6</span> Max Composite Numbers to Make n</h2>
+    <p class="dek">Break n into as many composite numbers as you can — use the smallest piece, 4, and patch the remainder.</p>
+    <div class="src"><span>From: DSAlgo / DSA Practice Library · p. 50</span><a href="https://drive.google.com/file/d/16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F">Open folder ↗</a></div>
+    <label class="rd" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g04" data-title="Greedy 04 · Max Composite Numbers to Make n"><input type="checkbox"> <span>I’ve solved this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+
+    <h3>The problem</h3>
+    <p>Split a positive integer <em>n</em> into a sum of <strong>composite</strong> numbers (greater than 1 and not prime: 4, 6, 8, 9, 10, …) using as <strong>many</strong> numbers as possible. Return that count, or −1 if it can’t be done.</p>
+    <table class="stack"><thead><tr><th>Input</th><th>Split</th><th>Output</th></tr></thead><tbody>
+<tr><td data-l="Input"><code>n = 90</code></td><td data-l="Split">4 × 21 + 6</td><td data-l="Output">22</td></tr>
+<tr><td data-l="Input"><code>n = 10</code></td><td data-l="Split">4 + 6</td><td data-l="Output">2</td></tr>
+<tr><td data-l="Input"><code>n = 3</code></td><td data-l="Split">no composite is that small</td><td data-l="Output">−1</td></tr>
+</tbody></table>
+    <div class="hindi hi"><b>हिंदी में</b>n को composite numbers (4, 6, 8, 9 …) के जोड़ में तोड़ना है, और टुकड़े जितने ज़्यादा हो सकें उतने अच्छे। न हो सके तो −1।</div>
+
+    <h3>The key idea</h3>
+    <p>To get the most pieces, use the <strong>smallest</strong> composite, 4, as often as possible. Then look at the leftover <code>r = n % 4</code> and patch it by swapping in a slightly bigger composite:</p>
+    <table class="stack"><thead><tr><th>n % 4</th><th>Patch</th><th>Count</th><th>Needs</th></tr></thead><tbody>
+<tr><td data-l="n % 4">0</td><td data-l="Patch">only 4s</td><td data-l="Count">n / 4</td><td data-l="Needs">n ≥ 4</td></tr>
+<tr><td data-l="n % 4">1</td><td data-l="Patch">one 9 (= 4 + 4 + 1)</td><td data-l="Count">(n − 9) / 4 + 1</td><td data-l="Needs">n ≥ 9</td></tr>
+<tr><td data-l="n % 4">2</td><td data-l="Patch">one 6 (= 4 + 2)</td><td data-l="Count">(n − 6) / 4 + 1</td><td data-l="Needs">n ≥ 6</td></tr>
+<tr><td data-l="n % 4">3</td><td data-l="Patch">one 9 and one 6 (15 = 4·3 + 3)</td><td data-l="Count">(n − 15) / 4 + 2</td><td data-l="Needs">n ≥ 15</td></tr>
+</tbody></table>
+    <p>If <em>n</em> is below the “needs” value for its row, the answer is −1 — for example 11 (11 % 4 = 3, but 11 &lt; 15).</p>
+
+    <h3>Two approaches</h3>
+    <table class="stack"><thead><tr><th>Approach</th><th>How</th><th>Time</th><th>Space</th></tr></thead><tbody>
+<tr><td data-l="Approach">Brute force (DP)</td><td data-l="How">best[i] = max over composites c ≤ i of best[i − c] + 1</td><td data-l="Time">O(n²)</td><td data-l="Space">O(n)</td></tr>
+<tr><td data-l="Approach">Optimal</td><td data-l="How">the n % 4 rule above</td><td data-l="Time">O(1)</td><td data-l="Space">O(1)</td></tr>
+</tbody></table>
+
+    <h3>Optimal solution in C#</h3>
+    <pre>using System;
+
+class Program
+{
+    static int MaxComposites(int n)
+    {
+        if (n &lt; 4)
+        {
+            return -1;                       // smaller than smallest composite
+        }
+
+        int r = n % 4;                       // what is left after using 4s
+        if (r == 0)
+        {
+            return n / 4;                    // only 4s
+        }
+        if (r == 1)
+        {
+            if (n &lt; 9) return -1;
+            return (n - 9) / 4 + 1;          // one 9, rest 4s
+        }
+        if (r == 2)
+        {
+            if (n &lt; 6) return -1;
+            return (n - 6) / 4 + 1;          // one 6, rest 4s
+        }
+        // r == 3
+        if (n &lt; 15) return -1;
+        return (n - 15) / 4 + 2;             // one 9 + one 6, rest 4s
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(MaxComposites(90));   // 22
+        Console.WriteLine(MaxComposites(10));   // 2
+        Console.WriteLine(MaxComposites(3));    // -1
+    }
+}</pre>
+    <div class="hindi hi"><b>हिंदी में</b>सबसे छोटा composite 4 है, तो जितने हो सकें उतने 4 लो। बचा हुआ (n % 4) 6, 9 या 9 + 6 लगाकर ठीक करो। Answer सीधा formula से, O(1)।</div>
+    <div class="box"><b>Remember</b>“Maximise the number of pieces” → use the smallest allowed piece as often as possible, then fix the remainder with the fewest swaps.</div>
+    <p class="one">One-line summary: fill with 4s and patch n % 4 using 9, 6 or 9 + 6; too small for the patch → −1 — O(1).</p>
+
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g04" data-title="Greedy 04 · Max Composite Numbers to Make n"><input type="checkbox"> <span>Finished?</span></label></div>
+</article>
+
+<article class="wrap story cs" id="dsa-g05">
+  <header>
+    <div class="kicker">Data Structures &amp; Algorithms · DSA Practice Library · Greedy · Easy · Problem 05 · New</div>
+    <h2><span class="sdn">13.7</span> Smallest Subset with a Greater Sum</h2>
+    <p class="dek">Pick the fewest elements whose sum beats everything you left behind — biggest first, stop as soon as you win.</p>
+    <div class="src"><span>From: DSAlgo / DSA Practice Library · p. 61</span><a href="https://drive.google.com/file/d/16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F">Open folder ↗</a></div>
+    <label class="rd" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g05" data-title="Greedy 05 · Smallest Subset with a Greater Sum"><input type="checkbox"> <span>I’ve solved this — drop it from the next report</span></label>
+  </header>
+  <div class="body">
+
+    <h3>The problem</h3>
+    <p>Given an array of non-negative integers, pick the <strong>fewest</strong> elements so that the sum of the picked elements is <strong>strictly greater</strong> than the sum of the elements left behind.</p>
+    <table class="stack"><thead><tr><th>Input</th><th>Pick</th><th>Output</th></tr></thead><tbody>
+<tr><td data-l="Input"><code>[3, 1, 7, 1]</code></td><td data-l="Pick">7 → 7 &gt; 3 + 1 + 1 = 5</td><td data-l="Output">1</td></tr>
+<tr><td data-l="Input"><code>[2, 1, 2]</code></td><td data-l="Pick">2 and 2 → 4 &gt; 1 (one 2 alone is not &gt; 3)</td><td data-l="Output">2</td></tr>
+</tbody></table>
+    <div class="hindi hi"><b>हिंदी में</b>कम-से-कम कितने elements चुनें कि उनका जोड़ बाकी बचे elements के जोड़ से ज़्यादा हो जाए?</div>
+
+    <h3>The key idea</h3>
+    <p>To beat the rest with as few elements as possible, take the <strong>biggest</strong> ones first. Keep a running sum from the largest downwards and stop the moment <code>picked &gt; total − picked</code> (that is, picked is more than half the total).</p>
+    <table class="stack"><thead><tr><th>Sorted</th><th>Picked</th><th>Rest</th><th>Count</th><th>Done?</th></tr></thead><tbody>
+<tr><td data-l="Sorted">[1, 1, 3, 7]</td><td data-l="Picked">7</td><td data-l="Rest">5</td><td data-l="Count">1</td><td data-l="Done?">yes — 7 &gt; 5</td></tr>
+</tbody></table>
+
+    <h3>Two approaches</h3>
+    <table class="stack"><thead><tr><th>Approach</th><th>How</th><th>Time</th><th>Space</th></tr></thead><tbody>
+<tr><td data-l="Approach">Brute force</td><td data-l="How">check all 2ⁿ subsets with a bitmask, keep the smallest that wins</td><td data-l="Time">O(2ⁿ × n)</td><td data-l="Space">O(1)</td></tr>
+<tr><td data-l="Approach">Optimal</td><td data-l="How">sort, then add from the largest until picked beats the rest</td><td data-l="Time">O(n log n)</td><td data-l="Space">O(1)</td></tr>
+</tbody></table>
+
+    <h3>Optimal solution in C#</h3>
+    <pre>using System;
+
+class Program
+{
+    static int SmallestSubset(int[] arr)
+    {
+        long total = 0;
+        foreach (int x in arr)
+        {
+            total = total + x;
+        }
+
+        Array.Sort(arr);                     // smallest ... largest
+
+        long picked = 0;
+        int count = 0;
+        // Walk from the biggest element to the smallest.
+        for (int i = arr.Length - 1; i &gt;= 0; i--)
+        {
+            picked = picked + arr[i];
+            count++;
+            long rest = total - picked;
+            if (picked &gt; rest)
+            {
+                break;                       // we already beat the rest
+            }
+        }
+        return count;
+    }
+
+    static void Main()
+    {
+        Console.WriteLine(SmallestSubset(new int[] { 3, 1, 7, 1 }));   // 1
+        Console.WriteLine(SmallestSubset(new int[] { 2, 1, 2 }));      // 2
+    }
+}</pre>
+    <div class="hindi hi"><b>हिंदी में</b>सबसे बड़े numbers पहले उठाओ। जैसे ही उठाए हुए का जोड़ बाकी से ज़्यादा हो जाए, रुक जाओ। Sorting की वजह से O(n log n)।</div>
+    <div class="box"><b>Watch out</b>The condition is <strong>strictly</strong> greater. In <code>[2, 1, 2]</code> one 2 is not enough (2 is not &gt; 3). Use <code>long</code> for the sums so large arrays don’t overflow.</div>
+    <p class="one">One-line summary: “fewest items to beat a target” → sort and take the biggest first until picked &gt; total − picked — O(n log n).</p>
+
+  </div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g05" data-title="Greedy 05 · Smallest Subset with a Greater Sum"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
@@ -21727,7 +22169,8 @@ const roots=[
 {name:"03_System Design / Beginner",id:"1R26YQ4ih91TAFdRy_LKzDO1b8Sm7tW_J",subs:[["Beginner guides (pane: SD Beginner + Real Systems)","1R26YQ4ih91TAFdRy_LKzDO1b8Sm7tW_J",12]]},
 {name:"03_System Design / Intermediate",id:"1PqGyeYASmvuQ8Lh6zKIuYTblO-vY_Tnd",subs:[["Intermediate guides (pane: SD Intermediate)","1PqGyeYASmvuQ8Lh6zKIuYTblO-vY_Tnd",15]]},
 {name:"Design_Pattern_01 (new this week)",id:"15ePFQSKgw3xRNZS1jLXtzMJex6ZFBQTO",subs:[["Creational (5 books in one), Behavioral, Structural, Adapter (Hindi)","15ePFQSKgw3xRNZS1jLXtzMJex6ZFBQTO",4]]},
-{name:"Tech (whole folder — Test.txt line 13)",id:"1-Cwb4IQMyE1WngDGjI6k7k7T8SaEvWh9",note:"28 subfolders · 1,300+ files · ",subs:[["01_C# — C# Basics / Advanced panes", "1-JchboZ9Wr8A18Ee2dmXKspcnP6CeGMd", 19, " items (top level)"], ["02_Python — Python pane", "1-IGNvuJKO7SgXl288_JA3JiBKFbnJK2w", 55, " PDFs"], ["03_System Design — SD panes", "1YQ0JvSLV_t6OW0UEnyWtNfvv0A7c3wCx", 316, " PDFs"], ["04_ML — NEW: Machine Learning pane", "13m2kzLmHaYbu9BPy7JZwhbC7F7TjyicS", 301, "+ files"], ["05_DS — NEW: DSA pane", "1mGoEdJI4RwcTrdk7HDVogsGIZcOajBHR", 210, "+ files"], ["06_Claud — NEW: Claude &amp; AI pane", "1J0iw4umYSfMHo2n05QQF5AO6od0zuhtn", 3, " PDFs"], ["07_DesignPattern_Principles — NEW: Design Principles pane", "1ex_6FRoZeenVyyaCrqUAawYc4b0Ir2qv", 50, " files"], ["08_Cassandra — NEW: Cassandra pane", "1qOIdAh6ozDZkv-Y7wY_vNr_f4k7HEaHc", 51, " PDFs"], ["09_Kafka — NEW: Kafka pane", "1vAmDcdqw9_zzuQVXG7VK7YY7JUuaIhnw", 10, " PDFs"], ["10_Docker — NEW: Docker pane", "1kSWl6svr8JMBIX4lRPXFp1guRKnbSm1y", 11, " PDFs"], ["Claud (prompt notes, .md)", "1CPUqXvBWCn7Nup0GBivYzFtpUVBC2RSl", 40, " files"], ["30_Day_Plan", "1EmH9IPWXGLBDGTbHEqSdNEbTwtz_pnW2", 90, " PDFs"], ["Study Plans", "16irsgnAkZgDL7RoMMchfWEdr_4v8_e9a", 145, "+ files"], ["Extras", "1d8cVlxn7BUvckPCXuOCEs0Un8rGy_D0l", 85, " files"], ["Daily (practice code)", "1f4Fi7XRXeMM_HpjdS9g5WlTrHXq5HXQN", 73, " files"], ["Rev", "1_qswdG0q3OgDXaoZVYejHC73K6YuD0Jc", 26, " PDFs"], ["MS_Material", "1qaxs3ofdb-qq0jcCopOEYkp-vQsdI2-U", 18, " PDFs"], ["Complete Guide", "1Jap96X2WJkwSxwScK-5-gWb2DfcFnSDD", 6, " PDFs"], ["Complete Guides", "11dVjjWi7S-oDhfQ7lzjx0-a6Qm8l5a6T", 2, " PDFs"], ["CheatSheet", "1yYXn2joUC76y-uJYkvgLLHV0vIVshtug", 3, " PDFs"], ["Roadmaps", "1EGo71VBB7-kyEFY6TwABRKIlpSErN7yw", 4, " files"], ["Study Atlas", "1T3Pa7gMifX6qusPxcQz_VV4zzPTVbJwm", 4, " files"], ["Done", "1tnN-Doytab91nEQwcBScnWd2XLhuEkaX", 4, " PDFs"], ["y_Done", "1AMqVDmMD0VnrJU07a7_tozvK30vH-EWI", 4, " PDFs"], ["excalidraw", "1aVUgPcroqIysm7BkUpYnV0cF3w8dk9Do", 4, " drawings"], ["Random", "1O9NKgtRQ03Q6nneaOFLbWNQZ3C_AK-so", 1, " PDF"], ["SublimeText", "1DMHSom57yi-NrcXOYif5jgV6sXDo373e", 1, " file"], ["Exercise only (empty)", "1_nMX4qO6VbURfIEBemq2bRfDef-14pUb", 0, ""]]}];
+{name:"DSAlgo (new this week)",id:"19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F",note:"4 PDFs · 930 problems · ",subs:[["DSA_Practice_Library_1_Easy.pdf","19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F",274," problems"],["DSA_Practice_Library_2_Medium.pdf","19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F",389," problems"],["DSA_Practice_Library_3_Hard.pdf","19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F",267," problems"],["DSA_Practice_Library_All_18_Books_Large_Print.pdf","19RctThv_3TmybG7J9C8pwPC0RG5_Ss7F",930," problems"]]},
+{name:"Tech (whole folder — Test.txt line 14)",id:"1-Cwb4IQMyE1WngDGjI6k7k7T8SaEvWh9",note:"28 subfolders · 1,300+ files · ",subs:[["01_C# — C# Basics / Advanced panes", "1-JchboZ9Wr8A18Ee2dmXKspcnP6CeGMd", 19, " items (top level)"], ["02_Python — Python pane", "1-IGNvuJKO7SgXl288_JA3JiBKFbnJK2w", 55, " PDFs"], ["03_System Design — SD panes", "1YQ0JvSLV_t6OW0UEnyWtNfvv0A7c3wCx", 316, " PDFs"], ["04_ML — NEW: Machine Learning pane", "13m2kzLmHaYbu9BPy7JZwhbC7F7TjyicS", 301, "+ files"], ["05_DS — NEW: DSA pane", "1mGoEdJI4RwcTrdk7HDVogsGIZcOajBHR", 210, "+ files"], ["06_Claud — NEW: Claude &amp; AI pane", "1J0iw4umYSfMHo2n05QQF5AO6od0zuhtn", 3, " PDFs"], ["07_DesignPattern_Principles — NEW: Design Principles pane", "1ex_6FRoZeenVyyaCrqUAawYc4b0Ir2qv", 50, " files"], ["08_Cassandra — NEW: Cassandra pane", "1qOIdAh6ozDZkv-Y7wY_vNr_f4k7HEaHc", 51, " PDFs"], ["09_Kafka — NEW: Kafka pane", "1vAmDcdqw9_zzuQVXG7VK7YY7JUuaIhnw", 10, " PDFs"], ["10_Docker — NEW: Docker pane", "1kSWl6svr8JMBIX4lRPXFp1guRKnbSm1y", 11, " PDFs"], ["Claud (prompt notes, .md)", "1CPUqXvBWCn7Nup0GBivYzFtpUVBC2RSl", 40, " files"], ["30_Day_Plan", "1EmH9IPWXGLBDGTbHEqSdNEbTwtz_pnW2", 90, " PDFs"], ["Study Plans", "16irsgnAkZgDL7RoMMchfWEdr_4v8_e9a", 145, "+ files"], ["Extras", "1d8cVlxn7BUvckPCXuOCEs0Un8rGy_D0l", 85, " files"], ["Daily (practice code)", "1f4Fi7XRXeMM_HpjdS9g5WlTrHXq5HXQN", 73, " files"], ["Rev", "1_qswdG0q3OgDXaoZVYejHC73K6YuD0Jc", 26, " PDFs"], ["MS_Material", "1qaxs3ofdb-qq0jcCopOEYkp-vQsdI2-U", 18, " PDFs"], ["Complete Guide", "1Jap96X2WJkwSxwScK-5-gWb2DfcFnSDD", 6, " PDFs"], ["Complete Guides", "11dVjjWi7S-oDhfQ7lzjx0-a6Qm8l5a6T", 2, " PDFs"], ["CheatSheet", "1yYXn2joUC76y-uJYkvgLLHV0vIVshtug", 3, " PDFs"], ["Roadmaps", "1EGo71VBB7-kyEFY6TwABRKIlpSErN7yw", 4, " files"], ["Study Atlas", "1T3Pa7gMifX6qusPxcQz_VV4zzPTVbJwm", 4, " files"], ["Done", "1tnN-Doytab91nEQwcBScnWd2XLhuEkaX", 4, " PDFs"], ["y_Done", "1AMqVDmMD0VnrJU07a7_tozvK30vH-EWI", 4, " PDFs"], ["excalidraw", "1aVUgPcroqIysm7BkUpYnV0cF3w8dk9Do", 4, " drawings"], ["Random", "1O9NKgtRQ03Q6nneaOFLbWNQZ3C_AK-so", 1, " PDF"], ["SublimeText", "1DMHSom57yi-NrcXOYif5jgV6sXDo373e", 1, " file"], ["Exercise only (empty)", "1_nMX4qO6VbURfIEBemq2bRfDef-14pUb", 0, ""]]}];
 const lists=[["CSharp_Basics_Intermediate.txt","1wCczqSTKIof061s8P2SfV3cy9-xH-yAs",60,"C# Basics · guides 1–3 shown"],["CSharp_Advanced.txt","1xG28zcLiKUMNkHJj6t_yF1QDORrg4r_g",60,"C# Advanced · guides 1–3 shown"],["SystemDesign_RealSystems.txt","1bW7_QITHfm4cIvmNLnKPS9yEp0Z2-Cau",102,"Real Systems · 5 shown; Educative printouts are link-only"]];
 const fl=id=>'https://drive.google.com/drive/folders/'+id;
 document.getElementById('lib').innerHTML=lists.map(l=>`<div class="root"><h3><a href="https://drive.google.com/file/d/${l[1]}/view">${esc(l[0])}</a></h3><div class="n">${l[2]} PDF links · read in order</div><ul><li>${esc(l[3])}<span>${l[2]} PDFs</span></li></ul></div>`).join('')+roots.map(r=>{const n=r.subs.reduce((a,s)=>a+s[2],0);return `<div class="root"><h3><a href="${fl(r.id)}">${esc(r.name)}</a></h3><div class="n">${r.note||(n?n+' PDFs · ':'')}line ${roots.indexOf(r)+1} of Test.txt</div><ul>${r.subs.map(s=>`<li><a href="${fl(s[1])}">${esc(s[0])}</a><span>${s[2]?s[2]+(s[3]||' PDFs'):(s[3]===''?'empty':'see Gyan Kosh')}</span></li>`).join('')}</ul></div>`}).join('');
