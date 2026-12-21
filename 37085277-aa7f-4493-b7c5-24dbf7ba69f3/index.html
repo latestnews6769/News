@@ -22814,6 +22814,8 @@ if(M){
 body.solo #report>.pane.on>article[id]:not(.solo-on),
 body.solo #report>.pane.on>.pnav,
 body.solo #report>.pane.on .czbar{display:none!important}
+body:not(.solo) #report .pane>article[id]>header{cursor:pointer}
+body:not(.solo) #report .pane>article[id]>header h2:hover{color:var(--acc)}
 #solonav{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:46;display:none;flex-direction:column;gap:10px;align-items:center}
 body.solo #solonav{display:flex}
 #solonav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rule,#ddd);background:#fff;box-shadow:0 4px 14px rgba(30,30,70,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:var(--ink,#222)}
@@ -22848,7 +22850,7 @@ function apply(){
  const a=t&&R.contains(t)?(t.matches('article[id]')?t:t.closest('.pane>article[id]')):null;
  document.querySelectorAll('.solo-on').forEach(x=>x.classList.remove('solo-on'));
  if(!a||!arts.includes(a)){document.body.classList.remove('solo');curA=null;return;}
- curA=a;a.classList.add('solo-on');a.classList.remove('cz');document.body.classList.add('solo');
+ curA=a;a.classList.add('solo-on');a.classList.remove('cz');a.querySelectorAll('.czs.cz').forEach(x=>x.classList.remove('cz'));document.body.classList.add('solo');
  const p=a.closest('.pane');const sib=arts.filter(x=>x.closest('.pane')===p);
  document.getElementById('solopos').textContent=(sib.indexOf(a)+1)+' / '+sib.length;
  const i=arts.indexOf(a);document.getElementById('soloup').disabled=i<=0;document.getElementById('solodn').disabled=i>=arts.length-1;
@@ -22860,6 +22862,15 @@ function move(d){if(!curA)return;const n=arts[arts.indexOf(curA)+d];if(n)locatio
 document.getElementById('soloup').onclick=()=>move(-1);
 document.getElementById('solodn').onclick=()=>move(1);
 document.getElementById('soloall').onclick=()=>{if(!curA)return;const p=curA.closest('.pane');const sb=p.querySelector('.secband[id]');location.hash=sb?sb.id:p.dataset.pane;};
+/* in a whole-section list, clicking a topic's title opens that topic on its own */
+addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const hd=e.target.closest&&e.target.closest('#report .pane>article[id]>header');if(!hd)return;
+ if(e.target.closest('a,button,input,label,.rd,abbr,mark,.entg'))return;
+ const a=hd.parentElement;if(!arts.includes(a))return;
+ if(document.body.classList.contains('solo')&&a===curA)return;
+ if(getSelection&&!getSelection().isCollapsed)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ if(location.hash==='#'+a.id)apply();else location.hash=a.id;},true);
 addEventListener('hashchange',()=>setTimeout(apply,0));
 addEventListener('keydown',e=>{if(!curA||e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowUp'&&e.shiftKey){e.preventDefault();move(-1);}if(e.key==='ArrowDown'&&e.shiftKey){e.preventDefault();move(1);}});
 if(document.readyState==='complete')setTimeout(apply,50);else addEventListener('load',()=>setTimeout(apply,50));
