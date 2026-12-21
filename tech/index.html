@@ -38129,7 +38129,7 @@ const g=id=>document.getElementById(id);const P=g('rdpct'),TM=g('rdtm'),TP=g('rd
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const setMin=m=>{TM.classList.toggle('min',m);MX.textContent=m?'⏱':'–';SV('tg-tmmin',m)};setMin(!!LS('tg-tmmin',false));MX.onclick=()=>setMin(!TM.classList.contains('min'));
 const arts=[...R.querySelectorAll('.pane>article[id]')].filter(a=>a.querySelector('h2'));
-const WPM=180,WC=new Map();const words=a=>{if(!WC.has(a))WC.set(a,(a.textContent||"").split(/\s+/).filter(Boolean).length);return WC.get(a)};
+const WPM=180,WC=new Map();const words=a=>{if(!WC.has(a))WC.set(a,+a.dataset.words||(a.textContent||"").split(/\s+/).filter(Boolean).length);return WC.get(a)};
 /* seconds spent per topic — same store as before, so time already counted is kept */
 const TK='tg-time-v1';const TT=LS(TK,{});const sec=id=>+TT[id]||0;let dirty=false;const save=()=>{if(dirty){SV(TK,TT);dirty=false}};
 let curA=null,last=Date.now();['scroll','mousemove','keydown','touchstart','click','wheel'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
