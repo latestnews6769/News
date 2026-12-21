@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>sync test</title></head><body><pre id="o">running…</pre><script>
+const o=document.getElementById('o');const log=s=>o.textContent+='\n'+s;
+(async()=>{try{
+ const r=await fetch('https://jsonblob.com/api/jsonBlob',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({t:Date.now(),x:'hello'})});
+ log('POST status '+r.status);const hs=[];r.headers.forEach((v,k)=>hs.push(k+': '+v));log('headers: '+hs.join(' | '));
+ const loc=r.headers.get('Location')||r.headers.get('location');log('location='+loc);
+ const id=(loc||'').split('/').pop()||r.headers.get('x-jsonblob-id');log('id='+id);
+ if(id){const g=await fetch('https://jsonblob.com/api/jsonBlob/'+id,{headers:{'Accept':'application/json'}});log('GET '+g.status+' '+(await g.text()).slice(0,100));
+  const p=await fetch('https://jsonblob.com/api/jsonBlob/'+id,{method:'PUT',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({t:2,big:'y'.repeat(300000)})});log('PUT '+p.status);
+  const g2=await fetch('https://jsonblob.com/api/jsonBlob/'+id);const tx=await g2.text();log('GET2 '+g2.status+' len '+tx.length)}
+ log('DONE')}catch(e){log('ERR '+e)}})();
+</script></body></html>
