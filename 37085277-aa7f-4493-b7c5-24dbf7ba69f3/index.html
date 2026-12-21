@@ -22810,4 +22810,59 @@ if(M){
 </body>
 </html>
 
+<style>/*SOLO*/
+body.solo #report>.pane.on>article[id]:not(.solo-on),
+body.solo #report>.pane.on>.pnav,
+body.solo #report>.pane.on .czbar{display:none!important}
+#solonav{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:46;display:none;flex-direction:column;gap:10px;align-items:center}
+body.solo #solonav{display:flex}
+#solonav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--rule,#ddd);background:#fff;box-shadow:0 4px 14px rgba(30,30,70,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:var(--ink,#222)}
+#solonav button:hover:not(:disabled){border-color:var(--acc,#5b5bd6);color:var(--acc,#5b5bd6)}
+#solonav button:disabled{opacity:.35;cursor:default}
+#solonav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#solonav .pos{font:700 12px/1.2 system-ui,sans-serif;color:var(--mute,#666);background:#fff;border:1px solid var(--rule,#ddd);border-radius:99px;padding:4px 8px;white-space:nowrap}
+#solonav #soloall svg{width:20px;height:20px}
+.solobar{display:none}
+body.solo .pane.on .solobar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px auto 34px}
+.solobar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:99px;background:#fff;border:1.5px solid var(--rule,#ddd);text-decoration:none;font-weight:600;font-size:15px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.solobar a:hover{border-color:var(--acc);color:var(--acc)}
+.solobar a.off{visibility:hidden}
+@media(max-width:640px){#solonav{top:auto;bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:none}#solonav button{width:44px;height:44px}.solobar a{max-width:100%}}
+@media print{#solonav{display:none!important}}
+</style>
+<script>/*SOLO*/
+(()=>{
+const R=document.getElementById('report');if(!R)return;
+const SV=p=>'<svg viewBox="0 0 24 24"><path d="'+p+'"/></svg>';
+const nav=document.createElement('div');nav.id='solonav';nav.setAttribute('aria-label','Topic navigation');
+nav.innerHTML='<button id="soloup" type="button" title="Previous topic" aria-label="Previous topic">'+SV('M6 15l6-6 6 6')+'</button><span class="pos" id="solopos"></span><button id="solodn" type="button" title="Next topic" aria-label="Next topic">'+SV('M6 9l6 6 6-6')+'</button><button id="soloall" type="button" title="Show every topic in this section" aria-label="Show whole section">'+SV('M4 7h16M4 12h16M4 17h16')+'</button>';
+document.body.appendChild(nav);
+const arts=[...R.querySelectorAll('.pane>article[id]')].filter(a=>a.querySelector('h2'));
+const name=a=>{const h=a.querySelector('h2').cloneNode(true);h.querySelectorAll('.rd,.en,.ewhi,input').forEach(x=>x.remove());return h.textContent.replace(/\s+/g,' ').trim()};
+let curA=null;
+function bar(a){let b=a.parentElement.querySelector(':scope>.solobar');if(!b){b=document.createElement('nav');b.className='wrap solobar';b.setAttribute('aria-label','Previous and next topic');const pn=a.parentElement.querySelector(':scope>.pnav');a.parentElement.insertBefore(b,pn||null);}
+ const i=arts.indexOf(a),p=arts[i-1],n=arts[i+1];
+ b.innerHTML=(p?'<a href="#'+p.id+'">↑ '+name(p).replace(/[<&]/g,'')+'</a>':'<a class="off">.</a>')+(n?'<a href="#'+n.id+'">'+name(n).replace(/[<&]/g,'')+' ↓</a>':'<a class="off">.</a>');}
+function apply(){
+ const id=decodeURIComponent(location.hash.slice(1));const t=id&&document.getElementById(id);
+ const a=t&&R.contains(t)?(t.matches('article[id]')?t:t.closest('.pane>article[id]')):null;
+ document.querySelectorAll('.solo-on').forEach(x=>x.classList.remove('solo-on'));
+ if(!a||!arts.includes(a)){document.body.classList.remove('solo');curA=null;return;}
+ curA=a;a.classList.add('solo-on');a.classList.remove('cz');document.body.classList.add('solo');
+ const p=a.closest('.pane');const sib=arts.filter(x=>x.closest('.pane')===p);
+ document.getElementById('solopos').textContent=(sib.indexOf(a)+1)+' / '+sib.length;
+ const i=arts.indexOf(a);document.getElementById('soloup').disabled=i<=0;document.getElementById('solodn').disabled=i>=arts.length-1;
+ const nx=arts[i+1],pv=arts[i-1];document.getElementById('soloup').title=pv?'Previous: '+name(pv):'';document.getElementById('solodn').title=nx?'Next: '+name(nx):'';
+ bar(a);
+ requestAnimationFrame(()=>{if(t===a){const top=(p.querySelector('.secband')||a).getBoundingClientRect().top+scrollY-((document.getElementById('gtbar')||{}).offsetHeight||0)-8;scrollTo({top:Math.max(0,top)});}else t.scrollIntoView({block:'start'});if(window.gtTitle)window.gtTitle();});
+}
+function move(d){if(!curA)return;const n=arts[arts.indexOf(curA)+d];if(n)location.hash=n.id;}
+document.getElementById('soloup').onclick=()=>move(-1);
+document.getElementById('solodn').onclick=()=>move(1);
+document.getElementById('soloall').onclick=()=>{if(!curA)return;const p=curA.closest('.pane');const sb=p.querySelector('.secband[id]');location.hash=sb?sb.id:p.dataset.pane;};
+addEventListener('hashchange',()=>setTimeout(apply,0));
+addEventListener('keydown',e=>{if(!curA||e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowUp'&&e.shiftKey){e.preventDefault();move(-1);}if(e.key==='ArrowDown'&&e.shiftKey){e.preventDefault();move(1);}});
+if(document.readyState==='complete')setTimeout(apply,50);else addEventListener('load',()=>setTimeout(apply,50));
+})();
+</script>
 </body></html>
