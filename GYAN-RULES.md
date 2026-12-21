@@ -39,3 +39,6 @@ Content rules the reader asked for:
 - In the page the article has `<div class="body" data-lazy="<section>"></div>` and `data-words="N"` on the `<article>` (used for reading-time estimates).
 - The `<!--LAZYBODY-->` style + script (marked `/*LAZYBODY*/`) loads a body when it comes near the screen and fires a `tg-lazy` event; quick checks and highlights listen for it. Copy it byte-for-byte into future editions.
 - Article ids must stay unique across the whole page (the C# “Comparers” guide is `csl01` because `cl01` is Claude & AI).
+
+## Source links are icons
+- In each article's `.src` line, the PDF link is `<a class="ico" title="PDF" …>📄</a>` and the folder link is `<a class="ico" title="Folder" …>📁</a>` — no "Open original PDF ↗" / "Open folder ↗" text. Style block marked `/*SRCICO*/`.
