@@ -1,4 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>/*SDNUM*/
+.sdn{display:inline-block;min-width:2.2em;margin-inline-end:.12em;padding:.08em .45em;border-radius:7px;background:#eef0ff;color:#3b3fb6;font:700 .62em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:center;vertical-align:.18em;letter-spacing:0}
+.sdns{background:#3b3fb6;color:#fff;min-width:1.6em}
+.toc .sdn{font-size:.78em;vertical-align:.08em}
+.sdnm{font-size:.8em;min-width:1.5em;vertical-align:.05em}
+.rail a.cur .sdn,.subrail2 a.cur .sdn{background:#fff;color:#3b3fb6}
+</style>
+</head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,7 +69,7 @@ figure.pf .fsl{margin:0 auto}
 </div><div class="subrail">
   <div class="wrap scroll" data-g="tools" hidden><a href="#summary">Summary</a><a href="#revise">Revise</a><a href="#quiz">Quiz desk</a><a href="#progress">Progress</a><a href="#library">Library</a></div>
   <div class="wrap scroll" data-g="tech" hidden><a href="#sd" data-g2="sdx">System Design ▾</a><a href="#py">Python</a><a href="#csb">C# Basics</a><a href="#csa">C# Advanced</a><a href="#dp">Design Patterns</a></div>
-  <div class="wrap scroll subrail2" data-g3="sdx" hidden><a href="#sd">Beginner</a><a href="#sdi">Intermediate</a><a href="#sda">Advanced</a><a href="#sdr">Real Systems</a></div>
+  <div class="wrap scroll subrail2" data-g3="sdx" hidden><a href="#sd"><span class="sdn sdnm">1</span> Beginner</a><a href="#sdi"><span class="sdn sdnm">2</span> Intermediate</a><a href="#sda"><span class="sdn sdnm">3</span> Advanced</a><a href="#sdr"><span class="sdn sdnm">4</span> Real Systems</a></div>
   <div class="wrap scroll" data-g="nt" hidden><a href="#hs">History</a><a href="#gg">Geography</a><a href="#ew">English</a><a href="#gk">GK</a></div>
   <div class="wrap scroll" data-g="spi" hidden><a href="#sp">Stotras · स्तोत्र</a><a href="#bk">Bhaktamar</a><a href="#pu">Puranas</a><a href="#dh">Dharam</a></div>
 </div></nav>
@@ -90,12 +97,12 @@ figure.pf .fsl{margin:0 auto}
       <h2>Rate limits, gateways and retries — and the birth of Hanuman</h2>
       <p class="dek">Six new System Design guides (rate limiting, API gateways, microservices, probabilistic data structures, multi-region, idempotency), three Python guides, two C# topics each way, the new Design Patterns shelf, Padma Purana pages 114–214, NCERT History and Geography chapters 4–5, 35 English words, 70 GK facts and Bhaktamar 11–20. Everything you have not ticked from last week is carried over below.</p>
       <div class="toc"><div class="tocgrp">NEW THIS WEEK · इस हफ़्ते नया</div>
-        <a href="#sdi07"><b>Rate Limiting</b><small class="nw">New</small></a>
-        <a href="#sdi08"><b>API Gateway &amp; Reverse Proxy</b><small class="nw">New</small></a>
-        <a href="#sdi09"><b>Microservices vs Monolith</b><small class="nw">New</small></a>
-        <a href="#sda06"><b>Probabilistic Data Structures</b><small class="nw">New</small></a>
-        <a href="#sda07"><b>Geo-Distribution &amp; Multi-Region</b><small class="nw">New</small></a>
-        <a href="#sda08"><b>Idempotency &amp; Exactly-Once</b><small class="nw">New</small></a>
+        <a href="#sdi07"><b><span class="sdn">2.6</span> Rate Limiting</b><small class="nw">New</small></a>
+        <a href="#sdi08"><b><span class="sdn">2.7</span> API Gateway &amp; Reverse Proxy</b><small class="nw">New</small></a>
+        <a href="#sdi09"><b><span class="sdn">2.8</span> Microservices vs Monolith</b><small class="nw">New</small></a>
+        <a href="#sda06"><b><span class="sdn">3.6</span> Probabilistic Data Structures</b><small class="nw">New</small></a>
+        <a href="#sda07"><b><span class="sdn">3.7</span> Geo-Distribution &amp; Multi-Region</b><small class="nw">New</small></a>
+        <a href="#sda08"><b><span class="sdn">3.8</span> Idempotency &amp; Exactly-Once</b><small class="nw">New</small></a>
         <a href="#pyctx"><b>Python Context Managers</b><small class="nw">New</small></a>
         <a href="#pygen"><b>Python Generators &amp; Iterators</b><small class="nw">New</small></a>
         <a href="#pyfunc"><b>Python functools Reference</b><small class="nw">New</small></a>
@@ -116,69 +123,69 @@ figure.pf .fsl{margin:0 auto}
         <a href="#dk01"><b>Docker · 01 Prerequisites</b><small class="nw">New</small></a>
         <a href="#cl01"><b>Claude &amp; AI · The CRAFT prompting framework</b><small class="nw">New</small></a>
 <div class="tocgrp">SYSTEM DESIGN · EDUCATIVE SUMMARIES · NEW</div>
-        <a href="#sde-blob"><b>Blob Store</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-bb"><b>Building Blocks for Modern System Design</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-cdn"><b>CDN</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-csm"><b>Client-Side Monitoring &amp; Distributed Caching</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dns"><b>DNS</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-db"><b>Databases</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dmon"><b>Distributed Monitoring</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dcache"><b>Distributed Cache</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dlog"><b>Distributed Logging</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dmq"><b>Distributed Messaging Queue</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dsearch"><b>Distributed Search</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dts"><b>Distributed Task Scheduler</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-lb"><b>Load Balancers</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-mon"><b>Monitoring System</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-pubsub"><b>Pub-Sub</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-rl"><b>Rate Limiter</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-shc"><b>Sharded Counters</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-seq"><b>Sequencers &amp; Unique IDs</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-gmaps"><b>Google Maps</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-quora"><b>Quora</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-yt"><b>YouTube</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-uber"><b>Uber</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-tiny"><b>TinyURL</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-tw"><b>Twitter</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-wa"><b>WhatsApp</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-nf"><b>Newsfeed (Instagram)</b><small class="nw">Real Systems</small></a>
+        <a href="#sde-blob"><b><span class="sdn">5.1</span> Blob Store</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-bb"><b><span class="sdn">5.2</span> Building Blocks for Modern System Design</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-cdn"><b><span class="sdn">5.3</span> CDN</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-csm"><b><span class="sdn">5.4</span> Client-Side Monitoring &amp; Distributed Caching</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-dns"><b><span class="sdn">5.5</span> DNS</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-db"><b><span class="sdn">5.6</span> Databases</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-dmon"><b><span class="sdn">5.7</span> Distributed Monitoring</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-dcache"><b><span class="sdn">5.8</span> Distributed Cache</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-dlog"><b><span class="sdn">5.9</span> Distributed Logging</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-dmq"><b><span class="sdn">5.10</span> Distributed Messaging Queue</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-dsearch"><b><span class="sdn">5.11</span> Distributed Search</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-dts"><b><span class="sdn">5.12</span> Distributed Task Scheduler</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-lb"><b><span class="sdn">5.13</span> Load Balancers</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-mon"><b><span class="sdn">5.14</span> Monitoring System</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-pubsub"><b><span class="sdn">5.15</span> Pub-Sub</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-rl"><b><span class="sdn">5.16</span> Rate Limiter</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-shc"><b><span class="sdn">5.17</span> Sharded Counters</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-seq"><b><span class="sdn">5.18</span> Sequencers &amp; Unique IDs</b><small class="nw">Building Blocks</small></a>
+        <a href="#sde-gmaps"><b><span class="sdn">6.1</span> Google Maps</b><small class="nw">Real Systems</small></a>
+        <a href="#sde-quora"><b><span class="sdn">6.2</span> Quora</b><small class="nw">Real Systems</small></a>
+        <a href="#sde-yt"><b><span class="sdn">6.3</span> YouTube</b><small class="nw">Real Systems</small></a>
+        <a href="#sde-uber"><b><span class="sdn">6.4</span> Uber</b><small class="nw">Real Systems</small></a>
+        <a href="#sde-tiny"><b><span class="sdn">6.5</span> TinyURL</b><small class="nw">Real Systems</small></a>
+        <a href="#sde-tw"><b><span class="sdn">6.6</span> Twitter</b><small class="nw">Real Systems</small></a>
+        <a href="#sde-wa"><b><span class="sdn">6.7</span> WhatsApp</b><small class="nw">Real Systems</small></a>
+        <a href="#sde-nf"><b><span class="sdn">6.8</span> Newsfeed (Instagram)</b><small class="nw">Real Systems</small></a>
 <div class="tocgrp">CARRIED OVER · अभी टिक नहीं किए</div>
-        <a href="#url"><b>What Happens When You Type a URL &amp; Hit Enter</b><small>Carried over</small></a>
-        <a href="#scale"><b>Vertical vs Horizontal Scaling</b><small>Carried over</small></a>
-        <a href="#sdb03"><b>Databases 101</b><small>Carried over</small></a>
-        <a href="#sdb04"><b>DNS: How the Internet Finds You</b><small>Carried over</small></a>
-        <a href="#sdb05"><b>HTTP, HTTPS &amp; REST APIs</b><small>Carried over</small></a>
-        <a href="#sdb06"><b>Stateless vs Stateful Services</b><small>Carried over</small></a>
-        <a href="#sdb07"><b>The Three Metrics: Latency, Throughput, Availability</b><small>Carried over</small></a>
-        <a href="#sdb08"><b>Caching</b><small>Carried over</small></a>
-        <a href="#sdb09"><b>Load Balancing</b><small>Carried over</small></a>
+        <a href="#url"><b><span class="sdn">1.1</span> What Happens When You Type a URL &amp; Hit Enter</b><small>Carried over</small></a>
+        <a href="#scale"><b><span class="sdn">1.2</span> Vertical vs Horizontal Scaling</b><small>Carried over</small></a>
+        <a href="#sdb03"><b><span class="sdn">1.3</span> Databases 101</b><small>Carried over</small></a>
+        <a href="#sdb04"><b><span class="sdn">1.4</span> DNS: How the Internet Finds You</b><small>Carried over</small></a>
+        <a href="#sdb05"><b><span class="sdn">1.5</span> HTTP, HTTPS &amp; REST APIs</b><small>Carried over</small></a>
+        <a href="#sdb06"><b><span class="sdn">1.6</span> Stateless vs Stateful Services</b><small>Carried over</small></a>
+        <a href="#sdb07"><b><span class="sdn">1.7</span> The Three Metrics: Latency, Throughput, Availability</b><small>Carried over</small></a>
+        <a href="#sdb08"><b><span class="sdn">1.8</span> Caching</b><small>Carried over</small></a>
+        <a href="#sdb09"><b><span class="sdn">1.9</span> Load Balancing</b><small>Carried over</small></a>
         <a href="#deco"><b>Python Decorators &amp; Closures</b><small>Carried over</small></a>
         <a href="#mangal"><b>श्री मंगलाष्टक स्तोत्र</b><small>Carried over</small></a>
         <a href="#pb1"><b>पद्मपुराण भाषा (पं. दौलतरामजी) · पृष्ठ 10–113, पर्व 1–9: श्रेणिक का प्रश्न, ऋषभदेव, राक्षस-वानर वंश, रावण का जन्म, बाली मुनि</b><small>Carried over</small></a>
         <a href="#his6c1"><b>इतिहास 6 · अध्याय 1–3: क्या, कब, कहाँ और कैसे? · आरंभिक मानव की खोज में · भोजन: संग्रह से उत्पादन तक</b><small>Carried over</small></a>
         <a href="#geo6c1"><b>भूगोल 6 · अध्याय 1–3: पृथ्वी: सौरमंडल में · ग्लोब: अक्षांश एवं देशांतर · पृथ्वी की गतियाँ</b><small>Carried over</small></a>
         <a href="#ew-d1"><b>English · इस हफ़्ते के 35 शब्द: Corporate slang, Gen Z शब्द और power words (रोज़ 5)</b><small>Carried over</small></a>
-        <a href="#sdr-b10"><b>Real Systems · Designing a URL Shortener</b><small>Carried over</small></a>
-        <a href="#sdr-b11"><b>Real Systems · Design a Basic Pastebin</b><small>Carried over</small></a>
-        <a href="#sdr-b12"><b>Real Systems · Designing a Product Catalog</b><small>Carried over</small></a>
-        <a href="#sdr-i12"><b>Real Systems · Designing Twitter / X — the feed</b><small>Carried over</small></a>
-        <a href="#sdr-i13"><b>Real Systems · Design Instagram</b><small>Carried over</small></a>
+        <a href="#sdr-b10"><b><span class="sdn">4.1</span> Real Systems · Designing a URL Shortener</b><small>Carried over</small></a>
+        <a href="#sdr-b11"><b><span class="sdn">4.2</span> Real Systems · Design a Basic Pastebin</b><small>Carried over</small></a>
+        <a href="#sdr-b12"><b><span class="sdn">4.3</span> Real Systems · Designing a Product Catalog</b><small>Carried over</small></a>
+        <a href="#sdr-i12"><b><span class="sdn">4.4</span> Real Systems · Designing Twitter / X — the feed</b><small>Carried over</small></a>
+        <a href="#sdr-i13"><b><span class="sdn">4.5</span> Real Systems · Design Instagram</b><small>Carried over</small></a>
         <a href="#gk1"><b>GK · इस हफ़्ते के 35 सामान्य ज्ञान तथ्य</b><small>Carried over</small></a>
         <a href="#gk1w"><b>World GK · दुनिया के 35 तथ्य</b><small>Carried over</small></a>
         <a href="#sp"><b>आध्यात्मिक: हनुमान चालीसा, कल्याण मन्दिर, नवग्रह शांति, उपसर्गहर, अर्घावली</b><small>Carried over</small></a>
         <a href="#bk1"><b>भक्तामर स्तोत्र · श्लोक 1–10</b><small>Carried over</small></a>
         <a href="#csb01"><b>C# Basics · Introduction to C# and .NET</b><small>Carried over</small></a>
         <a href="#csa41"><b>C# Advanced · Multithreading</b><small>Carried over</small></a>
-        <a href="#sdi02"><b>System Design Intermediate · Caching Strategies</b><small>Carried over</small></a>
-        <a href="#sda01"><b>System Design Advanced · Consistent Hashing</b><small>Carried over</small></a>
-        <a href="#sdi03"><b>Database Scaling</b><small>Carried over</small></a>
-        <a href="#sdi04"><b>SQL vs NoSQL</b><small>Carried over</small></a>
-        <a href="#sdi05"><b>CAP Theorem &amp; Consistency Models</b><small>Carried over</small></a>
-        <a href="#sdi06"><b>Message Queues &amp; Async Processing</b><small>Carried over</small></a>
-        <a href="#sda02"><b>Distributed Consensus: Raft &amp; Paxos</b><small>Carried over</small></a>
-        <a href="#sda03"><b>Replication &amp; Consistency — Deep Dive</b><small>Carried over</small></a>
-        <a href="#sda04"><b>Distributed Transactions: 2PC &amp; Saga</b><small>Carried over</small></a>
-        <a href="#sda05"><b>Event Sourcing &amp; CQRS</b><small>Carried over</small></a>
+        <a href="#sdi02"><b><span class="sdn">2.1</span> System Design Intermediate · Caching Strategies</b><small>Carried over</small></a>
+        <a href="#sda01"><b><span class="sdn">3.1</span> System Design Advanced · Consistent Hashing</b><small>Carried over</small></a>
+        <a href="#sdi03"><b><span class="sdn">2.2</span> Database Scaling</b><small>Carried over</small></a>
+        <a href="#sdi04"><b><span class="sdn">2.3</span> SQL vs NoSQL</b><small>Carried over</small></a>
+        <a href="#sdi05"><b><span class="sdn">2.4</span> CAP Theorem &amp; Consistency Models</b><small>Carried over</small></a>
+        <a href="#sdi06"><b><span class="sdn">2.5</span> Message Queues &amp; Async Processing</b><small>Carried over</small></a>
+        <a href="#sda02"><b><span class="sdn">3.2</span> Distributed Consensus: Raft &amp; Paxos</b><small>Carried over</small></a>
+        <a href="#sda03"><b><span class="sdn">3.3</span> Replication &amp; Consistency — Deep Dive</b><small>Carried over</small></a>
+        <a href="#sda04"><b><span class="sdn">3.4</span> Distributed Transactions: 2PC &amp; Saga</b><small>Carried over</small></a>
+        <a href="#sda05"><b><span class="sdn">3.5</span> Event Sourcing &amp; CQRS</b><small>Carried over</small></a>
         <a href="#quiz"><b>Quiz desk: 156 questions</b></a>
       </div>
     </div>
@@ -398,12 +405,12 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
 <div class="pane" data-pane="sd">
-<div class="wrap secband" id="sd"><h2>System Design · Beginner</h2><span>9 guides carried over · Beginner 01–09 of 12 (10–12 are in Real Systems)</span></div>
+<div class="wrap secband" id="sd"><h2><span class="sdn sdns">1</span> System Design · Beginner</h2><span>9 guides carried over · Beginner 01–09 of 12 (10–12 are in Real Systems)</span></div>
 <!-- ============ STORY 1 ============ -->
 <article class="wrap story sd" id="url">
   <header>
     <div class="kicker">System Design · Beginner → Intermediate · A visual guide · Carried over</div>
-    <h2>What Happens When You Type a URL &amp; Hit Enter</h2>
+    <h2><span class="sdn">1.1</span> What Happens When You Type a URL &amp; Hit Enter</h2>
     <p class="dek">The client–server model and the full request lifecycle — one clearly-drawn step at a time.</p>
     <div class="src"><span>From: 03_System Design / Beginner</span><a href="https://drive.google.com/file/d/1gHaFD5-ScufReTMQHlQNmlteFNef7muM/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1R26YQ4ih91TAFdRy_LKzDO1b8Sm7tW_J">Open folder ↗</a></div>
   <label class="rd" data-pdf="1gHaFD5-ScufReTMQHlQNmlteFNef7muM" data-title="What Happens When You Type a URL &amp; Hit Enter"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label></header>
@@ -546,7 +553,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="scale">
   <header>
     <div class="kicker">System Design · Beginner → Intermediate · EN + हिंदी bilingual edition · Carried over</div>
-    <h2>Vertical vs Horizontal Scaling</h2>
+    <h2><span class="sdn">1.2</span> Vertical vs Horizontal Scaling</h2>
     <p class="dek">Buy a bigger machine, or add more machines? A visual guide to the two ways systems grow — and why scaling out eventually wins.</p>
     <div class="src"><span>From: 03_System Design / Beginner</span><a href="https://drive.google.com/file/d/1ASqpBAMBCvvl_a_zXijFOTecmOOCk8d6/view">Open original PDF ↗</a><a href="https://drive.google.com/drive/folders/1R26YQ4ih91TAFdRy_LKzDO1b8Sm7tW_J">Open folder ↗</a></div>
   <label class="rd" data-pdf="1ASqpBAMBCvvl_a_zXijFOTecmOOCk8d6" data-title="Vertical vs Horizontal Scaling"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label></header>
@@ -642,7 +649,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdb03">
   <header>
     <div class="kicker">System Design · Beginner → Intermediate · Guide 03 · Carried over</div>
-    <h2>Databases 101</h2>
+    <h2><span class="sdn">1.3</span> Databases 101</h2>
     <p class="dek">How data is stored, structured, and kept trustworthy — from tables and keys to SQL, NoSQL, and ACID.</p>
     <div class="src"><a href="https://drive.google.com/file/d/17ATon8qcurNjEQBx4pZQATJMqgFKE-1-/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="17ATon8qcurNjEQBx4pZQATJMqgFKE-1-" data-title="Databases 101"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -729,7 +736,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdb04">
   <header>
     <div class="kicker">System Design · Beginner → Intermediate · Guide 04 · Carried over</div>
-    <h2>DNS: How the Internet Finds You</h2>
+    <h2><span class="sdn">1.4</span> DNS: How the Internet Finds You</h2>
     <p class="dek">Every site you visit begins with a silent name-to-number lookup that finishes in milliseconds. This guide walks the whole journey — from the phonebook idea to record types, caching, TTLs, and why changes take time.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1rJWbSim54lWx1C9rppXykpu04KbJ--Tp/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1rJWbSim54lWx1C9rppXykpu04KbJ--Tp" data-title="DNS: How the Internet Finds You"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -815,7 +822,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdb05">
   <header>
     <div class="kicker">System Design · Beginner → Intermediate · Guide 05 · Carried over</div>
-    <h2>HTTP, HTTPS &amp; REST APIs</h2>
+    <h2><span class="sdn">1.5</span> HTTP, HTTPS &amp; REST APIs</h2>
     <p class="dek">How the web really talks — requests, responses, and the quiet art of a clean API.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1L64v5QQlnP3_rx5ZXHbm-KZx5e8ogbea/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1L64v5QQlnP3_rx5ZXHbm-KZx5e8ogbea" data-title="HTTP, HTTPS &amp; REST APIs"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -917,7 +924,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdb06">
   <header>
     <div class="kicker">System Design · Beginner → Intermediate · Guide 06 · Carried over</div>
-    <h2>Stateless vs Stateful Services</h2>
+    <h2><span class="sdn">1.6</span> Stateless vs Stateful Services</h2>
     <p class="dek">Why keeping your servers stateless makes scaling far easier — and where your session data should really live.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1zCoKpooU4yOdhaUkOb6AEBFMPpezfpTJ/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1zCoKpooU4yOdhaUkOb6AEBFMPpezfpTJ" data-title="Stateless vs Stateful Services"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -994,7 +1001,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdb07">
   <header>
     <div class="kicker">System Design · Beginner → Intermediate · Guide 07 · Carried over</div>
-    <h2>The Three Metrics: Latency, Throughput, Availability</h2>
+    <h2><span class="sdn">1.7</span> The Three Metrics: Latency, Throughput, Availability</h2>
     <p class="dek">How we measure whether a system is fast, scalable, and reliable — in plain language first, then in depth.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1WxZr1Uw48GzNjm9fbJRiaFSyMkHxUKXc/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1WxZr1Uw48GzNjm9fbJRiaFSyMkHxUKXc" data-title="The Three Metrics: Latency, Throughput, Availability"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -1093,7 +1100,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdb08">
   <header>
     <div class="kicker">System Design · Beginner → Intermediate · Guide 08 · Carried over</div>
-    <h2>Caching</h2>
+    <h2><span class="sdn">1.8</span> Caching</h2>
     <p class="dek">How systems keep frequently-used data near the user — and skip the slow work of fetching or recomputing it on every request.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1b97fW4EYAMR95O-OJMgpvDNhSD53g_dm/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1b97fW4EYAMR95O-OJMgpvDNhSD53g_dm" data-title="Caching"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -1186,7 +1193,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdb09">
   <header>
     <div class="kicker">System Design · Beginner → Intermediate · Guide 09 · Carried over</div>
-    <h2>Load Balancing</h2>
+    <h2><span class="sdn">1.9</span> Load Balancing</h2>
     <p class="dek">One front door, many servers. How a single entry point spreads traffic across a fleet — and keeps your app up when one machine falls over.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1mAVDuirdjCn7J1aNOH1TSqIWgduHBSqJ/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1mAVDuirdjCn7J1aNOH1TSqIWgduHBSqJ" data-title="Load Balancing"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -1293,11 +1300,11 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
 <div class="pane" data-pane="sdi">
-<div class="wrap secband sdband" id="sdi"><h2>System Design · Intermediate</h2><span>carried over: guides 02–06 · new this week: 07 Rate Limiting, 08 API Gateway, 09 Microservices vs Monolith</span></div>
+<div class="wrap secband sdband" id="sdi"><h2><span class="sdn sdns">2</span> System Design · Intermediate</h2><span>carried over: guides 02–06 · new this week: 07 Rate Limiting, 08 API Gateway, 09 Microservices vs Monolith</span></div>
 <article class="wrap story sd" id="sdi02">
   <header>
     <div class="kicker">System Design · Intermediate · Guide 02 · Carried over</div>
-    <h2>Caching Strategies — a visual guide</h2>
+    <h2><span class="sdn">2.1</span> Caching Strategies — a visual guide</h2>
     <p class="dek">How systems remember expensive answers so they never have to compute them twice — from cache-aside and write-back to eviction policies, invalidation, and CDNs at the edge.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1376FDcmHmMJ7LYSy6TQYcJpxdsUR5-_N/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1376FDcmHmMJ7LYSy6TQYcJpxdsUR5-_N" data-title="Caching Strategies — a visual guide"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -1397,7 +1404,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdi03">
   <header>
     <div class="kicker">System Design · Intermediate · Guide 03 · Carried over</div>
-    <h2>Database Scaling</h2>
+    <h2><span class="sdn">2.2</span> Database Scaling</h2>
     <p class="dek">How to serve more reads, more writes, and more data than one machine can — replication, sharding, and indexing, explained visually.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1RWxXGR7O1afSUvC2PYNXvpVdXPwO53eo/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1RWxXGR7O1afSUvC2PYNXvpVdXPwO53eo" data-title="Database Scaling"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -1488,7 +1495,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdi04">
   <header>
     <div class="kicker">System Design · Intermediate · Guide 04 · Carried over</div>
-    <h2>SQL vs NoSQL</h2>
+    <h2><span class="sdn">2.3</span> SQL vs NoSQL</h2>
     <p class="dek">Key-value, document, wide-column, or graph — when each one beats a relational DB, and how your access patterns make the call.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1Wpm9uiV0NMVNXlzqKENEax5eEJXnXUhJ/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1Wpm9uiV0NMVNXlzqKENEax5eEJXnXUhJ" data-title="SQL vs NoSQL"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -1581,7 +1588,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdi05">
   <header>
     <div class="kicker">System Design · Intermediate · Guide 05 · Carried over</div>
-    <h2>CAP Theorem &amp; Consistency Models</h2>
+    <h2><span class="sdn">2.4</span> CAP Theorem &amp; Consistency Models</h2>
     <p class="dek">What a distributed database can and cannot promise when the network breaks — and the consistency models that live in between.</p>
     <div class="src"><a href="https://drive.google.com/file/d/14qnBoZFyp7UjS57BNeXM-oCTz4bLEPBb/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="14qnBoZFyp7UjS57BNeXM-oCTz4bLEPBb" data-title="CAP Theorem &amp; Consistency Models"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -1682,7 +1689,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdi06">
   <header>
     <div class="kicker">System Design · Intermediate · Guide 06 · Carried over</div>
-    <h2>Message Queues &amp; Async Processing</h2>
+    <h2><span class="sdn">2.5</span> Message Queues &amp; Async Processing</h2>
     <p class="dek">How systems push slow work off the request path — to stay fast, resilient, and loosely coupled.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1ArEwWGEEBOGd7qx6YXAk94Afjhbq8lfn/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1ArEwWGEEBOGd7qx6YXAk94Afjhbq8lfn" data-title="Message Queues &amp; Async Processing"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -1800,7 +1807,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdi07">
   <header>
     <div class="kicker">System Design · Intermediate · Guide 07 · New</div>
-    <h2>Rate Limiting</h2>
+    <h2><span class="sdn">2.6</span> Rate Limiting</h2>
     <p class="dek">How services stay fast and fair under pressure — token bucket, leaky bucket and sliding windows, explained from scratch.</p>
     <div class="src"><a href="https://drive.google.com/file/d/14AunBXfW4doJv3PpvXiBz7yCq7rqyfV6/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="14AunBXfW4doJv3PpvXiBz7yCq7rqyfV6" data-title="Rate Limiting"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -1907,7 +1914,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </article><article class="wrap story sd" id="sdi08">
   <header>
     <div class="kicker">System Design · Intermediate · Guide 08 · New</div>
-    <h2>API Gateway &amp; Reverse Proxy</h2>
+    <h2><span class="sdn">2.7</span> API Gateway &amp; Reverse Proxy</h2>
     <p class="dek">One front door for every request — handling TLS, auth, routing, and rate limits so your services don&#x27;t have to.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1hGkzWmglHx2VE4EiFun4nBRUz1eAx4H1/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1hGkzWmglHx2VE4EiFun4nBRUz1eAx4H1" data-title="API Gateway &amp; Reverse Proxy"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2037,7 +2044,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </article><article class="wrap story sd" id="sdi09">
   <header>
     <div class="kicker">System Design · Intermediate · Guide 09 · New</div>
-    <h2>Microservices vs. Monolith</h2>
+    <h2><span class="sdn">2.8</span> Microservices vs. Monolith</h2>
     <p class="dek">One codebase or many services? A visual, plain-language tour of the tradeoffs, where to draw service boundaries, and the real operational cost of going distributed.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1ekdin_eahsiWOYcsji26lDtjshG2gH2V/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1ekdin_eahsiWOYcsji26lDtjshG2gH2V" data-title="Microservices vs. Monolith"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2088,11 +2095,11 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
 <div class="pane" data-pane="sda">
-<div class="wrap secband sdband" id="sda"><h2>System Design · Advanced</h2><span>carried over: guides 01–05 · new this week: 06 Probabilistic Data Structures, 07 Multi-Region, 08 Idempotency</span></div>
+<div class="wrap secband sdband" id="sda"><h2><span class="sdn sdns">3</span> System Design · Advanced</h2><span>carried over: guides 01–05 · new this week: 06 Probabilistic Data Structures, 07 Multi-Region, 08 Idempotency</span></div>
 <article class="wrap story sd" id="sda01">
   <header>
     <div class="kicker">System Design · Advanced · Guide 01 · Carried over</div>
-    <h2>Consistent Hashing</h2>
+    <h2><span class="sdn">3.1</span> Consistent Hashing</h2>
     <p class="dek">Six stages, seven hand-drawn diagrams, one glossary. Every section carries a plain-language explanation, a diagram, intermediate depth, and a Hindi restatement.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1JjqMvHEfi8z-bqeWqpc0wpZnCwN5Wj48/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1JjqMvHEfi8z-bqeWqpc0wpZnCwN5Wj48" data-title="Consistent Hashing"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2165,7 +2172,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sda02">
   <header>
     <div class="kicker">System Design · Advanced · Guide 02 · Carried over</div>
-    <h2>Distributed Consensus: Raft &amp; Paxos</h2>
+    <h2><span class="sdn">3.2</span> Distributed Consensus: Raft &amp; Paxos</h2>
     <p class="dek">Five machines. One truth. No leader you can trust, no message you can rely on, no way to tell a dead node from a slow one — and yet, a decision that can never be reversed.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1tfIsPXyx4k5yXJZI86DXp3_jBmqU0f-S/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1tfIsPXyx4k5yXJZI86DXp3_jBmqU0f-S" data-title="Distributed Consensus: Raft &amp; Paxos"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2310,7 +2317,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sda03">
   <header>
     <div class="kicker">System Design · Advanced · Guide 03 · Carried over</div>
-    <h2>Replication &amp; Consistency — Deep Dive</h2>
+    <h2><span class="sdn">3.3</span> Replication &amp; Consistency — Deep Dive</h2>
     <p class="dek">How many copies must agree before a write is “done” — and what to do when the copies disagree anyway. Quorums, vector clocks, conflict resolution, and the Dynamo-style dial that lets you choose.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1W7UpnCc5VMwpZojR9KAtFLzZ6nitbJmc/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1W7UpnCc5VMwpZojR9KAtFLzZ6nitbJmc" data-title="Replication &amp; Consistency — Deep Dive"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2394,7 +2401,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sda04">
   <header>
     <div class="kicker">System Design · Advanced · Guide 04 · Carried over</div>
-    <h2>Distributed Transactions: 2PC &amp; Saga</h2>
+    <h2><span class="sdn">3.4</span> Distributed Transactions: 2PC &amp; Saga</h2>
     <p class="dek">Two-phase commit, and why it is fragile. The saga pattern, and what it costs. A visual walk through the one guarantee a database hands you for free — and that you must rebuild by hand the moment your data crosses a service boundary.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1XjqujG62GviTrKgrEfBNREJfYYoXF8Vr/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1XjqujG62GviTrKgrEfBNREJfYYoXF8Vr" data-title="Distributed Transactions: 2PC &amp; Saga"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2535,7 +2542,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sda05">
   <header>
     <div class="kicker">System Design · Advanced · Guide 05 · Carried over</div>
-    <h2>Event Sourcing &amp; CQRS</h2>
+    <h2><span class="sdn">3.5</span> Event Sourcing &amp; CQRS</h2>
     <p class="dek">true. This is what happens when you refuse to accept that trade — and</p>
     <div class="src"><a href="https://drive.google.com/file/d/1u2HPY47MvK5XX70weXwQOr0nnn4f6Tx7/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1u2HPY47MvK5XX70weXwQOr0nnn4f6Tx7" data-title="Event Sourcing &amp; CQRS"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2635,7 +2642,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sda06">
   <header>
     <div class="kicker">System Design · Advanced · Guide 06 · New</div>
-    <h2>Probabilistic Data Structures</h2>
+    <h2><span class="sdn">3.6</span> Probabilistic Data Structures</h2>
     <p class="dek">Bloom filters, HyperLogLog and Count-Min Sketch — how giving up a sliver of certainty buys back thousands of times the memory.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1DmRyekXnNHJ_7PRckS5A1h0abrVS4H3H/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1DmRyekXnNHJ_7PRckS5A1h0abrVS4H3H" data-title="Probabilistic Data Structures"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2718,7 +2725,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </article><article class="wrap story sd" id="sda07">
   <header>
     <div class="kicker">System Design · Advanced · Guide 07 · New</div>
-    <h2>Geo-Distribution &amp; Multi-Region</h2>
+    <h2><span class="sdn">3.7</span> Geo-Distribution &amp; Multi-Region</h2>
     <p class="dek">Active-active vs active-passive, data locality, replication lag, and disaster recovery with RPO and RTO.</p>
     <div class="src"><a href="https://drive.google.com/file/d/15aI4_w-Y_vWDK53rMEAA8qwO6NgHKR88/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="15aI4_w-Y_vWDK53rMEAA8qwO6NgHKR88" data-title="Geo-Distribution &amp; Multi-Region"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2844,7 +2851,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </article><article class="wrap story sd" id="sda08">
   <header>
     <div class="kicker">System Design · Advanced · Guide 08 · New</div>
-    <h2>Idempotency &amp; Exactly-Once</h2>
+    <h2><span class="sdn">3.8</span> Idempotency &amp; Exactly-Once</h2>
     <p class="dek">A timeout never tells you whether the work happened. So clients retry, and duplicates become the normal weather of distributed systems. &quot;Exactly-once delivery&quot; doesn&#x27;t exist — what real systems build is at-least-once delivery plus idempotency, which makes the second, third and eighth copy of a request completely harmless.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1tCR6NRMr3aTqWo9Xbzfw_65VDLBHu0rD/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1tCR6NRMr3aTqWo9Xbzfw_65VDLBHu0rD" data-title="Idempotency &amp; Exactly-Once"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -2938,11 +2945,11 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
 <div class="pane" data-pane="sdr">
-<div class="wrap secband" id="sdr"><h2>System Design · Real Systems</h2><span>Carried over: URL Shortener, Pastebin, Product Catalog, Twitter, Instagram · the next two guides are scanned (image-only) PDFs and wait for OCR</span></div>
+<div class="wrap secband" id="sdr"><h2><span class="sdn sdns">4</span> System Design · Real Systems</h2><span>Carried over: URL Shortener, Pastebin, Product Catalog, Twitter, Instagram · the next two guides are scanned (image-only) PDFs and wait for OCR</span></div>
 <article class="wrap story sd" id="sdr-b10">
   <header>
     <div class="kicker">System Design · Real Systems · Carried over</div>
-    <h2>Designing a URL Shortener</h2>
+    <h2><span class="sdn">4.1</span> Designing a URL Shortener</h2>
     <p class="dek">How a 2,000-character link becomes short.ly/x7Gh2a — and keeps</p>
     <div class="src"><a href="https://drive.google.com/file/d/1nLmgFRed0X1wL5EZHgbJR-8yjXlc2Zl4/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1nLmgFRed0X1wL5EZHgbJR-8yjXlc2Zl4" data-title="Designing a URL Shortener"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -3012,7 +3019,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdr-b11">
   <header>
     <div class="kicker">System Design · Real Systems · Carried over</div>
-    <h2>Design a Basic Pastebin</h2>
+    <h2><span class="sdn">4.2</span> Design a Basic Pastebin</h2>
     <p class="dek">Store a blob of text, hand back a tiny ID, and let anyone fetch it again from a short link. A complete, visual walk‑through of the smallest useful web service — endpoint by endpoint, box by box.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1SDJA1_01-2rxyxs8_x_Pki4QleaCU0hq/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1SDJA1_01-2rxyxs8_x_Pki4QleaCU0hq" data-title="Design a Basic Pastebin"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -3100,7 +3107,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdr-b12">
   <header>
     <div class="kicker">System Design · Real Systems · Carried over</div>
-    <h2>Designing a Product Catalog</h2>
+    <h2><span class="sdn">4.3</span> Designing a Product Catalog</h2>
     <p class="dek">How an online store lists many products — and shows you one — from data model to a page that never lags.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1U9L7js9fwjvecUm9vL4r4kW2FCWZeHWg/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1U9L7js9fwjvecUm9vL4r4kW2FCWZeHWg" data-title="Designing a Product Catalog"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -3179,7 +3186,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdr-i12">
   <header>
     <div class="kicker">System Design · Real Systems · Carried over</div>
-    <h2>Designing Twitter / X — the feed</h2>
+    <h2><span class="sdn">4.4</span> Designing Twitter / X — the feed</h2>
     <p class="dek">How do you show hundreds of millions of people a fresh, personal timeline in milliseconds? The canonical system-design puzzle — fan-out, caching, and hot keys — unpacked.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1qXtLIxIr9HnUvtL-IUdLa1UQAr38I8NI/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1qXtLIxIr9HnUvtL-IUdLa1UQAr38I8NI" data-title="Designing Twitter / X — the feed"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -3284,7 +3291,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <article class="wrap story sd" id="sdr-i13">
   <header>
     <div class="kicker">System Design · Real Systems · Carried over</div>
-    <h2>Design Instagram</h2>
+    <h2><span class="sdn">4.5</span> Design Instagram</h2>
     <p class="dek">Photo upload &amp; feed — how object storage, a CDN, and a separate metadata database fit together.</p>
     <div class="src"><a href="https://drive.google.com/file/d/1TO_5wXPmU7_se4aF4DOm5TVx4qgyfL85/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1TO_5wXPmU7_se4aF4DOm5TVx4qgyfL85" data-title="Design Instagram"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -3366,11 +3373,11 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 #sdeb.secband{background:linear-gradient(90deg,#e6ecff,#e7f8f1)!important}#sder.secband{background:linear-gradient(90deg,#e7f8f1,#fff1e6)!important}
 </style>
 <div class="pane" data-pane="sdeb">
-<div class="wrap secband" id="sdeb"><h2>System Design · Educative Summaries · Building Blocks</h2><span>18 study guides · from 03_System Design / educative_summary_all / Building Blocks</span></div>
+<div class="wrap secband" id="sdeb"><h2><span class="sdn sdns">5</span> System Design · Educative Summaries · Building Blocks</h2><span>18 study guides · from 03_System Design / educative_summary_all / Building Blocks</span></div>
 <article class="wrap story sd" id="sde-blob">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Blob Store — storing billions of photos, videos and files</h2>
+    <h2><span class="sdn">5.1</span> Blob Store — storing billions of photos, videos and files</h2>
     <p class="dek">How to design a large-scale store for unstructured data (the kind of system behind YouTube, Netflix, S3 and Azure Blob Storage): requirements, sizing, architecture, chunking, partitioning, replication, deletes, streaming and how the design holds up.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1uXrEa7qHtgVtHfxCHsMAKm5pcq20pNjT/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1uXrEa7qHtgVtHfxCHsMAKm5pcq20pNjT" data-title="Blob Store (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -3551,7 +3558,7 @@ listContainers(accountID)</pre>
 <article class="wrap story sd" id="sde-bb">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Building Blocks for Modern System Design — the 16 reusable bricks</h2>
+    <h2><span class="sdn">5.2</span> Building Blocks for Modern System Design — the 16 reusable bricks</h2>
     <p class="dek">A bottom-up tour of the 16 parts that appear in almost every large distributed system (DNS, load balancers, databases, caches, queues, rate limiters, blob stores and more): what each one does, its key ideas and when to use it.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1unMGQWqk0n4J8EAlIOkLpfzjiGV6PaFW/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1unMGQWqk0n4J8EAlIOkLpfzjiGV6PaFW" data-title="Building Blocks for Modern System Design (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -3767,7 +3774,7 @@ listContainers(accountID)</pre>
 <article class="wrap story sd" id="sde-cdn">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>CDN — bringing content physically closer to users</h2>
+    <h2><span class="sdn">5.3</span> CDN — bringing content physically closer to users</h2>
     <p class="dek">The full content delivery network design: why one data centre is not enough, requirements, components and workflow, APIs, push vs pull, multi-tier caching, nearest-proxy routing, consistency, where to put proxies, build vs buy (Netflix Open Connect) and how the design is evaluated.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/15f7jZ4r85fg6awHUUWEBmpRnVrDc4xlr/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="15f7jZ4r85fg6awHUUWEBmpRnVrDc4xlr" data-title="CDN (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -3940,7 +3947,7 @@ Location: https://static.xx.fbcdn.net/logo.svg</pre>
 <article class="wrap story sd" id="sde-csm">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Client-Side Monitoring &amp; Distributed Caching — seeing failures your servers can't, and keeping hot data close</h2>
+    <h2><span class="sdn">5.4</span> Client-Side Monitoring &amp; Distributed Caching — seeing failures your servers can't, and keeping hot data close</h2>
     <p class="dek">Part I explains why client-side errors (DNS, routing and BGP leaks, third-party failures) are invisible to server monitoring. Part II designs a client-side monitoring system, moving from probers to agents and collectors with privacy safeguards. Part III lays the foundations of distributed caching: hits and misses, layers, workflow, best practices and tools.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1HK5lbGx5Rhz6mtg66mbc1Ed4Wnrieppu/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1HK5lbGx5Rhz6mtg66mbc1Ed4Wnrieppu" data-title="Client-Side Monitoring &amp; Distributed Caching (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -4098,7 +4105,7 @@ Location: https://static.xx.fbcdn.net/logo.svg</pre>
 <article class="wrap story sd" id="sde-dns">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>DNS — the internet's phone book</h2>
+    <h2><span class="sdn">5.5</span> DNS — the internet's phone book</h2>
     <p class="dek">How the Domain Name System turns names into IP addresses: resource records, the four server roles, iterative vs recursive lookups, caching at every layer, and why DNS is scalable, reliable and eventually consistent. Also covers how to read nslookup and dig output.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1Gw5dKBXu4Ls8Y6IksZ2OJzyDckCxXXDv/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1Gw5dKBXu4Ls8Y6IksZ2OJzyDckCxXXDv" data-title="DNS (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -4231,7 +4238,7 @@ Resolver ──────────────▶ Client: final IP</pre>
 <article class="wrap story sd" id="sde-db">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Databases — how data is stored, copied and split at scale</h2>
+    <h2><span class="sdn">5.6</span> Databases — how data is stored, copied and split at scale</h2>
     <p class="dek">Why flat files fail, SQL vs NoSQL and the four NoSQL models, replication (single-leader, multi-leader, leaderless with quorums), partitioning and rebalancing, and the trade-off between centralized and distributed databases, ending with a worked query-cost example.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1X7qOn5NIQ1ps8mRz3aCY8wdHE1xRIVPq/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1X7qOn5NIQ1ps8mRz3aCY8wdHE1xRIVPq" data-title="Databases (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -4451,7 +4458,7 @@ Total time  T = a + v / b    (v = bits moved)</pre>
 <article class="wrap story sd" id="sde-dmon">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Distributed Monitoring — seeing failures before users do</h2>
+    <h2><span class="sdn">5.7</span> Distributed Monitoring — seeing failures before users do</h2>
     <p class="dek">Why monitoring is essential in large distributed systems, how a quiet failure cascades into a user-facing error, server-side vs client-side errors, and the building blocks of a monitoring system: metrics, push vs pull collection, time-series storage, instrumentation and alerting.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1jUO3E6QciipPT5QiG7RYfeYsVqcCoSr9/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1jUO3E6QciipPT5QiG7RYfeYsVqcCoSr9" data-title="Distributed Monitoring (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -4585,7 +4592,7 @@ top</pre>
 <article class="wrap story sd" id="sde-dcache">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Distributed Cache — designing a fast RAM layer in front of the database</h2>
+    <h2><span class="sdn">5.8</span> Distributed Cache — designing a fast RAM layer in front of the database</h2>
     <p class="dek">Why caching matters, the building blocks (write and eviction policies, invalidation, consistent hashing, LRU internals, sharding models, cache client), a high-level and detailed design, an evaluation against requirements with Effective Access Time, and a Memcached vs Redis comparison.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1Rgnrdgau-2R6LYNolIpUrh1popxrqsXq/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1Rgnrdgau-2R6LYNolIpUrh1popxrqsXq" data-title="Distributed Cache (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -4769,7 +4776,7 @@ delete &lt;key&gt; [&lt;time&gt;]</pre>
 <article class="wrap story sd" id="sde-dlog">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Distributed Logging — collecting, searching and keeping logs across thousands of services</h2>
+    <h2><span class="sdn">5.9</span> Distributed Logging — collecting, searching and keeping logs across thousands of services</h2>
     <p class="dek">What logs are and why print statements aren’t enough, how logging works across microservices (sampling, severity levels, structure, security and Log4Shell), and the full design of a horizontally scalable logging service built on pub-sub, blob storage and distributed search.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/12cB1qv8CSRqGGtF5vfwB2aVq18CKrEdW/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="12cB1qv8CSRqGGtF5vfwB2aVq18CKrEdW" data-title="Distributed Logging (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -4934,7 +4941,7 @@ Blob storage → expiration checker → cold storage / delete</pre>
 <article class="wrap story sd" id="sde-dmq">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Distributed Messaging Queue — buffering work between producers and consumers at scale</h2>
+    <h2><span class="sdn">5.10</span> Distributed Messaging Queue — buffering work between producers and consumers at scale</h2>
     <p class="dek">Core concepts, patterns and tools; requirements and why a single-server queue fails; ordering, sorting and concurrency trade-offs; a frontend, metadata and backend architecture with two replication models; and an evaluation covering deletion strategies and delivery guarantees.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1gy9NJBSDQYTMDdqW7cnHeRXmofTGEAUS/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1gy9NJBSDQYTMDdqW7cnHeRXmofTGEAUS" data-title="Distributed Messaging Queue (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -5122,7 +5129,7 @@ Blob storage → expiration checker → cold storage / delete</pre>
 <article class="wrap story sd" id="sde-dsearch">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Distributed Search — from one inverted index to a replicated search cluster</h2>
+    <h2><span class="sdn">5.11</span> Distributed Search — from one inverted index to a replicated search cluster</h2>
     <p class="dek">How a large search system (YouTube search is the running example) is designed: requirements and estimates, the inverted index, document vs. term partitioning, MapReduce indexing, replication, and splitting indexing from searching.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1M8bfOJH6ONoPb9d12eTvWFLx88tTAuRQ/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1M8bfOJH6ONoPb9d12eTvWFLx88tTAuRQ" data-title="Distributed Search (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -5323,7 +5330,7 @@ lucene         ([2,3],   [1,1],   [[9],[12]])</pre>
 <article class="wrap story sd" id="sde-dts">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Distributed Task Scheduler — deciding which task runs where, when and for how long</h2>
+    <h2><span class="sdn">5.12</span> Distributed Task Scheduler — deciding which task runs where, when and for how long</h2>
     <p class="dek">How a data-center-scale, multi-tenant task scheduler is designed: requirements, components (rate limiter, submitter cluster, RDB + graph DB, distributed queue, resource manager), and the production concerns of priority, execution caps, idempotency and security.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1bwnlB1m_blchzMSf2-hNAkotQY4TQsJl/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1bwnlB1m_blchzMSf2-hNAkotQY4TQsJl" data-title="Distributed Task Scheduler (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -5499,7 +5506,7 @@ lucene         ([2,3],   [1,1],   [[9],[12]])</pre>
 <article class="wrap story sd" id="sde-lb">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Load Balancers — from first principles to multi-tier traffic architecture</h2>
+    <h2><span class="sdn">5.13</span> Load Balancers — from first principles to multi-tier traffic architecture</h2>
     <p class="dek">What load balancers do and where they sit, global (GSLB/DNS) vs. local balancing, the main algorithms, stateful vs. stateless, Layer 4 vs. Layer 7, the Tier 0–3 hierarchy, and hardware vs. software vs. cloud options.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1f_RXshMlBmvtELLE_U89TRrlzg6gG0Yw/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1f_RXshMlBmvtELLE_U89TRrlzg6gG0Yw" data-title="Load Balancers (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -5664,7 +5671,7 @@ backend slidesServers
 <article class="wrap story sd" id="sde-mon">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Monitoring System — collecting, alerting on and visualising fleet health</h2>
+    <h2><span class="sdn">5.14</span> Monitoring System — collecting, alerting on and visualising fleet health</h2>
     <p class="dek">How a large-scale monitoring system is designed: what it must track, the collector / time-series DB / querying core, service discovery and alerting, the hybrid pull-push hierarchy for global scale, and heat maps for visualisation.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1uyBNXehgeyb19_zr53cpDPupH22oNvEZ/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1uyBNXehgeyb19_zr53cpDPupH22oNvEZ" data-title="Monitoring System (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -5787,7 +5794,7 @@ backend slidesServers
 <article class="wrap story sd" id="sde-pubsub">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Pub-Sub — from first principles to a broker-based architecture</h2>
+    <h2><span class="sdn">5.15</span> Pub-Sub — from first principles to a broker-based architecture</h2>
     <p class="dek">What publish–subscribe messaging is and why it matters, its use cases, requirements and API, and two designs — a queue-based one and a Kafka-like broker with partitions, segments, offsets and replication.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1A2s35JWWxA7slxRoCHKfE71KIZVqPLeA/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1A2s35JWWxA7slxRoCHKfE71KIZVqPLeA" data-title="Pub-Sub (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -5943,7 +5950,7 @@ delete_topic(topic_ID)         → delete the topic</pre>
 <article class="wrap story sd" id="sde-rl">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Rate Limiter — the traffic cop in front of your APIs</h2>
+    <h2><span class="sdn">5.16</span> Rate Limiter — the traffic cop in front of your APIs</h2>
     <p class="dek">What a rate limiter is and why every large service needs one, how to place and build it as a distributed service, and how the five classic algorithms (token bucket, leaking bucket, fixed window, sliding log, sliding counter) trade memory against burst handling.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1AjHl3vDZHsjO0ALbACNhAfzhn6vEzoRm/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1AjHl3vDZHsjO0ALbACNhAfzhn6vEzoRm" data-title="Rate Limiter (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -6152,7 +6159,7 @@ rate = 88 × (60 − 15) / 60 + 12 = 66 + 12 = 78  &lt; 100  → allowed</pre>
 <article class="wrap story sd" id="sde-shc">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Sharded Counters — counting likes and views at planet scale</h2>
+    <h2><span class="sdn">5.17</span> Sharded Counters — counting likes and views at planet scale</h2>
     <p class="dek">How to beat the "heavy hitters" problem by splitting one hot counter into many shards: the APIs, shard sizing, write routing, periodic read aggregation, Top K trends, placement, and how the design meets availability, scalability and reliability.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1sP0PvH57Khn9wzXQ8q3-VHE0gCw7gMJh/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1sP0PvH57Khn9wzXQ8q3-VHE0gCw7gMJh" data-title="Sharded Counters (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -6286,7 +6293,7 @@ readCounter(counter_id)                   // returns aggregated total</pre>
 <article class="wrap story sd" id="sde-seq">
   <header>
     <div class="kicker">System Design · Educative summary · Building Blocks · New</div>
-    <h2>Sequencers &amp; Unique IDs — from UUIDs to Snowflake and TrueTime</h2>
+    <h2><span class="sdn">5.18</span> Sequencers &amp; Unique IDs — from UUIDs to Snowflake and TrueTime</h2>
     <p class="dek">Why distributed systems need globally unique IDs, three ways to generate them (UUID, database with offsets, range handler), and five ways to make IDs also capture time and causality (Unix timestamps, Twitter Snowflake, Lamport clocks, vector clocks, Google TrueTime).</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Building Blocks</span><a href="https://drive.google.com/file/d/1M7x44RRXtqn237T_2xQTDASpGmVOAg6L/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1M7x44RRXtqn237T_2xQTDASpGmVOAg6L" data-title="Sequencers &amp; Unique IDs (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -6438,11 +6445,11 @@ Years to use up range    ≈ 2^64 ÷ (365 × 10^9) ≈ 50.5 million years</pre>
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
 <div class="pane" data-pane="sder">
-<div class="wrap secband" id="sder"><h2>System Design · Educative Summaries · Real Systems</h2><span>8 study guides · from 03_System Design / educative_summary_all / System Design</span></div>
+<div class="wrap secband" id="sder"><h2><span class="sdn sdns">6</span> System Design · Educative Summaries · Real Systems</h2><span>8 study guides · from 03_System Design / educative_summary_all / System Design</span></div>
 <article class="wrap story sd" id="sde-gmaps">
   <header>
     <div class="kicker">System Design · Educative summary · Real Systems · New</div>
-    <h2>Google Maps — routing a world-scale road graph in 2–3 seconds</h2>
+    <h2><span class="sdn">6.1</span> Google Maps — routing a world-scale road graph in 2–3 seconds</h2>
     <p class="dek">Requirements and estimates for a global navigation service, its components and APIs, how segmentation and exit points tame a billions-of-nodes graph, how live location streams sharpen ETAs, the storage schema and workflows, and how the design meets every requirement.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Real Systems</span><a href="https://drive.google.com/file/d/1zrHT1KbR1ZIlh_q6BAXuOYF_5A41IRN6/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1zrHT1KbR1ZIlh_q6BAXuOYF_5A41IRN6" data-title="Google Maps (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -6620,7 +6627,7 @@ directions(curr_location)</pre>
 <article class="wrap story sd" id="sde-quora">
   <header>
     <div class="kicker">System Design · Educative summary · Real Systems · New</div>
-    <h2>Quora — a community Q&amp;A platform for 300M daily users</h2>
+    <h2><span class="sdn">6.2</span> Quora — a community Q&amp;A platform for 300M daily users</h2>
     <p class="dek">Requirements and back-of-envelope numbers for Quora, the initial design (web/app servers, MySQL, HBase, Memcached, Redis, CDN, ML compute), feature workflows and APIs, the limitations that drive the final design (service hosts, vertical sharding, MyRocks, Kafka), and the evaluation with disaster recovery.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Real Systems</span><a href="https://drive.google.com/file/d/1cDmorpmlqP6hHmAQ8LLO2i48IeAMkHv2/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1cDmorpmlqP6hHmAQ8LLO2i48IeAMkHv2" data-title="Quora (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -6790,7 +6797,7 @@ search(user_id, search_text)                 // user_id optional for guests</pre
 <article class="wrap story sd" id="sde-yt">
   <header>
     <div class="kicker">System Design · Educative summary · Real Systems · New</div>
-    <h2>YouTube — uploading, encoding and streaming video at planet scale</h2>
+    <h2><span class="sdn">6.3</span> YouTube — uploading, encoding and streaming video at planet scale</h2>
     <p class="dek">Requirements and capacity math for YouTube, the building blocks and APIs, the detailed design (Lighttpd, MySQL, Bigtable, encoders, CDN), search, evaluation and trade-offs (including de-duplication and Vitess), and the real-world encode → deploy → deliver pipeline with recommendations and adaptive bitrate streaming.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Real Systems</span><a href="https://drive.google.com/file/d/18m4YS7JPHAW13A8cJxConGWpwtPlT469/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="18m4YS7JPHAW13A8cJxConGWpwtPlT469" data-title="YouTube (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -6980,7 +6987,7 @@ commentVideo(user_id, video_id, comment_text)</pre>
 <article class="wrap story sd" id="sde-uber">
   <header>
     <div class="kicker">System Design · Educative summary · Real Systems · New</div>
-    <h2>Uber — designing a ride-hailing platform</h2>
+    <h2><span class="sdn">6.4</span> Uber — designing a ride-hailing platform</h2>
     <p class="dek">How to design an Uber-like service end to end: requirements and sizing, the high-level workflow and APIs, finding nearby drivers with a quadtree, ETA routing, databases, the Kafka-based payment pipeline, RADAR fraud detection and a final check against the non-functional goals.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Real Systems</span><a href="https://drive.google.com/file/d/12uiWF0LsssklWCQ5xLzF45-tdThmQxsM/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="12uiWF0LsssklWCQ5xLzF45-tdThmQxsM" data-title="Uber (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -7205,7 +7212,7 @@ showTripUpdates(tripID, riderID, driverID, driverlat, driverlong, time_elapsed, 
 <article class="wrap story sd" id="sde-tiny">
   <header>
     <div class="kicker">System Design · Educative summary · Real Systems · New</div>
-    <h2>TinyURL — designing a URL shortener</h2>
+    <h2><span class="sdn">6.5</span> TinyURL — designing a URL shortener</h2>
     <p class="dek">Requirements, sizing, the high-level and detailed design, request workflows, the Base-58 encoding maths, capacity planning for the ID space, and how each non-functional goal is met.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Real Systems</span><a href="https://drive.google.com/file/d/1D-a_i_gHWfvZPoHoeuIIHV1XZ1tw8RpN/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1D-a_i_gHWfvZPoHoeuIIHV1XZ1tw8RpN" data-title="TinyURL (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -7358,7 +7365,7 @@ Lifetime      ≈ (2^64 − 10^9) / 2.4B ≈ 7.69 billion years</pre>
 <article class="wrap story sd" id="sde-tw">
   <header>
     <div class="kicker">System Design · Educative summary · Real Systems · New</div>
-    <h2>Twitter (X) — designing a global microblogging platform</h2>
+    <h2><span class="sdn">6.6</span> Twitter (X) — designing a global microblogging platform</h2>
     <p class="dek">Requirements, building blocks, the full API surface, Twitter’s polyglot storage (Manhattan, HDFS, FlockDB, Lucene), Pelikan caching, observability, sharded counters and Top-K trends, and the client-side load balancer evolution that ends in deterministic aperture.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Real Systems</span><a href="https://drive.google.com/file/d/1oaJU-0-syqok0LhaqTmxb77pA18hSTz5/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1oaJU-0-syqok0LhaqTmxb77pA18hSTz5" data-title="Twitter (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -7548,7 +7555,7 @@ retweet(user_id, tweet_id, retweet_user_id)                       // undoRetweet
 <article class="wrap story sd" id="sde-wa">
   <header>
     <div class="kicker">System Design · Educative summary · Real Systems · New</div>
-    <h2>WhatsApp — designing an end-to-end encrypted messenger</h2>
+    <h2><span class="sdn">6.7</span> WhatsApp — designing an end-to-end encrypted messenger</h2>
     <p class="dek">How a chat system for about 2 billion users and 100 billion+ messages a day works: requirements, the chat-server flow behind the sent/delivered/read ticks, APIs, WebSocket connection management, Mnesia message storage, media, group chat via Kafka, and the CAP and latency-versus-security trade-offs.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Real Systems</span><a href="https://drive.google.com/file/d/1S0UcBPUeePgMNgj3QcQxrMnYczUBlbmT/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="1S0UcBPUeePgMNgj3QcQxrMnYczUBlbmT" data-title="WhatsApp (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
@@ -7694,7 +7701,7 @@ downloadFile(user_id, file_id)      // GET: fetch media/doc by ID</pre>
 <article class="wrap story sd" id="sde-nf">
   <header>
     <div class="kicker">System Design · Educative summary · Real Systems · New</div>
-    <h2>Newsfeed (Instagram) — generating, ranking and serving feeds</h2>
+    <h2><span class="sdn">6.8</span> Newsfeed (Instagram) — generating, ranking and serving feeds</h2>
     <p class="dek">Two linked interview problems: how a Facebook-style newsfeed is generated, ranked and published, and how Instagram stores and serves photos, videos and timelines to hundreds of millions of daily users with push, pull and hybrid fan-out.</p>
     <div class="src"><span>From: 03_System Design / educative_summary_all / Real Systems</span><a href="https://drive.google.com/file/d/11qHXN7WA02yyCKWsTyz3mzGnH5M_ukLc/view">Open original PDF ↗</a></div>
     <label class="rd" data-pdf="11qHXN7WA02yyCKWsTyz3mzGnH5M_ukLc" data-title="Newsfeed (Instagram) (Educative summary)"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
