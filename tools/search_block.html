@@ -1,0 +1,108 @@
+<!--GSEARCH-->
+<style>/*GSEARCH*/
+#gsbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+#gsbtn svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#gsov{position:fixed;inset:0;z-index:9000;background:rgba(18,20,40,.42);display:none;align-items:flex-start;justify-content:center;padding:6vh 12px 12px}
+#gsov.on{display:flex}
+#gsbox{background:#fff;color:#1d1f33;width:min(720px,100%);max-height:86vh;border-radius:16px;box-shadow:0 18px 60px rgba(10,12,40,.35);display:flex;flex-direction:column;overflow:hidden;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#gsin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #e6e7f0}
+#gsin svg{width:20px;height:20px;flex:none;fill:none;stroke:#6b6f86;stroke-width:2.2;stroke-linecap:round}
+#gsq{flex:1;border:0;outline:0;font:inherit;font-size:18px;background:transparent;color:inherit;min-width:0}
+#gsx{all:unset;cursor:pointer;color:#6b6f86;font-size:13px;padding:4px 8px;border:1px solid #e0e1ea;border-radius:8px}
+#gsf{display:flex;gap:6px;padding:8px 16px;border-bottom:1px solid #f0f0f5;flex-wrap:wrap}
+#gsf button{all:unset;cursor:pointer;font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid #e0e1ea;color:#4a4d66}
+#gsf button.on{background:#4b4fc4;border-color:#4b4fc4;color:#fff}
+#gsr{overflow:auto;padding:6px 0}
+#gsr a{display:block;padding:10px 16px;color:inherit;text-decoration:none;border-left:3px solid transparent}
+#gsr a.cur,#gsr a:hover{background:#f3f3fb;border-left-color:#4b4fc4}
+#gsr .t{font-weight:650;font-size:15.5px}
+#gsr .t b,#gsr .d b{background:#fff1a8;font-weight:inherit;border-radius:3px;padding:0 1px}
+#gsr .m{font-size:12.5px;color:#6b6f86;margin-top:2px}
+#gsr .m .rp{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:6px;margin-right:6px;background:#eef0ff;color:#4b4fc4}
+#gsr .m .rp.n{background:#e9f8ee;color:#16803a}
+#gsr .d{font-size:13px;color:#4a4d66;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#gsr .ok{color:#0aac23;font-weight:700;margin-left:6px}
+#gsr .empty{padding:22px 16px;color:#6b6f86}
+#gsk{padding:8px 16px;border-top:1px solid #f0f0f5;font-size:12px;color:#8a8da3}
+mark.sqhit{background:#ffe066;color:inherit;border-radius:3px;box-shadow:0 0 0 3px #ffe066;transition:background 1s,box-shadow 1s}
+mark.sqhit.fade{background:transparent;box-shadow:none}
+@media print{#gsbtn,#gsov{display:none!important}}
+</style>
+<script>/*GSEARCH — search every topic in both reports, forgiving typos and partial words*/
+(()=>{
+const P=location.pathname,HERE=/\/tech\//.test(P)?'t':/\/nontech\//.test(P)?'n':'h';
+const URLS={t:'../tech/',n:'../nontech/'},IDX='../search.json';
+let D=null,loading=null,VOC=null,STOP=new Set(),sel=0,res=[],filt='all',lastQ='';
+const stem=w=>{if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>5&&w.endsWith('ing'))return w.slice(0,-3);if(w.length>4&&w.endsWith('ed'))return w.slice(0,-2);if(w.length>4&&/(ss|x|ch|sh)es$/.test(w))return w.slice(0,-2);if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);return w};
+const toks=t=>(t.toLowerCase().match(/[\p{L}\p{M}\p{N}_#+]+/gu)||[]).map(w=>w.replace(/^_+|_+$/g,'')).filter(w=>(w.length>1||w==='c#')&&!STOP.has(w)&&!/^\d+$/.test(w)).map(stem);
+const load=()=>loading||(loading=fetch(IDX).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;STOP=new Set(j.stop||[]);VOC=Object.keys(j.terms);return j}).catch(e=>{loading=null;throw e}));
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){const v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));c[j]=v;if(v<mn)mn=v}if(mn>max)return max+1;p=c}return p[b.length]}
+function cands(q){const out=[];const L=q.length;
+ for(const t of VOC){let s=0;
+  if(t===q)s=1;
+  else if(L>=2&&t.startsWith(q))s=.82*Math.max(.55,L/t.length);
+  else if(L>=4&&q.startsWith(t)&&t.length>=4)s=.6;
+  else if(L>=4&&t.includes(q))s=.5;
+  else if(L>=4&&Math.abs(t.length-L)<=2){const mx=L>=7?2:1,d=lev(q,t,mx);if(d<=mx)s=d===1?.7:.5}
+  if(s)out.push([t,s])}
+ out.sort((a,b)=>b[1]-a[1]);return out.slice(0,60)}
+function search(q){const qs=[...new Set(toks(q))];if(!qs.length)return[];
+ const score=new Map(),hit=new Map(),words=new Map();
+ qs.forEach((x,qi)=>{const best=new Map();for(const[t,s]of cands(x)){const p=D.terms[t];for(let i=0;i<p.length;i+=2){const d=p[i],v=s*p[i+1];const b=best.get(d);if(!b||v>b[0])best.set(d,[v,t])}}
+  best.forEach(([v,t],d)=>{score.set(d,(score.get(d)||0)+v);hit.set(d,(hit.get(d)||0)+1);if(!words.has(d))words.set(d,new Set());words.get(d).add(t)})});
+ const ql=q.trim().toLowerCase();const out=[];
+ score.forEach((v,d)=>{const doc=D.docs[d];const cov=hit.get(d)/qs.length;let s=v*cov*cov;
+  const tl=doc[3].toLowerCase();if(ql.length>2&&tl.includes(ql))s+=120;else if(ql.length>2&&(doc[5]||'').toLowerCase().includes(ql))s+=30;
+  out.push({d,s,w:[...words.get(d)]})});
+ out.sort((a,b)=>b.s-a.s);return out}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mark(text,ws){let h=esc(text);const parts=ws.filter(w=>w.length>1).sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ if(!parts.length)return h;try{return h.replace(new RegExp('('+parts.join('|')+')[\\p{L}\\p{M}]*','giu'),'<b>$1</b>').replace(/<b>([^<]*)<\/b>/g,(m)=>m)}catch(e){return h}}
+const readSet=()=>{try{const r=JSON.parse(localStorage.getItem('tg-read-v1')||'{}');return new Set(Object.values(r).map(x=>x&&x.title).filter(Boolean))}catch(e){return new Set()}};
+/* ---------- UI ---------- */
+const ov=document.createElement('div');ov.id='gsov';ov.innerHTML='<div id="gsbox" role="dialog" aria-label="Search all topics"><div id="gsin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gsq" type="search" placeholder="Search all topics — typos and part-words are fine" autocomplete="off" spellcheck="false"><button id="gsx" type="button">Esc</button></div><div id="gsf"><button data-f="all" class="on">All</button><button data-f="t">Tech</button><button data-f="n">Non-tech</button></div><div id="gsr"></div><div id="gsk">↑ ↓ to move · Enter to open · press / or Ctrl+K to search from anywhere</div></div>';
+document.body.appendChild(ov);
+const Q=ov.querySelector('#gsq'),R=ov.querySelector('#gsr');
+function render(){const q=Q.value;if(!q.trim()){R.innerHTML='<div class="empty">Type a word or two — e.g. <i>consistent hashing</i>, <i>async await</i>, <i>मौर्य</i>, <i>photosinthesis</i>.</div>';res=[];return}
+ if(!D){R.innerHTML='<div class="empty">Loading the search index…</div>';load().then(render).catch(()=>{R.innerHTML='<div class="empty">Could not load search. Check your connection and try again.</div>'});return}
+ res=search(q).filter(r=>filt==='all'||D.docs[r.d][1]===filt).slice(0,40);sel=0;const rd=readSet();
+ if(!res.length){R.innerHTML='<div class="empty">Nothing found for “'+esc(q)+'”. Try fewer or different words.</div>';return}
+ R.innerHTML=res.map((r,i)=>{const[id,rp,num,title,sec,dek]=D.docs[r.d];const ws=[...r.w,...toks(q)];
+  return '<a href="'+(rp===HERE?'#'+id:URLS[rp]+'#'+id)+'" data-i="'+i+'"'+(i===0?' class="cur"':'')+'><div class="t">'+(num?'<span style="color:#4b4fc4">'+esc(num)+'</span> ':'')+mark(title,ws)+(rd.has(title)?'<span class="ok" title="Read">✓</span>':'')+'</div><div class="m"><span class="rp '+rp+'">'+(rp==='t'?'TECH':'NON-TECH')+'</span>'+esc(sec)+'</div>'+(dek?'<div class="d">'+mark(dek,ws)+'</div>':'')+'</a>'}).join('')}
+let tm=0;Q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,110)});
+ov.querySelector('#gsf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;ov.querySelectorAll('#gsf button').forEach(x=>x.classList.toggle('on',x===b));render();Q.focus()});
+const open=()=>{ov.classList.add('on');load().catch(()=>{});setTimeout(()=>{Q.focus();Q.select()},20);render()};
+const close=()=>{ov.classList.remove('on')};
+window.tgSearch=open;window.tgSearchRun=q=>D?search(q).slice(0,8).map(r=>[D.docs[r.d][3],Math.round(r.s),r.w.join(',')]):null;
+ov.addEventListener('click',e=>{if(e.target===ov||e.target.id==='gsx')close()});
+function go(i){const r=res[i];if(!r)return;const[id,rp]=D.docs[r.d];
+ try{sessionStorage.setItem('tg-sq',JSON.stringify({id,w:[...new Set([...r.w,...toks(Q.value)])],t:Date.now()}))}catch(e){}
+ close();if(rp===HERE){if(location.hash==='#'+id)setTimeout(locate,50);else location.hash=id}else location.href=URLS[rp]+'#'+id}
+R.addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(!a)return;e.preventDefault();go(+a.dataset.i)});
+Q.addEventListener('keydown',e=>{const n=res.length;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!n)return;sel=(sel+(e.key==='ArrowDown'?1:n-1))%n;R.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('cur',i===sel));R.querySelector('a.cur')?.scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'){e.preventDefault();go(sel)}else if(e.key==='Escape'){close()}});
+document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLowerCase();const typing=tag==='input'||tag==='textarea'||e.target.isContentEditable;
+ if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){e.preventDefault();open()}else if(e.key==='/'&&!typing){e.preventDefault();open()}else if(e.key==='Escape'&&ov.classList.contains('on'))close()});
+/* button in the report's top bar, next to the home icon */
+const addBtn=()=>{const h=document.getElementById('ghome');if(!h||document.getElementById('gsbtn'))return!!h;const b=document.createElement('button');b.type='button';b.id='gsbtn';b.className='ib';b.title='Search (/)';b.setAttribute('aria-label','Search');
+ b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';b.onclick=open;h.after(b);return true};
+if(HERE!=='h'&&!addBtn()){let n=0;const t=setInterval(()=>{if(addBtn()||++n>60)clearInterval(t)},150)}
+document.querySelectorAll('[data-gsearch]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();open()}));
+/* after jumping to a topic: open it, scroll to the first matching words and flash them */
+function locate(){let st;try{st=JSON.parse(sessionStorage.getItem('tg-sq')||'null')}catch(e){}if(!st||Date.now()-st.t>60000)return;
+ const art=document.getElementById(st.id);if(!art||location.hash.slice(1)!==st.id)return;
+ const lz=art.querySelector(':scope>.body[data-lazy]');if(lz){const f=e=>{if(e.detail===art){document.removeEventListener('tg-lazy',f);setTimeout(locate,80)}};document.addEventListener('tg-lazy',f);window.tgLazyLoad&&window.tgLazyLoad(lz);return}
+ sessionStorage.removeItem('tg-sq');
+ const ws=st.w.filter(w=>w.length>1).sort((a,b)=>b.length-a.length);if(!ws.length)return;
+ const re=new RegExp('('+ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','iu');
+ const root=art.querySelector(':scope>.body')||art;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,.qchk,svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n,m;while((n=tw.nextNode())){m=re.exec(n.data);if(m)break}
+ if(!n||!m)return;try{window.tgReveal&&window.tgReveal(n.parentElement)}catch(e){}
+ const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,Math.min(n.data.length,m.index+m[0].length+((n.data.slice(m.index+m[0].length).match(/^[\p{L}\p{M}]*/u)||[''])[0].length)));
+ const mk=document.createElement('mark');mk.className='sqhit';try{r.surroundContents(mk)}catch(e){return}
+ setTimeout(()=>mk.scrollIntoView({block:'center',behavior:'smooth'}),60);
+ setTimeout(()=>mk.classList.add('fade'),4500);setTimeout(()=>{const p=mk.parentNode;if(!p)return;while(mk.firstChild)p.insertBefore(mk.firstChild,mk);p.removeChild(mk);p.normalize()},6000)}
+addEventListener('hashchange',()=>setTimeout(locate,700));setTimeout(locate,1200);
+})();
+</script>

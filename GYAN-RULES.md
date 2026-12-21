@@ -42,3 +42,7 @@ Content rules the reader asked for:
 
 ## Source links are icons
 - In each article's `.src` line, the PDF link is `<a class="ico" title="PDF" …>📄</a>` and the folder link is `<a class="ico" title="Folder" …>📁</a>` — no "Open original PDF ↗" / "Open folder ↗" text. Style block marked `/*SRCICO*/`.
+
+## Search (GSEARCH)
+- `<!--GSEARCH-->` block (style + script marked `/*GSEARCH*/`, source in `tools/search_block.html`) sits just before `</body>` in tech, nontech and learn/index.html. Copy it byte-for-byte.
+- The index is `/search.json`, built by `python3 tools/build_search.py` from both reports (including the lazy `tech/g/*.json` bodies). **Re-run it after every edition** and commit `search.json` together with the pages.
