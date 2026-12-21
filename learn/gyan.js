@@ -6,7 +6,7 @@
   const day = (t = new Date()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') };
   const FAM = {
     sd: 'System Design', sdi: 'System Design', sda: 'System Design', sdr: 'System Design', sdeb: 'System Design', sder: 'System Design',
-    py: 'Python', csb: 'C#', csa: 'C#', dp: 'Design Patterns', dpp: 'Design Patterns', ml: 'Machine Learning', dsa: 'DSA',
+    py: 'Python', csb: 'C#', cv2: 'C#', cv3: 'C#', csa: 'C#', cv5: 'C#', cv6: 'C#', csl: 'C#', csd: 'C#', cst: 'C#', csy: 'C#', csm: 'C#', csp: 'C#', csh: 'C#', dp: 'Design Patterns', dpp: 'Design Patterns', ml: 'Machine Learning', dsa: 'DSA',
     kf: 'Kafka', cas: 'Cassandra', dk: 'Docker', cl: 'Claude & AI', ms: 'Microsoft & Azure',
     hs: 'History', gg: 'Geography', cty: 'Countries', sci: 'Science', ew: 'English words', gk: 'GK', ca: 'Current affairs',
     itd: 'Today in History', sp: 'Stotras', bk: 'Bhaktamar', pu: 'Puranas', dh: 'Dharam'
@@ -28,7 +28,7 @@
       const pn = { key, rep: rep.key, name: clean(p.querySelector('.secband h2')) || key, fam: FAM[key] || clean(p.querySelector('.secband h2')) || key, ids: [] };
       arts.forEach(a => {
         const l = a.querySelector('.rd[data-pdf]'); const n = a.querySelector('h2 .sdn');
-        const words = (a.textContent || '').split(/\s+/).length;
+        const words = +a.dataset.words || (a.textContent || '').split(/\s+/).length;
         const t = { id: a.id, pdf: l ? l.dataset.pdf : a.id, num: n ? n.textContent.trim() : '', title: clean(a.querySelector('h2')), min: Math.max(1, Math.round(words / 180 + a.querySelectorAll('img.cspage').length * 1.2)), rep: rep.key, pane: key, fam: pn.fam, url: rep.url + '#' + a.id, isNew: isNew.has(a.id) };
         topics.push(t); pn.ids.push(a.id);
       });
@@ -38,13 +38,13 @@
   }
 
   async function catalog(onUpdate) {
-    const cached = J('tg-cat-v2', null);
+    const cached = J('tg-cat-v3', null);
     const fresh = async () => {
       const out = { at: Date.now(), panes: [], topics: [] };
       for (const r of REPORTS) {
         try { const res = await fetch(r.url, { cache: 'no-cache' }); if (!res.ok) throw 0; const p = parse(await res.text(), r); out.panes.push(...p.panes); out.topics.push(...p.topics) } catch (e) { if (cached) { out.panes.push(...cached.panes.filter(x => x.rep === r.key)); out.topics.push(...cached.topics.filter(x => x.rep === r.key)) } }
       }
-      S('tg-cat-v2', out); return out;
+      S('tg-cat-v3', out); return out;
     };
     if (cached && cached.topics && cached.topics.length) { fresh().then(c => { if (onUpdate) onUpdate(c) }); return cached }
     return fresh();

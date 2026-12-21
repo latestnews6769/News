@@ -33,3 +33,9 @@ Content rules the reader asked for:
 ## Saved progress (browser storage, same site)
 
 `tg-read-v1` ticks · `tg-time-v1` seconds per topic · `tg-day-v1` reading per day · `tg-done-v1` tick day + report · `tg-qc-v1` quick-check scores · `tg-goal-v1` daily goal · `tg-hl-v1` highlights · `tg-dock-v1` side tools. Never rename these keys.
+
+## Long guides load on demand (LAZYBODY)
+- Python and the C# sections (csb, cv2, cv3, csa, cv5, cv6, csl, csd, cst, csy, csm, csp, csh) keep each guide's text in `tech/g/<section>.json` (article id → body HTML).
+- In the page the article has `<div class="body" data-lazy="<section>"></div>` and `data-words="N"` on the `<article>` (used for reading-time estimates).
+- The `<!--LAZYBODY-->` style + script (marked `/*LAZYBODY*/`) loads a body when it comes near the screen and fires a `tg-lazy` event; quick checks and highlights listen for it. Copy it byte-for-byte into future editions.
+- Article ids must stay unique across the whole page (the C# “Comparers” guide is `csl01` because `cl01` is Claude & AI).
