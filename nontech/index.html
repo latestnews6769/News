@@ -6780,4 +6780,20 @@ document.addEventListener('click',()=>setTimeout(upd,120));document.addEventList
 })();
 </script>
 <script src="maps.js?v=6"></script>
+<!--PGUPDN-->
+<button type="button" id="pgup" class="pgb" title="Page up" aria-label="Page up"><svg viewBox="0 0 24 24"><path d="M7 12l5-5 5 5M7 18l5-5 5 5"/></svg></button><button type="button" id="pgdn" class="pgb" title="Page down" aria-label="Page down"><svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 12l5 5 5-5"/></svg></button>
+<style>.pgb{position:fixed;z-index:60;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid #d9dae6;background:#fff;color:#3c3f58;box-shadow:0 2px 10px rgba(20,22,40,.15);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:opacity .2s}
+.pgb:hover{background:#f4f4fa}.pgb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pgb:disabled{opacity:0;pointer-events:none}#pgup{left:calc(50% - 110px)}#pgdn{left:calc(50% + 70px)}
+@media print{.pgb{display:none}}
+@media(max-width:600px){#rdtm{bottom:110px}}</style>
+<script>(()=>{const u=document.getElementById('pgup'),d=document.getElementById('pgdn');
+/* height of whatever bar is pinned to the top, so a page step never hides text under it */
+const tops=[...document.querySelectorAll('#gtbar,#tabs,body>*,body>*>*')].filter(e=>{if(e.classList.contains('pgb'))return false;const p=getComputedStyle(e).position;return p==='fixed'||p==='sticky'});
+const bar=()=>{let h=0;for(const t of tops){const r=t.getBoundingClientRect();if(r.height>=innerHeight/3||r.width<=innerWidth/2||getComputedStyle(t).display==='none')continue;if(getComputedStyle(t).position==='sticky'){if(parseFloat(getComputedStyle(t).top)<=1)h=Math.max(h,r.height)}else if(r.top<=1&&r.bottom>0)h=Math.max(h,r.bottom)}return h};
+const step=()=>Math.max(120,innerHeight-bar()-48);
+const go=dir=>{const r=matchMedia('(prefers-reduced-motion:reduce)').matches;scrollBy({top:dir*step(),behavior:r?'auto':'smooth'})};
+u.onclick=()=>go(-1);d.onclick=()=>go(1);u.addEventListener('mousedown',e=>e.preventDefault());d.addEventListener('mousedown',e=>e.preventDefault());
+const upd=()=>{u.disabled=scrollY<=2;d.disabled=innerHeight+scrollY>=document.documentElement.scrollHeight-2};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);if(window.ResizeObserver)new ResizeObserver(upd).observe(document.body);document.addEventListener('click',()=>setTimeout(upd,450));upd()})();</script>
 </body></html>
