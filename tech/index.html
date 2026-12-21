@@ -22511,19 +22511,19 @@ const pp=document.createElement('div');pp.id='hlpen';pp.setAttribute('role','too
 pp.innerHTML='<span class="ic" aria-hidden="true">🖍</span>'+COLS.map(([c,n])=>'<button type="button" data-pc="'+c+'" style="background:'+PC[c]+'" title="'+n+'" aria-label="Pen colour '+n+'"></button>').join('')+'<button type="button" class="off" title="Turn off highlighter" aria-label="Turn off highlighter">✕</button>';
 document.body.appendChild(pp);
 pp.addEventListener('mousedown',e=>e.preventDefault());
-pp.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('off')){setPen(null);return}const c=b.dataset.pc;if(sel&&Date.now()-selAt<15000)applyHL(c);pp.classList.remove('ask');setPen(c)};
-function setPen(c,quiet){PEN=c||null;S('tg-pen',PEN||'off');if(hdb&&!quiet)hdb.doc('prefs/hl').set({pen:PEN}).catch(()=>{});pp.hidden=false;pp.classList.toggle('pon',!!PEN);document.body.classList.toggle('penon',!!PEN);pp.querySelectorAll('[data-pc]').forEach(b=>b.classList.toggle('on',b.dataset.pc===PEN));
+pp.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('off')){setPen(null);pp.classList.remove('ask');pp.hidden=true;return}const c=b.dataset.pc;if(sel&&Date.now()-selAt<15000)applyHL(c);pp.classList.remove('ask');setPen(c)};
+function setPen(c,quiet){PEN=c||null;S('tg-pen',PEN||'off');if(hdb&&!quiet)hdb.doc('prefs/hl').set({pen:PEN}).catch(()=>{});pp.hidden=!PEN&&!pp.classList.contains('ask');pp.classList.toggle('pon',!!PEN);document.body.classList.toggle('penon',!!PEN);pp.querySelectorAll('[data-pc]').forEach(b=>b.classList.toggle('on',b.dataset.pc===PEN));
  if(PEN){const svg="<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M2 22l1.5-5L15 5.5l3.5 3.5L7 20.5z' fill='"+PC[PEN]+"' stroke='#222' stroke-width='1.3'/><path d='M15 5.5l2.5-2.5 3.5 3.5L18.5 9z' fill='#333'/></svg>";document.body.style.setProperty('--pencur','url("data:image/svg+xml,'+encodeURIComponent(svg)+'") 2 22')}}
 setPen(PEN);
 let sel=null,LASTH=null,selAt=0,_tch=0;
 document.addEventListener('touchstart',()=>{_tch=Date.now()},{passive:true,capture:true});
 document.addEventListener('mouseup',showBtn);document.addEventListener('touchend',()=>setTimeout(()=>{if(!PEN)showBtn()},250));let _sct;document.addEventListener('selectionchange',()=>{clearTimeout(_sct);_sct=setTimeout(showBtn,PEN?900:300)});
 function showBtn(e){if(e&&e.target&&e.target.nodeType===1&&(hb.contains(e.target)||e.target.closest('#hlpen')))return;setTimeout(()=>{const s=getSelection();const t=s&&s.toString().trim();
- if(!t||t.length<3||s.rangeCount<1){if(!sel||Date.now()-selAt>15000)pp.classList.remove('ask');return}const r=s.getRangeAt(0);const c=box(r.startContainer);
+ if(!t||t.length<3||s.rangeCount<1){if(!sel||Date.now()-selAt>15000){pp.classList.remove('ask');if(!PEN)pp.hidden=true}return}const r=s.getRangeAt(0);const c=box(r.startContainer);
  const ca=r.commonAncestorContainer;const cae=ca.nodeType===1?ca:ca.parentElement;
- if(!c||!c.id||box(r.endContainer)!==c||!(c.closest(AREA)||c.matches(AREA))||(cae&&cae.closest('#gtbar,#gmdrop,svg'))){pp.classList.remove('ask');sel=null;return}
+ if(!c||!c.id||box(r.endContainer)!==c||!(c.closest(AREA)||c.matches(AREA))||(cae&&cae.closest('#gtbar,#gmdrop,svg'))){pp.classList.remove('ask');if(!PEN)pp.hidden=true;sel=null;return}
  sel={c:c.id,s:offIn(c,r.startContainer,r.startOffset),t:s.toString()};selAt=Date.now();
- if(PEN){if(_md)return;if(e&&Date.now()-_tch<1500)return;applyHL(PEN);return}pp.classList.add('ask')},10)}
+ if(PEN){if(_md)return;if(e&&Date.now()-_tch<1500)return;applyHL(PEN);return}pp.classList.add('ask');pp.hidden=false},10)}
 hb.addEventListener('mousedown',e=>e.preventDefault());
 const hideP=e=>{if(hb.classList.contains('penshow')&&!hb.contains(e.target)){hb.classList.remove('penshow');hb.hidden=true}};document.addEventListener('mousedown',hideP,true);document.addEventListener('touchstart',hideP,{capture:true,passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PEN){setPen(null);hb.classList.remove('penshow');hb.hidden=true}});
