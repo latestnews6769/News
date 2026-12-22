@@ -21,7 +21,7 @@ Read this before changing anything under `tech/`, `nontech/` or `learn/`.
 
 Use the current `tech/index.html` / `nontech/index.html` as the template. Change only the content (panes, articles, front-page index, summary/revise data). Keep every script and style block, in particular these marked blocks just before `</body>` — copy them byte for byte:
 
-`<!--HOMEBTN-->` (🏠 icon in the top bar → learn/), `<!--GYANSYNC-->` (in <head>: GitHub progress sync), `<!--QCHECK-->` (quick check at the end of each topic), `<!--PGUPDN-->` (page up / page down buttons), `<!--SDALL-->` (tech only: "System Design · all topics" page, pane `sdall`), `<!--ALLTOPICS-->` ("All topics" page, pane `allt`, in both reports), `<!--ACTIVITY-->` (reading time per day, daily goal + streak chip), `<!--SIDEDOCK-->` (the grouped side tools), plus the `/*RSTAT*/` timer and % read pills, the highlighter, collapse, full forms, English toggle, top bar, ☰ menu, solo topic view and right-hand panel.
+`<!--HOMEBTN-->` (🏠 icon in the top bar → learn/), `<!--GYANSYNC-->` (in <head>: GitHub progress sync), `<!--QCHECK-->` (quick check at the end of each topic), `<!--PGUPDN-->` (page up / page down buttons), `<!--SDALL-->` (tech only: "System Design · all topics" page, pane `sdall`), `<!--ALLTOPICS-->` ("All topics" page, pane `allt`, in both reports), `<!--ACTIVITY-->` (reading time per day, daily goal + streak chip), `<!--SIDEDOCK-->` (the grouped side tools), `<!--RPFLOAT-->` (tech only: highlights & comments panel as a floating window), `<!--IDXTICK-->` (tech only: green read ticks in the front-page index and ☰ menu), plus the `/*RSTAT*/` timer and % read pills, the highlighter, collapse, full forms, English toggle, top bar, ☰ menu, solo topic view and right-hand panel.
 
 Content rules the reader asked for:
 - No category/kicker line above topic titles in the tech report (`<div class="kicker">…</div>` is not used in tech articles).
@@ -32,7 +32,7 @@ Content rules the reader asked for:
 
 ## Saved progress (browser storage, same site)
 
-`tg-read-v1` ticks · `tg-time-v1` seconds per topic · `tg-day-v1` reading per day · `tg-done-v1` tick day + report · `tg-qc-v1` quick-check scores · `tg-goal-v1` daily goal · `tg-hl-v1` highlights · `tg-dock-v1` side tools. Never rename these keys.
+`tg-read-v1` ticks · `tg-time-v1` seconds per topic · `tg-day-v1` reading per day · `tg-done-v1` tick day + report · `tg-qc-v1` quick-check scores · `tg-goal-v1` daily goal · `tg-hl-v1` highlights · `tg-dock-v1` side tools · `tg-rp-geo-v1` highlights panel place and size. Never rename these keys.
 
 ## Long guides load on demand (LAZYBODY)
 - Python and the C# sections (csb, cv2, cv3, csa, cv5, cv6, csl, csd, cst, csy, csm, csp, csh) keep each guide's text in `tech/g/<section>.json` (article id → body HTML).
