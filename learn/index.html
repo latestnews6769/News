@@ -61,7 +61,7 @@ function onRemote(keys){window.dispatchEvent(new CustomEvent('gyan-synced',{deta
  let last=0;try{last=+sessionStorage.getItem('tg-sync-reload')||0}catch(e){}
  if(!S.touched&&Date.now()-S.loadedAt<6000&&Date.now()-last>60000){try{sessionStorage.setItem('tg-sync-reload',Date.now())}catch(e){}location.reload();return}
  if(reloadAsked)return;reloadAsked=true;const b=document.createElement('button');b.type='button';b.textContent='↻ New progress from your other device — tap to refresh';
- b.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:99;border:0;border-radius:99px;padding:10px 16px;background:#2c2f6b;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';
+ b.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:99;border:0;border-radius:99px;padding:10px 16px;background:#ffe27a;color:#3a2c00;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';
  b.onclick=()=>location.reload();(document.body||document.documentElement).appendChild(b)}
 /* push soon after local changes */
 let lastSnap='';const snap=()=>KEYS.map(k=>localStorage.getItem(k)||'').join('|').length+':'+KEYS.map(k=>(localStorage.getItem(k)||'').slice(-40)).join('');
@@ -80,7 +80,7 @@ lastSnap=snap();if(cfg())sync();
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>⠀</title><link rel="icon" type="image/svg+xml" href="../globe.svg"><link rel="icon" type="image/png" sizes="32x32" href="../globe-32.png"><link rel="apple-touch-icon" href="../globe-180.png">
 <style>
-:root{--page:#f6f7fb;--ink:#191919;--ink2:#666;--rule:#e4e6f0;--acc:#4b4fc4;--good:#0aac23;--warn:#fbb315;--idle:#cfd3e3}
+:root{--page:#fffbe8;--ink:#191919;--ink2:#666;--rule:#e8dcb2;--acc:#8a5a00;--good:#0aac23;--warn:#fbb315;--idle:#e8dcb2}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
 a{color:var(--acc)}
@@ -88,10 +88,10 @@ a{color:var(--acc)}
 header.top{background:#fff;border-bottom:1px solid var(--rule)}
 header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
 header.top h1{font-weight:800;font-size:22px;line-height:1.2;margin:0}
-header.top h1 span{background:linear-gradient(90deg,#4b4fc4,#d6457f);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top h1 span{background:linear-gradient(90deg,#8a5a00,#d6457f);-webkit-background-clip:text;background-clip:text;color:transparent}
 header.top nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 header.top nav a{padding:7px 12px;border-radius:99px;text-decoration:none;color:#3c3f58;font-weight:600;font-size:14px;border:1px solid var(--rule);background:#fff}
-header.top nav a.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+header.top nav a.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 .hello{margin:22px 0 4px;font-weight:800;font-size:28px;line-height:1.2}.date{color:var(--ink2);margin:0 0 18px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .card{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:18px 20px}
@@ -100,33 +100,36 @@ header.top nav a.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
 .fire{font-weight:800;font-size:52px;line-height:1;text-align:center}.fire small{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-top:4px}
 .gl{display:grid;gap:10px}
 .gl .row{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
-.meter{height:10px;border-radius:99px;background:#eceef6;overflow:hidden;display:flex;gap:2px}.meter i{display:block;height:100%}
-.step{display:inline-flex;align-items:center;border:1.5px solid #d6d9ee;border-radius:99px;overflow:hidden}
-.step button{all:unset;cursor:pointer;width:30px;text-align:center;font-weight:700;padding:3px 0}.step button:hover{background:#eef0ff}.step b{min-width:22px;text-align:center}
+.meter{height:10px;border-radius:99px;background:#e8dcb2;overflow:hidden;display:flex;gap:2px}.meter i{display:block;height:100%}
+.step{display:inline-flex;align-items:center;border:1.5px solid #fff6cf;border-radius:99px;overflow:hidden}
+.step button{all:unset;cursor:pointer;width:30px;text-align:center;font-weight:700;padding:3px 0}.step button:hover{background:#fff6cf}.step b{min-width:22px;text-align:center}
 .goaledit{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:13.5px;color:var(--ink2)}
-.week{display:flex;gap:6px;margin-top:12px}.week span{flex:1;text-align:center;font-size:11px;color:var(--ink2)}.week i{display:block;height:26px;border-radius:7px;background:#eceef6;margin-bottom:3px}.week i.y{background:var(--good)}.week i.t{outline:2px solid #2c2f6b;outline-offset:1px}
+.week{display:flex;gap:6px;margin-top:12px}.week span{flex:1;text-align:center;font-size:11px;color:var(--ink2)}.week i{display:block;height:26px;border-radius:7px;background:#e8dcb2;margin-bottom:3px}.week i.y{background:var(--good)}.week i.t{outline:2px solid #8a5a00;outline-offset:1px}
 .rep h2 a{text-decoration:none;color:inherit}.rep .pc{font-weight:800;font-size:34px;line-height:1;margin:4px 0 8px}
 .rep .meta{font-size:13.5px;color:var(--ink2);margin:8px 0 12px}
 .act{display:grid;gap:8px}
-.act a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border:1.5px solid #e1e3f0;border-radius:12px;text-decoration:none;color:#1f2140;font-weight:600;font-size:14.5px;line-height:1.35}
-.act a:hover{border-color:#8f92e6;background:#f7f7ff}.act a small{display:block;color:var(--ink2);font-weight:500;font-size:12.5px}
+.act a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border:1.5px solid #e8dcb2;border-radius:12px;text-decoration:none;color:#8a5a00;font-weight:600;font-size:14.5px;line-height:1.35}
+.act a:hover{border-color:#8f92e6;background:#fffbe8}.act a small{display:block;color:var(--ink2);font-weight:500;font-size:12.5px}
 .act a .ic{font-size:18px}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.links a{font-size:13.5px;font-weight:600}
-.newl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.newl li a{text-decoration:none;color:#1f2140;font-size:14.5px}.newl li a:hover{text-decoration:underline}
+.newl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.newl li a{text-decoration:none;color:#8a5a00;font-size:14.5px}.newl li a:hover{text-decoration:underline}
 .newl .st{font-size:12px;margin-right:6px}
-.backup textarea{width:100%;min-height:70px;border:1.5px solid #d6d9ee;border-radius:12px;padding:10px;font:12px/1.4 ui-monospace,monospace;resize:vertical}
+.backup textarea{width:100%;min-height:70px;border:1.5px solid #fff6cf;border-radius:12px;padding:10px;font:12px/1.4 ui-monospace,monospace;resize:vertical}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.btns button{all:unset;cursor:pointer;padding:9px 14px;border-radius:99px;border:1.5px solid #c9ccf3;background:#fff;font-weight:600;font-size:14px;color:#2c2f6b}
-.btns button.pri{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+.btns button{all:unset;cursor:pointer;padding:9px 14px;border-radius:99px;border:1.5px solid #fff6cf;background:#fff;font-weight:600;font-size:14px;color:#8a5a00}
+.btns button.pri{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 .msg{font-size:13.5px;color:var(--ink2)}.msg.ok{color:#16794a}.msg.err{color:#c0392b}
 .big{grid-column:1/-1}
 .loading{padding:60px 0;text-align:center;color:var(--ink2)}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.streak{grid-template-columns:1fr}.fire{text-align:left}}
 </style>
+<style>/*YELLOW*/
+#hs.secband{background:linear-gradient(90deg,#fff0b3,#fff9e0)!important}#gtprog i,#progress .bar i,.bar i{background:#f2c530!important}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap"><h1>📚 <span>Gyan</span> home</h1><nav><a href="#" data-gsearch title="Search (/)">🔍 Search</a><a href="./" class="on">Home</a><a href="progress.html">Progress</a><a href="../tech/">Tech</a><a href="../nontech/">Non-tech</a></nav></div></header>
-<div class="wrap" style="margin-top:14px"><button type="button" data-gsearch style="all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:text;background:#fff;border:1px solid #e4e6f0;border-radius:12px;padding:12px 16px;color:#6b6f86;font:15px system-ui,sans-serif;box-shadow:0 1px 4px rgba(20,22,40,.05)">🔍 Search all topics — tech and non-tech, typos are fine</button></div>
+<div class="wrap" style="margin-top:14px"><button type="button" data-gsearch style="all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:text;background:#fff;border:1px solid #e8dcb2;border-radius:12px;padding:12px 16px;color:#6b6f86;font:15px system-ui,sans-serif;box-shadow:0 1px 4px rgba(20,22,40,.05)">🔍 Search all topics — tech and non-tech, typos are fine</button></div>
 <main class="wrap" id="app"><div class="loading">Loading…</div></main>
 <script src="gyan.js?v=3"></script>
 <script>
@@ -134,7 +137,7 @@ header.top nav a.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
 const G=window.Gyan;const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let cat=await G.catalog(c=>{cat=c;draw()});
-const C={d:'#0aac23',r:'#fbb315',n:'#cfd3e3'};
+const C={d:'#0aac23',r:'#fbb315',n:'#e8dcb2'};
 const meter=(d,r,n)=>'<span class="meter" role="img" aria-label="'+d+' done, '+r+' reading, '+n+' not started">'+(d?'<i style="flex:'+d+';background:'+C.d+'"></i>':'')+(r?'<i style="flex:'+r+';background:'+C.r+'"></i>':'')+(n?'<i style="flex:'+n+';background:'+C.n+'"></i>':'')+'</span>';
 function lastOpened(st,rep){const ks=Object.keys(st.days).sort().reverse();for(const k of ks){const a=st.days[k].a||{};let best=null,bv=0;for(const id in a){const t=cat.topics.find(x=>x.id===id&&x.rep===rep);if(t&&a[id]>bv&&G.status(t,st)!=='d'){best=t;bv=a[id]}}if(best)return best}return null}
 function draw(){
@@ -163,7 +166,7 @@ function draw(){
  const sy=window.gyanSync&&gyanSync.on();const sx=window.gyanSync?gyanSync.status():{};
  h+='<section class="card backup" id="backup"><h2>🔄 Sync across your devices</h2>'+(sy?
    '<p class="msg" style="margin-top:0">Sync is <b>on</b> on this device — your ticks, reading time, quick-check scores, highlights, comments and daily goal are saved to your private GitHub data repo (the same one the weekly report uses) and come back on every phone, laptop and browser where sync is on.</p><p class="msg '+(sx.ok?'ok':'')+'" id="sstat">'+(sx.status||'Checking…')+'</p><div class="btns"><button type="button" class="pri" id="snow">Sync now</button><button type="button" id="slink">Copy setup link for another device</button><button type="button" id="soff">Turn off here</button></div><p class="msg">On a new phone or browser: open the setup link once there (send it to yourself privately — it contains your key). Devices where the weekly report already syncs are set up automatically.</p>'
-  :'<p class="msg" style="margin-top:0">Sync is <b>off</b> in this browser. If you already use sync in the weekly report on this browser it turns on by itself; otherwise open your setup link here once (from <b>Copy setup link</b> on a device where sync is on), or paste your GitHub key below.</p><div class="btns" style="align-items:center"><input id="tok" type="password" placeholder="GitHub key (github_pat_…)" style="flex:1;min-width:220px;padding:9px 12px;border:1.5px solid #d6d9ee;border-radius:99px;font:inherit;font-size:14px"><button type="button" class="pri" id="son">Turn on sync</button></div><p class="msg" id="sstat"></p>')+
+  :'<p class="msg" style="margin-top:0">Sync is <b>off</b> in this browser. If you already use sync in the weekly report on this browser it turns on by itself; otherwise open your setup link here once (from <b>Copy setup link</b> on a device where sync is on), or paste your GitHub key below.</p><div class="btns" style="align-items:center"><input id="tok" type="password" placeholder="GitHub key (github_pat_…)" style="flex:1;min-width:220px;padding:9px 12px;border:1.5px solid #fff6cf;border-radius:99px;font:inherit;font-size:14px"><button type="button" class="pri" id="son">Turn on sync</button></div><p class="msg" id="sstat"></p>')+
   '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;font-size:14px">Backup code (works without sync)</summary><p class="msg">Copy a code here and paste it on another device; progress from both is combined.</p>'+
   '<div class="btns"><button type="button" id="exp">Copy my progress code</button></div><textarea id="code" placeholder="Paste a progress code here…" spellcheck="false"></textarea><div class="btns"><button type="button" id="imp">Add to this device</button></div><p class="msg" id="bmsg"></p></details></section>';
  app.innerHTML=h+'</div>';
@@ -188,26 +191,26 @@ draw();addEventListener('storage',draw);addEventListener('gyan-synced',()=>{cons
 #gsbtn svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #gsov{position:fixed;inset:0;z-index:9000;background:rgba(18,20,40,.42);display:none;align-items:flex-start;justify-content:center;padding:6vh 12px 12px}
 #gsov.on{display:flex}
-#gsbox{background:#fff;color:#1d1f33;width:min(720px,100%);max-height:86vh;border-radius:16px;box-shadow:0 18px 60px rgba(10,12,40,.35);display:flex;flex-direction:column;overflow:hidden;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-#gsin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #e6e7f0}
+#gsbox{background:#fff;color:#8a5a00;width:min(720px,100%);max-height:86vh;border-radius:16px;box-shadow:0 18px 60px rgba(10,12,40,.35);display:flex;flex-direction:column;overflow:hidden;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#gsin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #e8dcb2}
 #gsin svg{width:20px;height:20px;flex:none;fill:none;stroke:#6b6f86;stroke-width:2.2;stroke-linecap:round}
 #gsq{flex:1;border:0;outline:0;font:inherit;font-size:18px;background:transparent;color:inherit;min-width:0}
-#gsx{all:unset;cursor:pointer;color:#6b6f86;font-size:13px;padding:4px 8px;border:1px solid #e0e1ea;border-radius:8px}
-#gsf{display:flex;gap:6px;padding:8px 16px;border-bottom:1px solid #f0f0f5;flex-wrap:wrap}
-#gsf button{all:unset;cursor:pointer;font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid #e0e1ea;color:#4a4d66}
-#gsf button.on{background:#4b4fc4;border-color:#4b4fc4;color:#fff}
+#gsx{all:unset;cursor:pointer;color:#6b6f86;font-size:13px;padding:4px 8px;border:1px solid #e8dcb2;border-radius:8px}
+#gsf{display:flex;gap:6px;padding:8px 16px;border-bottom:1px solid #e8dcb2;flex-wrap:wrap}
+#gsf button{all:unset;cursor:pointer;font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid #e8dcb2;color:#4a4d66}
+#gsf button.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 #gsr{overflow:auto;padding:6px 0}
 #gsr a{display:block;padding:10px 16px;color:inherit;text-decoration:none;border-left:3px solid transparent}
-#gsr a.cur,#gsr a:hover{background:#f3f3fb;border-left-color:#4b4fc4}
+#gsr a.cur,#gsr a:hover{background:#fffbe8;border-left-color:#8a5a00}
 #gsr .t{font-weight:650;font-size:15.5px}
 #gsr .t b,#gsr .d b{background:#fff1a8;font-weight:inherit;border-radius:3px;padding:0 1px}
 #gsr .m{font-size:12.5px;color:#6b6f86;margin-top:2px}
-#gsr .m .rp{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:6px;margin-right:6px;background:#eef0ff;color:#4b4fc4}
+#gsr .m .rp{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:6px;margin-right:6px;background:#fff6cf;color:#8a5a00}
 #gsr .m .rp.n{background:#e9f8ee;color:#16803a}
 #gsr .d{font-size:13px;color:#4a4d66;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #gsr .ok{color:#0aac23;font-weight:700;margin-left:6px}
 #gsr .empty{padding:22px 16px;color:#6b6f86}
-#gsk{padding:8px 16px;border-top:1px solid #f0f0f5;font-size:12px;color:#8a8da3}
+#gsk{padding:8px 16px;border-top:1px solid #e8dcb2;font-size:12px;color:#8a8da3}
 mark.sqhit{background:#ffe066;color:inherit;border-radius:3px;box-shadow:0 0 0 3px #ffe066;transition:background 1s,box-shadow 1s}
 mark.sqhit.fade{background:transparent;box-shadow:none}
 @media print{#gsbtn,#gsov{display:none!important}}
@@ -286,7 +289,7 @@ function render(){const q=Q.value;if(!q.trim()){R.innerHTML='<div class="empty">
  res=search(q).filter(r=>filt==='all'||D.docs[r.d][1]===filt).slice(0,40);sel=0;const rd=readSet();
  if(!res.length){R.innerHTML='<div class="empty">Nothing found for “'+esc(q)+'”. Try fewer or different words.</div>';return}
  R.innerHTML=res.map((r,i)=>{const[id,rp,num,title,sec,dek]=D.docs[r.d];const ws=[...r.w,...toks(q)];
-  return '<a href="'+(rp===HERE?'#'+id:URLS[rp]+'#'+id)+'" data-i="'+i+'"'+(i===0?' class="cur"':'')+'><div class="t">'+(num?'<span style="color:#4b4fc4">'+esc(num)+'</span> ':'')+mark(title,ws)+(rd.has(title)?'<span class="ok" title="Read">✓</span>':'')+'</div><div class="m"><span class="rp '+rp+'">'+(rp==='t'?'TECH':'NON-TECH')+'</span>'+esc(sec)+'</div>'+(dek?'<div class="d">'+mark(dek,ws)+'</div>':'')+'</a>'}).join('')}
+  return '<a href="'+(rp===HERE?'#'+id:URLS[rp]+'#'+id)+'" data-i="'+i+'"'+(i===0?' class="cur"':'')+'><div class="t">'+(num?'<span style="color:#8a5a00">'+esc(num)+'</span> ':'')+mark(title,ws)+(rd.has(title)?'<span class="ok" title="Read">✓</span>':'')+'</div><div class="m"><span class="rp '+rp+'">'+(rp==='t'?'TECH':'NON-TECH')+'</span>'+esc(sec)+'</div>'+(dek?'<div class="d">'+mark(dek,ws)+'</div>':'')+'</a>'}).join('')}
 let tm=0;Q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,110)});
 ov.querySelector('#gsf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;ov.querySelectorAll('#gsf button').forEach(x=>x.classList.toggle('on',x===b));render();Q.focus()});
 const open=()=>{ov.classList.add('on');load().catch(()=>{});setTimeout(()=>{Q.focus();Q.select()},20);render()};

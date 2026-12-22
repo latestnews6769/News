@@ -61,7 +61,7 @@ function onRemote(keys){window.dispatchEvent(new CustomEvent('gyan-synced',{deta
  let last=0;try{last=+sessionStorage.getItem('tg-sync-reload')||0}catch(e){}
  if(!S.touched&&Date.now()-S.loadedAt<6000&&Date.now()-last>60000){try{sessionStorage.setItem('tg-sync-reload',Date.now())}catch(e){}location.reload();return}
  if(reloadAsked)return;reloadAsked=true;const b=document.createElement('button');b.type='button';b.textContent='↻ New progress from your other device — tap to refresh';
- b.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:99;border:0;border-radius:99px;padding:10px 16px;background:#2c2f6b;color:#fff;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';
+ b.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:99;border:0;border-radius:99px;padding:10px 16px;background:#ffe27a;color:#3a2c00;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';
  b.onclick=()=>location.reload();(document.body||document.documentElement).appendChild(b)}
 /* push soon after local changes */
 let lastSnap='';const snap=()=>KEYS.map(k=>localStorage.getItem(k)||'').join('|').length+':'+KEYS.map(k=>(localStorage.getItem(k)||'').slice(-40)).join('');
@@ -80,8 +80,8 @@ lastSnap=snap();if(cfg())sync();
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>⠀</title><link rel="icon" type="image/svg+xml" href="../globe.svg"><link rel="icon" type="image/png" sizes="32x32" href="../globe-32.png"><link rel="apple-touch-icon" href="../globe-180.png">
 <style>
-.viz-root{color-scheme:light;--surface-1:#ffffff;--page:#f6f7fb;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--rule:#e4e6f0;
- --series-1:#257de0;--good:#0aac23;--warn:#fbb315;--idle:#cfd3e3;--acc:#4b4fc4}
+.viz-root{color-scheme:light;--surface-1:#ffffff;--page:#fffbe8;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--rule:#e8dcb2;
+ --series-1:#257de0;--good:#0aac23;--warn:#fbb315;--idle:#e8dcb2;--acc:#8a5a00}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
 a{color:var(--acc)}
@@ -91,10 +91,10 @@ header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;paddi
 header.top h1{font-weight:800;font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em}
 header.top nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 header.top nav a{padding:7px 12px;border-radius:99px;text-decoration:none;color:#3c3f58;font-weight:600;font-size:14px;border:1px solid var(--rule);background:#fff}
-header.top nav a.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+header.top nav a.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 .tabs{display:flex;gap:6px;margin:20px 0 6px}
-.tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:99px;border:1.5px solid #d6d9ee;background:#fff;font-weight:600;font-size:14px;color:#3c3f58}
-.tabs button.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+.tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:99px;border:1.5px solid #fff6cf;background:#fff;font-weight:600;font-size:14px;color:#3c3f58}
+.tabs button.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 .card{background:var(--surface-1);border:1px solid var(--rule);border-radius:18px;padding:18px 20px}
 h2.sec{font-weight:800;font-size:20px;line-height:1.3;margin:30px 0 12px}
 .sub{color:var(--ink2);font-size:14px;margin:-6px 0 12px}
@@ -108,12 +108,12 @@ h2.sec{font-weight:800;font-size:20px;line-height:1.3;margin:30px 0 12px}
 .tile .tl{font-size:13px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
 .tile .tv{font-weight:800;font-size:32px;line-height:1;letter-spacing:-.02em}.tile .tv small{font-size:14px;font-weight:600;color:var(--ink2);margin-left:4px}
 .tile .tm{font-size:13.5px;color:var(--ink2)}
-.tile .dots{display:flex;gap:5px;margin-top:2px}.tile .dots i{width:14px;height:14px;border-radius:4px;background:#eceef6;display:inline-block}.tile .dots i.y{background:var(--good)}
-.meter{height:10px;border-radius:99px;background:#eceef6;overflow:hidden;display:flex;gap:2px}.meter i{display:block;height:100%}
+.tile .dots{display:flex;gap:5px;margin-top:2px}.tile .dots i{width:14px;height:14px;border-radius:4px;background:#e8dcb2;display:inline-block}.tile .dots i.y{background:var(--good)}
+.meter{height:10px;border-radius:99px;background:#e8dcb2;overflow:hidden;display:flex;gap:2px}.meter i{display:block;height:100%}
 .chartbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
 .chartbar .rng{display:flex;gap:6px;margin-left:auto}
-.chartbar button{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;border:1.5px solid #d6d9ee;font-size:13px;font-weight:600;color:#3c3f58;background:#fff}
-.chartbar button.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+.chartbar button{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;border:1.5px solid #fff6cf;font-size:13px;font-weight:600;color:#3c3f58;background:#fff}
+.chartbar button.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart .tip{position:absolute;pointer-events:none;background:#191919;color:#fff;font-size:13px;line-height:1.4;padding:7px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
@@ -122,32 +122,32 @@ h2.sec{font-weight:800;font-size:20px;line-height:1.3;margin:30px 0 12px}
 .rep h3{margin:0 0 4px;font-size:16px}.rep .pc{font-weight:800;font-size:26px;line-height:1}
 .rep .meta{font-size:13.5px;color:var(--ink2);margin-top:6px}
 .fams{display:grid;gap:0;padding:6px 0}
-.fam{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 120px 22px;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid #f0f1f7;cursor:pointer}
-.fam:last-child{border-bottom:0}.fam:hover{background:#fafbff}
+.fam{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 120px 22px;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid #e8dcb2;cursor:pointer}
+.fam:last-child{border-bottom:0}.fam:hover{background:#fffbe8}
 .fam b{font-size:15.5px}.fam .rp{font-size:11.5px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;display:block}
 .fam .num{text-align:right;font-size:14px;font-weight:700}.fam .num small{display:block;font-weight:500;color:var(--ink2);font-size:12.5px}
 .fam .go{color:#9a9db4;font-size:20px}
 #detail{scroll-margin-top:84px}.detail{margin-top:14px}
 .detail .dh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .detail .dh h3{margin:0;font-size:20px}
-.detail .dh button{all:unset;cursor:pointer;padding:7px 12px;border-radius:99px;border:1.5px solid #d6d9ee;background:#fff;font-weight:600;font-size:13.5px}
+.detail .dh button{all:unset;cursor:pointer;padding:7px 12px;border-radius:99px;border:1.5px solid #fff6cf;background:#fff;font-weight:600;font-size:13.5px}
 .flt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
-.flt button{all:unset;cursor:pointer;padding:7px 13px;border-radius:99px;border:1.5px solid #d6d9ee;background:#fff;font-weight:600;font-size:13.5px;color:#3c3f58}
-.flt button.on{background:#2c2f6b;border-color:#2c2f6b;color:#fff}
+.flt button{all:unset;cursor:pointer;padding:7px 13px;border-radius:99px;border:1.5px solid #fff6cf;background:#fff;font-weight:600;font-size:13.5px;color:#3c3f58}
+.flt button.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 .psec{background:#fff;border:1px solid var(--rule);border-radius:16px;margin:0 0 12px;overflow:hidden}
-.psec>header{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:14px;align-items:center;padding:12px 18px;background:#fafbff;border-bottom:1px solid #eef0f7}
+.psec>header{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:14px;align-items:center;padding:12px 18px;background:#fffbe8;border-bottom:1px solid #e8dcb2}
 .psec>header b{font-size:16px}
 .psec ul{list-style:none;margin:0;padding:2px 0}
-.psec li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 18px;border-bottom:1px solid #f3f4f9}
+.psec li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 18px;border-bottom:1px solid #fffbe8}
 .psec li:last-child{border-bottom:0}
-.psec li a{color:#1f2140;text-decoration:none;font-weight:600}.psec li a:hover{text-decoration:underline}
+.psec li a{color:#8a5a00;text-decoration:none;font-weight:600}.psec li a:hover{text-decoration:underline}
 .psec li.dn a{color:#6c7088}
 .st{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12px;padding:5px 8px;border-radius:99px;white-space:nowrap;justify-self:start}
-.st.d{background:#e6f7ea;color:#16794a}.st.r{background:#fff4d9;color:#8a5a00}.st.n{background:#f0f1f6;color:#666}
+.st.d{background:#e6f7ea;color:#16794a}.st.r{background:#fff4d9;color:#8a5a00}.st.n{background:#e8dcb2;color:#666}
 .mm{font-size:12.5px;color:var(--ink2);text-align:right;white-space:nowrap}
-.sdn{font:700 11px/1 ui-monospace,monospace;color:#4b4fc4;background:#eef0ff;border-radius:5px;padding:3px 5px;margin-right:7px;vertical-align:2px}
-.tile[data-p]{cursor:pointer;transition:border-color .15s}.tile[data-p]:hover{border-color:#9fa3e6}.tile.on{border-color:#2c2f6b;box-shadow:0 0 0 2px #2c2f6b inset}
-.plist{list-style:none;margin:0;padding:0}.plist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid #f1f2f8}.plist li a{color:#1f2140;text-decoration:none;font-weight:600;font-size:14.5px}.plist li a:hover{text-decoration:underline}
+.sdn{font:700 11px/1 ui-monospace,monospace;color:#8a5a00;background:#fff6cf;border-radius:5px;padding:3px 5px;margin-right:7px;vertical-align:2px}
+.tile[data-p]{cursor:pointer;transition:border-color .15s}.tile[data-p]:hover{border-color:#9fa3e6}.tile.on{border-color:#8a5a00;box-shadow:0 0 0 2px #8a5a00 inset}
+.plist{list-style:none;margin:0;padding:0}.plist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid #fffbe8}.plist li a{color:#8a5a00;text-decoration:none;font-weight:600;font-size:14.5px}.plist li a:hover{text-decoration:underline}
 @media(max-width:600px){.plist li{grid-template-columns:auto minmax(0,1fr)}.plist li .mm{grid-column:2;text-align:left}}
 .note{font-size:13px;color:var(--ink2);margin:26px 0 40px}
 .loading{padding:60px 0;text-align:center;color:var(--ink2)}
@@ -157,6 +157,9 @@ details.tbl summary{cursor:pointer;font-size:13px;color:var(--acc);margin-top:8p
 @media(max-width:600px){.fam{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px}.fam .meter{grid-column:1/-1;order:3}.fam .go{display:none}
  .psec>header{grid-template-columns:minmax(0,1fr) auto}.psec>header .meter{grid-column:1/-1;order:3}.psec li{grid-template-columns:auto minmax(0,1fr);padding:9px 14px}.psec li .mm{grid-column:2;text-align:left}
  .tile .tv{font-size:26px}header.top nav{margin-left:0}}
+</style>
+<style>/*YELLOW*/
+#hs.secband{background:linear-gradient(90deg,#fff0b3,#fff9e0)!important}#gtprog i,#progress .bar i,.bar i{background:#f2c530!important}
 </style>
 </head>
 <body class="viz-root">
@@ -169,7 +172,7 @@ const G=window.Gyan;const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let cat=await G.catalog(c=>{cat=c;draw()});
 let rep='all',range=7,openFam=null,filt='all',openP=null;
-const C={d:'#0aac23',r:'#fbb315',n:'#cfd3e3'};const LBL={d:'✓ Done',r:'▸ Reading',n:'○ Not started'};
+const C={d:'#0aac23',r:'#fbb315',n:'#e8dcb2'};const LBL={d:'✓ Done',r:'▸ Reading',n:'○ Not started'};
 const pc=(a,b)=>b?a*100/b:0;const f1=x=>(Math.round(x*10)/10).toString();
 function dayOffset(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d}
 function draw(){
@@ -236,7 +239,7 @@ function overallCard(uniq,st){const groups={d:[],r:[],n:[]};uniq.forEach(t=>grou
 function meter(d,r,n){const t=d+r+n||1;return '<span class="meter" role="img" aria-label="'+d+' done, '+r+' reading, '+n+' not started">'+(d?'<i style="flex:'+d+';background:'+C.d+'"></i>':'')+(r?'<i style="flex:'+r+';background:'+C.r+'"></i>':'')+(n?'<i style="flex:'+n+';background:'+C.n+'"></i>':'')+'</span>'}
 function donut(parts,big,small){const tot=parts.reduce((a,p)=>a+p[0],0)||1;const R=80,W=26,c=2*Math.PI*R;let off=0;const gap=parts.filter(p=>p[0]>0).length>1?3:0;
  const segs=parts.map(([v,col,l])=>{if(!v)return'';const len=v/tot*c;const s='<circle r="'+R+'" cx="105" cy="105" fill="none" stroke="'+col+'" stroke-width="'+W+'" stroke-dasharray="'+Math.max(0,len-gap)+' '+(c-Math.max(0,len-gap))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 105 105)"><title>'+l+': '+v+' ('+Math.round(v*100/tot)+'%)</title></circle>';off+=len;return s}).join('');
- return '<svg viewBox="0 0 210 210" role="img" aria-label="'+parts.map(p=>p[2]+' '+p[0]).join(', ')+'"><circle r="'+R+'" cx="105" cy="105" fill="none" stroke="#eceef6" stroke-width="'+W+'"/>'+segs+'<text x="105" y="104" text-anchor="middle" font-size="34" font-weight="800" fill="#191919">'+big+'</text><text x="105" y="128" text-anchor="middle" font-size="13" fill="#666">'+small+'</text></svg>'}
+ return '<svg viewBox="0 0 210 210" role="img" aria-label="'+parts.map(p=>p[2]+' '+p[0]).join(', ')+'"><circle r="'+R+'" cx="105" cy="105" fill="none" stroke="#e8dcb2" stroke-width="'+W+'"/>'+segs+'<text x="105" y="104" text-anchor="middle" font-size="34" font-weight="800" fill="#191919">'+big+'</text><text x="105" y="128" text-anchor="middle" font-size="13" fill="#666">'+small+'</text></svg>'}
 function bars(el,data,unit){const W=640,H=220,L=34,B=26,T=12;const mx=Math.max(1,...data.map(d=>d.v));const nice=mx<=5?5:mx<=10?10:Math.ceil(mx/10)*10;const bw=(W-L)/data.length;const w=Math.max(4,Math.min(40,bw*.62));
  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart, '+unit+'">';
  [0,.5,1].forEach(f=>{const y=T+(H-T-B)*(1-f);s+='<line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e7e7e7"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#666">'+Math.round(nice*f)+'</text>'});
