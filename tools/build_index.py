@@ -85,7 +85,7 @@ def endtick(m):
     h=re.search(r'<h2[^>]*>(.*?)</h2>',a,re.S)
     if not l or not h: print('no tick beside the title, so no end box:',a[:80]);return a
     t=html.escape(text(re.sub(r'<span class="(?:sdn|en|ewhi)"[^>]*>.*?</span>|<label.*?</label>','',h[1],flags=re.S)))
-    return a[:-len('</article>')]+f'<div style="grid-column:1/-1"><label class="rd big2" data-pdf="{l[1]}" data-title="{t}"><input type="checkbox"> <span>Finished “{t}”? Tick to mark it read.</span></label></div>\n</article>'
+    return a[:-len('</article>')]+f'<div style="grid-column:1/-1"><label class="rd big2" data-pdf="{l[1]}" data-title="{t}"><input type="checkbox"> <span>Done</span></label></div>\n</article>'
 def renumber(s,groups):
     """number the subjects and topics by their place in the page; add a section nobody listed as its own subject"""
     ms=list(PANE.finditer(s));known={p for _,g in groups for _,ps in g for p in ps}

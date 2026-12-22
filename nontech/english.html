@@ -273,9 +273,11 @@ td code{font-size:13px}
 .rd{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 14px;border:1.5px solid var(--ink);font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
 .rd input{width:20px;height:20px;accent-color:var(--acc);margin:0}
 .rd.on{background:var(--ink);color:var(--bg)}
-/*ENDTICK*/#report .rd.big2{display:flex;align-items:center;gap:14px;box-sizing:border-box;width:100%;margin:22px 0 6px;padding:16px 18px;min-height:56px;border:2px solid #e3bd3f;border-radius:14px;background:#fff6cf;color:#3a2c00;font:600 16px/1.5 Inter,"Noto Sans Devanagari",system-ui,sans-serif;cursor:pointer}
-#report .rd.big2:hover{background:#ffefb0}#report .rd.big2 input{flex:none;width:26px;height:26px;margin:0;accent-color:#16a34a;cursor:pointer}#report .rd.big2:focus-within{outline:3px solid #e3bd3f;outline-offset:2px}
-#report .rd.big2:has(input:checked){background:#e3f6e9;border-color:#16a34a;color:#14532d}#report .rd.big2:has(input:checked) span::after{content:" ✓ Done";font-weight:800}
+/*ENDTICK*/#report .rd.big2{display:inline-flex!important;align-items:center;gap:12px!important;box-sizing:border-box;width:auto;margin:22px 0 6px;padding:12px 22px 12px 14px!important;min-height:52px!important;border:2px solid #16a34a!important;border-radius:14px;background:#fff!important;color:#15803d!important;font:700 17px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:none!important}
+#report .rd.big2:hover{background:#f0fbf3!important}#report .rd.big2:focus-within{outline:3px solid #86d9a3;outline-offset:2px}
+#report .rd.big2 input{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid #16a34a;border-radius:7px;background:#fff;cursor:pointer;outline:0}
+#report .rd.big2 input:checked{background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/20px no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#report .rd.big2:has(input:checked){background:#e3f6e9!important}
 .secband{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding:14px max(4vw,16px);margin-top:28px}
 .secband h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}.secband span{font-size:14px}
 
@@ -545,7 +547,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-001" data-title="English 1–5"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew001"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-001" data-title="English 1–5"><input type="checkbox"> <span>Finished words 1–5? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-001" data-title="English 1–5"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-002" data-words="413" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -554,7 +556,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-002" data-title="English 6–10"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew002"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-002" data-title="English 6–10"><input type="checkbox"> <span>Finished words 6–10? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-002" data-title="English 6–10"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-003" data-words="422" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -563,7 +565,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-003" data-title="English 11–15"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew003"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-003" data-title="English 11–15"><input type="checkbox"> <span>Finished words 11–15? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-003" data-title="English 11–15"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-004" data-words="382" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -572,7 +574,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-004" data-title="English 16–20"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew004"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-004" data-title="English 16–20"><input type="checkbox"> <span>Finished words 16–20? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-004" data-title="English 16–20"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-005" data-words="447" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -581,7 +583,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-005" data-title="English 21–25"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew005"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-005" data-title="English 21–25"><input type="checkbox"> <span>Finished words 21–25? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-005" data-title="English 21–25"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-006" data-words="390" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -590,7 +592,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-006" data-title="English 26–30"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew006"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-006" data-title="English 26–30"><input type="checkbox"> <span>Finished words 26–30? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-006" data-title="English 26–30"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-007" data-words="340" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -599,7 +601,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-007" data-title="English 31–35"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew007"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-007" data-title="English 31–35"><input type="checkbox"> <span>Finished words 31–35? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-007" data-title="English 31–35"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-008" data-words="392" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -608,7 +610,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-008" data-title="English 36–40"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew008"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-008" data-title="English 36–40"><input type="checkbox"> <span>Finished words 36–40? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-008" data-title="English 36–40"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-009" data-words="383" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -617,7 +619,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-009" data-title="English 41–45"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew009"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-009" data-title="English 41–45"><input type="checkbox"> <span>Finished words 41–45? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-009" data-title="English 41–45"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-010" data-words="383" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -626,7 +628,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-010" data-title="English 46–50"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew010"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-010" data-title="English 46–50"><input type="checkbox"> <span>Finished words 46–50? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-010" data-title="English 46–50"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-011" data-words="391" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -635,7 +637,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-011" data-title="English 51–55"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew011"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-011" data-title="English 51–55"><input type="checkbox"> <span>Finished words 51–55? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-011" data-title="English 51–55"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-012" data-words="378" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -644,7 +646,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-012" data-title="English 56–60"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew012"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-012" data-title="English 56–60"><input type="checkbox"> <span>Finished words 56–60? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-012" data-title="English 56–60"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-013" data-words="370" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -653,7 +655,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-013" data-title="English 61–65"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew013"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-013" data-title="English 61–65"><input type="checkbox"> <span>Finished words 61–65? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-013" data-title="English 61–65"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-014" data-words="349" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -662,7 +664,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-014" data-title="English 66–70"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew014"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-014" data-title="English 66–70"><input type="checkbox"> <span>Finished words 66–70? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-014" data-title="English 66–70"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-015" data-words="386" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -671,7 +673,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-015" data-title="English 71–75"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew015"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-015" data-title="English 71–75"><input type="checkbox"> <span>Finished words 71–75? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-015" data-title="English 71–75"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-016" data-words="328" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -680,7 +682,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-016" data-title="English 76–80"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew016"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-016" data-title="English 76–80"><input type="checkbox"> <span>Finished words 76–80? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-016" data-title="English 76–80"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-017" data-words="395" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -689,7 +691,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-017" data-title="English 81–85"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew017"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-017" data-title="English 81–85"><input type="checkbox"> <span>Finished words 81–85? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-017" data-title="English 81–85"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-018" data-words="418" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -698,7 +700,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-018" data-title="English 86–90"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew018"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-018" data-title="English 86–90"><input type="checkbox"> <span>Finished words 86–90? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-018" data-title="English 86–90"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-019" data-words="369" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -707,7 +709,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-019" data-title="English 91–95"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew019"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-019" data-title="English 91–95"><input type="checkbox"> <span>Finished words 91–95? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-019" data-title="English 91–95"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-020" data-words="389" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -716,7 +718,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-020" data-title="English 96–100"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew020"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-020" data-title="English 96–100"><input type="checkbox"> <span>Finished words 96–100? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-020" data-title="English 96–100"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-021" data-words="349" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -725,7 +727,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-021" data-title="English 101–105"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew021"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-021" data-title="English 101–105"><input type="checkbox"> <span>Finished words 101–105? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-021" data-title="English 101–105"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-022" data-words="391" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -734,7 +736,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-022" data-title="English 106–110"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew022"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-022" data-title="English 106–110"><input type="checkbox"> <span>Finished words 106–110? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-022" data-title="English 106–110"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-023" data-words="377" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -743,7 +745,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-023" data-title="English 111–115"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew023"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-023" data-title="English 111–115"><input type="checkbox"> <span>Finished words 111–115? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-023" data-title="English 111–115"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-024" data-words="345" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -752,7 +754,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-024" data-title="English 116–120"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew024"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-024" data-title="English 116–120"><input type="checkbox"> <span>Finished words 116–120? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-024" data-title="English 116–120"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-025" data-words="374" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -761,7 +763,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-025" data-title="English 121–125"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew025"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-025" data-title="English 121–125"><input type="checkbox"> <span>Finished words 121–125? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-025" data-title="English 121–125"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-026" data-words="344" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -770,7 +772,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-026" data-title="English 126–130"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew026"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-026" data-title="English 126–130"><input type="checkbox"> <span>Finished words 126–130? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-026" data-title="English 126–130"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-027" data-words="377" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -779,7 +781,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-027" data-title="English 131–135"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew027"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-027" data-title="English 131–135"><input type="checkbox"> <span>Finished words 131–135? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-027" data-title="English 131–135"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-028" data-words="353" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -788,7 +790,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-028" data-title="English 136–140"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew028"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-028" data-title="English 136–140"><input type="checkbox"> <span>Finished words 136–140? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-028" data-title="English 136–140"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-029" data-words="367" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -797,7 +799,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-029" data-title="English 141–145"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew029"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-029" data-title="English 141–145"><input type="checkbox"> <span>Finished words 141–145? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-029" data-title="English 141–145"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-030" data-words="340" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -806,7 +808,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-030" data-title="English 146–150"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew030"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-030" data-title="English 146–150"><input type="checkbox"> <span>Finished words 146–150? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-030" data-title="English 146–150"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-031" data-words="343" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -815,7 +817,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-031" data-title="English 151–155"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew031"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-031" data-title="English 151–155"><input type="checkbox"> <span>Finished words 151–155? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-031" data-title="English 151–155"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-032" data-words="361" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -824,7 +826,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-032" data-title="English 156–160"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew032"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-032" data-title="English 156–160"><input type="checkbox"> <span>Finished words 156–160? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-032" data-title="English 156–160"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-033" data-words="350" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -833,7 +835,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-033" data-title="English 161–165"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew033"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-033" data-title="English 161–165"><input type="checkbox"> <span>Finished words 161–165? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-033" data-title="English 161–165"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-034" data-words="390" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -842,7 +844,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-034" data-title="English 166–170"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew034"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-034" data-title="English 166–170"><input type="checkbox"> <span>Finished words 166–170? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-034" data-title="English 166–170"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-035" data-words="358" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -851,7 +853,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-035" data-title="English 171–175"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew035"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-035" data-title="English 171–175"><input type="checkbox"> <span>Finished words 171–175? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-035" data-title="English 171–175"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-036" data-words="361" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -860,7 +862,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-036" data-title="English 176–180"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew036"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-036" data-title="English 176–180"><input type="checkbox"> <span>Finished words 176–180? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-036" data-title="English 176–180"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-037" data-words="367" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -869,7 +871,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-037" data-title="English 181–185"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew037"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-037" data-title="English 181–185"><input type="checkbox"> <span>Finished words 181–185? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-037" data-title="English 181–185"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-038" data-words="381" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -878,7 +880,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-038" data-title="English 186–190"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew038"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-038" data-title="English 186–190"><input type="checkbox"> <span>Finished words 186–190? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-038" data-title="English 186–190"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-039" data-words="394" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -887,7 +889,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-039" data-title="English 191–195"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew039"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-039" data-title="English 191–195"><input type="checkbox"> <span>Finished words 191–195? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-039" data-title="English 191–195"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-040" data-words="385" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
@@ -896,7 +898,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-040" data-title="English 196–200"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew040"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-040" data-title="English 196–200"><input type="checkbox"> <span>Finished words 196–200? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-040" data-title="English 196–200"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-041" data-words="378" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -905,7 +907,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-041" data-title="English 201–205"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew041"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-041" data-title="English 201–205"><input type="checkbox"> <span>Finished words 201–205? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-041" data-title="English 201–205"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-042" data-words="390" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -914,7 +916,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-042" data-title="English 206–210"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew042"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-042" data-title="English 206–210"><input type="checkbox"> <span>Finished words 206–210? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-042" data-title="English 206–210"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-043" data-words="403" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -923,7 +925,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-043" data-title="English 211–215"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew043"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-043" data-title="English 211–215"><input type="checkbox"> <span>Finished words 211–215? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-043" data-title="English 211–215"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-044" data-words="367" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -932,7 +934,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-044" data-title="English 216–220"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew044"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-044" data-title="English 216–220"><input type="checkbox"> <span>Finished words 216–220? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-044" data-title="English 216–220"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-045" data-words="353" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -941,7 +943,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-045" data-title="English 221–225"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew045"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-045" data-title="English 221–225"><input type="checkbox"> <span>Finished words 221–225? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-045" data-title="English 221–225"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-046" data-words="346" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -950,7 +952,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-046" data-title="English 226–230"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew046"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-046" data-title="English 226–230"><input type="checkbox"> <span>Finished words 226–230? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-046" data-title="English 226–230"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-047" data-words="343" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -959,7 +961,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-047" data-title="English 231–235"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew047"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-047" data-title="English 231–235"><input type="checkbox"> <span>Finished words 231–235? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-047" data-title="English 231–235"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-048" data-words="375" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -968,7 +970,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-048" data-title="English 236–240"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew048"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-048" data-title="English 236–240"><input type="checkbox"> <span>Finished words 236–240? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-048" data-title="English 236–240"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-049" data-words="333" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -977,7 +979,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-049" data-title="English 241–245"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew049"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-049" data-title="English 241–245"><input type="checkbox"> <span>Finished words 241–245? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-049" data-title="English 241–245"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-050" data-words="355" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -986,7 +988,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-050" data-title="English 246–250"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew050"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-050" data-title="English 246–250"><input type="checkbox"> <span>Finished words 246–250? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-050" data-title="English 246–250"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-051" data-words="349" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -995,7 +997,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-051" data-title="English 251–255"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew051"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-051" data-title="English 251–255"><input type="checkbox"> <span>Finished words 251–255? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-051" data-title="English 251–255"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-052" data-words="392" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1004,7 +1006,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-052" data-title="English 256–260"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew052"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-052" data-title="English 256–260"><input type="checkbox"> <span>Finished words 256–260? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-052" data-title="English 256–260"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-053" data-words="350" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1013,7 +1015,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-053" data-title="English 261–265"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew053"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-053" data-title="English 261–265"><input type="checkbox"> <span>Finished words 261–265? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-053" data-title="English 261–265"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-054" data-words="355" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1022,7 +1024,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-054" data-title="English 266–270"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew054"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-054" data-title="English 266–270"><input type="checkbox"> <span>Finished words 266–270? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-054" data-title="English 266–270"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-055" data-words="376" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1031,7 +1033,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-055" data-title="English 271–275"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew055"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-055" data-title="English 271–275"><input type="checkbox"> <span>Finished words 271–275? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-055" data-title="English 271–275"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-056" data-words="411" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1040,7 +1042,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-056" data-title="English 276–280"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew056"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-056" data-title="English 276–280"><input type="checkbox"> <span>Finished words 276–280? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-056" data-title="English 276–280"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-057" data-words="358" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1049,7 +1051,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-057" data-title="English 281–285"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew057"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-057" data-title="English 281–285"><input type="checkbox"> <span>Finished words 281–285? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-057" data-title="English 281–285"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-058" data-words="354" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1058,7 +1060,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-058" data-title="English 286–290"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew058"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-058" data-title="English 286–290"><input type="checkbox"> <span>Finished words 286–290? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-058" data-title="English 286–290"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-059" data-words="361" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1067,7 +1069,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-059" data-title="English 291–295"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew059"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-059" data-title="English 291–295"><input type="checkbox"> <span>Finished words 291–295? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-059" data-title="English 291–295"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-060" data-words="356" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1076,7 +1078,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-060" data-title="English 296–300"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew060"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-060" data-title="English 296–300"><input type="checkbox"> <span>Finished words 296–300? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-060" data-title="English 296–300"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-061" data-words="412" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1085,7 +1087,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-061" data-title="English 301–305"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew061"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-061" data-title="English 301–305"><input type="checkbox"> <span>Finished words 301–305? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-061" data-title="English 301–305"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-062" data-words="364" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1094,7 +1096,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-062" data-title="English 306–310"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew062"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-062" data-title="English 306–310"><input type="checkbox"> <span>Finished words 306–310? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-062" data-title="English 306–310"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-063" data-words="395" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1103,7 +1105,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-063" data-title="English 311–315"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew063"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-063" data-title="English 311–315"><input type="checkbox"> <span>Finished words 311–315? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-063" data-title="English 311–315"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-064" data-words="357" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1112,7 +1114,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-064" data-title="English 316–320"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew064"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-064" data-title="English 316–320"><input type="checkbox"> <span>Finished words 316–320? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-064" data-title="English 316–320"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-065" data-words="383" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1121,7 +1123,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-065" data-title="English 321–325"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew065"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-065" data-title="English 321–325"><input type="checkbox"> <span>Finished words 321–325? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-065" data-title="English 321–325"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-066" data-words="413" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1130,7 +1132,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-066" data-title="English 326–330"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew066"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-066" data-title="English 326–330"><input type="checkbox"> <span>Finished words 326–330? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-066" data-title="English 326–330"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-067" data-words="374" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1139,7 +1141,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-067" data-title="English 331–335"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew067"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-067" data-title="English 331–335"><input type="checkbox"> <span>Finished words 331–335? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-067" data-title="English 331–335"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-068" data-words="384" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1148,7 +1150,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-068" data-title="English 336–340"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew068"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-068" data-title="English 336–340"><input type="checkbox"> <span>Finished words 336–340? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-068" data-title="English 336–340"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-069" data-words="394" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1157,7 +1159,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-069" data-title="English 341–345"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew069"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-069" data-title="English 341–345"><input type="checkbox"> <span>Finished words 341–345? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-069" data-title="English 341–345"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-070" data-words="391" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1166,7 +1168,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-070" data-title="English 346–350"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew070"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-070" data-title="English 346–350"><input type="checkbox"> <span>Finished words 346–350? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-070" data-title="English 346–350"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-071" data-words="360" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1175,7 +1177,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-071" data-title="English 351–355"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew071"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-071" data-title="English 351–355"><input type="checkbox"> <span>Finished words 351–355? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-071" data-title="English 351–355"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-072" data-words="369" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1184,7 +1186,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-072" data-title="English 356–360"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew072"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-072" data-title="English 356–360"><input type="checkbox"> <span>Finished words 356–360? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-072" data-title="English 356–360"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-073" data-words="414" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1193,7 +1195,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-073" data-title="English 361–365"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew073"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-073" data-title="English 361–365"><input type="checkbox"> <span>Finished words 361–365? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-073" data-title="English 361–365"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-074" data-words="353" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1202,7 +1204,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-074" data-title="English 366–370"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew074"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-074" data-title="English 366–370"><input type="checkbox"> <span>Finished words 366–370? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-074" data-title="English 366–370"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-075" data-words="423" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1211,7 +1213,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-075" data-title="English 371–375"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew075"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-075" data-title="English 371–375"><input type="checkbox"> <span>Finished words 371–375? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-075" data-title="English 371–375"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-076" data-words="335" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1220,7 +1222,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-076" data-title="English 376–380"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew076"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-076" data-title="English 376–380"><input type="checkbox"> <span>Finished words 376–380? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-076" data-title="English 376–380"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-077" data-words="404" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1229,7 +1231,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-077" data-title="English 381–385"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew077"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-077" data-title="English 381–385"><input type="checkbox"> <span>Finished words 381–385? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-077" data-title="English 381–385"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-078" data-words="365" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1238,7 +1240,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-078" data-title="English 386–390"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew078"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-078" data-title="English 386–390"><input type="checkbox"> <span>Finished words 386–390? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-078" data-title="English 386–390"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-079" data-words="395" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1247,7 +1249,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-079" data-title="English 391–395"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew079"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-079" data-title="English 391–395"><input type="checkbox"> <span>Finished words 391–395? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-079" data-title="English 391–395"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-080" data-words="369" data-part="Level 2 · रोज़मर्रा के">
   <header>
@@ -1256,7 +1258,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-080" data-title="English 396–400"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew080"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-080" data-title="English 396–400"><input type="checkbox"> <span>Finished words 396–400? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-080" data-title="English 396–400"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-081" data-words="365" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1265,7 +1267,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-081" data-title="English 401–405"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew081"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-081" data-title="English 401–405"><input type="checkbox"> <span>Finished words 401–405? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-081" data-title="English 401–405"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-082" data-words="369" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1274,7 +1276,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-082" data-title="English 406–410"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew082"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-082" data-title="English 406–410"><input type="checkbox"> <span>Finished words 406–410? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-082" data-title="English 406–410"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-083" data-words="364" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1283,7 +1285,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-083" data-title="English 411–415"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew083"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-083" data-title="English 411–415"><input type="checkbox"> <span>Finished words 411–415? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-083" data-title="English 411–415"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-084" data-words="391" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1292,7 +1294,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-084" data-title="English 416–420"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew084"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-084" data-title="English 416–420"><input type="checkbox"> <span>Finished words 416–420? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-084" data-title="English 416–420"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-085" data-words="427" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1301,7 +1303,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-085" data-title="English 421–425"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew085"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-085" data-title="English 421–425"><input type="checkbox"> <span>Finished words 421–425? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-085" data-title="English 421–425"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-086" data-words="377" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1310,7 +1312,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-086" data-title="English 426–430"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew086"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-086" data-title="English 426–430"><input type="checkbox"> <span>Finished words 426–430? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-086" data-title="English 426–430"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-087" data-words="418" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1319,7 +1321,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-087" data-title="English 431–435"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew087"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-087" data-title="English 431–435"><input type="checkbox"> <span>Finished words 431–435? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-087" data-title="English 431–435"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-088" data-words="343" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1328,7 +1330,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-088" data-title="English 436–440"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew088"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-088" data-title="English 436–440"><input type="checkbox"> <span>Finished words 436–440? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-088" data-title="English 436–440"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-089" data-words="368" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1337,7 +1339,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-089" data-title="English 441–445"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew089"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-089" data-title="English 441–445"><input type="checkbox"> <span>Finished words 441–445? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-089" data-title="English 441–445"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-090" data-words="361" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1346,7 +1348,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-090" data-title="English 446–450"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew090"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-090" data-title="English 446–450"><input type="checkbox"> <span>Finished words 446–450? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-090" data-title="English 446–450"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-091" data-words="429" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1355,7 +1357,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-091" data-title="English 451–455"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew091"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-091" data-title="English 451–455"><input type="checkbox"> <span>Finished words 451–455? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-091" data-title="English 451–455"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-092" data-words="367" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1364,7 +1366,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-092" data-title="English 456–460"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew092"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-092" data-title="English 456–460"><input type="checkbox"> <span>Finished words 456–460? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-092" data-title="English 456–460"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-093" data-words="346" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1373,7 +1375,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-093" data-title="English 461–465"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew093"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-093" data-title="English 461–465"><input type="checkbox"> <span>Finished words 461–465? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-093" data-title="English 461–465"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-094" data-words="344" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1382,7 +1384,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-094" data-title="English 466–470"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew094"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-094" data-title="English 466–470"><input type="checkbox"> <span>Finished words 466–470? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-094" data-title="English 466–470"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-095" data-words="401" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1391,7 +1393,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-095" data-title="English 471–475"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew095"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-095" data-title="English 471–475"><input type="checkbox"> <span>Finished words 471–475? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-095" data-title="English 471–475"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-096" data-words="379" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1400,7 +1402,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-096" data-title="English 476–480"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew096"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-096" data-title="English 476–480"><input type="checkbox"> <span>Finished words 476–480? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-096" data-title="English 476–480"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-097" data-words="407" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1409,7 +1411,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-097" data-title="English 481–485"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew097"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-097" data-title="English 481–485"><input type="checkbox"> <span>Finished words 481–485? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-097" data-title="English 481–485"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-098" data-words="362" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1418,7 +1420,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-098" data-title="English 486–490"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew098"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-098" data-title="English 486–490"><input type="checkbox"> <span>Finished words 486–490? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-098" data-title="English 486–490"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-099" data-words="357" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1427,7 +1429,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-099" data-title="English 491–495"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew099"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-099" data-title="English 491–495"><input type="checkbox"> <span>Finished words 491–495? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-099" data-title="English 491–495"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-100" data-words="476" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1436,7 +1438,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-100" data-title="English 496–500"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew100"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-100" data-title="English 496–500"><input type="checkbox"> <span>Finished words 496–500? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-100" data-title="English 496–500"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-101" data-words="337" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1445,7 +1447,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-101" data-title="English 501–505"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew101"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-101" data-title="English 501–505"><input type="checkbox"> <span>Finished words 501–505? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-101" data-title="English 501–505"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-102" data-words="336" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1454,7 +1456,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-102" data-title="English 506–510"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew102"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-102" data-title="English 506–510"><input type="checkbox"> <span>Finished words 506–510? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-102" data-title="English 506–510"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-103" data-words="421" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1463,7 +1465,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-103" data-title="English 511–515"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew103"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-103" data-title="English 511–515"><input type="checkbox"> <span>Finished words 511–515? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-103" data-title="English 511–515"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-104" data-words="421" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1472,7 +1474,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-104" data-title="English 516–520"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew104"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-104" data-title="English 516–520"><input type="checkbox"> <span>Finished words 516–520? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-104" data-title="English 516–520"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-105" data-words="455" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1481,7 +1483,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-105" data-title="English 521–525"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew105"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-105" data-title="English 521–525"><input type="checkbox"> <span>Finished words 521–525? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-105" data-title="English 521–525"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-106" data-words="401" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1490,7 +1492,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-106" data-title="English 526–530"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew106"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-106" data-title="English 526–530"><input type="checkbox"> <span>Finished words 526–530? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-106" data-title="English 526–530"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-107" data-words="388" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1499,7 +1501,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-107" data-title="English 531–535"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew107"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-107" data-title="English 531–535"><input type="checkbox"> <span>Finished words 531–535? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-107" data-title="English 531–535"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-108" data-words="383" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1508,7 +1510,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-108" data-title="English 536–540"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew108"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-108" data-title="English 536–540"><input type="checkbox"> <span>Finished words 536–540? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-108" data-title="English 536–540"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-109" data-words="351" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1517,7 +1519,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-109" data-title="English 541–545"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew109"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-109" data-title="English 541–545"><input type="checkbox"> <span>Finished words 541–545? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-109" data-title="English 541–545"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-110" data-words="418" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1526,7 +1528,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-110" data-title="English 546–550"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew110"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-110" data-title="English 546–550"><input type="checkbox"> <span>Finished words 546–550? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-110" data-title="English 546–550"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-111" data-words="371" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1535,7 +1537,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-111" data-title="English 551–555"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew111"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-111" data-title="English 551–555"><input type="checkbox"> <span>Finished words 551–555? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-111" data-title="English 551–555"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-112" data-words="362" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1544,7 +1546,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-112" data-title="English 556–560"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew112"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-112" data-title="English 556–560"><input type="checkbox"> <span>Finished words 556–560? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-112" data-title="English 556–560"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-113" data-words="352" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1553,7 +1555,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-113" data-title="English 561–565"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew113"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-113" data-title="English 561–565"><input type="checkbox"> <span>Finished words 561–565? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-113" data-title="English 561–565"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-114" data-words="354" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1562,7 +1564,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-114" data-title="English 566–570"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew114"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-114" data-title="English 566–570"><input type="checkbox"> <span>Finished words 566–570? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-114" data-title="English 566–570"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-115" data-words="396" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1571,7 +1573,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-115" data-title="English 571–575"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew115"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-115" data-title="English 571–575"><input type="checkbox"> <span>Finished words 571–575? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-115" data-title="English 571–575"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-116" data-words="444" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1580,7 +1582,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-116" data-title="English 576–580"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew116"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-116" data-title="English 576–580"><input type="checkbox"> <span>Finished words 576–580? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-116" data-title="English 576–580"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-117" data-words="413" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1589,7 +1591,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-117" data-title="English 581–585"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew117"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-117" data-title="English 581–585"><input type="checkbox"> <span>Finished words 581–585? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-117" data-title="English 581–585"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-118" data-words="362" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1598,7 +1600,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-118" data-title="English 586–590"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew118"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-118" data-title="English 586–590"><input type="checkbox"> <span>Finished words 586–590? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-118" data-title="English 586–590"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-119" data-words="368" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1607,7 +1609,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-119" data-title="English 591–595"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew119"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-119" data-title="English 591–595"><input type="checkbox"> <span>Finished words 591–595? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-119" data-title="English 591–595"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-120" data-words="396" data-part="Level 3 · काम और बातचीत के">
   <header>
@@ -1616,7 +1618,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-120" data-title="English 596–600"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew120"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-120" data-title="English 596–600"><input type="checkbox"> <span>Finished words 596–600? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-120" data-title="English 596–600"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-121" data-words="357" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1625,7 +1627,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-121" data-title="English 601–605"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew121"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-121" data-title="English 601–605"><input type="checkbox"> <span>Finished words 601–605? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-121" data-title="English 601–605"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-122" data-words="388" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1634,7 +1636,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-122" data-title="English 606–610"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew122"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-122" data-title="English 606–610"><input type="checkbox"> <span>Finished words 606–610? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-122" data-title="English 606–610"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-123" data-words="402" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1643,7 +1645,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-123" data-title="English 611–615"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew123"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-123" data-title="English 611–615"><input type="checkbox"> <span>Finished words 611–615? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-123" data-title="English 611–615"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-124" data-words="394" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1652,7 +1654,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-124" data-title="English 616–620"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew124"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-124" data-title="English 616–620"><input type="checkbox"> <span>Finished words 616–620? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-124" data-title="English 616–620"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-125" data-words="417" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1661,7 +1663,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-125" data-title="English 621–625"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew125"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-125" data-title="English 621–625"><input type="checkbox"> <span>Finished words 621–625? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-125" data-title="English 621–625"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-126" data-words="376" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1670,7 +1672,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-126" data-title="English 626–630"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew126"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-126" data-title="English 626–630"><input type="checkbox"> <span>Finished words 626–630? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-126" data-title="English 626–630"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-127" data-words="402" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1679,7 +1681,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-127" data-title="English 631–635"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew127"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-127" data-title="English 631–635"><input type="checkbox"> <span>Finished words 631–635? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-127" data-title="English 631–635"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-128" data-words="394" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1688,7 +1690,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-128" data-title="English 636–640"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew128"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-128" data-title="English 636–640"><input type="checkbox"> <span>Finished words 636–640? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-128" data-title="English 636–640"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-129" data-words="415" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1697,7 +1699,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-129" data-title="English 641–645"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew129"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-129" data-title="English 641–645"><input type="checkbox"> <span>Finished words 641–645? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-129" data-title="English 641–645"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-130" data-words="432" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1706,7 +1708,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-130" data-title="English 646–650"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew130"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-130" data-title="English 646–650"><input type="checkbox"> <span>Finished words 646–650? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-130" data-title="English 646–650"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-131" data-words="388" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1715,7 +1717,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-131" data-title="English 651–655"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew131"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-131" data-title="English 651–655"><input type="checkbox"> <span>Finished words 651–655? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-131" data-title="English 651–655"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-132" data-words="419" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1724,7 +1726,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-132" data-title="English 656–660"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew132"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-132" data-title="English 656–660"><input type="checkbox"> <span>Finished words 656–660? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-132" data-title="English 656–660"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-133" data-words="368" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1733,7 +1735,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-133" data-title="English 661–665"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew133"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-133" data-title="English 661–665"><input type="checkbox"> <span>Finished words 661–665? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-133" data-title="English 661–665"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-134" data-words="389" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1742,7 +1744,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-134" data-title="English 666–670"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew134"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-134" data-title="English 666–670"><input type="checkbox"> <span>Finished words 666–670? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-134" data-title="English 666–670"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-135" data-words="529" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1751,7 +1753,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-135" data-title="English 671–675"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew135"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-135" data-title="English 671–675"><input type="checkbox"> <span>Finished words 671–675? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-135" data-title="English 671–675"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-136" data-words="419" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1760,7 +1762,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-136" data-title="English 676–680"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew136"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-136" data-title="English 676–680"><input type="checkbox"> <span>Finished words 676–680? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-136" data-title="English 676–680"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-137" data-words="469" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1769,7 +1771,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-137" data-title="English 681–685"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew137"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-137" data-title="English 681–685"><input type="checkbox"> <span>Finished words 681–685? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-137" data-title="English 681–685"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-138" data-words="479" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1778,7 +1780,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-138" data-title="English 686–690"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew138"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-138" data-title="English 686–690"><input type="checkbox"> <span>Finished words 686–690? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-138" data-title="English 686–690"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-139" data-words="382" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1787,7 +1789,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-139" data-title="English 691–695"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew139"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-139" data-title="English 691–695"><input type="checkbox"> <span>Finished words 691–695? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-139" data-title="English 691–695"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-140" data-words="464" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1796,7 +1798,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-140" data-title="English 696–700"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew140"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-140" data-title="English 696–700"><input type="checkbox"> <span>Finished words 696–700? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-140" data-title="English 696–700"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-141" data-words="476" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1805,7 +1807,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-141" data-title="English 701–705"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew141"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-141" data-title="English 701–705"><input type="checkbox"> <span>Finished words 701–705? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-141" data-title="English 701–705"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-142" data-words="457" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1814,7 +1816,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-142" data-title="English 706–710"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew142"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-142" data-title="English 706–710"><input type="checkbox"> <span>Finished words 706–710? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-142" data-title="English 706–710"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-143" data-words="505" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1823,7 +1825,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-143" data-title="English 711–715"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew143"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-143" data-title="English 711–715"><input type="checkbox"> <span>Finished words 711–715? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-143" data-title="English 711–715"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-144" data-words="487" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1832,7 +1834,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-144" data-title="English 716–720"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew144"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-144" data-title="English 716–720"><input type="checkbox"> <span>Finished words 716–720? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-144" data-title="English 716–720"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-145" data-words="456" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1841,7 +1843,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-145" data-title="English 721–725"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew145"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-145" data-title="English 721–725"><input type="checkbox"> <span>Finished words 721–725? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-145" data-title="English 721–725"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-146" data-words="492" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1850,7 +1852,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-146" data-title="English 726–730"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew146"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-146" data-title="English 726–730"><input type="checkbox"> <span>Finished words 726–730? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-146" data-title="English 726–730"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-147" data-words="472" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1859,7 +1861,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-147" data-title="English 731–735"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew147"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-147" data-title="English 731–735"><input type="checkbox"> <span>Finished words 731–735? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-147" data-title="English 731–735"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-148" data-words="515" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1868,7 +1870,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-148" data-title="English 736–740"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew148"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-148" data-title="English 736–740"><input type="checkbox"> <span>Finished words 736–740? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-148" data-title="English 736–740"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-149" data-words="512" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1877,7 +1879,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-149" data-title="English 741–745"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew149"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-149" data-title="English 741–745"><input type="checkbox"> <span>Finished words 741–745? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-149" data-title="English 741–745"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-150" data-words="451" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1886,7 +1888,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-150" data-title="English 746–750"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew150"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-150" data-title="English 746–750"><input type="checkbox"> <span>Finished words 746–750? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-150" data-title="English 746–750"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-151" data-words="436" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1895,7 +1897,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-151" data-title="English 751–755"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew151"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-151" data-title="English 751–755"><input type="checkbox"> <span>Finished words 751–755? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-151" data-title="English 751–755"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-152" data-words="464" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1904,7 +1906,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-152" data-title="English 756–760"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew152"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-152" data-title="English 756–760"><input type="checkbox"> <span>Finished words 756–760? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-152" data-title="English 756–760"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-153" data-words="534" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1913,7 +1915,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-153" data-title="English 761–765"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew153"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-153" data-title="English 761–765"><input type="checkbox"> <span>Finished words 761–765? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-153" data-title="English 761–765"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-154" data-words="517" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1922,7 +1924,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-154" data-title="English 766–770"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew154"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-154" data-title="English 766–770"><input type="checkbox"> <span>Finished words 766–770? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-154" data-title="English 766–770"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-155" data-words="505" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1931,7 +1933,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-155" data-title="English 771–775"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew155"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-155" data-title="English 771–775"><input type="checkbox"> <span>Finished words 771–775? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-155" data-title="English 771–775"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-156" data-words="514" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1940,7 +1942,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-156" data-title="English 776–780"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew156"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-156" data-title="English 776–780"><input type="checkbox"> <span>Finished words 776–780? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-156" data-title="English 776–780"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-157" data-words="462" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1949,7 +1951,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-157" data-title="English 781–785"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew157"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-157" data-title="English 781–785"><input type="checkbox"> <span>Finished words 781–785? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-157" data-title="English 781–785"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-158" data-words="477" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1958,7 +1960,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-158" data-title="English 786–790"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew158"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-158" data-title="English 786–790"><input type="checkbox"> <span>Finished words 786–790? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-158" data-title="English 786–790"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-159" data-words="478" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1967,7 +1969,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-159" data-title="English 791–795"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew159"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-159" data-title="English 791–795"><input type="checkbox"> <span>Finished words 791–795? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-159" data-title="English 791–795"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-160" data-words="516" data-part="Level 4 · निखार लाने वाले">
   <header>
@@ -1976,7 +1978,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-160" data-title="English 796–800"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew160"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-160" data-title="English 796–800"><input type="checkbox"> <span>Finished words 796–800? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-160" data-title="English 796–800"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-161" data-words="400" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -1985,7 +1987,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-161" data-title="English 801–805"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew161"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-161" data-title="English 801–805"><input type="checkbox"> <span>Finished words 801–805? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-161" data-title="English 801–805"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-162" data-words="413" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -1994,7 +1996,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-162" data-title="English 806–810"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew162"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-162" data-title="English 806–810"><input type="checkbox"> <span>Finished words 806–810? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-162" data-title="English 806–810"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-163" data-words="458" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2003,7 +2005,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-163" data-title="English 811–815"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew163"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-163" data-title="English 811–815"><input type="checkbox"> <span>Finished words 811–815? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-163" data-title="English 811–815"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-164" data-words="490" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2012,7 +2014,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-164" data-title="English 816–820"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew164"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-164" data-title="English 816–820"><input type="checkbox"> <span>Finished words 816–820? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-164" data-title="English 816–820"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-165" data-words="497" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2021,7 +2023,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-165" data-title="English 821–825"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew165"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-165" data-title="English 821–825"><input type="checkbox"> <span>Finished words 821–825? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-165" data-title="English 821–825"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-166" data-words="494" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2030,7 +2032,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-166" data-title="English 826–830"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew166"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-166" data-title="English 826–830"><input type="checkbox"> <span>Finished words 826–830? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-166" data-title="English 826–830"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-167" data-words="482" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2039,7 +2041,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-167" data-title="English 831–835"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew167"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-167" data-title="English 831–835"><input type="checkbox"> <span>Finished words 831–835? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-167" data-title="English 831–835"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-168" data-words="518" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2048,7 +2050,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-168" data-title="English 836–840"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew168"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-168" data-title="English 836–840"><input type="checkbox"> <span>Finished words 836–840? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-168" data-title="English 836–840"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-169" data-words="466" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2057,7 +2059,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-169" data-title="English 841–845"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew169"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-169" data-title="English 841–845"><input type="checkbox"> <span>Finished words 841–845? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-169" data-title="English 841–845"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-170" data-words="482" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2066,7 +2068,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-170" data-title="English 846–850"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew170"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-170" data-title="English 846–850"><input type="checkbox"> <span>Finished words 846–850? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-170" data-title="English 846–850"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-171" data-words="474" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2075,7 +2077,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-171" data-title="English 851–855"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew171"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-171" data-title="English 851–855"><input type="checkbox"> <span>Finished words 851–855? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-171" data-title="English 851–855"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-172" data-words="457" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2084,7 +2086,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-172" data-title="English 856–860"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew172"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-172" data-title="English 856–860"><input type="checkbox"> <span>Finished words 856–860? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-172" data-title="English 856–860"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-173" data-words="498" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2093,7 +2095,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-173" data-title="English 861–865"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew173"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-173" data-title="English 861–865"><input type="checkbox"> <span>Finished words 861–865? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-173" data-title="English 861–865"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-174" data-words="456" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2102,7 +2104,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-174" data-title="English 866–870"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew174"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-174" data-title="English 866–870"><input type="checkbox"> <span>Finished words 866–870? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-174" data-title="English 866–870"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-175" data-words="530" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2111,7 +2113,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-175" data-title="English 871–875"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew175"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-175" data-title="English 871–875"><input type="checkbox"> <span>Finished words 871–875? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-175" data-title="English 871–875"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-176" data-words="471" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2120,7 +2122,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-176" data-title="English 876–880"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew176"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-176" data-title="English 876–880"><input type="checkbox"> <span>Finished words 876–880? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-176" data-title="English 876–880"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-177" data-words="510" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2129,7 +2131,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-177" data-title="English 881–885"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew177"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-177" data-title="English 881–885"><input type="checkbox"> <span>Finished words 881–885? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-177" data-title="English 881–885"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-178" data-words="466" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2138,7 +2140,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-178" data-title="English 886–890"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew178"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-178" data-title="English 886–890"><input type="checkbox"> <span>Finished words 886–890? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-178" data-title="English 886–890"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-179" data-words="471" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2147,7 +2149,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-179" data-title="English 891–895"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew179"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-179" data-title="English 891–895"><input type="checkbox"> <span>Finished words 891–895? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-179" data-title="English 891–895"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-180" data-words="460" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2156,7 +2158,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-180" data-title="English 896–900"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew180"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-180" data-title="English 896–900"><input type="checkbox"> <span>Finished words 896–900? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-180" data-title="English 896–900"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-181" data-words="456" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2165,7 +2167,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-181" data-title="English 901–905"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew181"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-181" data-title="English 901–905"><input type="checkbox"> <span>Finished words 901–905? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-181" data-title="English 901–905"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-182" data-words="488" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2174,7 +2176,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-182" data-title="English 906–910"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew182"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-182" data-title="English 906–910"><input type="checkbox"> <span>Finished words 906–910? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-182" data-title="English 906–910"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-183" data-words="561" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2183,7 +2185,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-183" data-title="English 911–915"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew183"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-183" data-title="English 911–915"><input type="checkbox"> <span>Finished words 911–915? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-183" data-title="English 911–915"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-184" data-words="517" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2192,7 +2194,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-184" data-title="English 916–920"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew184"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-184" data-title="English 916–920"><input type="checkbox"> <span>Finished words 916–920? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-184" data-title="English 916–920"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-185" data-words="502" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2201,7 +2203,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-185" data-title="English 921–925"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew185"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-185" data-title="English 921–925"><input type="checkbox"> <span>Finished words 921–925? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-185" data-title="English 921–925"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-186" data-words="569" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2210,7 +2212,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-186" data-title="English 926–930"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew186"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-186" data-title="English 926–930"><input type="checkbox"> <span>Finished words 926–930? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-186" data-title="English 926–930"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-187" data-words="559" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2219,7 +2221,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-187" data-title="English 931–935"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew187"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-187" data-title="English 931–935"><input type="checkbox"> <span>Finished words 931–935? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-187" data-title="English 931–935"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-188" data-words="535" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2228,7 +2230,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-188" data-title="English 936–940"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew188"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-188" data-title="English 936–940"><input type="checkbox"> <span>Finished words 936–940? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-188" data-title="English 936–940"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-189" data-words="512" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2237,7 +2239,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-189" data-title="English 941–945"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew189"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-189" data-title="English 941–945"><input type="checkbox"> <span>Finished words 941–945? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-189" data-title="English 941–945"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-190" data-words="541" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2246,7 +2248,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-190" data-title="English 946–950"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew190"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-190" data-title="English 946–950"><input type="checkbox"> <span>Finished words 946–950? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-190" data-title="English 946–950"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-191" data-words="510" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2255,7 +2257,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-191" data-title="English 951–955"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew191"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-191" data-title="English 951–955"><input type="checkbox"> <span>Finished words 951–955? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-191" data-title="English 951–955"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-192" data-words="489" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2264,7 +2266,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-192" data-title="English 956–960"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew192"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-192" data-title="English 956–960"><input type="checkbox"> <span>Finished words 956–960? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-192" data-title="English 956–960"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-193" data-words="491" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2273,7 +2275,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-193" data-title="English 961–965"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew193"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-193" data-title="English 961–965"><input type="checkbox"> <span>Finished words 961–965? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-193" data-title="English 961–965"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-194" data-words="512" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2282,7 +2284,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-194" data-title="English 966–970"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew194"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-194" data-title="English 966–970"><input type="checkbox"> <span>Finished words 966–970? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-194" data-title="English 966–970"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-195" data-words="557" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2291,7 +2293,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-195" data-title="English 971–975"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew195"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-195" data-title="English 971–975"><input type="checkbox"> <span>Finished words 971–975? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-195" data-title="English 971–975"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-196" data-words="528" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2300,7 +2302,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-196" data-title="English 976–980"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew196"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-196" data-title="English 976–980"><input type="checkbox"> <span>Finished words 976–980? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-196" data-title="English 976–980"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-197" data-words="530" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2309,7 +2311,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-197" data-title="English 981–985"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew197"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-197" data-title="English 981–985"><input type="checkbox"> <span>Finished words 981–985? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-197" data-title="English 981–985"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-198" data-words="540" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2318,7 +2320,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-198" data-title="English 986–990"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew198"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-198" data-title="English 986–990"><input type="checkbox"> <span>Finished words 986–990? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-198" data-title="English 986–990"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-199" data-words="554" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2327,7 +2329,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-199" data-title="English 991–995"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew199"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-199" data-title="English 991–995"><input type="checkbox"> <span>Finished words 991–995? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-199" data-title="English 991–995"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <article class="wrap story ew" id="ew-200" data-words="557" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
@@ -2336,7 +2338,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
     <label class="rd" data-pdf="ew-1000:ew-200" data-title="English 996–1000"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew200"></div>
-<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-200" data-title="English 996–1000"><input type="checkbox"> <span>Finished words 996–1000? Tick to mark them read.</span></label></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-200" data-title="English 996–1000"><input type="checkbox"> <span>Done</span></label></div>
 </article>
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
