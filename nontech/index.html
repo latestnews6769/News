@@ -6732,9 +6732,6 @@ body.rphas:not(.rpopen) #rptab{display:flex}
 .rpform button.no{background:#eee;color:#333}
 .rpsec{font-weight:800;color:var(--acc);font-size:12.5px;margin:12px 2px 2px;letter-spacing:.02em}
 mark.hl.hascm{text-decoration:underline dotted 2px;text-underline-offset:3px}
-@media(min-width:1180px){body.rpopen.rphas #report,body.rpopen.rphas #gtbar{padding-right:360px;box-sizing:border-box}}
-body.rpopen.rphas #solonav{right:366px}
-@media(max-width:1179px){body.rpopen.rphas #solonav{display:none}}
 @media(max-width:700px){#rpanel{top:auto;left:8px;right:8px;width:auto;height:62vh;bottom:8px;z-index:90}#rptab{top:auto;bottom:calc(200px + env(safe-area-inset-bottom,0px))}}
 @media print{#rpanel,#rptab{display:none!important}}
 </style>
@@ -7171,6 +7168,107 @@ setCol(!!st.col);
 let tries=0;const t=setInterval(()=>{const ok=IDS.map(adopt).every(Boolean);refresh();if(ok||++tries>40)clearInterval(t)},150);
 addEventListener('resize',()=>{for(const id of IDS){const e=document.getElementById(id),f=st.fl[id];if(e&&f)place(e,f[0]*innerWidth,f[1]*innerHeight)}});
 setInterval(refresh,1200);document.addEventListener('click',()=>setTimeout(refresh,200));addEventListener('hashchange',()=>setTimeout(refresh,200));
+})();
+</script>
+<!--RPFLOAT-->
+<style>/*RPFLOAT*/
+#rpanel{z-index:70;right:auto;bottom:auto}
+#rpanel.rpmax{z-index:95}
+#rpanel .rph{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;background:#f4f4fb}
+#rpanel .rph::before{content:"⠿";color:#9a9cb4;font:700 16px/1 system-ui,sans-serif;flex:none}
+#rpanel.rpmax .rph{cursor:default}#rpanel.rpmax .rph::before{display:none}
+#rpanel.rpmov{opacity:.94;box-shadow:0 20px 54px -10px rgba(20,22,40,.5)}#rpanel.rpmov .rph{cursor:grabbing}
+#rpanel .rpz{position:absolute;touch-action:none;z-index:2}
+#rpanel.rpmax .rpz{display:none}
+#rpanel .rpz[data-z=n],#rpanel .rpz[data-z=s]{left:14px;right:14px;height:6px;cursor:ns-resize}
+#rpanel .rpz[data-z=e],#rpanel .rpz[data-z=w]{top:14px;bottom:14px;width:6px;cursor:ew-resize}
+#rpanel .rpz[data-z*=n]{top:0}#rpanel .rpz[data-z*=s]{bottom:0}#rpanel .rpz[data-z*=e]{right:0}#rpanel .rpz[data-z*=w]{left:0}
+#rpanel .rpz[data-z=nw],#rpanel .rpz[data-z=ne],#rpanel .rpz[data-z=sw]{width:14px;height:14px}
+#rpanel .rpz[data-z=nw],#rpanel .rpz[data-z=se]{cursor:nwse-resize}#rpanel .rpz[data-z=ne],#rpanel .rpz[data-z=sw]{cursor:nesw-resize}
+#rpanel .rpz[data-z=se]{width:24px;height:24px;background:linear-gradient(135deg,transparent 50%,#b4b6cc 50% 57%,transparent 57% 68%,#b4b6cc 68% 75%,transparent 75%)}
+</style>
+<script>/*RPFLOAT*/
+/* highlights & comments panel as a floating window: drag the title bar, resize from any edge, maximise / minimise */
+(()=>{
+const P=document.getElementById('rpanel');if(!P)return;
+const K='tg-rp-geo-v1',GAP=6;let G={};try{G=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(G))}catch(e){}};
+const H=P.querySelector('.rph'),mn=P.querySelector('#rpmin');
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const key=()=>innerWidth<=700?'s':'l'; /* phone and computer each remember their own place */
+let max=false;
+function geo(){const W=innerWidth,V=innerHeight;
+ const d=key()==='s'?{x:8,y:V*.38-8,w:W-16,h:V*.62}:{x:W-340-84,y:84,w:340,h:Math.min(560,V-104)};
+ const g=Object.assign(d,G[key()]);
+ const w=cl(g.w,Math.min(260,W-2*GAP),W-2*GAP),h=cl(g.h,Math.min(200,V-2*GAP),V-2*GAP);
+ return {x:cl(g.x,GAP,W-w-GAP),y:cl(g.y,GAP,V-h-GAP),w,h}}
+function apply(){const g=max?{x:GAP,y:GAP,w:innerWidth-2*GAP,h:innerHeight-2*GAP}:geo();
+ P.style.left=g.x+'px';P.style.top=g.y+'px';P.style.width=g.w+'px';P.style.height=g.h+'px';P.style.right=P.style.bottom='auto'}
+const mx=document.createElement('button');mx.type='button';mx.id='rpmaxb';H.appendChild(mx);
+function setMax(v){max=v;P.classList.toggle('rpmax',v);mx.textContent=v?'❐':'□';mx.title=v?'Back to small window':'Maximise';mx.setAttribute('aria-label',mx.title);apply()}
+mx.onclick=()=>setMax(!max);
+mn.addEventListener('click',()=>setMax(false));
+H.addEventListener('dblclick',e=>{if(!e.target.closest('button'))setMax(!max)});
+/* opening a highlight from the maximised panel: shrink, so the text can be seen */
+P.addEventListener('click',e=>{if(max&&e.target.closest('[data-go]')&&!e.target.closest('button,textarea,.rpform'))setMax(false)},true);
+['n','s','e','w','nw','ne','sw','se'].forEach(z=>{const d=document.createElement('div');d.className='rpz';d.dataset.z=z;P.appendChild(d)});
+let D=null;
+P.addEventListener('pointerdown',e=>{if(e.button>0||max||D)return;const z=e.target.closest('.rpz');
+ if(!z&&(!e.target.closest('.rph')||e.target.closest('button')))return;
+ e.preventDefault();const t=z||H;D={id:e.pointerId,z:z?z.dataset.z:'',x:e.clientX,y:e.clientY,g:geo()};
+ try{t.setPointerCapture(e.pointerId)}catch(_){}P.classList.add('rpmov')});
+P.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const dx=e.clientX-D.x,dy=e.clientY-D.y,g=Object.assign({},D.g),z=D.z;
+ if(!dx&&!dy&&!D.on)return;D.on=true;
+ if(!z){g.x+=dx;g.y+=dy}
+ else{const R=g.x+g.w,B=g.y+g.h;
+  if(z.includes('e'))g.w=cl(g.w+dx,260,innerWidth-GAP-g.x);
+  if(z.includes('s'))g.h=cl(g.h+dy,200,innerHeight-GAP-g.y);
+  if(z.includes('w')){g.x=cl(g.x+dx,GAP,R-260);g.w=R-g.x}
+  if(z.includes('n')){g.y=cl(g.y+dy,GAP,B-200);g.h=B-g.y}}
+ G[key()]=g;G[key()]=geo();apply()});
+const end=e=>{if(!D||e.pointerId!==D.id)return;const on=D.on;D=null;P.classList.remove('rpmov');if(on)save()};
+P.addEventListener('pointerup',end);P.addEventListener('pointercancel',end);P.addEventListener('lostpointercapture',end);
+addEventListener('resize',apply);
+setMax(false);
+})();
+</script>
+<!--IDXTICK-->
+<style>/*IDXTICK*/
+.ixt{display:none;flex:none;width:19px;height:19px;border-radius:50%;background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ixdone>.ixt,.ixdone>b>.ixt{display:inline-block}
+.toc b>.ixt{margin-left:8px;vertical-align:-.15em}
+#gmdrop button.sub>.ixt{margin-left:auto}
+.ixn{display:none;flex:none;font:700 12px/1 Inter,system-ui,sans-serif;color:#15803d;background:#e3f6e9;border-radius:99px;padding:5px 9px;white-space:nowrap}
+.ixn.has{display:inline-block}.ixn.full{background:#16a34a;color:#fff}
+#gmdrop .ixn{margin-left:auto;padding:4px 7px;font-size:11.5px}#gmdrop .ixn.has+.mc{margin-left:0}
+.toc .tocgrp .ixn{margin-left:auto}.toc .tocgrp .ixn.has+.tgc{margin-left:8px}
+.toc b>.ixn{margin-left:8px;vertical-align:.1em}
+</style>
+<script>/*IDXTICK*/
+/* green ticks for topics marked as read, in the front-page index and the ☰ menu */
+(()=>{
+const R=document.getElementById('report');if(!R)return;
+const mk=(c,t)=>{const e=document.createElement('span');e.className=c;if(t){e.setAttribute('role','img');e.setAttribute('aria-label',t);e.title=t}return e};
+const key=a=>{const l=a.querySelector('.rd[data-pdf]');return l?l.dataset.pdf:a.id};
+const keysOf=p=>[...p.querySelectorAll('article[id]')].filter(a=>a.querySelector('h2')).map(key);
+const one=[],many=[]; /* one: a line for one topic · many: a heading that covers several */
+let grp=null;
+document.querySelectorAll('#front .toc>*').forEach(e=>{
+ if(e.classList.contains('tocgrp')){grp={n:mk('ixn'),keys:[]};e.insertBefore(grp.n,e.querySelector('.tgc'));many.push(grp);return}
+ if(!e.matches('a[href^="#"]')||e.classList.contains('tocall'))return;
+ const t=document.getElementById(e.getAttribute('href').slice(1)),b=e.querySelector('b');if(!t||!b)return;
+ const art=t.closest('article[id]'),p=t.closest('.pane'),sm=e.querySelector('small');
+ if(art&&!(sm&&/\d+\s+new topics?/i.test(sm.textContent))){b.appendChild(mk('ixt','Read'));one.push({e,k:key(art)});if(grp)grp.keys.push(key(art))}
+ else if(p){const ks=keysOf(p);if(!ks.length)return;const n=mk('ixn');b.appendChild(n);many.push({n,keys:ks});if(grp)grp.keys.push(...ks)}});
+document.querySelectorAll('#gmdrop button.sub[data-a]').forEach(e=>{const a=document.getElementById(e.dataset.a);if(!a)return;e.appendChild(mk('ixt','Read'));one.push({e,k:key(a)})});
+document.querySelectorAll('#gmdrop button[data-p]').forEach(e=>{const p=R.querySelector(':scope>.pane[data-pane="'+e.dataset.p+'"]'),mc=e.querySelector('.mc');if(!p||e.dataset.p==='front')return;const ks=keysOf(p);if(!ks.length)return;const n=mk('ixn');e.insertBefore(n,mc);many.push({n,keys:ks})});
+function paint(){let S={};try{S=JSON.parse(localStorage.getItem('tg-read-v1')||'{}')||{}}catch(e){}
+ one.forEach(x=>x.e.classList.toggle('ixdone',!!S[x.k]));
+ many.forEach(x=>{const u=[...new Set(x.keys)],d=u.filter(k=>S[k]).length;x.n.classList.toggle('has',d>0);x.n.classList.toggle('full',d>0&&d===u.length);
+  x.n.textContent=d?(d===u.length?'✓ All read':'✓ '+d+' read'):''})}
+paint();
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.rd'))setTimeout(paint,60)});
+addEventListener('storage',paint);addEventListener('gyan-synced',paint);addEventListener('hashchange',paint);
 })();
 </script>
 <!--GSEARCH-->
