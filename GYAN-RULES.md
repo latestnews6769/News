@@ -52,3 +52,8 @@ Content rules the reader asked for:
 - History and Geography only. The script adds a small "English ▼ / ▲" button to every paragraph, list item, table, figure and box that has a `.en` part, so one paragraph's English can be opened and minimised. The chapter-wide `.entg` button still works. Keep the block byte-for-byte, after `ENGTOGGLE`.
 - Every new History/Geography paragraph needs its own `<span class="en" lang="en">` straight after the `<p>`.
 - NCERT chapters are written in our own words from both the Hindi and the English book; never paste the book's text.
+
+## English is a fixed list (EWSTATIC)
+- The English section (`nontech/`, pane `ew`) is complete: 250 words in 50 sets of 5 (5.1–5.50). **Do not add, drop or renumber words in a new edition**, and do not mark sets "New" or "Carried over". Copy the whole pane as it is, ticked or not, unless the reader asks for a change.
+- Sets 5.1–5.14 keep their old ids (`ew-d1`…`ew-d7`, `ew-2-1`…`ew-2-7`); 5.15–5.50 are `ew-s15`…`ew-s50` with `data-pdf="ew-set:ew-sNN"`. Never change these.
+- The `<!--EWSTATIC-->` block at the top of the pane holds the extra tag colours, the study plan and the A–Z list.
