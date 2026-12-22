@@ -57,3 +57,9 @@ Content rules the reader asked for:
 - The English section (`nontech/`, pane `ew`) is complete: 250 words in 50 sets of 5 (5.1–5.50). **Do not add, drop or renumber words in a new edition**, and do not mark sets "New" or "Carried over". Copy the whole pane as it is, ticked or not, unless the reader asks for a change.
 - Sets 5.1–5.14 keep their old ids (`ew-d1`…`ew-d7`, `ew-2-1`…`ew-2-7`); 5.15–5.50 are `ew-s15`…`ew-s50` with `data-pdf="ew-set:ew-sNN"`. Never change these.
 - The `<!--EWSTATIC-->` block at the top of the pane holds the extra tag colours, the study plan and the A–Z list.
+
+## Countries: detailed format (`/*CTYDG*/`)
+- Nepal (`cty-np`) is the model for a detailed country page: fact tiles, maps, then 14 numbered parts (how to study, identity, geography, history, people, government, economy, culture, India ties, world, today, mix-ups, revise, sources).
+- **English only**, no Hindi words and no "Show English" button. The map box takes `data-lang="en"`; add the country's labels to `EN` in `nontech/maps.js`.
+- The `/*CTYDG*/` style block just before the `cty-np` article holds the diagram classes (`cyflow` flow, `cytl` timeline, `cyblk` blocks, `cybar` bars, `cycomp` neighbours, `cygov` government, `cybal` balance). Copy it byte-for-byte and reuse it for other countries.
+- Check leaders, elections, money figures and other recent facts on the web and list the pages in the sources part.

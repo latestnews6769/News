@@ -75,6 +75,11 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function proj(code,feat,W,H){
  const p=code==='CA'?d3.geoConicConformal().parallels([49,70]).rotate([96,0]):d3.geoMercator();
  const pad=Math.round(W*0.06);p.fitExtent([[pad,pad],[W-pad,H-pad]],feat);return p}
+const EN={'काठमांडू (राजधानी)':'Kathmandu (capital)','पोखरा':'Pokhara','विराटनगर':'Biratnagar','बीरगंज':'Birgunj','नेपालगंज':'Nepalgunj','लुंबिनी':'Lumbini','जनकपुर':'Janakpur','एवरेस्ट 8,849 मी':'Everest 8,849 m','कंचनजंघा':'Kangchenjunga','अन्नपूर्णा':'Annapurna','धौलागिरि':'Dhaulagiri','महान हिमालय':'Great Himalaya','महाभारत श्रेणी':'Mahabharat range','कोसी':'Kosi','गंडकी':'Gandaki','कर्णाली':'Karnali','महाकाली':'Mahakali','रारा झील':'Rara lake','तराई':'Terai','काठमांडू घाटी':'Kathmandu valley','राजनीतिक नक़्शा':'Political map','भौतिक नक़्शा':'Physical map'};
+/* data-lang="en" on a .maps box: English labels (add a country's names to EN) */
+function toEn(box){box.querySelectorAll('text,button').forEach(x=>{const t=x.textContent;if(EN[t])x.textContent=EN[t]});
+ const k=box.querySelectorAll('.mapkey');if(k[0])k[0].innerHTML='<span class="k cap">★</span> capital · <span class="k city">●</span> big cities · coloured parts = regions (touch for the name) · grey = neighbouring countries · <b>thick dark red line = international border</b><br><small>Borders come from a public map library and are approximate; India’s official boundary (Jammu and Kashmir, Ladakh, Arunachal) may differ.</small>';
+ if(k[1])k[1].innerHTML='<b>Thick line = international border</b> · <span class="k" style="color:#7a5230">▲</span> mountain or peak · <span class="k" style="color:#2f7fd0">━</span> river · <span class="k" style="color:#2f7fd0">●</span> lake · coloured circles = main natural regions (rough)'}
 function draw(box,code){
  const W=Math.max(300,Math.min(box.clientWidth||600,760)),H=Math.round(W*(ASP[code]||0.8));
  const world=g('worldLow'),reg=g(FILE[code]);
@@ -95,7 +100,7 @@ function draw(box,code){
    own.forEach((v,k)=>{const i=k%cols,j=(k-i)/cols;const edge=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>{const ii=i+a,jj=j+b;return ii<0||jj<0||ii>=cols||jj>=rows||own[jj*cols+ii]!==v});if(v&&v!=='@'&&edge){dist[k]=1;q.push(k)}});
    for(let h=0;h<q.length;h++){const k=q[h],i=k%cols,j=(k-i)/cols;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const ii=i+a,jj=j+b;if(ii<0||jj<0||ii>=cols||jj>=rows)continue;const kk=jj*cols+ii;if(own[kk]===own[k]&&!dist[kk]){dist[kk]=dist[k]+1;q.push(kk)}}}
    const best={};own.forEach((v,k)=>{if(!v||v==='@')return;if(!best[v]||dist[k]>best[v][1])best[v]=[k,dist[k]]});
-   let o='';for(const f of cand){const b=best[f.id];if(!b)continue;const i=b[0]%cols,j=(b[0]-i)/cols;const t=HN[f.id]||(f.properties&&f.properties.name)||'';
+   let o='';for(const f of cand){const b=best[f.id];if(!b)continue;const i=b[0]%cols,j=(b[0]-i)/cols;const t=(box.dataset.lang==='en'?'':HN[f.id])||(f.properties&&f.properties.name)||'';
      if(t)o+=lbl(i*S+S/2,j*S+S/2+4,t,b[1]>=4?'nbl big':'nbl')}
    return memo=o}})();
  const inView=([x,y])=>x>14&&x<W-14&&y>12&&y<H-8;
@@ -145,10 +150,10 @@ function draw(box,code){
   box.querySelectorAll('.mapv').forEach(v=>v.hidden=v.dataset.m!==b.dataset.m)});
 }
 async function show(box){
- if(box.dataset.done)return;box.dataset.done=1;box.innerHTML='<p class="mapmsg">नक़्शा लोड हो रहा है…</p>';
+ if(box.dataset.done)return;box.dataset.done=1;box.innerHTML='<p class="mapmsg">'+(box.dataset.lang==='en'?'Loading map…':'नक़्शा लोड हो रहा है…')+'</p>';
  const code=box.dataset.c;
- try{await Promise.all([window.d3?0:load(LIB.d3),imp('worldLow'),imp(FILE[code])]);draw(box,code)}
- catch(e){box.innerHTML='<p class="mapmsg">नक़्शा लोड नहीं हो सका — इंटरनेट से नक़्शे की फ़ाइल नहीं मिली।</p>';box.dataset.done=''}
+ try{await Promise.all([window.d3?0:load(LIB.d3),imp('worldLow'),imp(FILE[code])]);draw(box,code);if(box.dataset.lang==='en')toEn(box)}
+ catch(e){box.innerHTML='<p class="mapmsg">'+(box.dataset.lang==='en'?'The map could not load. Check the internet connection.':'नक़्शा लोड नहीं हो सका — इंटरनेट से नक़्शे की फ़ाइल नहीं मिली।')+'</p>';box.dataset.done=''}
 }
 function check(){document.querySelectorAll('#report .pane.on .maps').forEach(b=>{if(b.offsetParent&&b.getBoundingClientRect().top<innerHeight*1.6)show(b)})}
 let _mq;addEventListener('scroll',()=>{clearTimeout(_mq);_mq=setTimeout(check,150)},{passive:true});addEventListener('hashchange',()=>setTimeout(check,200));
