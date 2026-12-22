@@ -218,23 +218,56 @@ const P=location.pathname,HERE=/\/tech\//.test(P)?'t':/\/nontech\//.test(P)?'n':
 const URLS={t:'../tech/',n:'../nontech/'},IDX='../search.json';
 let D=null,loading=null,VOC=null,STOP=new Set(),sel=0,res=[],filt='all',lastQ='';
 const stem=w=>{if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>5&&w.endsWith('ing'))return w.slice(0,-3);if(w.length>4&&w.endsWith('ed'))return w.slice(0,-2);if(w.length>4&&/(ss|x|ch|sh)es$/.test(w))return w.slice(0,-2);if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);return w};
-const toks=t=>(t.toLowerCase().match(/[\p{L}\p{M}\p{N}_#+]+/gu)||[]).map(w=>w.replace(/^_+|_+$/g,'')).filter(w=>(w.length>1||w==='c#')&&!STOP.has(w)&&!/^\d+$/.test(w)).map(stem);
+const RAW=new Map(); /* stem → the word as it was typed */
+const toks=t=>(t.toLowerCase().match(/[\p{L}\p{M}\p{N}_#+]+/gu)||[]).map(w=>w.replace(/^_+|_+$/g,'')).filter(w=>(w.length>1||w==='c#')&&!STOP.has(w)&&!/^\d+$/.test(w)).map(w=>{const x=stem(w);if(!RAW.has(x)||x===w)RAW.set(x,w);return x});
 const load=()=>loading||(loading=fetch(IDX).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;STOP=new Set(j.stop||[]);VOC=Object.keys(j.terms);return j}).catch(e=>{loading=null;throw e}));
 function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,i)=>i);
  for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){const v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));c[j]=v;if(v<mn)mn=v}if(mn>max)return max+1;p=c}return p[b.length]}
-function cands(q){const out=[];const L=q.length;
+/* PHONETIC — Hindi / Sanskrit / Prakrit words found from English letters. Every word becomes a sound key; capitals are breathy sounds (K = kh, B = bh …) */
+const DC={'क':'k','ख':'K','ग':'g','घ':'G','ङ':'n','च':'C','छ':'C','ज':'j','झ':'J','ञ':'n','ट':'t','ठ':'T','ड':'d','ढ':'D','ण':'n','त':'t','थ':'T','द':'d','ध':'D','न':'n','प':'p','फ':'F','ब':'b','भ':'B','म':'m','य':'y','र':'r','ल':'l','ळ':'l','व':'v','श':'s','ष':'s','स':'s','ह':'h'};
+const DV={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'ri','ए':'e','ऐ':'e','ऍ':'e','ऑ':'o','ओ':'o','औ':'o','ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'e','ॅ':'e','ॉ':'o','ो':'o','ौ':'o'};
+const isD=w=>/[\u0900-\u097F]/.test(w);
+const post=x=>x.replace(/jn|gn/g,'gy').replace(/m(?=[bBpF])/g,'n').replace(/kK/g,'K').replace(/gG/g,'G').replace(/jJ/g,'J').replace(/tT/g,'T').replace(/dD/g,'D').replace(/bB/g,'B').replace(/(.)\1+/g,'$1').replace(/([aeiou])h$/,'$1').replace(/(.)a$/,'$1');
+function dev(w){w=w.normalize('NFD');let o='';for(let i=0;i<w.length;i++){const c=w[i];
+  if(DC[c]){let k=i+1;if(w[k]==='\u093C')k++;o+=DC[c];const n=w[k];if(n==='\u094D')i=k;else if(n&&DV[n]&&n>='\u093E'){o+=DV[n];i=k}else{o+='a';i=k-1}}
+  else if(DV[c])o+=DV[c];else if(c==='\u0902'||c==='\u0901')o+='n';else if(c==='\u0903')o+='h'}
+ return post(o)}
+function lat(w){w=w.toLowerCase().replace(/[^a-z]/g,'').replace(/x/g,'ksh').replace(/dny/g,'gy').replace(/chh|cch|ch/g,'C').replace(/c/g,'k').replace(/q/g,'k').replace(/ph|f/g,'F').replace(/sh/g,'s').replace(/kh/g,'K').replace(/gh/g,'G').replace(/jh/g,'J').replace(/th/g,'T').replace(/dh/g,'D').replace(/bh/g,'B').replace(/w/g,'v').replace(/z/g,'j').replace(/aa+/g,'a').replace(/ee+|ii+/g,'i').replace(/oo+|uu+/g,'u');
+ const f=x=>x.replace(/ai|ei/g,'e').replace(/au|ou/g,'o');return [...new Set([post(f(w)),post(f(w.replace(/ai/g,'ay').replace(/au/g,'av')))])]}
+const skel=x=>x.slice(0,1)+x.slice(1).replace(/a/g,'');
+const sound=w=>(isD(w)?[dev(w)]:lat(w)).filter(Boolean).map(f=>({f,k:skel(f)}));
+/* how alike two words sound, 0–1. q = what was typed, t = a word on the page */
+function alike(q,t){const a=q.k,b=t.k;if(!a||!b)return 0;const L=a.length;
+ if(a===b){const sm=1-lev(q.f,t.f,9)/Math.max(q.f.length,t.f.length);return L<=2&&sm<.7?0:.55+.4*sm}
+ if(L>=3&&b.startsWith(a))return .78*Math.max(.55,L/b.length);
+ if(L>=3&&a.toLowerCase()===b.toLowerCase())return .6;
+ if(L>=4&&b.toLowerCase().startsWith(a.toLowerCase()))return .42;
+ if(L>=4&&b.includes(a))return .45;
+ if(L>=4&&Math.abs(b.length-L)<=1&&lev(a,b,1)<=1)return L>=6?.55:.4;
+ return 0}
+let DEV=null,DSTOP=null;
+const devVoc=()=>DEV||(DEV=VOC.filter(isD).map(w=>[w,sound(w)[0]]).filter(x=>x[1]));
+const dstop=()=>DSTOP||(DSTOP=new Set([...STOP].filter(isD).map(w=>sound(w)[0]?.f)));
+function heard(q){const qs=sound(q),out=[];for(const[w,t]of devVoc()){let s=0;for(const x of qs)s=Math.max(s,alike(x,t));if(s)out.push([w,s])}return out}
+/* used by the “All topics” search box: does every typed word sound like some word of this title? */
+window.tgPhon=(q,text)=>{const T=(text.match(/[\p{L}\p{M}]+/gu)||[]).filter(isD).map(w=>sound(w)[0]).filter(Boolean);const W=q.match(/[\p{L}\p{M}]+/gu)||[];
+ return !!T.length&&!!W.length&&W.every(w=>text.toLowerCase().includes(w)||sound(w).some(x=>T.some(t=>alike(x,t)>=.42)))};
+function cands(q,raw){const out=raw?heard(raw):[];const L=q.length;const got=new Map(out.map((x,i)=>[x[0],i]));
  for(const t of VOC){let s=0;
   if(t===q)s=1;
   else if(L>=2&&t.startsWith(q))s=.82*Math.max(.55,L/t.length);
   else if(L>=4&&q.startsWith(t)&&t.length>=4)s=.6;
   else if(L>=4&&t.includes(q))s=.5;
   else if(L>=4&&Math.abs(t.length-L)<=2){const mx=L>=7?2:1,d=lev(q,t,mx);if(d<=mx)s=d===1?.7:.5}
-  if(s)out.push([t,s])}
- out.sort((a,b)=>b[1]-a[1]);return out.slice(0,60)}
-function search(q){const qs=[...new Set(toks(q))];if(!qs.length)return[];
+  if(s){if(got.has(t)){const o=out[got.get(t)];if(s>o[1])o[1]=s}else out.push([t,s])}}
+ out.sort((a,b)=>b[1]-a[1]);return out.slice(0,80)}
+function search(q){RAW.clear();let qs=[...new Set(toks(q))];if(!qs.length)return[];
+ if(qs.length>1){const k=qs.filter(x=>isD(x)||VOC.includes(x)||!sound(RAW.get(x)||x).some(y=>dstop().has(y.f)));if(k.length)qs=k} /* skip ka, ki, hai … */
  const score=new Map(),hit=new Map(),words=new Map();
- qs.forEach((x,qi)=>{const best=new Map();for(const[t,s]of cands(x)){const p=D.terms[t];for(let i=0;i<p.length;i+=2){const d=p[i],v=s*p[i+1];const b=best.get(d);if(!b||v>b[0])best.set(d,[v,t])}}
+ qs.forEach((x,qi)=>{const best=new Map();for(const[t,s]of cands(x,RAW.get(x)||x)){const p=D.terms[t];for(let i=0;i<p.length;i+=2){const d=p[i],v=s*p[i+1];const b=best.get(d);if(!b||v>b[0])best.set(d,[v,t])}}
   best.forEach(([v,t],d)=>{score.set(d,(score.get(d)||0)+v);hit.set(d,(hit.get(d)||0)+1);if(!words.has(d))words.set(d,new Set());words.get(d).add(t)})});
+ /* words typed apart but written together: padma puran → पद्मपुराण */
+ if(qs.length===2||qs.length===3)for(const[t,s]of heard(qs.map(x=>RAW.get(x)||x).join(''))){if(s<.7)continue;const p=D.terms[t];for(let i=0;i<p.length;i+=2){const d=p[i],v=s*p[i+1]*qs.length+20;if(v>(score.get(d)||0))score.set(d,v);hit.set(d,qs.length);if(!words.has(d))words.set(d,new Set());words.get(d).add(t)}}
  const ql=q.trim().toLowerCase();const out=[];
  score.forEach((v,d)=>{const doc=D.docs[d];const cov=hit.get(d)/qs.length;let s=v*cov*cov;
   const tl=doc[3].toLowerCase();if(ql.length>2&&tl.includes(ql))s+=120;else if(ql.length>2&&(doc[5]||'').toLowerCase().includes(ql))s+=30;
@@ -245,10 +278,10 @@ function mark(text,ws){let h=esc(text);const parts=ws.filter(w=>w.length>1).sort
  if(!parts.length)return h;try{return h.replace(new RegExp('('+parts.join('|')+')[\\p{L}\\p{M}]*','giu'),'<b>$1</b>').replace(/<b>([^<]*)<\/b>/g,(m)=>m)}catch(e){return h}}
 const readSet=()=>{try{const r=JSON.parse(localStorage.getItem('tg-read-v1')||'{}');return new Set(Object.values(r).map(x=>x&&x.title).filter(Boolean))}catch(e){return new Set()}};
 /* ---------- UI ---------- */
-const ov=document.createElement('div');ov.id='gsov';ov.innerHTML='<div id="gsbox" role="dialog" aria-label="Search all topics"><div id="gsin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gsq" type="search" placeholder="Search all topics — typos and part-words are fine" autocomplete="off" spellcheck="false"><button id="gsx" type="button">Esc</button></div><div id="gsf"><button data-f="all" class="on">All</button><button data-f="t">Tech</button><button data-f="n">Non-tech</button></div><div id="gsr"></div><div id="gsk">↑ ↓ to move · Enter to open · press / or Ctrl+K to search from anywhere</div></div>';
+const ov=document.createElement('div');ov.id='gsov';ov.innerHTML='<div id="gsbox" role="dialog" aria-label="Search all topics"><div id="gsin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gsq" type="search" placeholder="Search — Hindi words in English letters work too" autocomplete="off" spellcheck="false"><button id="gsx" type="button">Esc</button></div><div id="gsf"><button data-f="all" class="on">All</button><button data-f="t">Tech</button><button data-f="n">Non-tech</button></div><div id="gsr"></div><div id="gsk">↑ ↓ to move · Enter to open · press / or Ctrl+K to search from anywhere</div></div>';
 document.body.appendChild(ov);
 const Q=ov.querySelector('#gsq'),R=ov.querySelector('#gsr');
-function render(){const q=Q.value;if(!q.trim()){R.innerHTML='<div class="empty">Type a word or two — e.g. <i>consistent hashing</i>, <i>async await</i>, <i>मौर्य</i>, <i>photosinthesis</i>.</div>';res=[];return}
+function render(){const q=Q.value;if(!q.trim()){R.innerHTML='<div class="empty">Type a word or two — e.g. <i>consistent hashing</i>, <i>async await</i>, <i>photosinthesis</i>. For Hindi or Sanskrit, just type how it sounds — <i>bhaktamar</i>, <i>moksh</i>, <i>gyan</i>.</div>';res=[];return}
  if(!D){R.innerHTML='<div class="empty">Loading the search index…</div>';load().then(render).catch(()=>{R.innerHTML='<div class="empty">Could not load search. Check your connection and try again.</div>'});return}
  res=search(q).filter(r=>filt==='all'||D.docs[r.d][1]===filt).slice(0,40);sel=0;const rd=readSet();
  if(!res.length){R.innerHTML='<div class="empty">Nothing found for “'+esc(q)+'”. Try fewer or different words.</div>';return}

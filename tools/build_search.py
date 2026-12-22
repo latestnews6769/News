@@ -16,7 +16,7 @@ def stem(w):
 TOK=re.compile(r'[^\W_]+(?:[\u0900-\u097F]*)',re.U)
 def toks(t):
     out=[]
-    for w in re.findall(r'[\w\u0900-\u097F#+]+',t.lower()):
+    for w in re.findall(r'[\w\u0900-\u0963\u0966-\u097F#+]+',t.lower()):
         w=w.strip('_')
         if len(w)<2 and w not in ('c#',): continue
         if w in STOP or w.isdigit(): continue
@@ -32,7 +32,7 @@ def elem_end(s,i):
         d+= -1 if m.group(1) else 1
         if d==0: return i+m.end()
     return len(s)
-docs=[];raw=[]
+docs=[];raw=[];rep_key=[]
 for rep,key in (('tech','t'),('nontech','n')):
     s=open(f'{ROOT}/{rep}/index.html',encoding='utf-8').read();lazy={}
     for pm in re.finditer(r'<div class="pane" data-pane="(\w+)">',s):
@@ -54,7 +54,7 @@ for rep,key in (('tech','t'),('nontech','n')):
                 if f not in lazy: lazy[f]=json.load(open(f'{ROOT}/{rep}/g/{f}.json',encoding='utf-8'))
                 body=lazy[f].get(aid,'')
             heads=' '.join(text(x) for x in re.findall(r'<h[3-5][^>]*>(.*?)</h[3-5]>',body,re.S))
-            docs.append([aid,key,num,title,sec,dek[:160]])
+            docs.append([aid,key,num,title,sec,dek[:160]]);rep_key.append(key)
             raw.append((toks(title),toks(sec),toks(heads),toks(dek),Counter(toks(text(body)))))
 N=len(docs);df=Counter()
 for r in raw: df.update(set(r[4])|set(r[0])|set(r[2]))
@@ -66,7 +66,7 @@ for i,(t,sc,hd,dk,bc) in enumerate(raw):
     for x,c in Counter(hd).items(): w[x]+=4*min(c,3)
     for x in dk: w[x]+=8
     tot=sum(bc.values()) or 1
-    body=sorted(((c/tot*1000)*math.log(1+N/df[x]),x) for x,c in bc.items())[-160:]
+    body=sorted(((c/tot*1000)*math.log(1+N/df[x]),x) for x,c in bc.items())[-(160 if rep_key[i]=='t' else 700):]
     mx=body[-1][0] if body else 1
     for sc_,x in body: w[x]+=max(1,round(25*sc_/mx))
     for x,v in w.items():

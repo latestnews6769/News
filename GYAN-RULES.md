@@ -46,3 +46,4 @@ Content rules the reader asked for:
 ## Search (GSEARCH)
 - `<!--GSEARCH-->` block (style + script marked `/*GSEARCH*/`, source in `tools/search_block.html`) sits just before `</body>` in tech, nontech and learn/index.html. Copy it byte-for-byte.
 - The index is `/search.json`, built by `python3 tools/build_search.py` from both reports (including the lazy `tech/g/*.json` bodies). **Re-run it after every edition** and commit `search.json` together with the pages.
+- Search is phonetic: Hindi/Sanskrit words are found from English letters (the `PHONETIC` part of the block). The All topics search box uses it too, through `window.tgPhon`.
