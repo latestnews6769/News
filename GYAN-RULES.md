@@ -47,3 +47,8 @@ Content rules the reader asked for:
 - `<!--GSEARCH-->` block (style + script marked `/*GSEARCH*/`, source in `tools/search_block.html`) sits just before `</body>` in tech, nontech and learn/index.html. Copy it byte-for-byte.
 - The index is `/search.json`, built by `python3 tools/build_search.py` from both reports (including the lazy `tech/g/*.json` bodies). **Re-run it after every edition** and commit `search.json` together with the pages.
 - Search is phonetic: Hindi/Sanskrit words are found from English letters (the `PHONETIC` part of the block). The All topics search box uses it too, through `window.tgPhon`.
+
+## Per-paragraph English (`<!--ENGPARA-->`)
+- History and Geography only. The script adds a small "English ▼ / ▲" button to every paragraph, list item, table, figure and box that has a `.en` part, so one paragraph's English can be opened and minimised. The chapter-wide `.entg` button still works. Keep the block byte-for-byte, after `ENGTOGGLE`.
+- Every new History/Geography paragraph needs its own `<span class="en" lang="en">` straight after the `<p>`.
+- NCERT chapters are written in our own words from both the Hindi and the English book; never paste the book's text.
