@@ -63,3 +63,7 @@ Content rules the reader asked for:
 - **Two languages**: Hindi by default, with the `.cylang` हिंदी / English switch. Headings above the switch (section, country name) stay in English. Each language is a full `<div class="body" data-cl="hi|en">` with the same parts in the same order, and the `/*CTYLANG*/` script goes right after `</article>`. The English map box takes `data-lang="en"`; add the country's labels to `EN` in `nontech/maps.js`.
 - The `/*CTYDG*/` style block just before the `cty-np` article holds the diagram classes (`cyflow` flow, `cytl` timeline, `cyblk` blocks, `cybar` bars, `cycomp` neighbours, `cygov` government, `cybal` balance). Copy it byte-for-byte and reuse it for other countries.
 - Check leaders, elections, money figures and other recent facts on the web and list the pages in the sources part.
+
+## Puranas text
+- `pb9`–`pb28` (Padma Purana Bhasha, parva 21–123) keep their text in `nontech/g/<article id>.json` and load through `LAZYBODY` when opened. Keep those files next to the page.
+- Only publish a Purana's text when the translator and date show it is out of copyright (Pt. Daulatram, 18th century, is).
