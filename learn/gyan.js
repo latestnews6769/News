@@ -29,7 +29,7 @@
       arts.forEach(a => {
         const l = a.querySelector('.rd[data-pdf]'); const n = a.querySelector('h2 .sdn');
         const words = +a.dataset.words || (a.textContent || '').split(/\s+/).length;
-        const t = { id: a.id, pdf: l ? l.dataset.pdf : a.id, num: n ? n.textContent.trim() : '', title: clean(a.querySelector('h2')), min: Math.max(1, Math.round(words / 180 + a.querySelectorAll('img.cspage').length * 1.2)), rep: rep.key, pane: key, fam: pn.fam, url: rep.url + '#' + a.id, isNew: isNew.has(a.id) };
+        const t = { id: a.id, pdf: l ? l.dataset.pdf : a.id, num: n ? n.textContent.trim() : '', title: clean(a.querySelector('h2')), min: Math.max(1, Math.round(words / 180 + a.querySelectorAll('img.cspage').length * 1.2)), rep: rep.key, pane: key, fam: pn.fam, url: rep.url + (key === 'ew' ? 'english.html' : '') + '#' + a.id, isNew: isNew.has(a.id) };
         topics.push(t); pn.ids.push(a.id);
       });
       panes.push(pn);

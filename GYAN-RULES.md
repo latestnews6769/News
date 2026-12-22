@@ -54,9 +54,11 @@ Content rules the reader asked for:
 - NCERT chapters are written in our own words from both the Hindi and the English book; never paste the book's text.
 
 ## English is a fixed list (EWSTATIC)
-- The English section (`nontech/`, pane `ew`) is complete: 250 words in 50 sets of 5 (5.1–5.50). **Do not add, drop or renumber words in a new edition**, and do not mark sets "New" or "Carried over". Copy the whole pane as it is, ticked or not, unless the reader asks for a change.
-- Sets 5.1–5.14 keep their old ids (`ew-d1`…`ew-d7`, `ew-2-1`…`ew-2-7`); 5.15–5.50 are `ew-s15`…`ew-s50` with `data-pdf="ew-set:ew-sNN"`. Never change these.
-- The `<!--EWSTATIC-->` block at the top of the pane holds the extra tag colours, the study plan and the A–Z list.
+- The English section is complete: **1,000 words in 200 sets of 5** (5.1–5.200), most used first. Do not add, drop, reorder or renumber words in a new edition, and do not mark sets "New" or "Carried over", unless the reader asks.
+- Source: `tools/english/words.jsonl`. `python3 tools/build_english.py` writes `nontech/g/ew001.json`…`ew200.json` (one per set), `nontech/g/ewaz.json`, the `ew` pane in `nontech/index.html` (headings only) and `nontech/english.html`. Never edit those by hand.
+- `nontech/english.html` is the same reader with only English in it, made from `nontech/index.html`. **Run the script after every change to `nontech/index.html`**, then `tools/build_search.py`.
+- `<!--EWGO-->` script (`/*EWGO*/`, first thing in `<head>` of `nontech/index.html`) sends direct `#ew…` links to `english.html` before the big report downloads. Keep it.
+- Ids are `ew-001`…`ew-200` with `data-pdf="ew-1000:ew-NNN"`. Never change these.
 
 ## Countries: detailed format (`/*CTYDG*/`)
 - Nepal (`cty-np`) is the model for a detailed country page: fact tiles, maps, then 20 numbered parts (how to study, identity, geography, history, people, society, government, politics, economy, trade and routes, culture, India ties, side by side with India, world, today, extra, mix-ups, revise, exam practice, sources).
