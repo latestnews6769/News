@@ -174,158 +174,467 @@ figure.pf .fsl{margin:0 auto}
       <div class="kicker">Edition 2 · Lead stories · System Design, Python, C#</div>
       <h2>Rate limits, gateways and retries</h2>
       <p class="dek">Six new System Design guides (rate limiting, API gateways, microservices, probabilistic data structures, multi-region, idempotency), three Python guides, two C# topics each way and the new Design Patterns shelf. Everything you have not ticked from last week is carried over below.</p>
-      <div class="toc">
-        <a href="#alltopics" class="tocall"><b>All topics — done &amp; not done →</b><small>Every one of the 348 topics in this report on one page</small></a>
-
-        <a href="#sdall" class="tocall"><b>System Design — all 86 topics →</b><small>One page with every System Design topic, done and not done</small></a>
-<div class="tocgrp">ADDED FROM YOUR LIBRARY · 228 topics</div>
-        <a href="#sdi10"><b><span class="sdn">2</span> System Design · Intermediate</b><small class="nw">4 new topics</small></a>
-        <a href="#sda09"><b><span class="sdn">3</span> System Design · Advanced</b><small class="nw">13 new topics</small></a>
-        <a href="#rs02"><b><span class="sdn">4</span> System Design · Real Systems</b><small class="nw">12 new topics</small></a>
-        <a href="#py05"><b><span class="sdn">7</span> Python</b><small class="nw">26 new topics</small></a>
-        <a href="#cv04"><b><span class="sdn">8</span> C# · Level 1 · Basics</b><small class="nw">7 new topics</small></a>
-        <a href="#cv2"><b><span class="sdn">9</span> C# · Level 2 · OOP</b><small class="nw">14 new topics</small></a>
-        <a href="#cv3"><b><span class="sdn">10</span> C# · Level 3 · Intermediate</b><small class="nw">15 new topics</small></a>
-        <a href="#cv40"><b><span class="sdn">11</span> C# · Level 4 · Advanced</b><small class="nw">12 new topics</small></a>
-        <a href="#cv5"><b><span class="sdn">12</span> C# · Level 5 · Design &amp; Architecture</b><small class="nw">6 new topics</small></a>
-        <a href="#cv6"><b><span class="sdn">13</span> C# · Level 6 · Ecosystem &amp; Frameworks</b><small class="nw">6 new topics</small></a>
-        <a href="#csl"><b><span class="sdn">14</span> C# · LINQ &amp; Comparers</b><small class="nw">16 new topics</small></a>
-        <a href="#csd"><b><span class="sdn">15</span> C# · Delegates &amp; DI</b><small class="nw">6 new topics</small></a>
-        <a href="#cst"><b><span class="sdn">16</span> C# · Threads &amp; Sync</b><small class="nw">15 new topics</small></a>
-        <a href="#csy"><b><span class="sdn">17</span> C# · Async &amp; Tasks</b><small class="nw">28 new topics</small></a>
-        <a href="#csm"><b><span class="sdn">18</span> C# · Memory &amp; EF Core</b><small class="nw">9 new topics</small></a>
-        <a href="#csp"><b><span class="sdn">19</span> C# · Practice</b><small class="nw">29 new topics</small></a>
-        <a href="#csh"><b><span class="sdn">20</span> C# · Visual Handbooks</b><small class="nw">10 new topics</small></a>
-<div class="tocgrp">NEW THIS WEEK · इस हफ़्ते नया</div>
-        <a href="#sdi07"><b><span class="sdn">2.6</span> Rate Limiting</b><small class="nw">New</small></a>
-        <a href="#sdi08"><b><span class="sdn">2.7</span> API Gateway &amp; Reverse Proxy</b><small class="nw">New</small></a>
-        <a href="#sdi09"><b><span class="sdn">2.8</span> Microservices vs Monolith</b><small class="nw">New</small></a>
-        <a href="#sda06"><b><span class="sdn">3.6</span> Probabilistic Data Structures</b><small class="nw">New</small></a>
-        <a href="#sda07"><b><span class="sdn">3.7</span> Geo-Distribution &amp; Multi-Region</b><small class="nw">New</small></a>
-        <a href="#sda08"><b><span class="sdn">3.8</span> Idempotency &amp; Exactly-Once</b><small class="nw">New</small></a>
-        <a href="#pyctx"><b><span class="sdn">7.2</span> Python Context Managers</b><small class="nw">New</small></a>
-        <a href="#pygen"><b><span class="sdn">7.3</span> Python Generators &amp; Iterators</b><small class="nw">New</small></a>
-        <a href="#pyfunc"><b><span class="sdn">7.4</span> Python functools Reference</b><small class="nw">New</small></a>
-        <a href="#csb02"><b><span class="sdn">8.2</span> C# Basics · Development Environment · Variables &amp; Data Types</b><small class="nw">New</small></a>
-        <a href="#csa02"><b><span class="sdn">11.2</span> C# Advanced · Thread visual handbook (Hindi) · Thread Pool &amp; Threads</b><small class="nw">New</small></a>
-        <a href="#dp01"><b><span class="sdn">21.1</span> Design Patterns · Singleton (new source)</b><small class="nw">New</small></a>
-        <a href="#dpp01"><b><span class="sdn">22.1</span> Design Principles · SOLID</b><small class="nw">New</small></a>
-        <a href="#dsa01"><b><span class="sdn">24.1</span> DSA · Min Cost Climbing Stairs (DP)</b><small class="nw">New</small></a>
-        <a href="#dsa-lib"><b><span class="sdn">24.2</span> DSA Practice Library · 930 problems in C#</b><small class="nw">New</small></a>
-        <a href="#dsa-g01"><b><span class="sdn">24.3</span> DSA · Greedy 01 · Fractional Knapsack</b><small class="nw">New</small></a>
-        <a href="#dsa-g02"><b><span class="sdn">24.4</span> DSA · Greedy 02 · Min Cost to Make Array Size 1</b><small class="nw">New</small></a>
-        <a href="#dsa-g03"><b><span class="sdn">24.5</span> DSA · Greedy 03 · Min Rotations for a Circular Lock</b><small class="nw">New</small></a>
-        <a href="#dsa-g04"><b><span class="sdn">24.6</span> DSA · Greedy 04 · Max Composite Numbers to Make n</b><small class="nw">New</small></a>
-        <a href="#dsa-g05"><b><span class="sdn">24.7</span> DSA · Greedy 05 · Smallest Subset with a Greater Sum</b><small class="nw">New</small></a>
-        <a href="#kf01"><b><span class="sdn">25.1</span> Kafka · 01 Prerequisites</b><small class="nw">New</small></a>
-        <a href="#cas01"><b><span class="sdn">26.1</span> Cassandra · Course overview</b><small class="nw">New</small></a>
-        <a href="#dk01"><b><span class="sdn">27.1</span> Docker · 01 Prerequisites</b><small class="nw">New</small></a>
-        <a href="#cl01"><b><span class="sdn">28.1</span> Claude &amp; AI · The CRAFT prompting framework</b><small class="nw">New</small></a>
-<div class="tocgrp">SYSTEM DESIGN · EDUCATIVE SUMMARIES · NEW</div>
-        <a href="#sde-blob"><b><span class="sdn">5.1</span> Blob Store</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-bb"><b><span class="sdn">5.2</span> Building Blocks for Modern System Design</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-cdn"><b><span class="sdn">5.3</span> CDN</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-csm"><b><span class="sdn">5.4</span> Client-Side Monitoring &amp; Distributed Caching</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dns"><b><span class="sdn">5.5</span> DNS</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-db"><b><span class="sdn">5.6</span> Databases</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dmon"><b><span class="sdn">5.7</span> Distributed Monitoring</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dcache"><b><span class="sdn">5.8</span> Distributed Cache</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dlog"><b><span class="sdn">5.9</span> Distributed Logging</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dmq"><b><span class="sdn">5.10</span> Distributed Messaging Queue</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dsearch"><b><span class="sdn">5.11</span> Distributed Search</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-dts"><b><span class="sdn">5.12</span> Distributed Task Scheduler</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-lb"><b><span class="sdn">5.13</span> Load Balancers</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-mon"><b><span class="sdn">5.14</span> Monitoring System</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-pubsub"><b><span class="sdn">5.15</span> Pub-Sub</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-rl"><b><span class="sdn">5.16</span> Rate Limiter</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-shc"><b><span class="sdn">5.17</span> Sharded Counters</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-seq"><b><span class="sdn">5.18</span> Sequencers &amp; Unique IDs</b><small class="nw">Building Blocks</small></a>
-        <a href="#sde-gmaps"><b><span class="sdn">6.1</span> Google Maps</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-quora"><b><span class="sdn">6.2</span> Quora</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-yt"><b><span class="sdn">6.3</span> YouTube</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-uber"><b><span class="sdn">6.4</span> Uber</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-tiny"><b><span class="sdn">6.5</span> TinyURL</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-tw"><b><span class="sdn">6.6</span> Twitter</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-wa"><b><span class="sdn">6.7</span> WhatsApp</b><small class="nw">Real Systems</small></a>
-        <a href="#sde-nf"><b><span class="sdn">6.8</span> Newsfeed (Instagram)</b><small class="nw">Real Systems</small></a>
-<div class="tocgrp">CARRIED OVER · अभी टिक नहीं किए</div>
-        <a href="#url"><b><span class="sdn">1.1</span> What Happens When You Type a URL &amp; Hit Enter</b><small>Carried over</small></a>
-        <a href="#scale"><b><span class="sdn">1.2</span> Vertical vs Horizontal Scaling</b><small>Carried over</small></a>
-        <a href="#sdb03"><b><span class="sdn">1.3</span> Databases 101</b><small>Carried over</small></a>
-        <a href="#sdb04"><b><span class="sdn">1.4</span> DNS: How the Internet Finds You</b><small>Carried over</small></a>
-        <a href="#sdb05"><b><span class="sdn">1.5</span> HTTP, HTTPS &amp; REST APIs</b><small>Carried over</small></a>
-        <a href="#sdb06"><b><span class="sdn">1.6</span> Stateless vs Stateful Services</b><small>Carried over</small></a>
-        <a href="#sdb07"><b><span class="sdn">1.7</span> The Three Metrics: Latency, Throughput, Availability</b><small>Carried over</small></a>
-        <a href="#sdb08"><b><span class="sdn">1.8</span> Caching</b><small>Carried over</small></a>
-        <a href="#sdb09"><b><span class="sdn">1.9</span> Load Balancing</b><small>Carried over</small></a>
-        <a href="#deco"><b><span class="sdn">7.1</span> Python Decorators &amp; Closures</b><small>Carried over</small></a>
-        <a href="#sdr-b10"><b><span class="sdn">4.1</span> Real Systems · Designing a URL Shortener</b><small>Carried over</small></a>
-        <a href="#sdr-b11"><b><span class="sdn">4.2</span> Real Systems · Design a Basic Pastebin</b><small>Carried over</small></a>
-        <a href="#sdr-b12"><b><span class="sdn">4.3</span> Real Systems · Designing a Product Catalog</b><small>Carried over</small></a>
-        <a href="#sdr-i12"><b><span class="sdn">4.4</span> Real Systems · Designing Twitter / X — the feed</b><small>Carried over</small></a>
-        <a href="#sdr-i13"><b><span class="sdn">4.5</span> Real Systems · Design Instagram</b><small>Carried over</small></a>
-        <a href="#csb01"><b><span class="sdn">8.1</span> C# Basics · Introduction to C# and .NET</b><small>Carried over</small></a>
-        <a href="#csa41"><b><span class="sdn">11.1</span> C# Advanced · Multithreading</b><small>Carried over</small></a>
-        <a href="#sdi02"><b><span class="sdn">2.1</span> System Design Intermediate · Caching Strategies</b><small>Carried over</small></a>
-        <a href="#sda01"><b><span class="sdn">3.1</span> System Design Advanced · Consistent Hashing</b><small>Carried over</small></a>
-        <a href="#sdi03"><b><span class="sdn">2.2</span> Database Scaling</b><small>Carried over</small></a>
-        <a href="#sdi04"><b><span class="sdn">2.3</span> SQL vs NoSQL</b><small>Carried over</small></a>
-        <a href="#sdi05"><b><span class="sdn">2.4</span> CAP Theorem &amp; Consistency Models</b><small>Carried over</small></a>
-        <a href="#sdi06"><b><span class="sdn">2.5</span> Message Queues &amp; Async Processing</b><small>Carried over</small></a>
-        <a href="#sda02"><b><span class="sdn">3.2</span> Distributed Consensus: Raft &amp; Paxos</b><small>Carried over</small></a>
-        <a href="#sda03"><b><span class="sdn">3.3</span> Replication &amp; Consistency — Deep Dive</b><small>Carried over</small></a>
-        <a href="#sda04"><b><span class="sdn">3.4</span> Distributed Transactions: 2PC &amp; Saga</b><small>Carried over</small></a>
-        <a href="#sda05"><b><span class="sdn">3.5</span> Event Sourcing &amp; CQRS</b><small>Carried over</small></a>
-        <a href="#quiz"><b>Quiz desk: 156 questions</b></a>
-      <div class="tocgrp">MACHINE LEARNING · मशीन लर्निंग</div>
-        <a href="#mlpd"><b><span class="sdn">23.1</span> Pandas for Absolute Beginners</b><small>Python data tools</small></a>
-        <a href="#mlnp"><b><span class="sdn">23.2</span> NumPy for Absolute Beginners</b><small>Python data tools</small></a>
-        <a href="#mlmp"><b><span class="sdn">23.3</span> Matplotlib for Absolute Beginners</b><small>Python data tools</small></a>
-        <a href="#ml01"><b><span class="sdn">23.4</span> Descriptive Statistics</b><small>Math foundations</small></a>
-        <a href="#mlst"><b><span class="sdn">23.5</span> Statistics for Absolute Beginners</b><small>Math foundations</small></a>
-        <a href="#mlst3"><b><span class="sdn">23.6</span> Statistics — the complete guide (v3)</b><small>Math foundations</small></a>
-        <a href="#mlca"><b><span class="sdn">23.7</span> Calculus for Absolute Beginners</b><small>Math foundations</small></a>
-        <a href="#mlcahi"><b><span class="sdn">23.8</span> कैलकुलस — शुरुआती गाइड (Calculus in Hindi)</b><small>Math foundations</small></a>
-        <a href="#mlsl"><b><span class="sdn">23.9</span> Supervised Learning</b><small>Core ML ideas</small></a>
-        <a href="#mlul"><b><span class="sdn">23.10</span> Unsupervised Learning</b><small>Core ML ideas</small></a>
-        <a href="#mltts"><b><span class="sdn">23.11</span> Train / Test Split</b><small>Core ML ideas</small></a>
-        <a href="#mlcv"><b><span class="sdn">23.12</span> Cross Validation</b><small>Core ML ideas</small></a>
-        <a href="#mlmet"><b><span class="sdn">23.13</span> ML Metrics &amp; Accuracy</b><small>Core ML ideas</small></a>
-        <a href="#mllin"><b><span class="sdn">23.14</span> Linear Regression</b><small>Classic algorithms</small></a>
-        <a href="#mllog"><b><span class="sdn">23.15</span> Logistic Regression</b><small>Classic algorithms</small></a>
-        <a href="#mldt"><b><span class="sdn">23.16</span> Decision Trees</b><small>Classic algorithms</small></a>
-        <a href="#mlknn"><b><span class="sdn">23.17</span> K-Nearest Neighbors (KNN)</b><small>Classic algorithms</small></a>
-        <a href="#mlsvm"><b><span class="sdn">23.18</span> Support Vector Machines (SVM)</b><small>Classic algorithms</small></a>
-        <a href="#mlcnn"><b><span class="sdn">23.19</span> Convolutional Neural Networks (CNNs)</b><small>Deep learning</small></a>
-        <a href="#mlrnn"><b><span class="sdn">23.20</span> Recurrent Neural Networks (RNNs)</b><small>Deep learning</small></a>
-        <a href="#mltl"><b><span class="sdn">23.21</span> Transfer Learning</b><small>Deep learning</small></a>
-        <a href="#mltf"><b><span class="sdn">23.22</span> Transformers</b><small>Deep learning</small></a>
-<div class="tocgrp">MICROSOFT &amp; AZURE</div>
-        <a href="#msase"><b><span class="sdn">29.1</span> Azure Stack Edge — beginner’s guide</b><small>Azure guides</small></a>
-        <a href="#msdbx"><b><span class="sdn">29.2</span> Azure Data Box — beginner’s guide</b><small>Azure guides</small></a>
-        <a href="#msie"><b><span class="sdn">29.3</span> Azure Import/Export — beginner’s guide</b><small>Azure guides</small></a>
-        <a href="#ms-asedoc"><b><span class="sdn">29.4</span> ASE documentation</b><small>Work documents</small></a>
-        <a href="#ms-azdocs"><b><span class="sdn">29.5</span> Azure Docs — authoring workflow</b><small>Work documents</small></a>
-        <a href="#ms-bcdr"><b><span class="sdn">29.6</span> BCDR · ASE</b><small>Work documents</small></a>
-        <a href="#ms-mec"><b><span class="sdn">29.7</span> MEC</b><small>Work documents</small></a>
-        <a href="#ms-od"><b><span class="sdn">29.8</span> OneDrive notes (21 Feb 2024)</b><small>Work documents</small></a>
-        <a href="#ms-pres"><b><span class="sdn">29.9</span> Presentations</b><small>Work documents</small></a>
-        <a href="#ms-rp"><b><span class="sdn">29.10</span> RP</b><small>Work documents</small></a>
-        <a href="#ms-support"><b><span class="sdn">29.11</span> Support</b><small>Work documents</small></a>
-        <a href="#ms-tests"><b><span class="sdn">29.12</span> Test specs</b><small>Work documents</small></a>
-        <a href="#ms-trans"><b><span class="sdn">29.13</span> Transition</b><small>Work documents</small></a>
-        <a href="#ms-spdocs"><b><span class="sdn">29.14</span> Support package docs</b><small>Work documents</small></a>
-        <a href="#ms-kv"><b><span class="sdn">29.15</span> KeyVault</b><small>Work documents</small></a>
-        <a href="#ms-lic"><b><span class="sdn">29.16</span> Licensing</b><small>Work documents</small></a>
-        <a href="#ms-suppty"><b><span class="sdn">29.17</span> Supportability</b><small>Work documents</small></a>
-        <a href="#ms-cert"><b><span class="sdn">29.18</span> Appliance certificate rotation</b><small>Work documents</small></a>
-</div>
     </div>
     <div>
       <div class="fig" id="leadfig"><svg role="img" aria-label="The six stages of a web request"></svg></div>
       <div class="cap">From the carried-over lead guide “What Happens When You Type a URL”: setup happens once (1–3); ask, process and reply (4–6) can repeat over the same line.</div>
     </div>
   </div>
+<!--SUBJIDX-->
+<style>/*SUBJIDX*/
+.sidx{padding:22px 0 8px;font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;color:#25273a}
+.sxbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.sxbar h3{font:800 24px/1.2 Inter,system-ui,sans-serif;margin:0 auto 0 0;padding:0;border:0;color:#25273a}
+.sxbar button,.sxbar a{border:1.5px solid #e8dcb2;background:#fff;border-radius:99px;padding:10px 15px;font:600 13.5px/1 Inter,system-ui,sans-serif;color:#3c3f58;cursor:pointer;text-decoration:none}
+.sxbar button:hover,.sxbar a:hover{background:#fffbe8}.sxbar button[aria-pressed=true]{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
+.sxg{font-size:14px;font-weight:700;color:#6b6f86;margin:18px 0 8px}
+.sx{background:#fff;border:1px solid #e8dcb2;border-radius:14px;margin:0 0 10px;overflow:hidden}
+.sidx summary{list-style:none;cursor:pointer;display:grid;align-items:center;gap:4px 14px}
+.sidx summary::-webkit-details-marker{display:none}
+.sidx summary::before{content:"";width:8px;height:8px;border:solid #8a5a00;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-left:3px}
+.sidx details[open]>summary::before{transform:rotate(45deg)}
+.sidx summary:focus-visible,.sidx a:focus-visible,.sxbar button:focus-visible{outline:3px solid #e3bd3f;outline-offset:-3px}
+.sx>summary{grid-template-columns:14px minmax(0,1fr) auto;padding:15px 18px}
+.sx>summary:hover{background:#fffbe8}.sx[open]>summary{background:#fff6cf;border-bottom:1px solid #e8dcb2}
+.sxn{font-weight:700;font-size:18px;line-height:1.3}
+.sxd{display:block;font-weight:400;font-size:13.5px;line-height:1.45;color:#6b6f86;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxc{font-size:13.5px;font-weight:600;color:#6b6f86;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.sxc.has{color:#15803d}
+.sxp{border-top:1px solid #f1e6c8}.sxp:first-of-type{border-top:0}
+.sxp>summary{grid-template-columns:14px minmax(0,1fr) auto;padding:12px 18px 12px 30px;font-weight:600;font-size:15.5px;line-height:1.4}
+.sxp>summary:hover,.sxp[open]>summary{background:#fffbe8}
+.sxl{columns:2;column-gap:28px;padding:6px 18px 14px 30px}
+.sxl a{break-inside:avoid;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:9px 4px;border-bottom:1px solid #f6efd8;text-decoration:none;color:#25273a;font-size:15px;line-height:1.45}
+.sxl a:hover{background:#fffbe8}.sxl a:hover span{text-decoration:underline}
+.sxl i{font-style:normal;font-weight:700;font-size:13px;color:#8a5a00;font-variant-numeric:tabular-nums}
+.sxl small{display:block;font-size:13px;color:#6b6f86;line-height:1.4}
+.sxl em{font-style:normal;font-size:12px;font-weight:700;color:#0b6b50;background:#e3f6ec;border-radius:99px;padding:3px 8px;line-height:1.2}
+.sxl a.rdn span{color:#6b6f86}.sxl a.rdn em{font-size:0;background:none;padding:0}
+.sxl a.rdn::after{content:"✓";color:#fff;background:#16a34a;border-radius:50%;width:19px;height:19px;font:800 12px/19px Inter,system-ui,sans-serif;text-align:center;grid-column:3;grid-row:1}
+.sxall{display:block;padding:12px 18px 12px 47px;font-size:14.5px;font-weight:600;color:#8a5a00;text-decoration:none;border-bottom:1px solid #f1e6c8}.sxall:hover{text-decoration:underline}
+.sidx.onlynew [data-nn="0"],.sidx.onlynew .sxl a:not(.nw),.sidx.onlynew .sxall{display:none}
+#gmdrop .mrow{font-weight:700}#gmdrop .mrow.m2{padding-left:24px;font-weight:600;font-size:14px}#gmdrop .msubs>button[data-p]{padding-left:52px;font-size:14px}#gmdrop .msubs button.sub{padding-left:42px}#gmdrop .m3 button.sub{padding-left:54px}
+@media(max-width:760px){.sxl{columns:1;padding:4px 12px 12px 16px}.sx>summary{padding:14px}.sxp>summary{padding:12px 14px 12px 20px}.sxall{padding-left:37px}.sxl a{padding:11px 2px}.sxbar h3{flex-basis:100%}}</style>
+<div class="sidx" id="sidx"><div class="sxbar"><h3>All 348 topics by subject</h3><button type="button" data-x="new" aria-pressed="false">New only (50)</button><button type="button" data-x="open">Expand all</button><button type="button" data-x="shut">Collapse all</button><a href="#alltopics">Done and not done →</a><a href="#quiz">Quiz desk →</a></div>
+<details class="sx" data-k="System Design" data-nn="32"><summary><span class="sxn">System Design<span class="sxd">Beginner, Intermediate, Advanced, Real Systems, Educative Summaries: Building Blocks, Educative Summaries: Real Systems</span></span><span class="sxc">86 topics</span></summary>
+<a class="sxall" href="#sdall">All 86 on one page, with progress →</a>
+<details class="sxp" data-k="System Design/Beginner" data-nn="0"><summary><span>Beginner</span><span class="sxc">9 topics</span></summary><div class="sxl"><a href="#url" data-k="1gHaFD5-ScufReTMQHlQNmlteFNef7muM"><i>1.1</i><span>What Happens When You Type a URL &amp; Hit Enter</span></a>
+<a href="#scale" data-k="1ASqpBAMBCvvl_a_zXijFOTecmOOCk8d6"><i>1.2</i><span>Vertical vs Horizontal Scaling</span></a>
+<a href="#sdb03" data-k="17ATon8qcurNjEQBx4pZQATJMqgFKE-1-"><i>1.3</i><span>Databases 101</span></a>
+<a href="#sdb04" data-k="1rJWbSim54lWx1C9rppXykpu04KbJ--Tp"><i>1.4</i><span>DNS: How the Internet Finds You</span></a>
+<a href="#sdb05" data-k="1L64v5QQlnP3_rx5ZXHbm-KZx5e8ogbea"><i>1.5</i><span>HTTP, HTTPS &amp; REST APIs</span></a>
+<a href="#sdb06" data-k="1zCoKpooU4yOdhaUkOb6AEBFMPpezfpTJ"><i>1.6</i><span>Stateless vs Stateful Services</span></a>
+<a href="#sdb07" data-k="1WxZr1Uw48GzNjm9fbJRiaFSyMkHxUKXc"><i>1.7</i><span>The Three Metrics: Latency, Throughput, Availability</span></a>
+<a href="#sdb08" data-k="1b97fW4EYAMR95O-OJMgpvDNhSD53g_dm"><i>1.8</i><span>Caching</span></a>
+<a href="#sdb09" data-k="1mAVDuirdjCn7J1aNOH1TSqIWgduHBSqJ"><i>1.9</i><span>Load Balancing</span></a>
+</div></details>
+<details class="sxp" data-k="System Design/Intermediate" data-nn="3"><summary><span>Intermediate</span><span class="sxc">12 topics</span></summary><div class="sxl"><a href="#sdi02" data-k="1376FDcmHmMJ7LYSy6TQYcJpxdsUR5-_N"><i>2.1</i><span>Caching Strategies — a visual guide</span></a>
+<a href="#sdi03" data-k="1RWxXGR7O1afSUvC2PYNXvpVdXPwO53eo"><i>2.2</i><span>Database Scaling</span></a>
+<a href="#sdi04" data-k="1Wpm9uiV0NMVNXlzqKENEax5eEJXnXUhJ"><i>2.3</i><span>SQL vs NoSQL</span></a>
+<a href="#sdi05" data-k="14qnBoZFyp7UjS57BNeXM-oCTz4bLEPBb"><i>2.4</i><span>CAP Theorem &amp; Consistency Models</span></a>
+<a href="#sdi06" data-k="1ArEwWGEEBOGd7qx6YXAk94Afjhbq8lfn"><i>2.5</i><span>Message Queues &amp; Async Processing</span></a>
+<a href="#sdi07" data-k="14AunBXfW4doJv3PpvXiBz7yCq7rqyfV6" class=nw><i>2.6</i><span>Rate Limiting</span><em>New</em></a>
+<a href="#sdi08" data-k="1hGkzWmglHx2VE4EiFun4nBRUz1eAx4H1" class=nw><i>2.7</i><span>API Gateway &amp; Reverse Proxy</span><em>New</em></a>
+<a href="#sdi09" data-k="1ekdin_eahsiWOYcsji26lDtjshG2gH2V" class=nw><i>2.8</i><span>Microservices vs. Monolith</span><em>New</em></a>
+<a href="#sdi10" data-k="18uwzewaAxLAgdGNEDQwx6FIj07jQt8Ch"><i>2.9</i><span>Blob &amp; Object Storage</span></a>
+<a href="#sdi11" data-k="1hgp1s0Atf-c5OxY5Ii_cPGQVjnf48nWW"><i>2.10</i><span>Search Basics</span></a>
+<a href="#sdi15" data-k="10RvqecgFnpTAW_AvmA9YKy_rbWHE7IqC"><i>2.11</i><span>Design a Rate Limiter</span></a>
+<a href="#sdi16" data-k="102MsGbY2PjoQdt2aftuyd4cBW9k0WRrW"><i>2.12</i><span>Ride-Hailing &amp; Geo Indexing</span></a>
+</div></details>
+<details class="sxp" data-k="System Design/Advanced" data-nn="3"><summary><span>Advanced</span><span class="sxc">21 topics</span></summary><div class="sxl"><a href="#sda01" data-k="1JjqMvHEfi8z-bqeWqpc0wpZnCwN5Wj48"><i>3.1</i><span>Consistent Hashing</span></a>
+<a href="#sda02" data-k="1tfIsPXyx4k5yXJZI86DXp3_jBmqU0f-S"><i>3.2</i><span>Distributed Consensus: Raft &amp; Paxos</span></a>
+<a href="#sda03" data-k="1W7UpnCc5VMwpZojR9KAtFLzZ6nitbJmc"><i>3.3</i><span>Replication &amp; Consistency — Deep Dive</span></a>
+<a href="#sda04" data-k="1XjqujG62GviTrKgrEfBNREJfYYoXF8Vr"><i>3.4</i><span>Distributed Transactions: 2PC &amp; Saga</span></a>
+<a href="#sda05" data-k="1u2HPY47MvK5XX70weXwQOr0nnn4f6Tx7"><i>3.5</i><span>Event Sourcing &amp; CQRS</span></a>
+<a href="#sda06" data-k="1DmRyekXnNHJ_7PRckS5A1h0abrVS4H3H" class=nw><i>3.6</i><span>Probabilistic Data Structures</span><em>New</em></a>
+<a href="#sda07" data-k="15aI4_w-Y_vWDK53rMEAA8qwO6NgHKR88" class=nw><i>3.7</i><span>Geo-Distribution &amp; Multi-Region</span><em>New</em></a>
+<a href="#sda08" data-k="1tCR6NRMr3aTqWo9Xbzfw_65VDLBHu0rD" class=nw><i>3.8</i><span>Idempotency &amp; Exactly-Once</span><em>New</em></a>
+<a href="#sda09" data-k="1yH_ZgK_nwLFAbBvcZ_gFf6mlU_9BqBtY"><i>3.9</i><span>Observability: Metrics, Logs &amp; Traces</span></a>
+<a href="#sda10" data-k="1CqhNuaOEYWheb2Apb314ws2LLPoTpzwO"><i>3.10</i><span>Backpressure, Load Shedding &amp; Circuit Breakers</span></a>
+<a href="#sda11" data-k="1yvKWJvPYRzzKP9fjgHgnZhUgzyyj-2Xq"><i>3.11</i><span>Chaos Engineering</span></a>
+<a href="#sda12" data-k="1s6T7jQTZmojHYHg4akGfH0JMeAy5aLbQ"><i>3.12</i><span>Data Pipelines &amp; Stream Processing</span></a>
+<a href="#sda13" data-k="1uwZO7gBbEgdjnsTns9A2mCX4lEmXFDjy"><i>3.13</i><span>Design Uber</span></a>
+<a href="#sda14" data-k="1hNE7ZpvmSGaDMmMSPtVqxU6NvnKDi8v1"><i>3.14</i><span>Design Netflix &amp; YouTube</span></a>
+<a href="#sda15" data-k="1rrccFUl4l0ZiTzjNpYSWGP4n__Mxy5qK"><i>3.15</i><span>Designing a Distributed Cache</span></a>
+<a href="#sda16" data-k="1K13A6n2VYz9qXhzBsxY5t6gkHTcqkTlO"><i>3.16</i><span>Design a Distributed Message Queue</span></a>
+<a href="#sda17" data-k="1NchGY1qhoXUNn52ms03kKzC2g4IqIlul"><i>3.17</i><span>Design Google Docs</span></a>
+<a href="#sda18" data-k="1ehWNugL7WjwaV-qZ9RNw0QV7Y8KTildT"><i>3.18</i><span>Design a Search Engine &amp; Autocomplete</span></a>
+<a href="#sda19" data-k="1ZUqycHrQiiBONBw69nPJLHy6_picRHP8"><i>3.19</i><span>Designing a Payment System</span></a>
+<a href="#sda20" data-k="1duwYMvQLxT-BupT-K335Z3-LVjTqzoIW"><i>3.20</i><span>Notification Systems</span></a>
+<a href="#sda21" data-k="1FvJZ0s5_5IPW_7nVFxE2B_cipfcWUZs0"><i>3.21</i><span>Designing a Chat App</span></a>
+</div></details>
+<details class="sxp" data-k="System Design/Real Systems" data-nn="0"><summary><span>Real Systems</span><span class="sxc">18 topics</span></summary><div class="sxl"><a href="#sdr-b10" data-k="1nLmgFRed0X1wL5EZHgbJR-8yjXlc2Zl4"><i>4.1</i><span>Designing a URL Shortener</span></a>
+<a href="#sdr-b11" data-k="1SDJA1_01-2rxyxs8_x_Pki4QleaCU0hq"><i>4.2</i><span>Design a Basic Pastebin</span></a>
+<a href="#sdr-b12" data-k="1U9L7js9fwjvecUm9vL4r4kW2FCWZeHWg"><i>4.3</i><span>Designing a Product Catalog</span></a>
+<a href="#sdr-i12" data-k="1qXtLIxIr9HnUvtL-IUdLa1UQAr38I8NI"><i>4.4</i><span>Designing Twitter / X — the feed</span></a>
+<a href="#sdr-i13" data-k="1TO_5wXPmU7_se4aF4DOm5TVx4qgyfL85"><i>4.5</i><span>Design Instagram</span></a>
+<a href="#rs02" data-k="15Ak9tZQYKfs-7Pl-cXGIxB5ZogvVToXL"><i>4.6</i><span>Design a Web Crawler</span></a>
+<a href="#rs03" data-k="1FSzsKTGSb0guBqlG66TL4jFFX0pKakBl"><i>4.7</i><span>Design a Chat Application</span></a>
+<a href="#rs04" data-k="1HFW49zkPAtJfol6CkG78H_ZIiCmEJULf"><i>4.8</i><span>Design Distributed File Storage (like S3)</span></a>
+<a href="#rs05" data-k="1vu9HszrIKst0MokZmrXDsD_jPwXrz7Bo"><i>4.9</i><span>Design a Payment Processing System</span></a>
+<a href="#rs06" data-k="1dd34e9l-EL6hnHQ9IATGXLE4is9NtnCz"><i>4.10</i><span>Design a Video Call System</span></a>
+<a href="#rs07" data-k="10jTjJrKLx5_GpOsRz5CLFn5AVtor3VdI"><i>4.11</i><span>Design Uber / Lyft — Matching &amp; Location Tracking</span></a>
+<a href="#rs08" data-k="116Xfvx9NkVxJFRT3Eyuj0Bfa_Niv5b8u"><i>4.12</i><span>Design Live Comments &amp; Live Scores</span></a>
+<a href="#rs09" data-k="1q-R5Ym7ldr8nI8zO-XsArSFo3pxzEBsW"><i>4.13</i><span>Design Search Autocomplete (Typeahead)</span></a>
+<a href="#rs10" data-k="1EzZzLWN2o-piIwps0dpZEN8vMEeiHH3y"><i>4.14</i><span>Design Surge Pricing</span></a>
+<a href="#rs11" data-k="1OSNt4Af9y3zqwJYJTLN0XCeSDxHq-ZjE"><i>4.15</i><span>Design a Ticket Booking System — Seat Locking</span></a>
+<a href="#rs12" data-k="1c9UpuNlgdEZsTkG_wemqbHxPBWTo_yXS"><i>4.16</i><span>Design a Distributed Task Scheduler</span></a>
+<a href="#rs13" data-k="1VhczPF8g5cXjeBz2-gl4qQhidQk9I1zd"><i>4.17</i><span>Design a Logging &amp; Monitoring System</span></a>
+<a href="#sdr-note" data-k="sdr-note"><i></i><span>About the course pages in this list</span></a>
+</div></details>
+<details class="sxp" data-k="System Design/Educative Summaries · Building Blocks" data-nn="18"><summary><span>Educative Summaries · Building Blocks</span><span class="sxc">18 topics</span></summary><div class="sxl"><a href="#sde-blob" data-k="1uXrEa7qHtgVtHfxCHsMAKm5pcq20pNjT" class=nw><i>5.1</i><span>Blob Store — storing billions of photos, videos and files</span><em>New</em></a>
+<a href="#sde-bb" data-k="1unMGQWqk0n4J8EAlIOkLpfzjiGV6PaFW" class=nw><i>5.2</i><span>Building Blocks for Modern System Design — the 16 reusable bricks</span><em>New</em></a>
+<a href="#sde-cdn" data-k="15f7jZ4r85fg6awHUUWEBmpRnVrDc4xlr" class=nw><i>5.3</i><span>CDN — bringing content physically closer to users</span><em>New</em></a>
+<a href="#sde-csm" data-k="1HK5lbGx5Rhz6mtg66mbc1Ed4Wnrieppu" class=nw><i>5.4</i><span>Client-Side Monitoring &amp; Distributed Caching — seeing failures your servers can't, and keeping hot data close</span><em>New</em></a>
+<a href="#sde-dns" data-k="1Gw5dKBXu4Ls8Y6IksZ2OJzyDckCxXXDv" class=nw><i>5.5</i><span>DNS — the internet's phone book</span><em>New</em></a>
+<a href="#sde-db" data-k="1X7qOn5NIQ1ps8mRz3aCY8wdHE1xRIVPq" class=nw><i>5.6</i><span>Databases — how data is stored, copied and split at scale</span><em>New</em></a>
+<a href="#sde-dmon" data-k="1jUO3E6QciipPT5QiG7RYfeYsVqcCoSr9" class=nw><i>5.7</i><span>Distributed Monitoring — seeing failures before users do</span><em>New</em></a>
+<a href="#sde-dcache" data-k="1Rgnrdgau-2R6LYNolIpUrh1popxrqsXq" class=nw><i>5.8</i><span>Distributed Cache — designing a fast RAM layer in front of the database</span><em>New</em></a>
+<a href="#sde-dlog" data-k="12cB1qv8CSRqGGtF5vfwB2aVq18CKrEdW" class=nw><i>5.9</i><span>Distributed Logging — collecting, searching and keeping logs across thousands of services</span><em>New</em></a>
+<a href="#sde-dmq" data-k="1gy9NJBSDQYTMDdqW7cnHeRXmofTGEAUS" class=nw><i>5.10</i><span>Distributed Messaging Queue — buffering work between producers and consumers at scale</span><em>New</em></a>
+<a href="#sde-dsearch" data-k="1M8bfOJH6ONoPb9d12eTvWFLx88tTAuRQ" class=nw><i>5.11</i><span>Distributed Search — from one inverted index to a replicated search cluster</span><em>New</em></a>
+<a href="#sde-dts" data-k="1bwnlB1m_blchzMSf2-hNAkotQY4TQsJl" class=nw><i>5.12</i><span>Distributed Task Scheduler — deciding which task runs where, when and for how long</span><em>New</em></a>
+<a href="#sde-lb" data-k="1f_RXshMlBmvtELLE_U89TRrlzg6gG0Yw" class=nw><i>5.13</i><span>Load Balancers — from first principles to multi-tier traffic architecture</span><em>New</em></a>
+<a href="#sde-mon" data-k="1uyBNXehgeyb19_zr53cpDPupH22oNvEZ" class=nw><i>5.14</i><span>Monitoring System — collecting, alerting on and visualising fleet health</span><em>New</em></a>
+<a href="#sde-pubsub" data-k="1A2s35JWWxA7slxRoCHKfE71KIZVqPLeA" class=nw><i>5.15</i><span>Pub-Sub — from first principles to a broker-based architecture</span><em>New</em></a>
+<a href="#sde-rl" data-k="1AjHl3vDZHsjO0ALbACNhAfzhn6vEzoRm" class=nw><i>5.16</i><span>Rate Limiter — the traffic cop in front of your APIs</span><em>New</em></a>
+<a href="#sde-shc" data-k="1sP0PvH57Khn9wzXQ8q3-VHE0gCw7gMJh" class=nw><i>5.17</i><span>Sharded Counters — counting likes and views at planet scale</span><em>New</em></a>
+<a href="#sde-seq" data-k="1M7x44RRXtqn237T_2xQTDASpGmVOAg6L" class=nw><i>5.18</i><span>Sequencers &amp; Unique IDs — from UUIDs to Snowflake and TrueTime</span><em>New</em></a>
+</div></details>
+<details class="sxp" data-k="System Design/Educative Summaries · Real Systems" data-nn="8"><summary><span>Educative Summaries · Real Systems</span><span class="sxc">8 topics</span></summary><div class="sxl"><a href="#sde-gmaps" data-k="1zrHT1KbR1ZIlh_q6BAXuOYF_5A41IRN6" class=nw><i>6.1</i><span>Google Maps — routing a world-scale road graph in 2–3 seconds</span><em>New</em></a>
+<a href="#sde-quora" data-k="1cDmorpmlqP6hHmAQ8LLO2i48IeAMkHv2" class=nw><i>6.2</i><span>Quora — a community Q&amp;A platform for 300M daily users</span><em>New</em></a>
+<a href="#sde-yt" data-k="18m4YS7JPHAW13A8cJxConGWpwtPlT469" class=nw><i>6.3</i><span>YouTube — uploading, encoding and streaming video at planet scale</span><em>New</em></a>
+<a href="#sde-uber" data-k="12uiWF0LsssklWCQ5xLzF45-tdThmQxsM" class=nw><i>6.4</i><span>Uber — designing a ride-hailing platform</span><em>New</em></a>
+<a href="#sde-tiny" data-k="1D-a_i_gHWfvZPoHoeuIIHV1XZ1tw8RpN" class=nw><i>6.5</i><span>TinyURL — designing a URL shortener</span><em>New</em></a>
+<a href="#sde-tw" data-k="1oaJU-0-syqok0LhaqTmxb77pA18hSTz5" class=nw><i>6.6</i><span>Twitter (X) — designing a global microblogging platform</span><em>New</em></a>
+<a href="#sde-wa" data-k="1S0UcBPUeePgMNgj3QcQxrMnYczUBlbmT" class=nw><i>6.7</i><span>WhatsApp — designing an end-to-end encrypted messenger</span><em>New</em></a>
+<a href="#sde-nf" data-k="11qHXN7WA02yyCKWsTyz3mzGnH5M_ukLc" class=nw><i>6.8</i><span>Newsfeed (Instagram) — generating, ranking and serving feeds</span><em>New</em></a>
+</div></details>
+</details>
+<details class="sx" data-k="C#" data-nn="2"><summary><span class="sxn">C#<span class="sxd">Level 1: Basics, Level 2: OOP, Level 3: Intermediate, Level 4: Advanced, Level 5: Design &amp; Architecture, Level 6: Ecosystem &amp; Frameworks, LINQ &amp; Comparers, Delegates &amp; DI, Threads &amp; Sync, Async &amp; Tasks, Memory &amp; EF Core, Practice, Visual Handbooks</span></span><span class="sxc">179 topics</span></summary>
+<details class="sxp" data-k="C#/Level 1 · Basics" data-nn="1"><summary><span>Level 1 · Basics</span><span class="sxc">10 topics</span></summary><div class="sxl"><a href="#csb01" data-k="1IBoyNurs2o8LaJtUh4qQcxZMlU880hM4"><i>8.1</i><span>Introduction to C# and .NET</span></a>
+<a href="#csb02" data-k="1MOnBu3Z5XwdHmFrcmGLYxPIaisFit6rN" class=nw><i>8.2</i><span>Development Environment</span><em>New</em></a>
+<a href="#csb03" data-k="1kW0wzcaYeH5K0NaudQicsUxR4IM-ooBa"><i>8.3</i><span>Variables &amp; Data Types</span></a>
+<a href="#cv04" data-k="11DbksUMr2hUyH8cU6MYwkoQ_tQm_mj5n"><i>8.4</i><span>Type Conversion</span></a>
+<a href="#cv05" data-k="1iyv9uPbvSANfBrMulvwh-yiNwYGZxp1N"><i>8.5</i><span>Operators</span></a>
+<a href="#cv06" data-k="1f1TY9es34ImtWddxq3oDLC3HluXlBVk4"><i>8.6</i><span>Control Flow</span></a>
+<a href="#cv07" data-k="1lZq6_qUepGmNfRWuX75jqTdRrUZsbUO7"><i>8.7</i><span>Console I/O &amp; Formatting</span></a>
+<a href="#cv08" data-k="1Tf5weaXB_r9x3uk7qQjm7wscfT-KpRwb"><i>8.8</i><span>Arrays</span></a>
+<a href="#cv09" data-k="1qZh-_pKYiluI5EpwPpDX0qKP-sS9UDJy"><i>8.9</i><span>Methods</span></a>
+<a href="#cv10" data-k="1bONkWj-_Wdy183J4q0uaiNk--v_4Vuu7"><i>8.10</i><span>Strings</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Level 2 · OOP" data-nn="0"><summary><span>Level 2 · OOP</span><span class="sxc">14 topics</span></summary><div class="sxl"><a href="#cv11" data-k="1zfJzL-_OsguMmshb08D5Bv6YAxV-8gE2"><i>9.1</i><span>Classes Objects</span></a>
+<a href="#cv12" data-k="1oT7oVs0WyPH7SY8bW9oQE9AMZBJrgOL1"><i>9.2</i><span>Properties</span></a>
+<a href="#cv13" data-k="1vnsHtd9SyiTTTfBxBO2LsMb4yO8VpWMi"><i>9.3</i><span>Constructors</span></a>
+<a href="#cv14" data-k="1C7NmyX3j-49w2cae_Du2fCDRnacPOL0V"><i>9.4</i><span>Access Modifiers</span></a>
+<a href="#cv15" data-k="1rOd92sLtl9TSEJxrZsoSRxwRqLaKucaq"><i>9.5</i><span>Encapsulation</span></a>
+<a href="#cv16" data-k="117BJlkkFk_J3cVEhjFX0OgRvgvN8rhRK"><i>9.6</i><span>Inheritance</span></a>
+<a href="#cv17" data-k="1dozt47lXMiWQJPdUC0S60PvZGi3yCMFF"><i>9.7</i><span>Polymorphism</span></a>
+<a href="#cv18" data-k="16mjdzG05aeABJKmvwftXNOH1w45pTKzT"><i>9.8</i><span>Abstraction</span></a>
+<a href="#cv19" data-k="1Ygq07sK7Li3RNyMX86UXh2OEivKiLoa7"><i>9.9</i><span>Interfaces</span></a>
+<a href="#cv20" data-k="1j6X1lrRHJlKy0RZ6BYaOwWXTWehcI4PD"><i>9.10</i><span>Static Members</span></a>
+<a href="#cv21" data-k="1U3GnnC-x2IYp8h_GRKkwEXKjoL6S42vU"><i>9.11</i><span>Value vs Reference Types</span></a>
+<a href="#cv22" data-k="1vr1OphFBjQIHt9CIBiLcpa-dlmNrlBPn"><i>9.12</i><span>Enums</span></a>
+<a href="#cv23" data-k="1fbu46A74Vw7e7OrsSpqO0-662x2fc1ZM"><i>9.13</i><span>Namespaces &amp; Code Organization</span></a>
+<a href="#cv24" data-k="1lDfGgB-ySR3Q5_qN5wU2IcRfnmNOQEMv"><i>9.14</i><span>System.Object</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Level 3 · Intermediate" data-nn="0"><summary><span>Level 3 · Intermediate</span><span class="sxc">15 topics</span></summary><div class="sxl"><a href="#cv25" data-k="1Iavo2vHxXfZMcpO3zqbDIe6QxlC6VIer"><i>10.1</i><span>Exception Handling</span></a>
+<a href="#cv26" data-k="1J_FksoH4hmLtESVK805b_ca380BwdAzn"><i>10.2</i><span>Collections</span></a>
+<a href="#cv27" data-k="1B04k37J4wzY3fCW9RywUg9NY0f8w6_ta"><i>10.3</i><span>Generics</span></a>
+<a href="#cv28" data-k="1iShHInCdfJcWJ84Jip9zvKHF77z6Eusj"><i>10.4</i><span>Nullable Types</span></a>
+<a href="#cv29" data-k="1gsg2F22NtSiLxMyRK0X2iLM6WiOUyIgW"><i>10.5</i><span>Delegates</span></a>
+<a href="#cv30" data-k="1Dh84VZlE79C9rW3iEaWudO4DDrypa46W"><i>10.6</i><span>Events</span></a>
+<a href="#cv31" data-k="11ihz9R1fKQoG_WhwMQ8u4Xd6bjRKGE9P"><i>10.7</i><span>Lambdas</span></a>
+<a href="#cv32" data-k="1AiZwWiFhaTSOfYOsrBe5H6wiJg68VrsB"><i>10.8</i><span>LINQ</span></a>
+<a href="#cv33" data-k="1A9sbc0a70mzUgCr_LE230TCw7f40bxY2"><i>10.9</i><span>Extension Methods</span></a>
+<a href="#cv34" data-k="1NDeyDy4CIAs2MTqcWdLz3AE9_NCR1Ml6"><i>10.10</i><span>Iterators</span></a>
+<a href="#cv35" data-k="1JDIxpnqvCYbO7TZGI0rs4Kaygca551Bf"><i>10.11</i><span>File I/O</span></a>
+<a href="#cv36" data-k="1a9YvjE7fHX7nYFPZKNlV6dyqEfDAV1KH"><i>10.12</i><span>Records &amp; Tuples</span></a>
+<a href="#cv37" data-k="1oGnkIAiC1ZwchXU7g7lHQBcpkHJ5tc99"><i>10.13</i><span>Pattern Matching</span></a>
+<a href="#cv38" data-k="1sRX4VdwAGDQmznzwsb0uDjscGC8qRnZ3"><i>10.14</i><span>Resource Management</span></a>
+<a href="#cv39" data-k="1erAt7rKr7mALstWdw_N9yPyo4snQfjw2"><i>10.15</i><span>Operator Overloading</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Level 4 · Advanced" data-nn="1"><summary><span>Level 4 · Advanced</span><span class="sxc">15 topics</span></summary><div class="sxl"><a href="#csa41" data-k="1QfbDwvFmEEa8FnKv4Da4tO5Em2ELjzJQ"><i>11.1</i><span>Multithreading</span></a>
+<a href="#csa02" data-k="184xsgwLImbEpxBwtd1k1VRrhEszfjIG1" class=nw><i>11.2</i><span>Thread — A Visual Handbook (हिंदी)</span><em>New</em></a>
+<a href="#csa03" data-k="1t9kYXbZQWTfAi-fEGOY0nTj4OCz6ULN6"><i>11.3</i><span>Threads: Thread Pool, Passing Data, Threads &amp; Foundations</span></a>
+<a href="#cv40" data-k="1yVL8xKQJIc5LphEAyDb-vn2nCl2OPZOe"><i>11.4</i><span>Async Programming</span></a>
+<a href="#cv42" data-k="1FidmjokuSE9tcumzJjOh5gLfoHLZ4Itv"><i>11.5</i><span>Synchronization</span></a>
+<a href="#cv43" data-k="16GH6lRrsaR1bYa-bC2g_6LoWm_wnTE9B"><i>11.6</i><span>Async Streams &amp; Channels</span></a>
+<a href="#cv44" data-k="19UWZWr_Bdrv06wCs59-BLx5Rq1yMpzow"><i>11.7</i><span>Reflection &amp; Attributes</span></a>
+<a href="#cv45" data-k="1y6VqagdnOGIoaf3Fv9S_RJ9fDBsTmElC"><i>11.8</i><span>Advanced Generics</span></a>
+<a href="#cv46" data-k="1pxMFeVnjjQUp-xZ-BVngEG8OPXVCwg2G"><i>11.9</i><span>Memory Management</span></a>
+<a href="#cv47" data-k="1IBlMsM5HK32-ovMhhOc5nhZtxcx65ooF"><i>11.10</i><span>High Performance</span></a>
+<a href="#cv48" data-k="12q8lrgcWRhP0GckVke7sZ4nNpEL4NAMd"><i>11.11</i><span>Unsafe Code</span></a>
+<a href="#cv49" data-k="12eIAFkp6JOXe8-zfbBjPU6vDWpZYCKKY"><i>11.12</i><span>Expression Trees</span></a>
+<a href="#cv50" data-k="1wSJecCrjx7G4Ikmu3yf3hTyvn3AKGBCo"><i>11.13</i><span>Dynamic</span></a>
+<a href="#cv51" data-k="1EwyOZDKF71k_53MchVIk3mWY-sYA3Qn6"><i>11.14</i><span>Source Generators</span></a>
+<a href="#cv52" data-k="1PDcjKoJImKhfNLYY4UlnO06Bo7vf0RdW"><i>11.15</i><span>Interop</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Level 5 · Design &amp; Architecture" data-nn="0"><summary><span>Level 5 · Design &amp; Architecture</span><span class="sxc">6 topics</span></summary><div class="sxl"><a href="#cv53" data-k="1RCaY4Si6vjF-5kHMAAmrHDfAmzCDt8H0"><i>12.1</i><span>SOLID Principles</span></a>
+<a href="#cv54" data-k="1bpCUjaWGu891aiP5PAKsPAmFCsHA1QHQ"><i>12.2</i><span>Design Patterns in C#</span></a>
+<a href="#cv55" data-k="1uZnNt7VZokc29EdmbGeeeEB22Fzm3pgc"><i>12.3</i><span>Dependency Injection</span></a>
+<a href="#cv56" data-k="1gb-u9WGUhTIoyiuY6EjpAcZRRVEWewwU"><i>12.4</i><span>Architecture Styles</span></a>
+<a href="#cv57" data-k="1vnXOGOO6pvFuNP73I9MV3sO-EH71dNpX"><i>12.5</i><span>Testing</span></a>
+<a href="#cv58" data-k="1P9_s51x8J84c9ylkkff63iOcIQbE35V3"><i>12.6</i><span>Logging &amp; Configuration</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Level 6 · Ecosystem &amp; Frameworks" data-nn="0"><summary><span>Level 6 · Ecosystem &amp; Frameworks</span><span class="sxc">6 topics</span></summary><div class="sxl"><a href="#cv59" data-k="1lR64dtov4EeDwULCJmbppgWdK8Luynkv"><i>13.1</i><span>ASP.NET Core</span></a>
+<a href="#cv60" data-k="1WYkv2TpwBJfXyC2xHcMFcpcH_eXV4FI6"><i>13.2</i><span>Data Access</span></a>
+<a href="#cv61" data-k="1ygAUcK6PaAW2Zwqt_zPeHANOJs9N2D8k"><i>13.3</i><span>UI Frameworks</span></a>
+<a href="#cv62" data-k="1k_kFKSaMKQHKyi-WgR-lS4yRBjlK94Zy"><i>13.4</i><span>Game Development</span></a>
+<a href="#cv63" data-k="1qRrP_uN2IIKRIfMdk4C6Bkfu8xYiOkXQ"><i>13.5</i><span>Cloud &amp; Microservices</span></a>
+<a href="#cv64" data-k="1dLXv7VfSGcXyDqA48O7bG1ukKWiyyi1v"><i>13.6</i><span>Tooling</span></a>
+</div></details>
+<details class="sxp" data-k="C#/LINQ &amp; Comparers" data-nn="0"><summary><span>LINQ &amp; Comparers</span><span class="sxc">16 topics</span></summary><div class="sxl"><a href="#csl01" data-k="1VQrhDN8D-xlh-d7JdbZ5oHMTSWfQyWcv"><i>14.1</i><span>Comparers</span></a>
+<a href="#cl02" data-k="1Ps-07qI82Egw2TAdqZaydK60MMvKqc3z"><i>14.2</i><span>Conversion &amp; Generation</span></a>
+<a href="#cl03" data-k="1wguyg0UEN7yMXB0rrO__QY5BRGL2ct3o"><i>14.3</i><span>Custom LINQ Extensions</span></a>
+<a href="#cl04" data-k="1EAnz4tKqtAPxd8tSRv6REf9hmuVRqq8O"><i>14.4</i><span>EqualityComparer &amp; IComparer</span></a>
+<a href="#cl05" data-k="1zcn7PneM_qchQSJQI2AI4LG6QJH13WPB"><i>14.5</i><span>LINQ Aggregates</span></a>
+<a href="#cl06" data-k="1hi6s2Owzc60vYKd1uqUIY-DefW2p55WR"><i>14.6</i><span>LINQ — Basics</span></a>
+<a href="#cl07" data-k="1z2u8OCJYIRXnPU8EIMjY9A5Lz45lHU6-"><i>14.7</i><span>LINQ by Operators</span></a>
+<a href="#cl08" data-k="1U2_t0UKefCUVPWf7WUJln3xdpbZsQeXq"><i>14.8</i><span>LINQ Conversion &amp; Generation</span></a>
+<a href="#cl09" data-k="1F7BLtsX0gEDvxqp7MlSLAdBh92GStF_W"><i>14.9</i><span>LINQ Intermediate</span></a>
+<a href="#cl10" data-k="11C45bwAJc_H73FNFtVc7ZoWgp9jHv_x5"><i>14.10</i><span>LINQ Operators</span></a>
+<a href="#cl11" data-k="1jWuGFmsNSZQi63--1Wwak8jGGlE6inFo"><i>14.11</i><span>LINQ Providers</span></a>
+<a href="#cl12" data-k="1Gg8epiLqJiIfBntLDHEGhdqpTaQAqhM7"><i>14.12</i><span>IComparable</span></a>
+<a href="#cl13" data-k="1OuYRMc-DvXYrD2Dvo6avfW-SN_wQE8a-"><i>14.13</i><span>IComparer</span></a>
+<a href="#cl14" data-k="1MWxgY7lTb3fMRZL5VXPFmoola9wZD6QU"><i>14.14</i><span>IEqualityComparer</span></a>
+<a href="#cl16" data-k="1nzRkmC8xluwSUU_v4gYc99nVzdEedvhX"><i>14.15</i><span>IEnumerable in C#</span></a>
+<a href="#cl15" data-k="1_lUzbm_QIa60BLEev1QpvgibrYtW13VV"><i>14.16</i><span>IEnumerator in C#</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Delegates &amp; DI" data-nn="0"><summary><span>Delegates &amp; DI</span><span class="sxc">6 topics</span></summary><div class="sxl"><a href="#cd01" data-k="1OifG4Fx5h6MYt5OS8d_vsIbjyfTzlGaW"><i>15.1</i><span>Callbacks</span></a>
+<a href="#cd02" data-k="1aAa96UEzhNCZ910jf7lGEvRd9wwZtOV2"><i>15.2</i><span>Continuation Tokens</span></a>
+<a href="#cd03" data-k="1FVZ1F8hISO57RwIOGzpZQP2TnkDasamz"><i>15.3</i><span>Delegates</span></a>
+<a href="#cd04" data-k="1vpLeD08tCxmhR0_ruyGiWnY6Tf2KGB_w"><i>15.4</i><span>Events</span></a>
+<a href="#cd05" data-k="1DXdnYX9e1FFTqLdWH9LH0O8wHcEeapfd"><i>15.5</i><span>Dependency Injection</span></a>
+<a href="#cd06" data-k="1RndF5Zj02t1J7qB1ZHSFXKRscVv9AetQ"><i>15.6</i><span>Service Lifetimes</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Threads &amp; Sync" data-nn="0"><summary><span>Threads &amp; Sync</span><span class="sxc">15 topics</span></summary><div class="sxl"><a href="#ct01" data-k="1lWAy_XkyK6ZMHV3GcD28eR7tmzPxHZE4"><i>16.1</i><span>Threading Foundations</span></a>
+<a href="#ct02" data-k="1SuA-kKgqh4it9VO5xpNFkhGUR7hkHvN4"><i>16.2</i><span>Thread Lifecycle</span></a>
+<a href="#ct03" data-k="1hz9m0zCMyQKJsgQ5p3Bb4e5hekvQZZb2"><i>16.3</i><span>Thread Priority &amp; Passing Data</span></a>
+<a href="#ct04" data-k="1Jn8boUFiTWh_RetdOKvuCQSiQNKNYDTh"><i>16.4</i><span>ThreadPool</span></a>
+<a href="#ct05" data-k="18WkkUkTe9uSgt_GXFRaIaJZx8uZDi3u0"><i>16.5</i><span>Threads</span></a>
+<a href="#ct06" data-k="1WAPTBUW3nBX2PPGUv0KM27BsHX_HbwQT"><i>16.6</i><span>Passing Data to Threads</span></a>
+<a href="#ct07" data-k="1sWnLqqAkj1QO1nBDp8dqScraN22Ab74d"><i>16.7</i><span>CountdownEvent</span></a>
+<a href="#ct08" data-k="1ERd0xOfKt7a3Sr1WqCc9Z7LiklkflQgC"><i>16.8</i><span>lock &amp; Monitor</span></a>
+<a href="#ct09" data-k="1pG0vhpzz8Rrd6Vr79-7SJng9mUwjBUyY"><i>16.9</i><span>Mutex</span></a>
+<a href="#ct10" data-k="19T6Ut6Z1y6PGWHVFbJuAAsYihRznIvRV"><i>16.10</i><span>ReaderWriterLockSlim</span></a>
+<a href="#ct11" data-k="1YjFvNEC8lOG4fQnwc0wDN7TS3DnMBYVt"><i>16.11</i><span>Reset Events</span></a>
+<a href="#ct12" data-k="12fu4aa1JEaK30EmsmY3RlvDRYWqAoRaZ"><i>16.12</i><span>Semaphore</span></a>
+<a href="#ct13" data-k="1hmaLkWNxAynlBgUPGyzdLL6K8Sa3dR3E"><i>16.13</i><span>Interlocked</span></a>
+<a href="#ct14" data-k="1pBgQJJ6eLGUcyrXh7pi0KnOejS53Tgxt"><i>16.14</i><span>Memory &amp; Atomicity</span></a>
+<a href="#ct15" data-k="1DID4tYy4CWIVtEQ-4fultfjhBTFIeEXo"><i>16.15</i><span>volatile &amp; Memory Barriers</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Async &amp; Tasks" data-nn="0"><summary><span>Async &amp; Tasks</span><span class="sxc">28 topics</span></summary><div class="sxl"><a href="#ca01" data-k="1fR5hZhmEWfShqK_vHYDq1fBfjO-pwxVj"><i>17.1</i><span>Async / Await</span></a>
+<a href="#ca02" data-k="1cIg9num34-1wglT0BfWhuODntP5dDe6X"><i>17.2</i><span>Async / Await Mechanics</span></a>
+<a href="#ca03" data-k="1mzAvkpViuytEjTEgSPTKRoUW6mIPC_p0"><i>17.3</i><span>Async Mechanics</span></a>
+<a href="#ca04" data-k="1PeIqwXAUABoJ4ZaaqVKydDWmktwgzAYt"><i>17.4</i><span>ConfigureAwait</span></a>
+<a href="#ca05" data-k="10fo0EH6_3AUzd7vyvuz-qrUqGHNnphib"><i>17.5</i><span>SynchronizationContext</span></a>
+<a href="#ca06" data-k="1_1bV1w-TNd09ALhUKBLWGEJRQNOsgE4F"><i>17.6</i><span>Task vs void in Async Methods</span></a>
+<a href="#ca07" data-k="19jTH_Ncv3AfL23vYQYLDoQWNc7XdDhJY"><i>17.7</i><span>ValueTask</span></a>
+<a href="#ca08" data-k="1H-JvfwuJHuOW--MWN4m0c-ao9iQhmnzr"><i>17.8</i><span>Task — Basics</span></a>
+<a href="#ca09" data-k="1io_pKUQFv8eKCQaUKLD2xqwFZp1_WEDn"><i>17.9</i><span>TAP (Task-based Async Pattern)</span></a>
+<a href="#ca10" data-k="1cyvict6rdBzZbbqYfi8XJweKsnZV6HXe"><i>17.10</i><span>Async Streams</span></a>
+<a href="#ca11" data-k="1P_lBn8aCPW28Yh_8kgIuvzgzQZBfTl_M"><i>17.11</i><span>async void vs async Task</span></a>
+<a href="#ca12" data-k="17IDoNqLUjvraW3p5Ic13Qpl_SFRXGx7L"><i>17.12</i><span>Async Deadlocks</span></a>
+<a href="#ca13" data-k="1zcA8ahomT-l8HqZ7p87YZz0D1hATQeOJ"><i>17.13</i><span>Task Coordination</span></a>
+<a href="#ca14" data-k="1mWPtI_MA1Xw9AI92CKOeNg0ovYADNkyJ"><i>17.14</i><span>Cancellation</span></a>
+<a href="#ca15" data-k="17PEz0wXhxk6gD6J-JFnatIRBslEGWn6g"><i>17.15</i><span>Exceptions</span></a>
+<a href="#ca16" data-k="1pfz0EhR_s8-JeO2oSpyHCLjPpuM36Mul"><i>17.16</i><span>Parallel For</span></a>
+<a href="#ca17" data-k="1Yr6PEGejeZmaCSIxJhuJe4uUkRmwKryB"><i>17.17</i><span>TaskCompletionSource</span></a>
+<a href="#ca18" data-k="1AsWAJ11uXxspy4NZZdXjxowU2L_kXUgx"><i>17.18</i><span>ValueTask (part 2)</span></a>
+<a href="#ca19" data-k="1ulHohtdl4DUqfYtpG8UMQw1MJ5KXAIKe"><i>17.19</i><span>SynchronizationContext (part 2)</span></a>
+<a href="#ca20" data-k="1lYyxZHA8RG7Q1Rmgk_oQsCp0FE9xc0xd"><i>17.20</i><span>AggregateException</span></a>
+<a href="#ca21" data-k="16rHzy8Rb4HsuF5l4sEUTkw9a1Y3efHoB"><i>17.21</i><span>Cancellation (part 2)</span></a>
+<a href="#ca22" data-k="1sKvL36xvhwSTsd3SFFnQYDCNOzPsVnS9"><i>17.22</i><span>Continuations</span></a>
+<a href="#ca23" data-k="1nsulgHA13XwvkXOCqrkdQ3q7jYZoxTbQ"><i>17.23</i><span>Parallel</span></a>
+<a href="#ca24" data-k="11jFFmkYuqMQOwAI6aedCqiiQD-YM8ypq"><i>17.24</i><span>Parallel Class</span></a>
+<a href="#ca25" data-k="1gOWe8KYHz_G6XGTE7vSphr4o43sWGvOL"><i>17.25</i><span>PLINQ</span></a>
+<a href="#ca26" data-k="1YsXjwox8Yt9Ct2vmLy4wdcgHTRDNqySy"><i>17.26</i><span>Task Cancellation</span></a>
+<a href="#ca27" data-k="19f3lfRBdeA9K8k4GDshyjOLxbdaXHa-L"><i>17.27</i><span>Task.Run vs StartNew</span></a>
+<a href="#ca28" data-k="1xT2LkXknKkvV1APOMjEiBJncgEOSdt6h"><i>17.28</i><span>TPL (Task Parallel Library)</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Memory &amp; EF Core" data-nn="0"><summary><span>Memory &amp; EF Core</span><span class="sxc">9 topics</span></summary><div class="sxl"><a href="#cm01" data-k="1DKsNoI_BzhunYb3HhBvsxoDxM6HGHVkg"><i>18.1</i><span>ArrayPool</span></a>
+<a href="#cm02" data-k="1R0PvaGBonJJ9v7hKNRLnQ_eL9Gu6IAq3"><i>18.2</i><span>GC Basics</span></a>
+<a href="#cm03" data-k="1nQo9fGg3cth4FlL1GTRe9BDK7K6JKW7Q"><i>18.3</i><span>IDisposable</span></a>
+<a href="#cm04" data-k="1N9dxE_shpS0UFOodGhrHYab4-QC_GAYl"><i>18.4</i><span>Span&lt;T&gt;</span></a>
+<a href="#cm05" data-k="152PtirvbaPByWV7FXpwBmIbvKxfTb-w4"><i>18.5</i><span>Avoiding N+1 Queries</span></a>
+<a href="#cm06" data-k="1FkoXFflGWGWVO-1ekxbUQkwXoanuHNfc"><i>18.6</i><span>Compiled Queries</span></a>
+<a href="#cm07" data-k="14uWQpOCI8Nxj0dwlFPxOpeh5m8WLu7Dp"><i>18.7</i><span>EF Core Bulk Operations</span></a>
+<a href="#cm08" data-k="19IPhxW3GH4lvWliTxAP0GOffsTHfUkf0"><i>18.8</i><span>EF Core AsNoTracking</span></a>
+<a href="#cm09" data-k="1AH8_QFw7M10AHRWDAunsaLvaUCDVjf-s"><i>18.9</i><span>EF Core</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Practice" data-nn="0"><summary><span>Practice</span><span class="sxc">29 topics</span></summary><div class="sxl"><a href="#cp01" data-k="116mkTbJGw280udpEAo6eHTuLR3GlCvLH"><i>19.1</i><span>LINQ — Quick Reference</span></a>
+<a href="#cp02" data-k="1rjnCJkrq7_2mHEyEJc-dE1B6qeQuyjJ8"><i>19.2</i><span>Delegates &amp; Events — Quick Reference</span></a>
+<a href="#cp03" data-k="1Xnk2vIqt9LvwBO-tMw0y8i-GkA_PAUrw"><i>19.3</i><span>Memory — Quick Reference</span></a>
+<a href="#cp04" data-k="1MxzV7q_HeIlUv1Q6QeqkwgDvUPkfazaj"><i>19.4</i><span>Synchronization — Quick Reference</span></a>
+<a href="#cp05" data-k="1nG7Bwhcf4fz8wUeSQJYzMvHeKYnN_U5i"><i>19.5</i><span>Dependency Injection — Quick Reference</span></a>
+<a href="#cp06" data-k="1e8Zw_HHvkhH3Wb3nhzl0FV_WrWN2oTEz"><i>19.6</i><span>Threads — Quick Reference</span></a>
+<a href="#cp07" data-k="1uHEHrT5hXFSdYEHcGO8UPFR25ZKsQojy"><i>19.7</i><span>Async / Await — Quick Reference</span></a>
+<a href="#cp08" data-k="1YBJlN6EqEExTjy2a4HuiKCxkZY7AGXOP"><i>19.8</i><span>EF Core — Quick Reference</span></a>
+<a href="#cp09" data-k="1CW9qSCKOQb5Koqg62YSSk27DpRkAeVhw"><i>19.9</i><span>Tasks — Quick Reference</span></a>
+<a href="#cp10" data-k="1v20boHbq8LlFaU8-Rptsm3-HiSQt0LH9"><i>19.10</i><span>Memory &amp; Performance — Quick Reference</span></a>
+<a href="#cp11" data-k="1THhySYYGUp68lr4zF2oA1no3VVRYr3BE"><i>19.11</i><span>LINQ — Exercises</span></a>
+<a href="#cp12" data-k="1Zk3Y3je92XFF0ch4BETrVfX2cyD7ljeB"><i>19.12</i><span>Delegates &amp; Events — Exercises</span></a>
+<a href="#cp13" data-k="1EznIrSIO4phI2CcJ4gwZ1-4jcw08tVEh"><i>19.13</i><span>Memory — Exercises</span></a>
+<a href="#cp14" data-k="18zeybF5H4nmUM8rNQEwD1eyD11YoA1gQ"><i>19.14</i><span>Synchronization — Exercises</span></a>
+<a href="#cp15" data-k="1o_6WaMWidvpGSf2FZ1clghC-mCZQlCAA"><i>19.15</i><span>Dependency Injection — Exercises</span></a>
+<a href="#cp16" data-k="1aTrqcDCd9td4EgmArTq9YxfkPC96l47U"><i>19.16</i><span>Threads — Exercises</span></a>
+<a href="#cp17" data-k="1-SaxD8KSYmv15KVAIMhY1Sb1PCZM31kb"><i>19.17</i><span>Async / Await — Exercises</span></a>
+<a href="#cp18" data-k="1kb8aN8-ZBOTl8urPvVeDv3VEiR8kBjAa"><i>19.18</i><span>EF Core — Exercises</span></a>
+<a href="#cp19" data-k="1lMQ7vj-9YueHQFoxRq2OJGXWFmKxO1Cw"><i>19.19</i><span>Tasks — Exercises</span></a>
+<a href="#cp20" data-k="1K1enRYbmJYKSbMJiRGUNzS4qU9zhTZfJ"><i>19.20</i><span>Memory &amp; Performance — Exercises</span></a>
+<a href="#cp21" data-k="1HNXau-ZioDKlFirtM0mhRVDzgDTJk1Yf"><i>19.21</i><span>LINQ — Exercises (part 2)</span></a>
+<a href="#cp22" data-k="19DCefFjEPYrkUtrPSuK8kDr3fBHoQA0j"><i>19.22</i><span>Exception Handling — Exercises</span></a>
+<a href="#cp23" data-k="1YJ177sVeMtmhOFRjYCDoxA8-l1t0F6XB"><i>19.23</i><span>Generics &amp; Collections — Exercises</span></a>
+<a href="#cp24" data-k="1iKzg2dg2pN-FtkS0GGyaGTUkkvdxOzbc"><i>19.24</i><span>Concurrency — Exercises</span></a>
+<a href="#cp25" data-k="1a0nR5XC1XLLrtdFZPhDFYca8gHkGhkwb"><i>19.25</i><span>Beginner — Exercises</span></a>
+<a href="#cp26" data-k="18YtcxEVUbd-LStTOz1QtgnjVEDG_Pbki"><i>19.26</i><span>Async — Exercises</span></a>
+<a href="#cp27" data-k="1sLlq3Ilg6AcwqRft7CdYgpHJjETQDpIr"><i>19.27</i><span>C# Exercises (mixed)</span></a>
+<a href="#cp28" data-k="1nhkgwm1a8N6Pu1yS0UL_eEXfz0ENot5a"><i>19.28</i><span>Delegates, Events &amp; Lambdas — Exercises</span></a>
+<a href="#cp29" data-k="1yFi3mqVxqJP0Vt69vvgNzLSuG8oLvztf"><i>19.29</i><span>C# / .NET Interview Guide</span></a>
+</div></details>
+<details class="sxp" data-k="C#/Visual Handbooks" data-nn="0"><summary><span>Visual Handbooks</span><span class="sxc">10 topics</span></summary><div class="sxl"><a href="#ch01" data-k="1rpJnIMGawz8KmhaXPYHQIpDmODQieakJ"><i>20.1</i><span>Events — Hindi Handbook</span></a>
+<a href="#ch02" data-k="1ZyktD3TRlQ99StaLpvEQs-7PikSETn62"><i>20.2</i><span>Generics — Hindi Handbook</span></a>
+<a href="#ch03" data-k="1ueySiQ0anJNWE_s1Qy-llpixhK0fQ6Oh"><i>20.3</i><span>EF Core — Visual Handbook (Hindi)</span></a>
+<a href="#ch04" data-k="1aMPCcWzGjQZ04rG1-BOjmhi2TzvJlAli"><i>20.4</i><span>IEnumerable — Handbook</span></a>
+<a href="#ch05" data-k="1nygivMoK5MQOEzpUU_BLadfvRSiKuuqW"><i>20.5</i><span>IQueryable — Visual Handbook</span></a>
+<a href="#ch06" data-k="13qC-o8JBEbDg09HYaZV2UuA4-d-4KmZ_"><i>20.6</i><span>IQueryable — Visual Handbook (Hindi)</span></a>
+<a href="#ch07" data-k="1eYdvG-NkzaHqyRFHY3L9c71F558k7t5n"><i>20.7</i><span>LINQ — Visual Handbook</span></a>
+<a href="#ch08" data-k="1zWZUf1XjsUM7JpEb132mKFU7iBqh3lDo"><i>20.8</i><span>Synchronization — Visual Handbook (Hindi)</span></a>
+<a href="#ch09" data-k="1_h9KJGG2YiMCjxsn5wPsDkaOka3__FXj"><i>20.9</i><span>Task &amp; async — Hindi Handbook</span></a>
+<a href="#ch11" data-k="1wajRqbqPa3opw41FQYn3pL1Jc550nNmu"><i>20.10</i><span>Variance — Visual Handbook</span></a>
+</div></details>
+</details>
+<details class="sx" data-k="Python" data-nn="3"><summary><span class="sxn">Python<span class="sxd">Python Decorators &amp; Closures, Python Context Managers, Python Generators &amp; Iterators, Python functools Reference</span></span><span class="sxc">30 topics</span></summary>
+<div class="sxl"><a href="#deco" data-k="1bkz927_4E2uhScvmzdAz93_1Nomj5o9j"><i>7.1</i><span>Python Decorators &amp; Closures</span></a>
+<a href="#pyctx" data-k="1jMRJi1dlk9TzAp49ZL2MQztCvOpDJC8h" class=nw><i>7.2</i><span>Python Context Managers</span><em>New</em></a>
+<a href="#pygen" data-k="1ZDuTm4Bd1_nmSryvVgbwgd5wOnFYq34t" class=nw><i>7.3</i><span>Python Generators &amp; Iterators</span><em>New</em></a>
+<a href="#pyfunc" data-k="1NKr5kBL84Ygmhl9DKpQ5GIaytSJMAHFg" class=nw><i>7.4</i><span>Python functools Reference</span><em>New</em></a>
+<a href="#py05" data-k="1WtO7tM4xAjYtaquTIynK58AMjnkF0Lq9"><i>7.5</i><span>Iterators</span></a>
+<a href="#py06" data-k="171bkaOkBPdAveJiJyfk8DzelCvEtU_gP"><i>7.6</i><span>Generators</span></a>
+<a href="#py07" data-k="1CAVrzyP15r1xFa30BK37QWDcoJ-T2cFN"><i>7.7</i><span>Context Managers (Beginner)</span></a>
+<a href="#py08" data-k="11kW8dOXJZjSjW_IvrFjxr6xEJ1RZkmdI"><i>7.8</i><span>List Comprehensions</span></a>
+<a href="#py09" data-k="1RwdPsF7_2FmSPoupRm_0Eu75MWqCWqge"><i>7.9</i><span>Dict Comprehensions</span></a>
+<a href="#py10" data-k="1JhFEz5g300BatqTudejDJ99Fgk8A59HT"><i>7.10</i><span>Repository Pattern</span></a>
+<a href="#py11" data-k="1a45PckYIdF1IsK3YiuhSTSoEJSyCLRfz"><i>7.11</i><span>Set Comprehensions</span></a>
+<a href="#py12" data-k="1uPOZvMGixy9QxSVX4fYG1qtLogtkAvLn"><i>7.12</i><span>Dependency Injection</span></a>
+<a href="#py13" data-k="1JH9yaxdi8ySiEiKkpXQiKyHmYob-A_ye"><i>7.13</i><span>Generator Expressions</span></a>
+<a href="#py14" data-k="1WaeBd43Arw0v1mr2gc7PwvR_yr30xO2x"><i>7.14</i><span>Map</span></a>
+<a href="#py15" data-k="1BFd1fMECbV8NTW-GUGcNbTYBSAOpNHkH"><i>7.15</i><span>Singleton Pattern</span></a>
+<a href="#py16" data-k="1Vcp9dq0Y9sHtqErJ7kQZGMiR9yigwZck"><i>7.16</i><span>Reduce</span></a>
+<a href="#py17" data-k="1JRf-tgNIF8sbYjclCW4n9_3HOBXQYxnX"><i>7.17</i><span>Filter</span></a>
+<a href="#py18" data-k="1Tp04QN_1TylNAuPKOF6jfo-8vF4KuYpC"><i>7.18</i><span>Lambda Expressions</span></a>
+<a href="#py19" data-k="11G5HB-x_BM1nDsy_SmV99O4lg8sGC2XP"><i>7.19</i><span>*args &amp; **kwargs</span></a>
+<a href="#py20" data-k="1bU9420BKOpYmhE1B7vZhW3sIMRDEOQP2"><i>7.20</i><span>defaultdict</span></a>
+<a href="#py21" data-k="1KW4SHVUTG0hamGzRjx1x8hXspoBS3Xq6"><i>7.21</i><span>Dunder Methods</span></a>
+<a href="#py22" data-k="1QBFHRbKBOtYbsaBDj_f3CMGoqhweVkYi"><i>7.22</i><span>Type Hints</span></a>
+<a href="#py23" data-k="1cTbgazm-dS2XZLaMsP1txlJa-V4PDPbp"><i>7.23</i><span>Dataclasses</span></a>
+<a href="#py24" data-k="1x5nCSm-rjvkQNSZi81QMCZIaF_lF1I9Q"><i>7.24</i><span>Counter</span></a>
+<a href="#py25" data-k="13ygu_FisJiH_4Wj8KK4LcRJcScPUe-OJ"><i>7.25</i><span>@classmethod &amp; @staticmethod</span></a>
+<a href="#py26" data-k="1SKqHY9m1xaAeSZ0YYoYyQh5Nj_y9oS6E"><i>7.26</i><span>Abstract Base Classes</span></a>
+<a href="#py27" data-k="1ja47yqGiVFARtDwWXwGmhDHQypcplUHx"><i>7.27</i><span>functools (Beginner)</span></a>
+<a href="#py28" data-k="1p8Hs5Mm1bAzI6FGw3dBMowO5wnpPtTlN"><i>7.28</i><span>Advanced Concepts — Exercise Workbook</span></a>
+<a href="#py29" data-k="1msiPWXoseHDMg4CVz2wSZDCLaDutKWC5"><i>7.29</i><span>Intermediate Concepts — Practice Workbook</span></a>
+<a href="#py30" data-k="1Gw1bOjKInpkVm7HsrCjoteLwAmf5HkbS"><i>7.30</i><span>Intermediate — Complete Reference (20 topics)</span></a>
+</div>
+</details>
+<details class="sx" data-k="Design Patterns" data-nn="2"><summary><span class="sxn">Design Patterns<span class="sxd">Design Patterns, Design Principles</span></span><span class="sxc">2 topics</span></summary>
+<details class="sxp" data-k="Design Patterns/Design Patterns" data-nn="1"><summary><span>Design Patterns</span><span class="sxc">1 topic</span></summary><div class="sxl"><a href="#dp01" data-k="1GT-WvppV5cxTWzLBQs07fTyFpfQXYBcJ:book1" class=nw><i>21.1</i><span>Singleton Design Pattern in C#</span><em>New</em></a>
+</div></details>
+<details class="sxp" data-k="Design Patterns/Design Principles" data-nn="1"><summary><span>Design Principles</span><span class="sxc">1 topic</span></summary><div class="sxl"><a href="#dpp01" data-k="14TguaE7lj3rVVo5BFnoqQgac33I2q3Fu" class=nw><i>22.1</i><span>SOLID — The 5 Principles of Clean Code</span><em>New</em></a>
+</div></details>
+</details>
+<details class="sx" data-k="DSA" data-nn="7"><summary><span class="sxn">DSA<span class="sxd">Min Cost Climbing Stairs — Choice Recursion, DSA Practice Library — 930 problems in C#, Fractional Knapsack, Min Cost to Make Array Size 1</span></span><span class="sxc">7 topics</span></summary>
+<div class="sxl"><a href="#dsa01" data-k="1p97U-xgwNlTE_lQ9LK_RErlOtGEYI3dT" class=nw><i>24.1</i><span>Min Cost Climbing Stairs — Choice Recursion</span><em>New</em></a>
+<a href="#dsa-lib" data-k="1phq5nUCqYTE24oTrAceh60oQaZ0yQABK:dsa-lib" class=nw><i>24.2</i><span>DSA Practice Library — 930 problems in C#</span><em>New</em></a>
+<a href="#dsa-g01" data-k="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g01" class=nw><i>24.3</i><span>Fractional Knapsack</span><em>New</em></a>
+<a href="#dsa-g02" data-k="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g02" class=nw><i>24.4</i><span>Min Cost to Make Array Size 1</span><em>New</em></a>
+<a href="#dsa-g03" data-k="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g03" class=nw><i>24.5</i><span>Min Rotations for a Circular Lock</span><em>New</em></a>
+<a href="#dsa-g04" data-k="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g04" class=nw><i>24.6</i><span>Max Composite Numbers to Make n</span><em>New</em></a>
+<a href="#dsa-g05" data-k="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g05" class=nw><i>24.7</i><span>Smallest Subset with a Greater Sum</span><em>New</em></a>
+</div>
+</details>
+<details class="sx" data-k="Machine Learning" data-nn="0"><summary><span class="sxn">Machine Learning<span class="sxd">Python data tools, Math foundations, Core ML ideas, Classic algorithms, Deep learning</span></span><span class="sxc">22 topics</span></summary>
+<details class="sxp" data-k="Machine Learning/Python data tools" data-nn="0"><summary><span>Python data tools</span><span class="sxc">3 topics</span></summary><div class="sxl"><a href="#mlpd" data-k="1MtXVuEZsMXcG3qSzueCplp9SouvbkvVg"><i>23.1</i><span>Pandas for Absolute Beginners</span></a>
+<a href="#mlnp" data-k="1zwljmOf3esoQYLWaz7ONprX-UGx_-xEG"><i>23.2</i><span>NumPy for Absolute Beginners</span></a>
+<a href="#mlmp" data-k="1X9X_gNOM71z3T15qBMZL8RIdknlzc7De"><i>23.3</i><span>Matplotlib for Absolute Beginners</span></a>
+</div></details>
+<details class="sxp" data-k="Machine Learning/Math foundations" data-nn="0"><summary><span>Math foundations</span><span class="sxc">5 topics</span></summary><div class="sxl"><a href="#ml01" data-k="1-1ytIEtxX6Doa5g-RV7zaVWF7LdCY9hS"><i>23.4</i><span>Descriptive Statistics — Mean, Median, Mode, Variance &amp; Standard Deviation</span></a>
+<a href="#mlst" data-k="1bHcW3JiQ17aaHdBackQsbUYg7taidjuF"><i>23.5</i><span>Statistics for Absolute Beginners</span></a>
+<a href="#mlst3" data-k="1pDaiTFnuzKCmKZKaGN8eXZk3KiM9QLc1"><i>23.6</i><span>Statistics — the complete guide (v3)</span></a>
+<a href="#mlca" data-k="1BCptX8Pm1ywp7jJbsJbNfv2gFgwsJ0N3"><i>23.7</i><span>Calculus for Absolute Beginners</span></a>
+<a href="#mlcahi" data-k="1KxmC4GF6z7-9B8QvgbEckao4ldeDfQvW"><i>23.8</i><span>कैलकुलस — शुरुआती गाइड (Calculus in Hindi)</span></a>
+</div></details>
+<details class="sxp" data-k="Machine Learning/Core ML ideas" data-nn="0"><summary><span>Core ML ideas</span><span class="sxc">5 topics</span></summary><div class="sxl"><a href="#mlsl" data-k="1AGPIbtpx9dsp5ZtTH3_FEiMzfzNW3336"><i>23.9</i><span>Supervised Learning</span></a>
+<a href="#mlul" data-k="1wfdnnXRLg2DwdZQ068YqZSMvrEd1tCgI"><i>23.10</i><span>Unsupervised Learning</span></a>
+<a href="#mltts" data-k="1STNz4ovWmJUwZMsSCv4AjXuCG4UyhIiN"><i>23.11</i><span>Train / Test Split</span></a>
+<a href="#mlcv" data-k="1sAIdPY-tZ9g8m8OEAvt_QCHZQHD1Hlam"><i>23.12</i><span>Cross Validation</span></a>
+<a href="#mlmet" data-k="11wYCRwC0ImkPHZGIcmUsVvDYKMpoxeK-"><i>23.13</i><span>ML Metrics &amp; Accuracy</span></a>
+</div></details>
+<details class="sxp" data-k="Machine Learning/Classic algorithms" data-nn="0"><summary><span>Classic algorithms</span><span class="sxc">5 topics</span></summary><div class="sxl"><a href="#mllin" data-k="1-7ZwzllUrfc_1Ug797qDKvTM-NMgH3EJ"><i>23.14</i><span>Linear Regression</span></a>
+<a href="#mllog" data-k="1c2l_wzE66xSm3Q941DIP5EeL0DhnpWQZ"><i>23.15</i><span>Logistic Regression</span></a>
+<a href="#mldt" data-k="1-3hV04yw-XjGYVheYJMve5BvQhfORAna"><i>23.16</i><span>Decision Trees</span></a>
+<a href="#mlknn" data-k="12RK8w6emdO-5p8RV4Jv45hQVpCAQYW4K"><i>23.17</i><span>K-Nearest Neighbors (KNN)</span></a>
+<a href="#mlsvm" data-k="1ooARefIo63zAzlXHxGY21KhN7TrXG_rp"><i>23.18</i><span>Support Vector Machines (SVM)</span></a>
+</div></details>
+<details class="sxp" data-k="Machine Learning/Deep learning" data-nn="0"><summary><span>Deep learning</span><span class="sxc">4 topics</span></summary><div class="sxl"><a href="#mlcnn" data-k="1ckfxFQOZ_nUHTUmLWZPd91g3wSd-hemh"><i>23.19</i><span>Convolutional Neural Networks (CNNs)</span></a>
+<a href="#mlrnn" data-k="1LPEFfh1pIvS4-IcKKdseLxUxZcxdGNGE"><i>23.20</i><span>Recurrent Neural Networks (RNNs)</span></a>
+<a href="#mltl" data-k="13j9FEFKsjioAsXzaGLdB3hhgi512v58z"><i>23.21</i><span>Transfer Learning</span></a>
+<a href="#mltf" data-k="1yhBG465IB_1knoHPiSaO51Iv5cMbBbm3"><i>23.22</i><span>Transformers</span></a>
+</div></details>
+</details>
+<details class="sx" data-k="Kafka" data-nn="1"><summary><span class="sxn">Kafka<span class="sxd">Kafka for Absolute Beginners · 01 Prerequisites</span></span><span class="sxc">1 topic</span></summary>
+<div class="sxl"><a href="#kf01" data-k="1kT8PlTNfGPO7jSU5r29kfa6PFXyuCqis" class=nw><i>25.1</i><span>Kafka for Absolute Beginners · 01 Prerequisites</span><em>New</em></a>
+</div>
+</details>
+<details class="sx" data-k="Cassandra" data-nn="1"><summary><span class="sxn">Cassandra<span class="sxd">Introduction to Apache Cassandra — What This Course Covers</span></span><span class="sxc">1 topic</span></summary>
+<div class="sxl"><a href="#cas01" data-k="1o60TcTpH3wpYsCf4z8G1orUlZBq2M5wZ" class=nw><i>26.1</i><span>Introduction to Apache Cassandra — What This Course Covers</span><em>New</em></a>
+</div>
+</details>
+<details class="sx" data-k="Docker" data-nn="1"><summary><span class="sxn">Docker<span class="sxd">Docker for Absolute Beginners · 01 Prerequisites</span></span><span class="sxc">1 topic</span></summary>
+<div class="sxl"><a href="#dk01" data-k="1nUrqhOjkZu4UdLIEdulXbY7eylBM5k2c" class=nw><i>27.1</i><span>Docker for Absolute Beginners · 01 Prerequisites</span><em>New</em></a>
+</div>
+</details>
+<details class="sx" data-k="Claude &amp; AI" data-nn="1"><summary><span class="sxn">Claude &amp; AI<span class="sxd">Prompting Claude Well — the CRAFT Framework</span></span><span class="sxc">1 topic</span></summary>
+<div class="sxl"><a href="#cl01" data-k="1r4HNyxOqq-U45Gsfj82FcePVsouX56qz" class=nw><i>28.1</i><span>Prompting Claude Well — the CRAFT Framework</span><em>New</em></a>
+</div>
+</details>
+<details class="sx" data-k="Microsoft &amp; Azure" data-nn="0"><summary><span class="sxn">Microsoft &amp; Azure<span class="sxd">Azure guides, Work documents</span></span><span class="sxc">18 topics</span></summary>
+<details class="sxp" data-k="Microsoft &amp; Azure/Azure guides" data-nn="0"><summary><span>Azure guides</span><span class="sxc">3 topics</span></summary><div class="sxl"><a href="#msase" data-k="17Wnle2BGLMxPDKstSbF9o_Q9Gfb0XxfL"><i>29.1</i><span>Azure Stack Edge — beginner’s guide</span></a>
+<a href="#msdbx" data-k="15ioS05LkcYyIPi9vDjjoUZbqdEvZ5Pu9"><i>29.2</i><span>Azure Data Box — beginner’s guide</span></a>
+<a href="#msie" data-k="1llk0FuXBfpw0aN6OVHouW97X90JWM1ny"><i>29.3</i><span>Azure Import/Export — beginner’s guide</span></a>
+</div></details>
+<details class="sxp" data-k="Microsoft &amp; Azure/Work documents" data-nn="0"><summary><span>Work documents</span><span class="sxc">15 topics</span></summary><div class="sxl"><a href="#ms-asedoc" data-k="1_ccpiMjG_xuiZb6L9aJ78IxoG7wJwOHM"><i>29.4</i><span>ASE documentation</span></a>
+<a href="#ms-azdocs" data-k="1b7gBHGpwIQDB3ASvh2BwyJfVToNwoUBQ"><i>29.5</i><span>Azure Docs — authoring workflow</span></a>
+<a href="#ms-bcdr" data-k="1pWnl3qgx4Pw9G7YTLlDj2-8r2w7sih8s"><i>29.6</i><span>BCDR · ASE</span></a>
+<a href="#ms-mec" data-k="1Jxn2godIkvKf7MvTWxjui0oPp5eREbeN"><i>29.7</i><span>MEC</span></a>
+<a href="#ms-od" data-k="1agz-PNlTcP2dvtrJCp-3qIswZcz91syT"><i>29.8</i><span>OneDrive notes (21 Feb 2024)</span></a>
+<a href="#ms-pres" data-k="18Wieg9xlgjlVvG5hcfXEXrB5NgEAFugC"><i>29.9</i><span>Presentations</span></a>
+<a href="#ms-rp" data-k="1mSuq7w-Lp5373nRZPuzCNhKKOsdf68Te"><i>29.10</i><span>RP</span></a>
+<a href="#ms-support" data-k="17sOLRb-TCBItDpulx4OzZFRuCg7n780c"><i>29.11</i><span>Support</span></a>
+<a href="#ms-tests" data-k="1dDZ5iCLQ0KojYx3cmJ29L_kn95BCBSnF"><i>29.12</i><span>Test specs</span></a>
+<a href="#ms-trans" data-k="1kSICEkSpRBG5mrRJnH13xfZwAqYcNzeq"><i>29.13</i><span>Transition</span></a>
+<a href="#ms-spdocs" data-k="11_GF_oSz7MpFdBQh57t-M4QyufKXQj2D"><i>29.14</i><span>Support package docs</span></a>
+<a href="#ms-kv" data-k="1Myt4sODTTako_-xlvtexfYZU6RmfKnbI"><i>29.15</i><span>KeyVault</span></a>
+<a href="#ms-lic" data-k="11LRCurPQ1kIyqewtC6qSLpu5ntu4xB7L"><i>29.16</i><span>Licensing</span></a>
+<a href="#ms-suppty" data-k="1u7rlhxEZorEaSxMBcYb2tTrRMrHoUS0A"><i>29.17</i><span>Supportability</span></a>
+<a href="#ms-cert" data-k="14IX1FomaV8N6Z_YNFJUgn3Quqj_wSviN"><i>29.18</i><span>Appliance certificate rotation</span></a>
+</div></details>
+</details>
+</div>
+<script>/*SUBJIDX*/
+/* works without this script too: it only adds read ticks, the buttons and remembers what is open */
+(()=>{const X=document.getElementById('sidx');if(!X)return;const K='tg-sidx-open';const D=[...X.querySelectorAll('details')];
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}};
+const kept=new Set(J(K,[]));let only=false,quiet=0;D.forEach(d=>{if(kept.has(d.dataset.k))d.open=true});
+D.forEach(d=>d.addEventListener('toggle',()=>{if(only||quiet)return;d.open?kept.add(d.dataset.k):kept.delete(d.dataset.k);try{localStorage.setItem(K,JSON.stringify([...kept]))}catch(e){}}));
+const all=v=>{D.forEach(d=>d.open=v)};
+X.querySelector('[data-x=open]').onclick=()=>all(true);X.querySelector('[data-x=shut]').onclick=()=>all(false);
+const nb=X.querySelector('[data-x=new]');if(nb)nb.onclick=()=>{only=!only;quiet=1;nb.setAttribute('aria-pressed',only);X.classList.toggle('onlynew',only);D.forEach(d=>d.open=only?d.dataset.nn!=='0':kept.has(d.dataset.k));setTimeout(()=>quiet=0,120)};
+const paint=()=>{const S=J('tg-read-v1',{});X.querySelectorAll('.sxl a').forEach(a=>a.classList.toggle('rdn',!!S[a.dataset.k]));
+ D.forEach(d=>{const n=d.querySelectorAll('.sxl a').length,r=d.querySelectorAll('.sxl a.rdn').length,c=d.querySelector(':scope>summary .sxc');c.textContent=r?(r===n?'✓ All '+n+' read':r+' of '+n+' read'):n+(n===1?' topic':' topics');c.classList.toggle('has',r>0)})};
+paint();document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.rd'))setTimeout(paint,80)});['storage','gyan-synced','hashchange'].forEach(v=>addEventListener(v,paint))})();</script>
+<!--/SUBJIDX-->
 </section>
 
 <style>
@@ -1932,7 +2241,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <div class="box"><b>Exponential backoff</b>Retrying after growing delays (1s, 2s, 4s…), ideally with jitter.</div>
 </div>
 </article>
-<article class="wrap story sd" id="sdi07">
+<article class="wrap story sd" id="sdi07" data-new>
   <header>
     <h2><span class="sdn">2.6</span> Rate Limiting</h2>
     <p class="dek">How services stay fast and fair under pressure — token bucket, leaky bucket and sliding windows, explained from scratch.</p>
@@ -2038,7 +2347,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <p>Atomic op — A read-modify-write that can&#x27;t be interrupted — e.g. Redis INCR — so concurrent servers don&#x27;t miscount.</p>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="14AunBXfW4doJv3PpvXiBz7yCq7rqyfV6" data-title="Rate Limiting"><input type="checkbox"> <span>Finished “Rate Limiting”? Tick to mark it read.</span></label></div>
-</article><article class="wrap story sd" id="sdi08">
+</article><article class="wrap story sd" id="sdi08" data-new>
   <header>
     <h2><span class="sdn">2.7</span> API Gateway &amp; Reverse Proxy</h2>
     <p class="dek">One front door for every request — handling TLS, auth, routing, and rate limits so your services don&#x27;t have to.</p>
@@ -2167,7 +2476,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <p>Routing a small slice of traffic to a new version before rolling it out fully.</p>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1hGkzWmglHx2VE4EiFun4nBRUz1eAx4H1" data-title="API Gateway &amp; Reverse Proxy"><input type="checkbox"> <span>Finished “API Gateway &amp; Reverse Proxy”? Tick to mark it read.</span></label></div>
-</article><article class="wrap story sd" id="sdi09">
+</article><article class="wrap story sd" id="sdi09" data-new>
   <header>
     <h2><span class="sdn">2.8</span> Microservices vs. Monolith</h2>
     <p class="dek">One codebase or many services? A visual, plain-language tour of the tradeoffs, where to draw service boundaries, and the real operational cost of going distributed.</p>
@@ -3137,7 +3446,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <p class="one">One-line summary: Stream — The ordered sequence of events for one thing — one account, one order. Command — A request to change something. Can be rejected; an event cannot. Snapshot — A cached fold at version N, so replay can start there. Always disposable. Projector — The process that subscribes to the log and maintains a projection. Idempotent — Handling the same event twice has the same effect as handling it once. Eventual consistency — Reads catch up shortly after writes, rather than instantly.</p>
 </div>
 </article>
-<article class="wrap story sd" id="sda06">
+<article class="wrap story sd" id="sda06" data-new>
   <header>
     <h2><span class="sdn">3.6</span> Probabilistic Data Structures</h2>
     <p class="dek">Bloom filters, HyperLogLog and Count-Min Sketch — how giving up a sliver of certainty buys back thousands of times the memory.</p>
@@ -3219,7 +3528,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <p class="one">One-line summary: Pick the structure that matches your question, decide what error you can live with, and the memory takes care of itself.</p>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1DmRyekXnNHJ_7PRckS5A1h0abrVS4H3H" data-title="Probabilistic Data Structures"><input type="checkbox"> <span>Finished “Probabilistic Data Structures”? Tick to mark it read.</span></label></div>
-</article><article class="wrap story sd" id="sda07">
+</article><article class="wrap story sd" id="sda07" data-new>
   <header>
     <h2><span class="sdn">3.7</span> Geo-Distribution &amp; Multi-Region</h2>
     <p class="dek">Active-active vs active-passive, data locality, replication lag, and disaster recovery with RPO and RTO.</p>
@@ -3344,7 +3653,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <p>Game day — A deliberate, scheduled rehearsal of a failure and its recovery — on a calm day, by choice.</p>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="15aI4_w-Y_vWDK53rMEAA8qwO6NgHKR88" data-title="Geo-Distribution &amp; Multi-Region"><input type="checkbox"> <span>Finished “Geo-Distribution &amp; Multi-Region”? Tick to mark it read.</span></label></div>
-</article><article class="wrap story sd" id="sda08">
+</article><article class="wrap story sd" id="sda08" data-new>
   <header>
     <h2><span class="sdn">3.8</span> Idempotency &amp; Exactly-Once</h2>
     <p class="dek">A timeout never tells you whether the work happened. So clients retry, and duplicates become the normal weather of distributed systems. &quot;Exactly-once delivery&quot; doesn&#x27;t exist — what real systems build is at-least-once delivery plus idempotency, which makes the second, third and eighth copy of a request completely harmless.</p>
@@ -7615,7 +7924,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </style>
 <div class="pane" data-pane="sdeb">
 <div class="wrap secband" id="sdeb"><h2><span class="sdn sdns">5</span> System Design · Educative Summaries · Building Blocks</h2><span>18 study guides · from 03_System Design / educative_summary_all / Building Blocks</span></div>
-<article class="wrap story sd" id="sde-blob">
+<article class="wrap story sd" id="sde-blob" data-new>
   <header>
     <h2><span class="sdn">5.1</span> Blob Store — storing billions of photos, videos and files</h2>
     <p class="dek">How to design a large-scale store for unstructured data (the kind of system behind YouTube, Netflix, S3 and Azure Blob Storage): requirements, sizing, architecture, chunking, partitioning, replication, deletes, streaming and how the design holds up.</p>
@@ -7795,7 +8104,7 @@ listContainers(accountID)</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1uXrEa7qHtgVtHfxCHsMAKm5pcq20pNjT" data-title="Blob Store (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-bb">
+<article class="wrap story sd" id="sde-bb" data-new>
   <header>
     <h2><span class="sdn">5.2</span> Building Blocks for Modern System Design — the 16 reusable bricks</h2>
     <p class="dek">A bottom-up tour of the 16 parts that appear in almost every large distributed system (DNS, load balancers, databases, caches, queues, rate limiters, blob stores and more): what each one does, its key ideas and when to use it.</p>
@@ -8010,7 +8319,7 @@ listContainers(accountID)</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1unMGQWqk0n4J8EAlIOkLpfzjiGV6PaFW" data-title="Building Blocks for Modern System Design (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-cdn">
+<article class="wrap story sd" id="sde-cdn" data-new>
   <header>
     <h2><span class="sdn">5.3</span> CDN — bringing content physically closer to users</h2>
     <p class="dek">The full content delivery network design: why one data centre is not enough, requirements, components and workflow, APIs, push vs pull, multi-tier caching, nearest-proxy routing, consistency, where to put proxies, build vs buy (Netflix Open Connect) and how the design is evaluated.</p>
@@ -8182,7 +8491,7 @@ Location: https://static.xx.fbcdn.net/logo.svg</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="15f7jZ4r85fg6awHUUWEBmpRnVrDc4xlr" data-title="CDN (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-csm">
+<article class="wrap story sd" id="sde-csm" data-new>
   <header>
     <h2><span class="sdn">5.4</span> Client-Side Monitoring &amp; Distributed Caching — seeing failures your servers can't, and keeping hot data close</h2>
     <p class="dek">Part I explains why client-side errors (DNS, routing and BGP leaks, third-party failures) are invisible to server monitoring. Part II designs a client-side monitoring system, moving from probers to agents and collectors with privacy safeguards. Part III lays the foundations of distributed caching: hits and misses, layers, workflow, best practices and tools.</p>
@@ -8339,7 +8648,7 @@ Location: https://static.xx.fbcdn.net/logo.svg</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1HK5lbGx5Rhz6mtg66mbc1Ed4Wnrieppu" data-title="Client-Side Monitoring &amp; Distributed Caching (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-dns">
+<article class="wrap story sd" id="sde-dns" data-new>
   <header>
     <h2><span class="sdn">5.5</span> DNS — the internet's phone book</h2>
     <p class="dek">How the Domain Name System turns names into IP addresses: resource records, the four server roles, iterative vs recursive lookups, caching at every layer, and why DNS is scalable, reliable and eventually consistent. Also covers how to read nslookup and dig output.</p>
@@ -8471,7 +8780,7 @@ Resolver ──────────────▶ Client: final IP</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1Gw5dKBXu4Ls8Y6IksZ2OJzyDckCxXXDv" data-title="DNS (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-db">
+<article class="wrap story sd" id="sde-db" data-new>
   <header>
     <h2><span class="sdn">5.6</span> Databases — how data is stored, copied and split at scale</h2>
     <p class="dek">Why flat files fail, SQL vs NoSQL and the four NoSQL models, replication (single-leader, multi-leader, leaderless with quorums), partitioning and rebalancing, and the trade-off between centralized and distributed databases, ending with a worked query-cost example.</p>
@@ -8690,7 +8999,7 @@ Total time  T = a + v / b    (v = bits moved)</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1X7qOn5NIQ1ps8mRz3aCY8wdHE1xRIVPq" data-title="Databases (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-dmon">
+<article class="wrap story sd" id="sde-dmon" data-new>
   <header>
     <h2><span class="sdn">5.7</span> Distributed Monitoring — seeing failures before users do</h2>
     <p class="dek">Why monitoring is essential in large distributed systems, how a quiet failure cascades into a user-facing error, server-side vs client-side errors, and the building blocks of a monitoring system: metrics, push vs pull collection, time-series storage, instrumentation and alerting.</p>
@@ -8823,7 +9132,7 @@ top</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1jUO3E6QciipPT5QiG7RYfeYsVqcCoSr9" data-title="Distributed Monitoring (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-dcache">
+<article class="wrap story sd" id="sde-dcache" data-new>
   <header>
     <h2><span class="sdn">5.8</span> Distributed Cache — designing a fast RAM layer in front of the database</h2>
     <p class="dek">Why caching matters, the building blocks (write and eviction policies, invalidation, consistent hashing, LRU internals, sharding models, cache client), a high-level and detailed design, an evaluation against requirements with Effective Access Time, and a Memcached vs Redis comparison.</p>
@@ -9006,7 +9315,7 @@ delete &lt;key&gt; [&lt;time&gt;]</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1Rgnrdgau-2R6LYNolIpUrh1popxrqsXq" data-title="Distributed Cache (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-dlog">
+<article class="wrap story sd" id="sde-dlog" data-new>
   <header>
     <h2><span class="sdn">5.9</span> Distributed Logging — collecting, searching and keeping logs across thousands of services</h2>
     <p class="dek">What logs are and why print statements aren’t enough, how logging works across microservices (sampling, severity levels, structure, security and Log4Shell), and the full design of a horizontally scalable logging service built on pub-sub, blob storage and distributed search.</p>
@@ -9170,7 +9479,7 @@ Blob storage → expiration checker → cold storage / delete</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="12cB1qv8CSRqGGtF5vfwB2aVq18CKrEdW" data-title="Distributed Logging (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-dmq">
+<article class="wrap story sd" id="sde-dmq" data-new>
   <header>
     <h2><span class="sdn">5.10</span> Distributed Messaging Queue — buffering work between producers and consumers at scale</h2>
     <p class="dek">Core concepts, patterns and tools; requirements and why a single-server queue fails; ordering, sorting and concurrency trade-offs; a frontend, metadata and backend architecture with two replication models; and an evaluation covering deletion strategies and delivery guarantees.</p>
@@ -9357,7 +9666,7 @@ Blob storage → expiration checker → cold storage / delete</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1gy9NJBSDQYTMDdqW7cnHeRXmofTGEAUS" data-title="Distributed Messaging Queue (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-dsearch">
+<article class="wrap story sd" id="sde-dsearch" data-new>
   <header>
     <h2><span class="sdn">5.11</span> Distributed Search — from one inverted index to a replicated search cluster</h2>
     <p class="dek">How a large search system (YouTube search is the running example) is designed: requirements and estimates, the inverted index, document vs. term partitioning, MapReduce indexing, replication, and splitting indexing from searching.</p>
@@ -9557,7 +9866,7 @@ lucene         ([2,3],   [1,1],   [[9],[12]])</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1M8bfOJH6ONoPb9d12eTvWFLx88tTAuRQ" data-title="Distributed Search (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-dts">
+<article class="wrap story sd" id="sde-dts" data-new>
   <header>
     <h2><span class="sdn">5.12</span> Distributed Task Scheduler — deciding which task runs where, when and for how long</h2>
     <p class="dek">How a data-center-scale, multi-tenant task scheduler is designed: requirements, components (rate limiter, submitter cluster, RDB + graph DB, distributed queue, resource manager), and the production concerns of priority, execution caps, idempotency and security.</p>
@@ -9732,7 +10041,7 @@ lucene         ([2,3],   [1,1],   [[9],[12]])</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1bwnlB1m_blchzMSf2-hNAkotQY4TQsJl" data-title="Distributed Task Scheduler (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-lb">
+<article class="wrap story sd" id="sde-lb" data-new>
   <header>
     <h2><span class="sdn">5.13</span> Load Balancers — from first principles to multi-tier traffic architecture</h2>
     <p class="dek">What load balancers do and where they sit, global (GSLB/DNS) vs. local balancing, the main algorithms, stateful vs. stateless, Layer 4 vs. Layer 7, the Tier 0–3 hierarchy, and hardware vs. software vs. cloud options.</p>
@@ -9896,7 +10205,7 @@ backend slidesServers
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1f_RXshMlBmvtELLE_U89TRrlzg6gG0Yw" data-title="Load Balancers (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-mon">
+<article class="wrap story sd" id="sde-mon" data-new>
   <header>
     <h2><span class="sdn">5.14</span> Monitoring System — collecting, alerting on and visualising fleet health</h2>
     <p class="dek">How a large-scale monitoring system is designed: what it must track, the collector / time-series DB / querying core, service discovery and alerting, the hybrid pull-push hierarchy for global scale, and heat maps for visualisation.</p>
@@ -10018,7 +10327,7 @@ backend slidesServers
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1uyBNXehgeyb19_zr53cpDPupH22oNvEZ" data-title="Monitoring System (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-pubsub">
+<article class="wrap story sd" id="sde-pubsub" data-new>
   <header>
     <h2><span class="sdn">5.15</span> Pub-Sub — from first principles to a broker-based architecture</h2>
     <p class="dek">What publish–subscribe messaging is and why it matters, its use cases, requirements and API, and two designs — a queue-based one and a Kafka-like broker with partitions, segments, offsets and replication.</p>
@@ -10173,7 +10482,7 @@ delete_topic(topic_ID)         → delete the topic</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1A2s35JWWxA7slxRoCHKfE71KIZVqPLeA" data-title="Pub-Sub (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-rl">
+<article class="wrap story sd" id="sde-rl" data-new>
   <header>
     <h2><span class="sdn">5.16</span> Rate Limiter — the traffic cop in front of your APIs</h2>
     <p class="dek">What a rate limiter is and why every large service needs one, how to place and build it as a distributed service, and how the five classic algorithms (token bucket, leaking bucket, fixed window, sliding log, sliding counter) trade memory against burst handling.</p>
@@ -10381,7 +10690,7 @@ rate = 88 × (60 − 15) / 60 + 12 = 66 + 12 = 78  &lt; 100  → allowed</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1AjHl3vDZHsjO0ALbACNhAfzhn6vEzoRm" data-title="Rate Limiter (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-shc">
+<article class="wrap story sd" id="sde-shc" data-new>
   <header>
     <h2><span class="sdn">5.17</span> Sharded Counters — counting likes and views at planet scale</h2>
     <p class="dek">How to beat the "heavy hitters" problem by splitting one hot counter into many shards: the APIs, shard sizing, write routing, periodic read aggregation, Top K trends, placement, and how the design meets availability, scalability and reliability.</p>
@@ -10514,7 +10823,7 @@ readCounter(counter_id)                   // returns aggregated total</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1sP0PvH57Khn9wzXQ8q3-VHE0gCw7gMJh" data-title="Sharded Counters (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-seq">
+<article class="wrap story sd" id="sde-seq" data-new>
   <header>
     <h2><span class="sdn">5.18</span> Sequencers &amp; Unique IDs — from UUIDs to Snowflake and TrueTime</h2>
     <p class="dek">Why distributed systems need globally unique IDs, three ways to generate them (UUID, database with offsets, range handler), and five ways to make IDs also capture time and causality (Unix timestamps, Twitter Snowflake, Lamport clocks, vector clocks, Google TrueTime).</p>
@@ -10669,7 +10978,7 @@ Years to use up range    ≈ 2^64 ÷ (365 × 10^9) ≈ 50.5 million years</pre>
 </div>
 <div class="pane" data-pane="sder">
 <div class="wrap secband" id="sder"><h2><span class="sdn sdns">6</span> System Design · Educative Summaries · Real Systems</h2><span>8 study guides · from 03_System Design / educative_summary_all / System Design</span></div>
-<article class="wrap story sd" id="sde-gmaps">
+<article class="wrap story sd" id="sde-gmaps" data-new>
   <header>
     <h2><span class="sdn">6.1</span> Google Maps — routing a world-scale road graph in 2–3 seconds</h2>
     <p class="dek">Requirements and estimates for a global navigation service, its components and APIs, how segmentation and exit points tame a billions-of-nodes graph, how live location streams sharpen ETAs, the storage schema and workflows, and how the design meets every requirement.</p>
@@ -10846,7 +11155,7 @@ directions(curr_location)</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1zrHT1KbR1ZIlh_q6BAXuOYF_5A41IRN6" data-title="Google Maps (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-quora">
+<article class="wrap story sd" id="sde-quora" data-new>
   <header>
     <h2><span class="sdn">6.2</span> Quora — a community Q&amp;A platform for 300M daily users</h2>
     <p class="dek">Requirements and back-of-envelope numbers for Quora, the initial design (web/app servers, MySQL, HBase, Memcached, Redis, CDN, ML compute), feature workflows and APIs, the limitations that drive the final design (service hosts, vertical sharding, MyRocks, Kafka), and the evaluation with disaster recovery.</p>
@@ -11015,7 +11324,7 @@ search(user_id, search_text)                 // user_id optional for guests</pre
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1cDmorpmlqP6hHmAQ8LLO2i48IeAMkHv2" data-title="Quora (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-yt">
+<article class="wrap story sd" id="sde-yt" data-new>
   <header>
     <h2><span class="sdn">6.3</span> YouTube — uploading, encoding and streaming video at planet scale</h2>
     <p class="dek">Requirements and capacity math for YouTube, the building blocks and APIs, the detailed design (Lighttpd, MySQL, Bigtable, encoders, CDN), search, evaluation and trade-offs (including de-duplication and Vitess), and the real-world encode → deploy → deliver pipeline with recommendations and adaptive bitrate streaming.</p>
@@ -11204,7 +11513,7 @@ commentVideo(user_id, video_id, comment_text)</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="18m4YS7JPHAW13A8cJxConGWpwtPlT469" data-title="YouTube (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-uber">
+<article class="wrap story sd" id="sde-uber" data-new>
   <header>
     <h2><span class="sdn">6.4</span> Uber — designing a ride-hailing platform</h2>
     <p class="dek">How to design an Uber-like service end to end: requirements and sizing, the high-level workflow and APIs, finding nearby drivers with a quadtree, ETA routing, databases, the Kafka-based payment pipeline, RADAR fraud detection and a final check against the non-functional goals.</p>
@@ -11428,7 +11737,7 @@ showTripUpdates(tripID, riderID, driverID, driverlat, driverlong, time_elapsed, 
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="12uiWF0LsssklWCQ5xLzF45-tdThmQxsM" data-title="Uber (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-tiny">
+<article class="wrap story sd" id="sde-tiny" data-new>
   <header>
     <h2><span class="sdn">6.5</span> TinyURL — designing a URL shortener</h2>
     <p class="dek">Requirements, sizing, the high-level and detailed design, request workflows, the Base-58 encoding maths, capacity planning for the ID space, and how each non-functional goal is met.</p>
@@ -11580,7 +11889,7 @@ Lifetime      ≈ (2^64 − 10^9) / 2.4B ≈ 7.69 billion years</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1D-a_i_gHWfvZPoHoeuIIHV1XZ1tw8RpN" data-title="TinyURL (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-tw">
+<article class="wrap story sd" id="sde-tw" data-new>
   <header>
     <h2><span class="sdn">6.6</span> Twitter (X) — designing a global microblogging platform</h2>
     <p class="dek">Requirements, building blocks, the full API surface, Twitter’s polyglot storage (Manhattan, HDFS, FlockDB, Lucene), Pelikan caching, observability, sharded counters and Top-K trends, and the client-side load balancer evolution that ends in deterministic aperture.</p>
@@ -11769,7 +12078,7 @@ retweet(user_id, tweet_id, retweet_user_id)                       // undoRetweet
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1oaJU-0-syqok0LhaqTmxb77pA18hSTz5" data-title="Twitter (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-wa">
+<article class="wrap story sd" id="sde-wa" data-new>
   <header>
     <h2><span class="sdn">6.7</span> WhatsApp — designing an end-to-end encrypted messenger</h2>
     <p class="dek">How a chat system for about 2 billion users and 100 billion+ messages a day works: requirements, the chat-server flow behind the sent/delivered/read ticks, APIs, WebSocket connection management, Mnesia message storage, media, group chat via Kafka, and the CAP and latency-versus-security trade-offs.</p>
@@ -11914,7 +12223,7 @@ downloadFile(user_id, file_id)      // GET: fetch media/doc by ID</pre>
   </dl></aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1S0UcBPUeePgMNgj3QcQxrMnYczUBlbmT" data-title="WhatsApp (Educative summary)"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story sd" id="sde-nf">
+<article class="wrap story sd" id="sde-nf" data-new>
   <header>
     <h2><span class="sdn">6.8</span> Newsfeed (Instagram) — generating, ranking and serving feeds</h2>
     <p class="dek">Two linked interview problems: how a Facebook-style newsfeed is generated, ranked and published, and how Instagram stores and serves photos, videos and timelines to hundreds of millions of daily users with push, pull and hybrid fan-out.</p>
@@ -12389,7 +12698,7 @@ def good_decorator(func):
   </aside>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1bkz927_4E2uhScvmzdAz93_1Nomj5o9j" data-title="Python Decorators &amp; Closures"><input type="checkbox"> <span>Finished “Python Decorators &amp; Closures”? Tick to mark it read.</span></label></div></article>
 
-<article class="wrap story py" id="pyctx">
+<article class="wrap story py" id="pyctx" data-new>
   <header>
     <h2><span class="sdn">7.2</span> Python Context Managers</h2>
     <p class="dek">Mastering the with statement &amp; resource management — 10 exercises with full solutions, best practices and a one-page cheat sheet.</p>
@@ -13021,7 +13330,7 @@ with closing(MockResource()) as r2:
 <div class="scroll"><table class="stack"><thead><tr><th>Goal</th><th>Use This</th></tr></thead><tbody><tr><td><code>Open a file safely</code></td><td>with open(path) as f:</td></tr><tr><td><code>Time a block of code</code></td><td>Class CM with time.perf_counter()</td></tr><tr><td><code>Write a quick CM without a class</code></td><td>@contextmanager + yield</td></tr><tr><td><code>Ignore a specific exception silently</code></td><td>with suppress(ExcType):</td></tr><tr><td><code>Capture print() output</code></td><td>with redirect_stdout(io.StringIO()) as buf:</td></tr><tr><td><code>Redirect errors to a file</code></td><td>with redirect_stderr(f):</td></tr><tr><td><code>Open N files from a list</code></td><td>ExitStack + enter_context()</td></tr><tr><td><code>Run cleanup even on crash</code></td><td>try: yield / finally: cleanup()</td></tr><tr><td><code>Use CM in async code</code></td><td>@asynccontextmanager + async with</td></tr><tr><td><code>Auto-close a legacy resource</code></td><td>with contextlib.closing(obj) as r:</td></tr><tr><td><code>Track re-entrant nesting depth</code></td><td>Increment/decrement self.depth in __enter__/__exit__</td></tr><tr><td><code>Register a rollback function</code></td><td>stack.callback(rollback_fn)</td></tr><tr><td><code>Suppress exception &amp; log it</code></td><td>Custom log_suppress() CM</td></tr><tr><td><code>Chain multiple CMs on one line</code></td><td>with cm1, cm2, cm3:</td></tr><tr><td><code>Commit/rollback a DB transaction</code></td><td>Class CM with begin/commit/rollback</td></tr></tbody></table></div>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1jMRJi1dlk9TzAp49ZL2MQztCvOpDJC8h" data-title="Python Context Managers"><input type="checkbox"> <span>Finished “Python Context Managers”? Tick to mark it read.</span></label></div>
-</article><article class="wrap story py" id="pygen">
+</article><article class="wrap story py" id="pygen" data-new>
   <header>
     <h2><span class="sdn">7.3</span> Python Generators &amp; Iterators</h2>
     <p class="dek">The iterator protocol, yield, generator expressions, yield from, send(), infinite generators, pipelines and itertools — with exercises and solutions.</p>
@@ -13466,7 +13775,7 @@ with timer(&#x27;generator (no materialise)&#x27;):
 <p><em>Tip: generators are single-pass. If you need to iterate twice, use list() or</em> <em>itertools.tee().</em></p>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1ZDuTm4Bd1_nmSryvVgbwgd5wOnFYq34t" data-title="Python Generators &amp; Iterators"><input type="checkbox"> <span>Finished “Python Generators &amp; Iterators”? Tick to mark it read.</span></label></div>
-</article><article class="wrap story py" id="pyfunc">
+</article><article class="wrap story py" id="pyfunc" data-new>
   <header>
     <h2><span class="sdn">7.4</span> Python functools Reference</h2>
     <p class="dek">lru_cache, cache, partial, reduce, wraps, total_ordering, singledispatch, cached_property, cmp_to_key and partialmethod — with 10 exercises.</p>
@@ -14626,7 +14935,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>— End of Topic 1: Introduction to C# and .NET —</p>
 </div>
 </article>
-<article class="wrap story sd csx" id="csb02">
+<article class="wrap story sd csx" id="csb02" data-new>
   <header>
     <h2><span class="sdn">8.2</span> Development Environment</h2>
     <p class="dek">Every lesson: the idea in one line, an everyday example, code you can run with its output, a memory hook and a Hindi summary.</p>
@@ -15940,7 +16249,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>— End of Topic 41: Multithreading —</p>
 </div>
 </article>
-<article class="wrap story sd csx" id="csa02">
+<article class="wrap story sd csx" id="csa02" data-new>
   <header>
     <h2><span class="sdn">11.2</span> Thread — A Visual Handbook (हिंदी)</h2>
     <p class="dek">थ्रेड्स को शुरू से — रसोई और रसोइये की एक ही कहानी के ज़रिए: 12 अवधारणाएँ, हर एक का block-diagram और पूरा C# program, फिर उदाहरण, अभ्यास, हल और cheat sheet।</p>
@@ -21086,7 +21395,7 @@ class Program
 </div>
 <div class="pane" data-pane="dp">
 <div class="wrap secband" id="dp"><h2><span class="sdn sdns">21</span> Design Patterns</h2><span>New source: Test.txt line 12 (Design_Pattern_01) · this week: Creational Book 1 — Singleton</span></div>
-<article class="wrap story dpx" id="dp01">
+<article class="wrap story dpx" id="dp01" data-new>
   <header>
     <h2><span class="sdn">21.1</span> Singleton Design Pattern in C#</h2>
     <p class="dek">Only one object, one global way in — the problem, the roles, a simple recipe, two complete .NET 8 programs with real output, variations, mistakes and practice, with Hindi in every chapter.</p>
@@ -21170,7 +21479,7 @@ class Program
 </style>
 <div class="pane" data-pane="dpp">
 <div class="wrap secband" id="dpp"><h2><span class="sdn sdns">22</span> Design Principles</h2><span>New this week · from your Tech folder (Test.txt line 13) · SOLID — the rules under every pattern</span></div>
-<article class="wrap story dpx" id="dpp01">
+<article class="wrap story dpx" id="dpp01" data-new>
   <header>
     <h2><span class="sdn">22.1</span> SOLID — The 5 Principles of Clean Code</h2>
     <p class="dek">Five simple rules that make software easy to read, change and grow — each with a definition, a plain-English version, an everyday picture, and a small C# example.</p>
@@ -21267,7 +21576,7 @@ class OrderService {
 </div>
 <div class="pane" data-pane="ml">
 <div class="wrap secband" id="ml"><h2><span class="sdn sdns">23</span> Machine Learning</h2><span>22 guides · Python data tools → Math foundations → Core ML ideas → Classic algorithms → Deep learning</span></div>
-<article class="wrap story py" id="mlpd">
+<article class="wrap story py" id="mlpd" data-part="Python data tools">
   <header>
     <h2><span class="sdn">23.1</span> Pandas for Absolute Beginners</h2>
     <p class="dek">A Complete Step-by-Step Guide with Examples &amp;amp; Exercises</p>
@@ -21997,7 +22306,7 @@ print(inner[[&#x27;Name&#x27;, &#x27;DeptName&#x27;, &#x27;Full_Info&#x27;]])</p
 <div class="box">You have completed the Pandas Beginner Guide! Next steps: practice with real datasets from Kaggle.com, then explore pandas visualisation with matplotlib, and eventually move on to scikit-learn for Machine Learning.</div>
   </div>
 </article>
-<article class="wrap story py" id="mlnp">
+<article class="wrap story py" id="mlnp" data-part="Python data tools">
   <header>
     <h2><span class="sdn">23.2</span> NumPy for Absolute Beginners</h2>
     <p class="dek">Numerical Python for Absolute Beginners</p>
@@ -22607,7 +22916,7 @@ print(&#x27;Determinant:&#x27; , np.linalg.det(A))
 <p><code>matplotlib</code> for plotting, and <code>scikit-learn</code> — all built on NumPy arrays you now understand!</p>
   </div>
 </article>
-<article class="wrap story py" id="mlmp">
+<article class="wrap story py" id="mlmp" data-part="Python data tools">
   <header>
     <h2><span class="sdn">23.3</span> Matplotlib for Absolute Beginners</h2>
     <p class="dek">For Absolute Beginners</p>
@@ -23084,7 +23393,7 @@ plt.show()</pre>
 <div class="box">You now have everything you need to start visualising data with Matplotlib. The best way to learn is to pick a dataset you care about — weather, sports scores, your own expenses — and try to plot it. Each chart type you attempt will teach you something new. Happy plotting!</div>
   </div>
 </article>
-<article class="wrap story py" id="ml01">
+<article class="wrap story py" id="ml01" data-part="Math foundations">
   <header>
     <h2><span class="sdn">23.4</span> Descriptive Statistics — Mean, Median, Mode, Variance &amp; Standard Deviation</h2>
     <p class="dek">Intuition, not proofs: what each number tells you about your data, where it misleads, and the NumPy one-liners that compute it — the first foundation of your ML folder.</p>
@@ -23171,7 +23480,7 @@ print(cummean)   # [3.  4.5 6.  7.5]</pre></details></div>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1-1ytIEtxX6Doa5g-RV7zaVWF7LdCY9hS" data-title="ML · Descriptive Statistics"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
-<article class="wrap story py" id="mlst">
+<article class="wrap story py" id="mlst" data-part="Math foundations">
   <header>
     <h2><span class="sdn">23.5</span> Statistics for Absolute Beginners</h2>
     <p class="dek">From raw data to confident insights — no maths degree required</p>
@@ -23596,7 +23905,7 @@ print(f&quot;Predicted price for 2200 sqft: ${pred:.1f}k&quot;)</pre>
 <div class="box">Statistics is not about finding the &quot;right answer&quot; — it is about making defensible decisions under uncertainty. Always communicate your assumptions, your sample size, and your limitations alongside your findings.</div>
   </div>
 </article>
-<article class="wrap story py" id="mlst3">
+<article class="wrap story py" id="mlst3" data-part="Math foundations">
   <header>
     <h2><span class="sdn">23.6</span> Statistics — the complete guide (v3)</h2>
     <p class="dek">A Complete Guide for Absolute Beginners</p>
@@ -24141,7 +24450,7 @@ Stage 8 → Specialise # Finance / Healthcare / NLP / CV</pre>
 <div class="box">■</strong> Congratulations! You have completed the full foundation of Statistics. <strong>■</strong> You are now ready for Data Science, Machine Learning, and beyond!</div>
   </div>
 </article>
-<article class="wrap story py" id="mlca">
+<article class="wrap story py" id="mlca" data-part="Math foundations">
   <header>
     <h2><span class="sdn">23.7</span> Calculus for Absolute Beginners</h2>
     <p class="dek"></p>
@@ -24826,7 +25135,7 @@ Answer: 1 - (-1) = 2
 <div class="box">You have now covered the complete foundation of Calculus — from its 2000-year history through limits, derivatives, and integrals. Keep practising, connect every formula to its real-world meaning, and revisit these exercises regularly. Calculus is a skill: the more you use it, the more natural it becomes.</div>
   </div>
 </article>
-<article class="wrap story py" id="mlcahi">
+<article class="wrap story py" id="mlcahi" data-part="Math foundations">
   <header>
     <h2><span class="sdn">23.8</span> कैलकुलस — शुरुआती गाइड (Calculus in Hindi)</h2>
     <p class="dek">सीमा (limits), अवकलज (derivatives), समाकलन (integrals) और उनके नियम — your Hindi calculus guide, page by page.</p>
@@ -24851,7 +25160,7 @@ Answer: 1 - (-1) = 2
 <img class="cspage" loading="lazy" src="img/mlcalhi-014.webp" alt="Calculus in Hindi — page 14">
   </div>
 </article>
-<article class="wrap story py" id="mlsl">
+<article class="wrap story py" id="mlsl" data-part="Core ML ideas">
   <header>
     <h2><span class="sdn">23.9</span> Supervised Learning</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide</p>
@@ -25527,7 +25836,7 @@ for name, model in models.items():
 <div class="box">Tools you will use: scikit-learn (all classic algorithms) • pandas (data loading &amp; cleaning) • matplotlib / seaborn (visualisation) • numpy (array maths) • XGBoost / LightGBM (when you need maximum accuracy on tabular data).</div>
   </div>
 </article>
-<article class="wrap story py" id="mlul">
+<article class="wrap story py" id="mlul" data-part="Core ML ideas">
   <header>
     <h2><span class="sdn">23.10</span> Unsupervised Learning</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide — Patterns, Clusters &amp;amp; Hidden Structure</p>
@@ -26247,7 +26556,7 @@ print(good[[&#x27;antecedents&#x27; ,&#x27;consequents&#x27; ,&#x27;lift&#x27;]]
 <div class="box">Remember: Unsupervised Learning discovers structure that nobody labelled for you. The insights can be surprising, counter-intuitive, and incredibly valuable. Start with K-Means to get a feel for your data, then experiment with DBSCAN and PCA. Happy clustering!</div>
   </div>
 </article>
-<article class="wrap story py" id="mltts">
+<article class="wrap story py" id="mltts" data-part="Core ML ideas">
   <header>
     <h2><span class="sdn">23.11</span> Train / Test Split</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide to Model Evaluation</p>
@@ -26800,7 +27109,7 @@ print(f&quot;With stratify — % class 1 in test: {y_test_strat.mean()*100:.1f}%
 <div class="box">Remember the mantra: Split first. Fit on train. Evaluate on test. Once. Follow this order every single time and you will never introduce data leakage.</div>
   </div>
 </article>
-<article class="wrap story py" id="mlcv">
+<article class="wrap story py" id="mlcv" data-part="Core ML ideas">
   <header>
     <h2><span class="sdn">23.12</span> Cross Validation</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide to Model Evaluation</p>
@@ -27329,7 +27638,7 @@ print(f&quot;\nBest k={best_k} accuracy={best_score:.3f}&quot;)
 <div class="box">Pipeline rule: any preprocessing (scaling, encoding, imputation) must be inside a Pipeline when used with CV. Otherwise you leak test-fold information into preprocessing, making CV scores overly optimistic.</div>
   </div>
 </article>
-<article class="wrap story py" id="mlmet">
+<article class="wrap story py" id="mlmet" data-part="Core ML ideas">
   <header>
     <h2><span class="sdn">23.13</span> ML Metrics &amp; Accuracy</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide to Evaluating Machine Learning Models</p>
@@ -27821,7 +28130,7 @@ for name, m in models:
 <div class="box">Remember the golden rule: Choose your metric BEFORE training your model, based on what matters most in your specific real-world problem. The metric you optimise shapes what your model learns to do. scikit-learn docs: https://scikit-learn.org/stable/modules/model_evaluation.html</div>
   </div>
 </article>
-<article class="wrap story py" id="mllin">
+<article class="wrap story py" id="mllin" data-part="Classic algorithms">
   <header>
     <h2><span class="sdn">23.14</span> Linear Regression</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide</p>
@@ -28348,7 +28657,7 @@ for day, pred in zip([30,60,90], preds):
 <div class="box">You have completed the Linear Regression Beginner Guide! Next steps on the ML roadmap: Logistic Regression (classification), Decision Trees, and then k-Nearest Neighbours. Keep practising — the best way to learn ML is to build projects with real datasets!</div>
   </div>
 </article>
-<article class="wrap story py" id="mllog">
+<article class="wrap story py" id="mllog" data-part="Classic algorithms">
   <header>
     <h2><span class="sdn">23.15</span> Logistic Regression</h2>
     <p class="dek"></p>
@@ -29209,7 +29518,7 @@ print(f&quot;\nKEY LESSON: Scaling improved accuracy by &quot;
 <div class="box">■ You have completed the Logistic Regression Beginner&#x27;s Guide. Practice each example, complete all 5 exercises, and then move on to Decision Trees in Stage 3. Remember: the best way to learn ML is to write code every day!</div>
   </div>
 </article>
-<article class="wrap story py" id="mldt">
+<article class="wrap story py" id="mldt" data-part="Classic algorithms">
   <header>
     <h2><span class="sdn">23.16</span> Decision Trees</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide to Rule-Based Machine Learning</p>
@@ -29763,7 +30072,7 @@ print(ff&quot;Predicted: ${reg.predict(new)[0]:.1f}k&quot;)
 <div class="box">Congratulations! You now understand Decision Trees from first principles to scikit-learn implementation. The natural next step is Random Forests — an ensemble of many decision trees that dramatically reduces overfitting and improves accuracy. Keep practising with different datasets and comparing max_depth values to build intuition for the bias-variance tradeoff.</div>
   </div>
 </article>
-<article class="wrap story py" id="mlknn">
+<article class="wrap story py" id="mlknn" data-part="Classic algorithms">
   <header>
     <h2><span class="sdn">23.17</span> K-Nearest Neighbors (KNN)</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide — with History, Examples &amp;amp; Exercises</p>
@@ -30308,7 +30617,7 @@ for w in [uniform, distance]:
 <div class="box">KNN is not the final answer — it is the first answer. Use it to establish a baseline accuracy, then try Random Forests, SVM, or Gradient Boosting. If KNN already achieves great accuracy, you may not need anything more complex!</div>
   </div>
 </article>
-<article class="wrap story py" id="mlsvm">
+<article class="wrap story py" id="mlsvm" data-part="Classic algorithms">
   <header>
     <h2><span class="sdn">23.18</span> Support Vector Machines (SVM)</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide</p>
@@ -30783,7 +31092,7 @@ print(f&#x27;RMSE (C=100): {rmse:.2f}&#x27;)
 <div class="box">SVM in one sentence: Find the hyperplane that separates classes with the maximum margin, using only the support vectors that define it — and use the kernel trick to handle non-linear data by mapping it to a higher-dimensional space where it becomes linearly separable. Master the Pipeline, scale always, and tune with GridSearchCV. Happy classifying!</div>
   </div>
 </article>
-<article class="wrap story py" id="mlcnn">
+<article class="wrap story py" id="mlcnn" data-part="Deep learning">
   <header>
     <h2><span class="sdn">23.19</span> Convolutional Neural Networks (CNNs)</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide to Computer Vision with Deep Learning</p>
@@ -31444,7 +31753,7 @@ pretrained weights</pre>
 <div class="box">You are now equipped to build, train, evaluate, and improve Convolutional Neural Networks. Start with MNIST, graduate to CIFAR-10, then try transfer learning on your own images. Every expert CNN engineer still follows the same recipe: normalise → build → compile → fit → evaluate → iterate.</div>
   </div>
 </article>
-<article class="wrap story py" id="mlrnn">
+<article class="wrap story py" id="mlrnn" data-part="Deep learning">
   <header>
     <h2><span class="sdn">23.20</span> Recurrent Neural Networks (RNNs)</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide to Sequence Learning with RNNs</p>
@@ -31984,7 +32293,7 @@ for epoch in range(50):
 <div class="box">You have completed the RNN Beginner&#x27;s Guide! Your next steps: (1) Implement a full sentiment classifier on the IMDB dataset using nn.LSTM, (2) Try the Seq2Seq architecture for simple translation, (3) Explore Attention mechanisms — the bridge to Transformers. Recommended resources: PyTorch official tutorials at pytorch.org/tutorials</div>
   </div>
 </article>
-<article class="wrap story py" id="mltl">
+<article class="wrap story py" id="mltl" data-part="Deep learning">
   <header>
     <h2><span class="sdn">23.21</span> Transfer Learning</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide to Reusing Pre-Trained Models</p>
@@ -32587,7 +32896,7 @@ print(f&#x27;Fine Tuning trainable weight tensors: {len(m2.trainable_weights)}&#
 <div class="box">■ Transfer Learning is one of the most impactful techniques in modern AI. With just a few lines of code and a small dataset, you can build models that rival systems trained from scratch on millions of examples. Start with feature extraction, measure results, then fine-tune only if needed. The pre-trained model does the heavy lifting — you just need to teach it your specific task.</div>
   </div>
 </article>
-<article class="wrap story py" id="mltf">
+<article class="wrap story py" id="mltf" data-part="Deep learning">
   <header>
     <h2><span class="sdn">23.22</span> Transformers</h2>
     <p class="dek">A Complete Beginner&amp;#x27;s Guide to Attention Mechanisms &amp;amp; Modern</p>
@@ -33333,7 +33642,7 @@ for q in questions:
 </div>
 <div class="pane" data-pane="dsa">
 <div class="wrap secband" id="dsa"><h2><span class="sdn sdns">24</span> Data Structures &amp; Algorithms</h2><span>New source: Test.txt line 13 (DSAlgo) · DSA Practice Library — 930 problems in C# · this week: library map + Greedy Easy 01–05 · plus DP problem 1 from your Tech folder</span></div>
-<article class="wrap story cs" id="dsa01">
+<article class="wrap story cs" id="dsa01" data-new>
   <header>
     <h2><span class="sdn">24.1</span> Min Cost Climbing Stairs — Choice Recursion</h2>
     <p class="dek">The first step into dynamic programming: think from the current stair, make two choices, write the recursion in C#, and see exactly why it repeats work that DP will later save.</p>
@@ -33405,7 +33714,7 @@ public class MinCostClimbingStairs
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1p97U-xgwNlTE_lQ9LK_RErlOtGEYI3dT" data-title="DP · Min Cost Climbing Stairs"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
 
-<article class="wrap story cs" id="dsa-lib">
+<article class="wrap story cs" id="dsa-lib" data-new>
   <header>
     <h2><span class="sdn">24.2</span> DSA Practice Library — 930 problems in C#</h2>
     <p class="dek">Your new DSAlgo folder: 18 topic books, from Greedy to Trie, every problem solved from brute force to optimal in beginner-friendly C#. Here is the map, and the plan for working through it.</p>
@@ -33458,7 +33767,7 @@ public class MinCostClimbingStairs
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1phq5nUCqYTE24oTrAceh60oQaZ0yQABK:dsa-lib" data-title="DSA Practice Library · overview"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
 
-<article class="wrap story cs" id="dsa-g01">
+<article class="wrap story cs" id="dsa-g01" data-new>
   <header>
     <h2><span class="sdn">24.3</span> Fractional Knapsack</h2>
     <p class="dek">Fill a bag for the most value when you’re allowed to cut items — the classic example of why sorting by value per kg is exactly right.</p>
@@ -33550,7 +33859,7 @@ class Program
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g01" data-title="Greedy 01 · Fractional Knapsack"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
 
-<article class="wrap story cs" id="dsa-g02">
+<article class="wrap story cs" id="dsa-g02" data-new>
   <header>
     <h2><span class="sdn">24.4</span> Min Cost to Make Array Size 1</h2>
     <p class="dek">Delete the larger of two neighbours and pay the smaller, until one number is left — a puzzle that collapses to one multiplication.</p>
@@ -33616,7 +33925,7 @@ class Program
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g02" data-title="Greedy 02 · Min Cost to Make Array Size 1"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
 
-<article class="wrap story cs" id="dsa-g03">
+<article class="wrap story cs" id="dsa-g03" data-new>
   <header>
     <h2><span class="sdn">24.5</span> Min Rotations for a Circular Lock</h2>
     <p class="dek">Turn number wheels from the current number to the code in as few clicks as possible — the trick for any distance on a circle.</p>
@@ -33680,7 +33989,7 @@ class Program
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g03" data-title="Greedy 03 · Min Rotations for a Circular Lock"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
 
-<article class="wrap story cs" id="dsa-g04">
+<article class="wrap story cs" id="dsa-g04" data-new>
   <header>
     <h2><span class="sdn">24.6</span> Max Composite Numbers to Make n</h2>
     <p class="dek">Break n into as many composite numbers as you can — use the smallest piece, 4, and patch the remainder.</p>
@@ -33761,7 +34070,7 @@ class Program
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="16CWOG64ReaEH3N6vuOhioy5Q8Qb2WbzD:dsa-g04" data-title="Greedy 04 · Max Composite Numbers to Make n"><input type="checkbox"> <span>Finished?</span></label></div>
 </article>
 
-<article class="wrap story cs" id="dsa-g05">
+<article class="wrap story cs" id="dsa-g05" data-new>
   <header>
     <h2><span class="sdn">24.7</span> Smallest Subset with a Greater Sum</h2>
     <p class="dek">Pick the fewest elements whose sum beats everything you left behind — biggest first, stop as soon as you win.</p>
@@ -33838,7 +34147,7 @@ class Program
 </div>
 <div class="pane" data-pane="kf">
 <div class="wrap secband" id="kf"><h2><span class="sdn sdns">25</span> Kafka</h2><span>New this week · from your Tech folder (Test.txt line 13) · Booklet 1 of 10</span></div>
-<article class="wrap story sd" id="kf01">
+<article class="wrap story sd" id="kf01" data-new>
   <header>
     <h2><span class="sdn">25.1</span> Kafka for Absolute Beginners · 01 Prerequisites</h2>
     <p class="dek">The five small skills to have before you learn Kafka: the Linux command line, Java or Docker, one programming language, networking basics and JSON.</p>
@@ -33986,7 +34295,7 @@ p.flush()   # wait until it is sent</pre>
 </div>
 <div class="pane" data-pane="cas">
 <div class="wrap secband" id="cas"><h2><span class="sdn sdns">26</span> Cassandra</h2><span>New this week · from your Tech folder (Test.txt line 13) · Lesson 1 of 50</span></div>
-<article class="wrap story sd" id="cas01">
+<article class="wrap story sd" id="cas01" data-new>
   <header>
     <h2><span class="sdn">26.1</span> Introduction to Apache Cassandra — What This Course Covers</h2>
     <p class="dek">A short map of the road ahead: Cassandra’s leaderless distributed design, how its data modelling differs from SQL, and the CQL commands you’ll practise. Your folder holds the full course as 50 lesson printouts.</p>
@@ -34024,7 +34333,7 @@ p.flush()   # wait until it is sent</pre>
 </div>
 <div class="pane" data-pane="dk">
 <div class="wrap secband" id="dk"><h2><span class="sdn sdns">27</span> Docker</h2><span>New this week · from your Tech folder (Test.txt line 13) · Booklet 1 of 11</span></div>
-<article class="wrap story sd" id="dk01">
+<article class="wrap story sd" id="dk01" data-new>
   <header>
     <h2><span class="sdn">27.1</span> Docker for Absolute Beginners · 01 Prerequisites</h2>
     <p class="dek">The command line, processes and networking basics you need before touching Docker — because a container is just a walled-off process you drive from the terminal and reach through a port.</p>
@@ -34143,7 +34452,7 @@ $ curl http://localhost:80  # quickest test that a server answers</pre>
 </div>
 <div class="pane" data-pane="cl">
 <div class="wrap secband" id="cl"><h2><span class="sdn sdns">28</span> Claude &amp; AI</h2><span>New this week · from your Tech folder (Test.txt line 13) · Prompting basics</span></div>
-<article class="wrap story sd" id="cl01">
+<article class="wrap story sd" id="cl01" data-new>
   <header>
     <h2><span class="sdn">28.1</span> Prompting Claude Well — the CRAFT Framework</h2>
     <p class="dek">Five ingredients that turn a vague request into a useful answer: Context, Role, Action, Format and Tone — with a before-and-after and the habits that fix most weak replies.</p>
@@ -34215,7 +34524,7 @@ $ curl http://localhost:80  # quickest test that a server answers</pre>
 </style>
 <div class="pane" data-pane="ms">
 <div class="wrap secband" id="ms"><h2><span class="sdn sdns">29</span> Microsoft &amp; Azure</h2><span>3 Azure beginner guides (English + हिंदी) · 15 work documents kept in your Drive</span></div>
-<article class="wrap story sd" id="msase" data-words="6472">
+<article class="wrap story sd" id="msase" data-words="6472" data-part="Azure guides">
   <header>
     <h2><span class="sdn">29.1</span> Azure Stack Edge — beginner’s guide</h2>
     <p class="dek">Microsoft’s edge appliance (formerly Data Box Edge): storage, compute and AI in your building — explained from zero with block diagrams and हिंदी सारांश.</p>
@@ -34474,7 +34783,7 @@ kubectl delete deployment nginx-deployment -n "test1"</pre>
 <table class="stack"><thead><tr><th>Topic (chapter)</th><th>Page</th></tr></thead><tbody><tr><td data-l="Topic (chapter)">Documentation hub</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/" target="_blank" rel="noopener">databox-online/</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Overviews (1, 3, 4)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-overview" target="_blank" rel="noopener">azure-stack-edge-gpu-overview</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-2-overview" target="_blank" rel="noopener">azure-stack-edge-pro-2-overview</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-r-overview" target="_blank" rel="noopener">azure-stack-edge-pro-r-overview</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-mini-r-overview" target="_blank" rel="noopener">azure-stack-edge-mini-r-overview</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Requirements (5)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-system-requirements" target="_blank" rel="noopener">azure-stack-edge-gpu-system-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-system-requirements" target="_blank" rel="noopener">requirements</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-2-system-requirements" target="_blank" rel="noopener">azure-stack-edge-pro-2-system-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-2-system-requirements" target="_blank" rel="noopener">requirements</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-r-system-requirements" target="_blank" rel="noopener">azure-stack-edge-pro-r-system-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-r-system-requirements" target="_blank" rel="noopener">requirements</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-mini-r-system-requirements" target="_blank" rel="noopener">azure-stack-edge-mini-r-system-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-mini-r-system-requirements" target="_blank" rel="noopener">requirements</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Limits (6)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-limits" target="_blank" rel="noopener">azure-stack-edge-limits</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-2-limits" target="_blank" rel="noopener">azure-stack-edge-pro-2-limits</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-r-limits" target="_blank" rel="noopener">azure-stack-edge-pro-r-limits</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-mini-r-limits" target="_blank" rel="noopener">azure-stack-edge-mini-r-limits</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Checklist (7)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-checklist" target="_blank" rel="noopener">azure-stack-edge-gpu-deploy-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-checklist" target="_blank" rel="noopener">checklist</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-2-deploy-checklist" target="_blank" rel="noopener">azure-stack-edge-pro-2-deploy-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-2-deploy-checklist" target="_blank" rel="noopener">checklist</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Prepare (8)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-prep" target="_blank" rel="noopener">azure-stack-edge-gpu-deploy-prep</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page">Other models: <a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-2-deploy-prep" target="_blank" rel="noopener">pro-2-deploy-prep,</a> <a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-r-deploy-prep" target="_blank" rel="noopener">pro-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-pro-r-deploy-prep" target="_blank" rel="noopener">r-deploy-prep,</a> <a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-mini-r-deploy-prep" target="_blank" rel="noopener">mini-r-deploy-prep</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Install, connect (9)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-install" target="_blank" rel="noopener">azure-stack-edge-gpu-deploy-install</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-connect" target="_blank" rel="noopener">azure-stack-edge-gpu-deploy-connect</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Network, settings,</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-configure-network-compute-web-proxy" target="_blank" rel="noopener">…-deploy-configure-network-compute-</a></td></tr><tr><td data-l="Topic (chapter)">certificates (10)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-configure-network-compute-web-proxy" target="_blank" rel="noopener">web-proxy</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-set-up-device-update-time" target="_blank" rel="noopener">…-deploy-set-up-device-update-time</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-configure-certificates" target="_blank" rel="noopener">…-deploy-configure-certificates</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Activate, compute (11)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-activate" target="_blank" rel="noopener">azure-stack-edge-gpu-deploy-activate</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-configure-compute" target="_blank" rel="noopener">azure-stack-edge-gpu-deploy-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-configure-compute" target="_blank" rel="noopener">configure-compute</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Data (12)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-add-shares" target="_blank" rel="noopener">…-deploy-add-shares</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-add-storage-accounts" target="_blank" rel="noopener">…-deploy-add-storage-accounts</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-manage-shares" target="_blank" rel="noopener">azure-stack-edge-gpu-manage-shares</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-manage-storage-accounts" target="_blank" rel="noopener">azure-stack-edge-gpu-manage-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-manage-storage-accounts" target="_blank" rel="noopener">storage-accounts</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-manage-compute" target="_blank" rel="noopener">azure-stack-edge-manage-compute</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page">(archived FPGA)</td></tr><tr><td data-l="Topic (chapter)">VMs (13)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-virtual-machine-overview" target="_blank" rel="noopener">…-gpu-virtual-machine-overview</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-virtual-machine-portal" target="_blank" rel="noopener">…-deploy-virtual-machine-portal</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-virtual-machine-templates" target="_blank" rel="noopener">…-deploy-virtual-machine-templates</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Kubernetes, Arc, IoT</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-kubernetes-overview" target="_blank" rel="noopener">…-gpu-kubernetes-overview</a></td></tr><tr><td data-l="Topic (chapter)">(14)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-stateless-application-kubernetes" target="_blank" rel="noopener">…-stateless-application-kubernetes</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-stateless-application-git-ops-guestbook" target="_blank" rel="noopener">…-git-ops-guestbook</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-stateless-application-iot-edge-module" target="_blank" rel="noopener">…-iot-edge-module</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-compute-module-simple" target="_blank" rel="noopener">…-deploy-compute-module-simple</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-deploy-sample-module" target="_blank" rel="noopener">…-deploy-sample-module</a> (GPU)</td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Troubleshoot (16)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-troubleshoot" target="_blank" rel="noopener">azure-stack-edge-gpu-troubleshoot</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-gpu-troubleshoot-activation" target="_blank" rel="noopener">…-troubleshoot-activation</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-troubleshoot-ordering" target="_blank" rel="noopener">azure-stack-edge-troubleshoot-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-troubleshoot-ordering" target="_blank" rel="noopener">ordering</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Support, return (17)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-contact-microsoft-support" target="_blank" rel="noopener">…-contact-microsoft-support</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox-online/azure-stack-edge-return-device" target="_blank" rel="noopener">azure-stack-edge-return-device</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr></tbody></table>
 </div>
 </article>
-<article class="wrap story sd" id="msdbx" data-words="6357">
+<article class="wrap story sd" id="msdbx" data-words="6357" data-part="Azure guides">
   <header>
     <h2><span class="sdn">29.2</span> Azure Data Box — beginner’s guide</h2>
     <p class="dek">Moving terabytes to Azure offline: the Data Box family, ordering, copying, shipping and verifying — with diagrams and हिंदी सारांश.</p>
@@ -34747,7 +35056,7 @@ sudo ./DataBoxDiskUnlock /Passkey:'&lt;passkey&gt;' /SerialNumbers:'&lt;sn1,sn2&
 <table class="stack"><thead><tr><th>Topic (chapter)</th><th>Page</th></tr></thead><tbody><tr><td data-l="Topic (chapter)">Hub</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/" target="_blank" rel="noopener">databox/</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Overviews (1, 4, 5)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-overview?pivots=dbx-ng" target="_blank" rel="noopener">data-box-overview (Next-Gen)</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-overview?pivots=dbx" target="_blank" rel="noopener">data-box-overview (Data Box)</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-overview" target="_blank" rel="noopener">data-box-disk-overview</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-heavy-overview" target="_blank" rel="noopener">data-box-heavy-overview</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Choosing a method (2)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-choose-data-transfer-solution" target="_blank" rel="noopener">storage-choose-data-transfer-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-choose-data-transfer-solution" target="_blank" rel="noopener">solution</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Requirements (6)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-system-requirements" target="_blank" rel="noopener">data-box-system-requirements</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-system-requirements" target="_blank" rel="noopener">data-box-disk-system-requirements</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-heavy-system-requirements" target="_blank" rel="noopener">data-box-heavy-system-requirements</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Limits (7)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-limits" target="_blank" rel="noopener">data-box-limits</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-limits" target="_blank" rel="noopener">data-box-disk-limits</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Quickstarts</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-quickstart-portal" target="_blank" rel="noopener">data-box-quickstart-portal</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-quickstart-portal" target="_blank" rel="noopener">data-box-disk-quickstart-portal</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-heavy-quickstart-portal" target="_blank" rel="noopener">data-box-heavy-quickstart-portal</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Import tutorials (8–12)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-deploy-ordered" target="_blank" rel="noopener">data-box-deploy-ordered</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-deploy-set-up" target="_blank" rel="noopener">data-box-deploy-set-up</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-deploy-copy-data" target="_blank" rel="noopener">data-box-deploy-copy-data</a> (SMB)</td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-ca/azure/databox/data-box-deploy-copy-data-via-nfs" target="_blank" rel="noopener">…-copy-data-via-nfs</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-deploy-copy-data-via-rest" target="_blank" rel="noopener">…-copy-data-via-rest</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-my/azUre/databox/data-box-deploy-copy-data-via-copy-service" target="_blank" rel="noopener">…-copy-data-via-copy-service</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-my/azUre/databox/data-box-deploy-prepare-to-ship" target="_blank" rel="noopener">…-prepare-to-ship</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-deploy-picked-up" target="_blank" rel="noopener">data-box-deploy-picked-up</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Export (13)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-deploy-export-ordered" target="_blank" rel="noopener">data-box-deploy-export-ordered</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-deploy-export-copy-data" target="_blank" rel="noopener">…-export-copy-data</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-deploy-export-copy-data-via-nfs" target="_blank" rel="noopener">…-export-copy-data-via-nfs</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-deploy-export-picked-up" target="_blank" rel="noopener">…-export-picked-up</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Data Box Disk (14)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-deploy-ordered" target="_blank" rel="noopener">data-box-disk-deploy-ordered</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-deploy-set-up" target="_blank" rel="noopener">data-box-disk-deploy-set-up</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-deploy-copy-data" target="_blank" rel="noopener">data-box-disk-deploy-copy-data</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-deploy-picked-up" target="_blank" rel="noopener">data-box-disk-deploy-picked-up</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-deploy-upload-verify" target="_blank" rel="noopener">data-box-disk-deploy-upload-verify</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Security (15)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-security" target="_blank" rel="noopener">data-box-security</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-security" target="_blank" rel="noopener">data-box-disk-security</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Manage (16)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-portal-admin" target="_blank" rel="noopener">data-box-portal-admin</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-portal-ui-admin" target="_blank" rel="noopener">data-box-portal-ui-admin</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-local-web-ui-admin" target="_blank" rel="noopener">data-box-local-web-ui-admin</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Troubleshoot &amp; FAQ (17,</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-troubleshoot" target="_blank" rel="noopener">data-box-troubleshoot</a></td></tr><tr><td data-l="Topic (chapter)">18)</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-troubleshoot" target="_blank" rel="noopener">data-box-disk-troubleshoot</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-faq" target="_blank" rel="noopener">data-box-faq</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-faq" target="_blank" rel="noopener">data-box-disk-faq</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-contact-microsoft-support" target="_blank" rel="noopener">data-box-disk-contact-microsoft-</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/azure/databox/data-box-disk-contact-microsoft-support" target="_blank" rel="noopener">support</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr><tr><td data-l="Topic (chapter)">Training</td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/training/modules/move-data-with-azure-data-box/" target="_blank" rel="noopener">Import data offline with Data Box</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"><a href="https://learn.microsoft.com/en-us/training/modules/move-data-with-azure-data-box/" target="_blank" rel="noopener">(module)</a></td></tr><tr><td data-l="Topic (chapter)"></td><td data-l="Page"></td></tr></tbody></table>
 </div>
 </article>
-<article class="wrap story sd" id="msie" data-words="6006">
+<article class="wrap story sd" id="msie" data-words="6006" data-part="Azure guides">
   <header>
     <h2><span class="sdn">29.3</span> Azure Import/Export — beginner’s guide</h2>
     <p class="dek">Shipping your own disks to and from an Azure datacenter: journals, BitLocker, jobs, tracking and logs — with diagrams and हिंदी सारांश.</p>
@@ -35005,7 +35314,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
 <p>All links start with <code>https://learn.microsoft.com/en-us/azure/</code>. Tap a link on a Kindle with a browser, or open it on your phone or PC.</p>
 </div>
 </article>
-<article class="wrap story sd" id="ms-asedoc">
+<article class="wrap story sd" id="ms-asedoc" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.4</span> ASE documentation</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35016,7 +35325,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1_ccpiMjG_xuiZb6L9aJ78IxoG7wJwOHM/view" target="_blank" rel="noopener">Open “ASE documentation” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-azdocs">
+<article class="wrap story sd" id="ms-azdocs" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.5</span> Azure Docs — authoring workflow</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35027,7 +35336,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1b7gBHGpwIQDB3ASvh2BwyJfVToNwoUBQ/view" target="_blank" rel="noopener">Open “Azure Docs — authoring workflow” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-bcdr">
+<article class="wrap story sd" id="ms-bcdr" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.6</span> BCDR · ASE</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35038,7 +35347,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1pWnl3qgx4Pw9G7YTLlDj2-8r2w7sih8s/view" target="_blank" rel="noopener">Open “BCDR · ASE” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-mec">
+<article class="wrap story sd" id="ms-mec" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.7</span> MEC</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35049,7 +35358,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1Jxn2godIkvKf7MvTWxjui0oPp5eREbeN/view" target="_blank" rel="noopener">Open “MEC” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-od">
+<article class="wrap story sd" id="ms-od" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.8</span> OneDrive notes (21 Feb 2024)</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35060,7 +35369,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1agz-PNlTcP2dvtrJCp-3qIswZcz91syT/view" target="_blank" rel="noopener">Open “OneDrive notes (21 Feb 2024)” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-pres">
+<article class="wrap story sd" id="ms-pres" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.9</span> Presentations</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35071,7 +35380,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/18Wieg9xlgjlVvG5hcfXEXrB5NgEAFugC/view" target="_blank" rel="noopener">Open “Presentations” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-rp">
+<article class="wrap story sd" id="ms-rp" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.10</span> RP</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35082,7 +35391,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1mSuq7w-Lp5373nRZPuzCNhKKOsdf68Te/view" target="_blank" rel="noopener">Open “RP” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-support">
+<article class="wrap story sd" id="ms-support" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.11</span> Support</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35093,7 +35402,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/17sOLRb-TCBItDpulx4OzZFRuCg7n780c/view" target="_blank" rel="noopener">Open “Support” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-tests">
+<article class="wrap story sd" id="ms-tests" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.12</span> Test specs</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35104,7 +35413,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1dDZ5iCLQ0KojYx3cmJ29L_kn95BCBSnF/view" target="_blank" rel="noopener">Open “Test specs” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-trans">
+<article class="wrap story sd" id="ms-trans" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.13</span> Transition</h2>
     <p class="dek">Work document from MS_Material.</p>
@@ -35115,7 +35424,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1kSICEkSpRBG5mrRJnH13xfZwAqYcNzeq/view" target="_blank" rel="noopener">Open “Transition” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-spdocs">
+<article class="wrap story sd" id="ms-spdocs" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.14</span> Support package docs</h2>
     <p class="dek">Work document from MS_Material / My Work.</p>
@@ -35126,7 +35435,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/11_GF_oSz7MpFdBQh57t-M4QyufKXQj2D/view" target="_blank" rel="noopener">Open “Support package docs” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-kv">
+<article class="wrap story sd" id="ms-kv" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.15</span> KeyVault</h2>
     <p class="dek">Work document from MS_Material / My Work.</p>
@@ -35137,7 +35446,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1Myt4sODTTako_-xlvtexfYZU6RmfKnbI/view" target="_blank" rel="noopener">Open “KeyVault” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-lic">
+<article class="wrap story sd" id="ms-lic" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.16</span> Licensing</h2>
     <p class="dek">Work document from MS_Material / My Work.</p>
@@ -35148,7 +35457,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/11LRCurPQ1kIyqewtC6qSLpu5ntu4xB7L/view" target="_blank" rel="noopener">Open “Licensing” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-suppty">
+<article class="wrap story sd" id="ms-suppty" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.17</span> Supportability</h2>
     <p class="dek">Work document from MS_Material / My Work.</p>
@@ -35159,7 +35468,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
     <p><a href="https://drive.google.com/file/d/1u7rlhxEZorEaSxMBcYb2tTrRMrHoUS0A/view" target="_blank" rel="noopener">Open “Supportability” in Google Drive ↗</a></p>
   </div>
 </article>
-<article class="wrap story sd" id="ms-cert">
+<article class="wrap story sd" id="ms-cert" data-part="Work documents">
   <header>
     <h2><span class="sdn">29.18</span> Appliance certificate rotation</h2>
     <p class="dek">Work document from MS_Material / My Work.</p>
@@ -38204,6 +38513,12 @@ html.gtbhid #gtbar{display:none!important}html.gtbhid #gmdrop{top:58px}
 @media(max-width:640px){#hlbar{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}}
 @media print{#gtbar,#gmdrop,#gtshow,#gtotop,#gtobot{display:none!important}}
 </style>
+<!--SUBJECTS-->
+<script>/*SUBJECTS*/window.TGSUBJ=[["Subjects",[["System Design",["sd","sdi","sda","sdr","sdeb","sder"]],["C#",["csb","cv2","cv3","csa","cv5","cv6","csl","csd","cst","csy","csm","csp","csh"]],["Python",["py"]],["Design Patterns",["dp","dpp"]],["DSA",["dsa"]],["Machine Learning",["ml"]],["Kafka",["kf"]],["Cassandra",["cas"]],["Docker",["dk"]],["Claude & AI",["cl"]],["Microsoft & Azure",["ms"]]]]];
+/* the parts of one subject: [{name,arts}] — by data-part, else by section name */
+window.tgParts=(name,panes,paneOf,artsOf)=>{const by=new Map();panes.forEach(k=>{const p=paneOf(k);if(!p)return;const h=p.querySelector('.secband h2');let sec=k;if(h){const c=h.cloneNode(true);c.querySelectorAll('.sdn').forEach(x=>x.remove());sec=c.textContent.replace(/\s+/g,' ').trim()}
+ if(sec.startsWith(name+' · '))sec=sec.slice(name.length+3);artsOf(p).forEach(a=>{const n=a.dataset.part||sec;by.has(n)||by.set(n,[]);by.get(n).push(a)})});return[...by].map(([name,arts])=>({name,arts}))};</script>
+<!--/SUBJECTS-->
 <script>/*GTBAR*/
 (()=>{
 const $=id=>document.getElementById(id);
@@ -38243,12 +38558,15 @@ const IDX={};SEQ.forEach((e,i)=>IDX[e.id]=i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let mh='';const fp=paneOf('front');if(fp)mh+='<div class="mg"><button data-go="front" data-p="front">Front page</button></div>';
 const used=new Set(['front']);
-GROUPS.forEach(([g,ps,subs])=>{const have=ps.filter(paneOf);if(!have.length)return;mh+='<div class="mg"><div class="mgt">'+esc(g)+'</div>';
- have.forEach(pid=>{used.add(pid);const p=paneOf(pid);const as=artsOf(p);const first=as[0]?as[0].id:(p.querySelector('[id]')||{}).id;
-  mh+='<button data-go="'+esc(first||pid)+'" data-p="'+pid+'">'+esc(NAME[pid]||pid)+(as.length>1?'<span class="mc">'+as.length+'</span>':'')+'</button>';
-  if(subs)as.forEach(a=>{mh+='<button class="sub" data-go="'+esc(a.id)+'" data-a="'+esc(a.id)+'">'+esc(clean(a.querySelector('h2')))+'</button>'});});
- if(g==='Study tools'){if(SC.length)mh+='<button data-go="summary" data-p="summary">Summary<span class="mc">'+SC.length+'</span></button>';if($('revise'))mh+='<button data-go="revise" data-p="revise">Revise</button>';}
- mh+='</div>';});
+/* one row per subject (window.TGSUBJ) → its parts → its topics; rows open and close */
+const mrow=(t,n,c)=>'<button type="button" class="mrow'+c+'" aria-expanded="false"><span class="mtog">▸</span>'+esc(t)+'<span class="mc">'+n+'</span></button>';
+const plain=(pid,t)=>{const p=paneOf(pid);if(!p)return'';used.add(pid);const as=artsOf(p);return '<button data-go="'+esc((as[0]||p.querySelector('[id]')||{}).id||pid)+'" data-p="'+pid+'">'+esc(t||NAME[pid]||pid)+'</button>'};
+if(paneOf('allt'))mh+='<div class="mg">'+plain('allt')+'</div>';
+(window.TGSUBJ||[]).forEach(([g,subj])=>{let x='';subj.forEach(([name,panes])=>{const parts=tgParts(name,panes,paneOf,artsOf);if(!parts.length)return;panes.forEach(k=>used.add(k));
+  const li=as=>as.map(a=>'<button class="sub" data-go="'+esc(a.id)+'" data-a="'+esc(a.id)+'">'+esc(clean(a.querySelector('h2')))+'</button>').join('');
+  x+=mrow(name,parts.reduce((n,q)=>n+q.arts.length,0),'')+'<div class="msubs">'+(name==='System Design'?plain('sdall','All on one page'):'')+(parts.length>1?parts.map(q=>mrow(q.name,q.arts.length,' m2')+'<div class="msubs m3">'+li(q.arts)+'</div>').join(''):li(parts[0].arts))+'</div>'});
+ if(x)mh+='<div class="mg"><div class="mgt">'+esc(g)+'</div>'+x+'</div>'});
+if(PANES.some(p=>['quiz','progress','library'].includes(p.dataset.pane)))mh+='<div class="mg"><div class="mgt">Study tools</div>'+['quiz','progress','library'].map(k=>plain(k)).join('')+(SC.length?'<button data-go="summary" data-p="summary">Summary<span class="mc">'+SC.length+'</span></button>':'')+($('revise')?'<button data-go="revise" data-p="revise">Revise</button>':'')+'</div>';
 const rest=PANES.filter(p=>!used.has(p.dataset.pane));
 if(rest.length){mh+='<div class="mg"><div class="mgt">More</div>';rest.forEach(p=>{const t=(artsOf(p)[0]||p.querySelector('[id]')||{}).id;if(t)mh+='<button data-go="'+esc(t)+'" data-p="'+p.dataset.pane+'">'+esc(NAME[p.dataset.pane]||p.dataset.pane)+'</button>'});mh+='</div>';}
 M.innerHTML=mh;
@@ -38273,7 +38591,7 @@ function go(id){M.hidden=true;if(location.hash==='#'+id)dispatchEvent(new HashCh
 function step(d){const k=(cur!=null?IDX[cur]:-1)+d;if(k<0||k>=SEQ.length)return;go(SEQ[k].id);}
 $('gprev').onclick=()=>step(-1);$('gnext').onclick=()=>step(1);
 $('gmbtn').onclick=e=>{e.stopPropagation();M.hidden=!M.hidden;if(!M.hidden){const o=M.querySelector('button.on');if(o)o.scrollIntoView({block:'center'});}};
-M.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+M.addEventListener('click',e=>{const r=e.target.closest('.mrow');if(r){const o=r.nextElementSibling.classList.toggle('open');r.querySelector('.mtog').classList.toggle('open',o);r.setAttribute('aria-expanded',o);return}const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
 document.addEventListener('click',e=>{if(!M.hidden&&!e.target.closest('#gmdrop,#gmbtn,#gtshow'))M.hidden=true;});
 addEventListener('keydown',e=>{if(e.key==='Escape')M.hidden=true;if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
 addEventListener('hashchange',()=>{setTimeout(title,60);setTimeout(title,350);});
@@ -38345,7 +38663,7 @@ if(M){
   if(!subs.length)return;const w=document.createElement('div');w.className='msubs';b.after(w);subs.forEach(s=>w.appendChild(s));
   const tg=document.createElement('span');tg.className='mtog';tg.textContent='▸';tg.title='Show topics';tg.setAttribute('aria-label','Show topics');b.insertBefore(tg,b.firstChild);
   tg.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const o=!w.classList.contains('open');w.classList.toggle('open',o);tg.classList.toggle('open',o)})});
- const openCur=()=>{M.querySelectorAll('.msubs').forEach(w=>{const on=!!w.querySelector('.sub.on');if(on){w.classList.add('open');const t=w.previousElementSibling.querySelector('.mtog');t&&t.classList.add('open');const g=w.closest('.mg');g&&g.classList.remove('gshut')}})};
+ const openCur=()=>{M.querySelectorAll('.msubs').forEach(w=>{const on=!!w.querySelector('.sub.on');if(on){w.classList.add('open');const t=w.previousElementSibling.querySelector('.mtog');if(t){t.classList.add('open');t.closest('button').setAttribute('aria-expanded','true')}const g=w.closest('.mg');g&&g.classList.remove('gshut')}})};
  const mb=document.getElementById('gmbtn');if(mb)mb.addEventListener('click',()=>setTimeout(openCur,0));
 }
 })();
@@ -38873,7 +39191,8 @@ const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('
 const fams=[];const fm=new Map();
 document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if(SKIP.has(k))return;const arts=[...p.querySelectorAll(':scope>article[id]')].filter(a=>a.querySelector('h2'));if(!arts.length)return;
  const pname=clean(p.querySelector('.secband h2'))||k;const f=FAM[k]||pname;if(!fm.has(f)){const o={name:f,key:k,parts:[]};fm.set(f,o);fams.push(o)}
- fm.get(f).parts.push({key:k,name:pname,topics:arts.map(a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+a.querySelectorAll('img.cspage').length*1.2))}})})});
+ const mkT=a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+a.querySelectorAll('img.cspage').length*1.2))}};
+ const pre=f+' · ',by=new Map();arts.forEach(a=>{const n=a.dataset.part||(pname.startsWith(pre)?pname.slice(pre.length):pname);by.has(n)||by.set(n,[]);by.get(n).push(a)});by.forEach((as,n)=>fm.get(f).parts.push({key:k,name:n,topics:as.map(mkT)}))});
 let filt='all',q='';const SK='tg-allt-open';const open=new Set(J(SK,[]));
 const fmt=s=>s<60?'0m':s<3600?Math.round(s/60)+'m':(s/3600).toFixed(1)+'h';
 const status=(t,R,T,Q)=>R[t.pdf]?'d':((T[t.id]||0)>=60||Q[t.id])?'r':'n';
@@ -39113,6 +39432,7 @@ document.querySelectorAll('#front .toc>*').forEach(e=>{
  else if(p){const ks=keysOf(p);if(!ks.length)return;const n=mk('ixn');b.appendChild(n);many.push({n,keys:ks});if(grp)grp.keys.push(...ks)}});
 document.querySelectorAll('#gmdrop button.sub[data-a]').forEach(e=>{const a=document.getElementById(e.dataset.a);if(!a)return;e.appendChild(mk('ixt','Read'));one.push({e,k:key(a)})});
 document.querySelectorAll('#gmdrop button[data-p]').forEach(e=>{const p=R.querySelector(':scope>.pane[data-pane="'+e.dataset.p+'"]'),mc=e.querySelector('.mc');if(!p||e.dataset.p==='front')return;const ks=keysOf(p);if(!ks.length)return;const n=mk('ixn');e.insertBefore(n,mc);many.push({n,keys:ks})});
+document.querySelectorAll('#gmdrop .mrow').forEach(e=>{const ks=[...e.nextElementSibling.querySelectorAll('.sub[data-a]')].map(x=>document.getElementById(x.dataset.a)).filter(Boolean).map(key);const n=mk('ixn');e.insertBefore(n,e.querySelector('.mc'));many.push({n,keys:ks})});
 function paint(){let S={};try{S=JSON.parse(localStorage.getItem('tg-read-v1')||'{}')||{}}catch(e){}
  one.forEach(x=>x.e.classList.toggle('ixdone',!!S[x.k]));
  many.forEach(x=>{const u=[...new Set(x.keys)],d=u.filter(k=>S[k]).length;x.n.classList.toggle('has',d>0);x.n.classList.toggle('full',d>0&&d===u.length);

@@ -28,7 +28,7 @@ Content rules the reader asked for:
 - Headings in English only where they were changed: "Glossary" (not "Glossary · शब्दावली").
 - Keep article ids and each read tick's `data-pdf` stable for carried-over topics, so ticks, highlights, reading time and quick-check scores stay attached.
 - Every article: `<article class="wrap story …" id="…">` with a `<header>` holding the `<h2>` (with `<span class="sdn">N.M</span>`) and the read tick `<label class="rd" data-pdf="…">`.
-- In `tech/`, the pane `sdall` stays first in the Tech group (`GROUPS`, `PN`, `NAME`, `PNAME` maps) and the front-page index keeps its "System Design — all N topics →" link (update N).
+- In `tech/`, the pane `sdall` stays first in the Tech group (`GROUPS`, `PN`, `NAME`, `PNAME` maps) and the front-page index keeps the link to it inside the System Design row (written by `tools/build_index.py`).
 
 ## Saved progress (browser storage, same site)
 
@@ -75,3 +75,9 @@ Content rules the reader asked for:
 - Bottom previous/next links are arrows only (`.pnarr`), with no text, on every page of both reports.
 - The key words heading is only "Key words". No "About this article" note about NCERT copyright in chapters.
 - Light yellow theme on all pages. The three Azure guides (`msase`, `msdbx`, `msie`) are real text, not page pictures.
+
+## Index by subject (SUBJIDX, 22 Dec 2026)
+- The front-page index, the ☰ menu and the All topics page are grouped **by subject, then part, then topic** (System Design → Beginner …, C# → Level 1 …, History → Class 6 …). Never go back to groups by date ("New this week", "Carried over", "Added from library").
+- Never edit between `<!--SUBJIDX-->…<!--/SUBJIDX-->` or `<!--SUBJECTS-->…<!--/SUBJECTS-->` by hand. They are written by `python3 tools/build_index.py`, which holds the subject list (`SUBJ`). Add a new section there, and in `FAM` in the ALLTOPICS block and in `learn/gyan.js`.
+- On an `<article>`: `data-part="Class 6"` is its part inside the subject (used by History, Geography, English, Machine Learning, Microsoft & Azure; other sections use the section name), and `data-new` shows the New label. In a new edition put `data-new` on new topics and remove it from the older ones.
+- Order after every edition: `tools/build_index.py`, then `tools/build_english.py`, then `tools/build_search.py`.

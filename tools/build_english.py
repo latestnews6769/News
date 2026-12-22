@@ -31,7 +31,7 @@ for i,ws in enumerate(S,1):
     body=''.join(map(card,ws))+box
     json.dump({aid(i):body},open(f'{NT}g/ew{i:03d}.json','w',encoding='utf-8'),ensure_ascii=False)
     n=len(re.sub(r'<[^>]+>',' ',body).split());a,b=i*5-4,i*5;lv=(i-1)//40
-    arts.append(f'''<article class="wrap story ew" id="{aid(i)}" data-words="{n}">
+    arts.append(f'''<article class="wrap story ew" id="{aid(i)}" data-words="{n}" data-part="Level {lv+1} · {LV[lv]}">
   <header>
     <div class="kicker">English · Set {i} of {N} · Words {a}–{b}</div>
     <h2><span class="sdn">5.{i}</span> {', '.join(esc(e['w']) for e in ws)}<span class="ewhi">शब्द {a}–{b} · Level {lv+1}: {LV[lv]}</span></h2>
@@ -49,7 +49,7 @@ def pane(link):
     return f'''<div class="pane" data-pane="ew">
 <!--EWSTATIC-->
 <style>/*EWSTATIC*/
-.ewtag.phr{{background:#efe6ff;color:#6d28d9}}.ewtag.idm{{background:#ffeeda;color:#a34a00}}.ewtag.mix{{background:#d9f3f5;color:#0b6470}}
+.ewtag.phr{{background:#fff6cf;color:#8a5a00}}.ewtag.idm{{background:#ffeeda;color:#a34a00}}.ewtag.mix{{background:#d9f3f5;color:#0b6470}}
 .ewtag.evd{{background:#e9edf3;color:#33475f}}.ewtag.lnk{{background:#f4efc6;color:#6a5800}}.ewtag.say{{background:#ffe4e1;color:#a32c20}}
 #report .story.ew h2{{font-size:clamp(22px,2.6vw,32px);line-height:1.3}}
 #report .story.ew .body[data-lazy]{{min-height:50vh}}

@@ -19,8 +19,7 @@
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const panes = [], topics = [];
     const isNew = new Set();
-    const toc = doc.querySelector('.toc');
-    if (toc) { let inNew = false; [...toc.children].forEach(ch => { if (ch.classList.contains('tocgrp')) inNew = /NEW/i.test(ch.textContent); else if (inNew && ch.tagName === 'A') isNew.add((ch.getAttribute('href') || '').slice(1)) }) }
+    doc.querySelectorAll('#report article[data-new]').forEach(a => isNew.add(a.id));
     doc.querySelectorAll('#report>.pane').forEach(p => {
       const key = p.dataset.pane; if (SKIP.has(key)) return;
       const arts = [...p.querySelectorAll(':scope>article[id]')].filter(a => a.querySelector('h2'));

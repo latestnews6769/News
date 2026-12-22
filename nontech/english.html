@@ -202,7 +202,40 @@ figure.pf .fsl{margin:0 auto}
 @media(max-width:820px){.front{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="report">
-<style>
+<style>/*SUBJIDX*/
+.sidx{padding:22px 0 8px;font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;color:#25273a}
+.sxbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.sxbar h3{font:800 24px/1.2 Inter,system-ui,sans-serif;margin:0 auto 0 0;padding:0;border:0;color:#25273a}
+.sxbar button,.sxbar a{border:1.5px solid #e8dcb2;background:#fff;border-radius:99px;padding:10px 15px;font:600 13.5px/1 Inter,system-ui,sans-serif;color:#3c3f58;cursor:pointer;text-decoration:none}
+.sxbar button:hover,.sxbar a:hover{background:#fffbe8}.sxbar button[aria-pressed=true]{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
+.sxg{font-size:14px;font-weight:700;color:#6b6f86;margin:18px 0 8px}
+.sx{background:#fff;border:1px solid #e8dcb2;border-radius:14px;margin:0 0 10px;overflow:hidden}
+.sidx summary{list-style:none;cursor:pointer;display:grid;align-items:center;gap:4px 14px}
+.sidx summary::-webkit-details-marker{display:none}
+.sidx summary::before{content:"";width:8px;height:8px;border:solid #8a5a00;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-left:3px}
+.sidx details[open]>summary::before{transform:rotate(45deg)}
+.sidx summary:focus-visible,.sidx a:focus-visible,.sxbar button:focus-visible{outline:3px solid #e3bd3f;outline-offset:-3px}
+.sx>summary{grid-template-columns:14px minmax(0,1fr) auto;padding:15px 18px}
+.sx>summary:hover{background:#fffbe8}.sx[open]>summary{background:#fff6cf;border-bottom:1px solid #e8dcb2}
+.sxn{font-weight:700;font-size:18px;line-height:1.3}
+.sxd{display:block;font-weight:400;font-size:13.5px;line-height:1.45;color:#6b6f86;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxc{font-size:13.5px;font-weight:600;color:#6b6f86;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.sxc.has{color:#15803d}
+.sxp{border-top:1px solid #f1e6c8}.sxp:first-of-type{border-top:0}
+.sxp>summary{grid-template-columns:14px minmax(0,1fr) auto;padding:12px 18px 12px 30px;font-weight:600;font-size:15.5px;line-height:1.4}
+.sxp>summary:hover,.sxp[open]>summary{background:#fffbe8}
+.sxl{columns:2;column-gap:28px;padding:6px 18px 14px 30px}
+.sxl a{break-inside:avoid;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:9px 4px;border-bottom:1px solid #f6efd8;text-decoration:none;color:#25273a;font-size:15px;line-height:1.45}
+.sxl a:hover{background:#fffbe8}.sxl a:hover span{text-decoration:underline}
+.sxl i{font-style:normal;font-weight:700;font-size:13px;color:#8a5a00;font-variant-numeric:tabular-nums}
+.sxl small{display:block;font-size:13px;color:#6b6f86;line-height:1.4}
+.sxl em{font-style:normal;font-size:12px;font-weight:700;color:#0b6b50;background:#e3f6ec;border-radius:99px;padding:3px 8px;line-height:1.2}
+.sxl a.rdn span{color:#6b6f86}.sxl a.rdn em{font-size:0;background:none;padding:0}
+.sxl a.rdn::after{content:"✓";color:#fff;background:#16a34a;border-radius:50%;width:19px;height:19px;font:800 12px/19px Inter,system-ui,sans-serif;text-align:center;grid-column:3;grid-row:1}
+.sxall{display:block;padding:12px 18px 12px 47px;font-size:14.5px;font-weight:600;color:#8a5a00;text-decoration:none;border-bottom:1px solid #f1e6c8}.sxall:hover{text-decoration:underline}
+.sidx.onlynew [data-nn="0"],.sidx.onlynew .sxl a:not(.nw),.sidx.onlynew .sxall{display:none}
+#gmdrop .mrow{font-weight:700}#gmdrop .mrow.m2{padding-left:24px;font-weight:600;font-size:14px}#gmdrop .msubs>button[data-p]{padding-left:52px;font-size:14px}#gmdrop .msubs button.sub{padding-left:42px}#gmdrop .m3 button.sub{padding-left:54px}
+@media(max-width:760px){.sxl{columns:1;padding:4px 12px 12px 16px}.sx>summary{padding:14px}.sxp>summary{padding:12px 14px 12px 20px}.sxall{padding-left:37px}.sxl a{padding:11px 2px}.sxbar h3{flex-basis:100%}}</style><style>
 .story{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:40px 0;border-bottom:3px solid var(--ink)}
 .story>header{grid-column:1/-1}
 .story h2{font-size:clamp(32px,4.2vw,48px);font-weight:800}
@@ -499,7 +532,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
 <div class="wrap ewlv"><a href="#ew-001">Level 1 <small>1–200</small></a> <a href="#ew-041">Level 2 <small>201–400</small></a> <a href="#ew-081">Level 3 <small>401–600</small></a> <a href="#ew-121">Level 4 <small>601–800</small></a> <a href="#ew-161">Level 5 <small>801–1000</small></a></div>
 <details class="wrap ewaz"><summary>A–Z सूची: सभी 1,000 शब्द</summary><div class="ewazb">Loading…</div></details>
 <script>/*EWSTATIC*/(()=>{const d=document.querySelector('.ewaz'),b=d.querySelector('.ewazb');let on=0;d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{b.innerHTML=j.html}).catch(()=>{on=0;b.textContent='Could not load the list. Close it and open it again.'})})})()</script>
-<article class="wrap story ew" id="ew-001" data-words="418">
+<article class="wrap story ew" id="ew-001" data-words="418" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 1 of 200 · Words 1–5</div>
     <h2><span class="sdn">5.1</span> In vs On vs At, Time, Get, People, Since vs For<span class="ewhi">शब्द 1–5 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -507,7 +540,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew001"></div>
 </article>
-<article class="wrap story ew" id="ew-002" data-words="413">
+<article class="wrap story ew" id="ew-002" data-words="413" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 2 of 200 · Words 6–10</div>
     <h2><span class="sdn">5.2</span> There vs Their, On time vs In time, Only, Can vs Could, Know<span class="ewhi">शब्द 6–10 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -515,7 +548,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew002"></div>
 </article>
-<article class="wrap story ew" id="ew-003" data-words="422">
+<article class="wrap story ew" id="ew-003" data-words="422" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 3 of 200 · Words 11–15</div>
     <h2><span class="sdn">5.3</span> Its vs It's, Think, Make vs Do, Your vs You're, Must vs Have to<span class="ewhi">शब्द 11–15 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -523,7 +556,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew003"></div>
 </article>
-<article class="wrap story ew" id="ew-004" data-words="382">
+<article class="wrap story ew" id="ew-004" data-words="382" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 4 of 200 · Words 16–20</div>
     <h2><span class="sdn">5.4</span> Want, So vs Such, Need, Really, Then vs Than<span class="ewhi">शब्द 16–20 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -531,7 +564,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew004"></div>
 </article>
-<article class="wrap story ew" id="ew-005" data-words="447">
+<article class="wrap story ew" id="ew-005" data-words="447" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 5 of 200 · Words 21–25</div>
     <h2><span class="sdn">5.5</span> Good vs Well, While, Too vs Very, Use, Much vs Many<span class="ewhi">शब्द 21–25 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -539,7 +572,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew005"></div>
 </article>
-<article class="wrap story ew" id="ew-006" data-words="390">
+<article class="wrap story ew" id="ew-006" data-words="390" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 6 of 200 · Words 26–30</div>
     <h2><span class="sdn">5.6</span> Same, Always, Find, Help, During<span class="ewhi">शब्द 26–30 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -547,7 +580,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew006"></div>
 </article>
-<article class="wrap story ew" id="ew-007" data-words="340">
+<article class="wrap story ew" id="ew-007" data-words="340" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 7 of 200 · Words 31–35</div>
     <h2><span class="sdn">5.7</span> Give, Again, Feel, Sure, Family<span class="ewhi">शब्द 31–35 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -555,7 +588,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew007"></div>
 </article>
-<article class="wrap story ew" id="ew-008" data-words="392">
+<article class="wrap story ew" id="ew-008" data-words="392" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 8 of 200 · Words 36–40</div>
     <h2><span class="sdn">5.8</span> Keep, Free, Company, Let, Look at vs See vs Watch<span class="ewhi">शब्द 36–40 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -563,7 +596,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew008"></div>
 </article>
-<article class="wrap story ew" id="ew-009" data-words="383">
+<article class="wrap story ew" id="ew-009" data-words="383" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 9 of 200 · Words 41–45</div>
     <h2><span class="sdn">5.9</span> Different, However, Still vs Yet, Government, Business<span class="ewhi">शब्द 41–45 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -571,7 +604,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew009"></div>
 </article>
-<article class="wrap story ew" id="ew-010" data-words="383">
+<article class="wrap story ew" id="ew-010" data-words="383" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 10 of 200 · Words 46–50</div>
     <h2><span class="sdn">5.10</span> Maybe vs May be, Say vs Tell, Start, Already, Change<span class="ewhi">शब्द 46–50 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -579,7 +612,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew010"></div>
 </article>
-<article class="wrap story ew" id="ew-011" data-words="391">
+<article class="wrap story ew" id="ew-011" data-words="391" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 11 of 200 · Words 51–55</div>
     <h2><span class="sdn">5.11</span> Enough, Mean, Support, Ago vs Before, Stop<span class="ewhi">शब्द 51–55 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -587,7 +620,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew011"></div>
 </article>
-<article class="wrap story ew" id="ew-012" data-words="378">
+<article class="wrap story ew" id="ew-012" data-words="378" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 12 of 200 · Words 56–60</div>
     <h2><span class="sdn">5.12</span> Come vs Go, Try, Actually, Order, Children<span class="ewhi">शब्द 56–60 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -595,7 +628,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew012"></div>
 </article>
-<article class="wrap story ew" id="ew-013" data-words="370">
+<article class="wrap story ew" id="ew-013" data-words="370" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 13 of 200 · Words 61–65</div>
     <h2><span class="sdn">5.13</span> Together, Few vs A few, Bring vs Take, Health, Important<span class="ewhi">शब्द 61–65 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -603,7 +636,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew013"></div>
 </article>
-<article class="wrap story ew" id="ew-014" data-words="349">
+<article class="wrap story ew" id="ew-014" data-words="349" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 14 of 200 · Words 66–70</div>
     <h2><span class="sdn">5.14</span> News, Information, Become, Food, Problem<span class="ewhi">शब्द 66–70 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -611,7 +644,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew014"></div>
 </article>
-<article class="wrap story ew" id="ew-015" data-words="386">
+<article class="wrap story ew" id="ew-015" data-words="386" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 15 of 200 · Words 71–75</div>
     <h2><span class="sdn">5.15</span> Almost, Between vs Among, Several, Probably, Wake up vs Get up<span class="ewhi">शब्द 71–75 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -619,7 +652,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew015"></div>
 </article>
-<article class="wrap story ew" id="ew-016" data-words="328">
+<article class="wrap story ew" id="ew-016" data-words="328" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 16 of 200 · Words 76–80</div>
     <h2><span class="sdn">5.16</span> Idea, Possible, Happy, Question, Ask<span class="ewhi">शब्द 76–80 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -627,7 +660,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew016"></div>
 </article>
-<article class="wrap story ew" id="ew-017" data-words="395">
+<article class="wrap story ew" id="ew-017" data-words="395" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 17 of 200 · Words 81–85</div>
     <h2><span class="sdn">5.17</span> Leave, Because of, Even if, Make sure, Right away<span class="ewhi">शब्द 81–85 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -635,7 +668,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew017"></div>
 </article>
-<article class="wrap story ew" id="ew-018" data-words="418">
+<article class="wrap story ew" id="ew-018" data-words="418" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 18 of 200 · Words 86–90</div>
     <h2><span class="sdn">5.18</span> Should have, So that, Such a, Such as, Used to<span class="ewhi">शब्द 86–90 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -643,7 +676,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew018"></div>
 </article>
-<article class="wrap story ew" id="ew-019" data-words="369">
+<article class="wrap story ew" id="ew-019" data-words="369" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 19 of 200 · Words 91–95</div>
     <h2><span class="sdn">5.19</span> What about, Reason, Report, Whether, Check<span class="ewhi">शब्द 91–95 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -651,7 +684,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew019"></div>
 </article>
-<article class="wrap story ew" id="ew-020" data-words="389">
+<article class="wrap story ew" id="ew-020" data-words="389" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 20 of 200 · Words 96–100</div>
     <h2><span class="sdn">5.20</span> Although, Easy, Available, Education, In case<span class="ewhi">शब्द 96–100 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -659,7 +692,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew020"></div>
 </article>
-<article class="wrap story ew" id="ew-021" data-words="349">
+<article class="wrap story ew" id="ew-021" data-words="349" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 21 of 200 · Words 101–105</div>
     <h2><span class="sdn">5.21</span> Ready, Current, Example, Experience, Chance<span class="ewhi">शब्द 101–105 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -667,7 +700,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew021"></div>
 </article>
-<article class="wrap story ew" id="ew-022" data-words="391">
+<article class="wrap story ew" id="ew-022" data-words="391" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 22 of 200 · Words 106–110</div>
     <h2><span class="sdn">5.22</span> Process, Based on, Even though, Force, Issue<span class="ewhi">शब्द 106–110 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -675,7 +708,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew022"></div>
 </article>
-<article class="wrap story ew" id="ew-023" data-words="377">
+<article class="wrap story ew" id="ew-023" data-words="377" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 23 of 200 · Words 111–115</div>
     <h2><span class="sdn">5.23</span> So far, Miss, Project, Especially, Find vs Search<span class="ewhi">शब्द 111–115 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -683,7 +716,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew023"></div>
 </article>
-<article class="wrap story ew" id="ew-024" data-words="345">
+<article class="wrap story ew" id="ew-024" data-words="345" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 24 of 200 · Words 116–120</div>
     <h2><span class="sdn">5.24</span> Include, Similar, Common, Share, Happen<span class="ewhi">शब्द 116–120 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -691,7 +724,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew024"></div>
 </article>
-<article class="wrap story ew" id="ew-025" data-words="374">
+<article class="wrap story ew" id="ew-025" data-words="374" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 25 of 200 · Words 121–125</div>
     <h2><span class="sdn">5.25</span> Return, As per, Kind of, Result, Answer<span class="ewhi">शब्द 121–125 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -699,7 +732,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew025"></div>
 </article>
-<article class="wrap story ew" id="ew-026" data-words="344">
+<article class="wrap story ew" id="ew-026" data-words="344" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 26 of 200 · Words 126–130</div>
     <h2><span class="sdn">5.26</span> At least, Guess, Learn, Of course, Policy<span class="ewhi">शब्द 126–130 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -707,7 +740,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew026"></div>
 </article>
-<article class="wrap story ew" id="ew-027" data-words="377">
+<article class="wrap story ew" id="ew-027" data-words="377" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 27 of 200 · Words 131–135</div>
     <h2><span class="sdn">5.27</span> Certain, Hope vs Wish, Worth, Exactly, Meeting<span class="ewhi">शब्द 131–135 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -715,7 +748,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew027"></div>
 </article>
-<article class="wrap story ew" id="ew-028" data-words="353">
+<article class="wrap story ew" id="ew-028" data-words="353" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 28 of 200 · Words 136–140</div>
     <h2><span class="sdn">5.28</span> Provide, Relationship, Usually, Evidence, Follow<span class="ewhi">शब्द 136–140 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -723,7 +756,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew028"></div>
 </article>
-<article class="wrap story ew" id="ew-029" data-words="367">
+<article class="wrap story ew" id="ew-029" data-words="367" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 29 of 200 · Words 141–145</div>
     <h2><span class="sdn">5.29</span> In fact, Never mind, Trust, Forward, Review<span class="ewhi">शब्द 141–145 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -731,7 +764,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew029"></div>
 </article>
-<article class="wrap story ew" id="ew-030" data-words="340">
+<article class="wrap story ew" id="ew-030" data-words="340" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 30 of 200 · Words 146–150</div>
     <h2><span class="sdn">5.30</span> Various, Attention, Quality, Complete, Serious<span class="ewhi">शब्द 146–150 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -739,7 +772,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew030"></div>
 </article>
-<article class="wrap story ew" id="ew-031" data-words="343">
+<article class="wrap story ew" id="ew-031" data-words="343" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 31 of 200 · Words 151–155</div>
     <h2><span class="sdn">5.31</span> Decision, Enjoy, Entire, Situation, Choice<span class="ewhi">शब्द 151–155 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -747,7 +780,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew031"></div>
 </article>
-<article class="wrap story ew" id="ew-032" data-words="361">
+<article class="wrap story ew" id="ew-032" data-words="361" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 32 of 200 · Words 156–160</div>
     <h2><span class="sdn">5.32</span> Continue, Currently, Due to, Increase, Seem<span class="ewhi">शब्द 156–160 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -755,7 +788,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew032"></div>
 </article>
-<article class="wrap story ew" id="ew-033" data-words="350">
+<article class="wrap story ew" id="ew-033" data-words="350" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 33 of 200 · Words 161–165</div>
     <h2><span class="sdn">5.33</span> Career, Difficult, Speak vs Talk, Goal, Success<span class="ewhi">शब्द 161–165 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -763,7 +796,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew033"></div>
 </article>
-<article class="wrap story ew" id="ew-034" data-words="390">
+<article class="wrap story ew" id="ew-034" data-words="390" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 34 of 200 · Words 166–170</div>
     <h2><span class="sdn">5.34</span> Offer, Rather than, Win vs Beat, Would rather, Growth<span class="ewhi">शब्द 166–170 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -771,7 +804,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew034"></div>
 </article>
-<article class="wrap story ew" id="ew-035" data-words="358">
+<article class="wrap story ew" id="ew-035" data-words="358" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 35 of 200 · Words 171–175</div>
     <h2><span class="sdn">5.35</span> Respect, Specific, Create, Recently, According to<span class="ewhi">शब्द 171–175 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -779,7 +812,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew035"></div>
 </article>
-<article class="wrap story ew" id="ew-036" data-words="361">
+<article class="wrap story ew" id="ew-036" data-words="361" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 36 of 200 · Words 176–180</div>
     <h2><span class="sdn">5.36</span> Allow, Difference, Expect, Fun vs Funny, Potential<span class="ewhi">शब्द 176–180 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -787,7 +820,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew036"></div>
 </article>
-<article class="wrap story ew" id="ew-037" data-words="367">
+<article class="wrap story ew" id="ew-037" data-words="367" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 37 of 200 · Words 181–185</div>
     <h2><span class="sdn">5.37</span> Despite, Join, Previous, Quickly, Consider<span class="ewhi">शब्द 181–185 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -795,7 +828,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew037"></div>
 </article>
-<article class="wrap story ew" id="ew-038" data-words="381">
+<article class="wrap story ew" id="ew-038" data-words="381" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 38 of 200 · Words 186–190</div>
     <h2><span class="sdn">5.38</span> Listen vs Hear, Absolutely, Come back, Come in, End up<span class="ewhi">शब्द 186–190 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -803,7 +836,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew038"></div>
 </article>
-<article class="wrap story ew" id="ew-039" data-words="394">
+<article class="wrap story ew" id="ew-039" data-words="394" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 39 of 200 · Words 191–195</div>
     <h2><span class="sdn">5.39</span> Everyday vs Every day, Find out, Get into, Give up, Go back<span class="ewhi">शब्द 191–195 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -811,7 +844,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew039"></div>
 </article>
-<article class="wrap story ew" id="ew-040" data-words="385">
+<article class="wrap story ew" id="ew-040" data-words="385" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 40 of 200 · Words 196–200</div>
     <h2><span class="sdn">5.40</span> Go on, Go through, Good at, Immediately, Keep up<span class="ewhi">शब्द 196–200 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -819,7 +852,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew040"></div>
 </article>
-<article class="wrap story ew" id="ew-041" data-words="378">
+<article class="wrap story ew" id="ew-041" data-words="378" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 41 of 200 · Words 201–205</div>
     <h2><span class="sdn">5.41</span> Look for, Look into, Look like, Look out, Look up<span class="ewhi">शब्द 201–205 · Level 2: रोज़मर्रा के</span></h2>
@@ -827,7 +860,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew041"></div>
 </article>
-<article class="wrap story ew" id="ew-042" data-words="390">
+<article class="wrap story ew" id="ew-042" data-words="390" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 42 of 200 · Words 206–210</div>
     <h2><span class="sdn">5.42</span> Show up, Significant, Take off, Take over, Take place<span class="ewhi">शब्द 206–210 · Level 2: रोज़मर्रा के</span></h2>
@@ -835,7 +868,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew042"></div>
 </article>
-<article class="wrap story ew" id="ew-043" data-words="403">
+<article class="wrap story ew" id="ew-043" data-words="403" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 43 of 200 · Words 211–215</div>
     <h2><span class="sdn">5.43</span> Unless, Work on, Work out, Agree, Instead of<span class="ewhi">शब्द 211–215 · Level 2: रोज़मर्रा के</span></h2>
@@ -843,7 +876,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew043"></div>
 </article>
-<article class="wrap story ew" id="ew-044" data-words="367">
+<article class="wrap story ew" id="ew-044" data-words="367" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 44 of 200 · Words 216–220</div>
     <h2><span class="sdn">5.44</span> Manager, Set up, Spend, Definitely, Knowledge<span class="ewhi">शब्द 216–220 · Level 2: रोज़मर्रा के</span></h2>
@@ -851,7 +884,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew044"></div>
 </article>
-<article class="wrap story ew" id="ew-045" data-words="353">
+<article class="wrap story ew" id="ew-045" data-words="353" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 45 of 200 · Words 221–225</div>
     <h2><span class="sdn">5.45</span> Opportunity, Care about, Contract, Reach, Approach<span class="ewhi">शब्द 221–225 · Level 2: रोज़मर्रा के</span></h2>
@@ -859,7 +892,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew045"></div>
 </article>
-<article class="wrap story ew" id="ew-046" data-words="346">
+<article class="wrap story ew" id="ew-046" data-words="346" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 46 of 200 · Words 226–230</div>
     <h2><span class="sdn">5.46</span> Weekend, Wonder, Effort, Imagine, Impact<span class="ewhi">शब्द 226–230 · Level 2: रोज़मर्रा के</span></h2>
@@ -867,7 +900,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew046"></div>
 </article>
-<article class="wrap story ew" id="ew-047" data-words="343">
+<article class="wrap story ew" id="ew-047" data-words="343" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 47 of 200 · Words 231–235</div>
     <h2><span class="sdn">5.47</span> Make sense, Protect, Choose, Literally, Necessary<span class="ewhi">शब्द 231–235 · Level 2: रोज़मर्रा के</span></h2>
@@ -875,7 +908,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew047"></div>
 </article>
-<article class="wrap story ew" id="ew-048" data-words="375">
+<article class="wrap story ew" id="ew-048" data-words="375" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 48 of 200 · Words 236–240</div>
     <h2><span class="sdn">5.48</span> Thus, Directly, Doubt, Notice, Call back<span class="ewhi">शब्द 236–240 · Level 2: रोज़मर्रा के</span></h2>
@@ -883,7 +916,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew048"></div>
 </article>
-<article class="wrap story ew" id="ew-049" data-words="333">
+<article class="wrap story ew" id="ew-049" data-words="333" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 49 of 200 · Words 241–245</div>
     <h2><span class="sdn">5.49</span> Effective, Explain, Agreement, Challenge, Equipment<span class="ewhi">शब्द 241–245 · Level 2: रोज़मर्रा के</span></h2>
@@ -891,7 +924,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew049"></div>
 </article>
-<article class="wrap story ew" id="ew-050" data-words="355">
+<article class="wrap story ew" id="ew-050" data-words="355" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 50 of 200 · Words 246–250</div>
     <h2><span class="sdn">5.50</span> Eventually, Otherwise, Purpose, Responsible, Avoid<span class="ewhi">शब्द 246–250 · Level 2: रोज़मर्रा के</span></h2>
@@ -899,7 +932,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew050"></div>
 </article>
-<article class="wrap story ew" id="ew-051" data-words="349">
+<article class="wrap story ew" id="ew-051" data-words="349" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 51 of 200 · Words 251–255</div>
     <h2><span class="sdn">5.51</span> Environment, Therefore, Weather, Condition, Interview<span class="ewhi">शब्द 251–255 · Level 2: रोज़मर्रा के</span></h2>
@@ -907,7 +940,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew051"></div>
 </article>
-<article class="wrap story ew" id="ew-052" data-words="392">
+<article class="wrap story ew" id="ew-052" data-words="392" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 52 of 200 · Words 256–260</div>
     <h2><span class="sdn">5.52</span> Accept, Attempt, Holiday vs Leave, Traffic, Demand<span class="ewhi">शब्द 256–260 · Level 2: रोज़मर्रा के</span></h2>
@@ -915,7 +948,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew052"></div>
 </article>
-<article class="wrap story ew" id="ew-053" data-words="350">
+<article class="wrap story ew" id="ew-053" data-words="350" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 53 of 200 · Words 261–265</div>
     <h2><span class="sdn">5.53</span> Pay attention, Solution, Structure, Worry, Belief vs Believe<span class="ewhi">शब्द 261–265 · Level 2: रोज़मर्रा के</span></h2>
@@ -923,7 +956,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew053"></div>
 </article>
-<article class="wrap story ew" id="ew-054" data-words="355">
+<article class="wrap story ew" id="ew-054" data-words="355" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 54 of 200 · Words 266–270</div>
     <h2><span class="sdn">5.54</span> Previously, Realise, Separate, Benefit, Budget<span class="ewhi">शब्द 266–270 · Level 2: रोज़मर्रा के</span></h2>
@@ -931,7 +964,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew054"></div>
 </article>
-<article class="wrap story ew" id="ew-055" data-words="376">
+<article class="wrap story ew" id="ew-055" data-words="376" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 55 of 200 · Words 271–275</div>
     <h2><span class="sdn">5.55</span> Quiet vs Quite, Target, Waste, Whose vs Who's, Apparently<span class="ewhi">शब्द 271–275 · Level 2: रोज़मर्रा के</span></h2>
@@ -939,7 +972,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew055"></div>
 </article>
-<article class="wrap story ew" id="ew-056" data-words="411">
+<article class="wrap story ew" id="ew-056" data-words="411" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 56 of 200 · Words 276–280</div>
     <h2><span class="sdn">5.56</span> By vs Until, Healthy, Obviously, Option, Dangerous<span class="ewhi">शब्द 276–280 · Level 2: रोज़मर्रा के</span></h2>
@@ -947,7 +980,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew056"></div>
 </article>
-<article class="wrap story ew" id="ew-057" data-words="358">
+<article class="wrap story ew" id="ew-057" data-words="358" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 57 of 200 · Words 281–285</div>
     <h2><span class="sdn">5.57</span> Handle, Improve, Prevent, Trouble, Accept vs Except<span class="ewhi">शब्द 281–285 · Level 2: रोज़मर्रा के</span></h2>
@@ -955,7 +988,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew057"></div>
 </article>
-<article class="wrap story ew" id="ew-058" data-words="354">
+<article class="wrap story ew" id="ew-058" data-words="354" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 58 of 200 · Words 286–290</div>
     <h2><span class="sdn">5.58</span> Advantage, Aware, Decide, Function, Influence<span class="ewhi">शब्द 286–290 · Level 2: रोज़मर्रा के</span></h2>
@@ -963,7 +996,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew058"></div>
 </article>
-<article class="wrap story ew" id="ew-059" data-words="361">
+<article class="wrap story ew" id="ew-059" data-words="361" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 59 of 200 · Words 291–295</div>
     <h2><span class="sdn">5.59</span> Pay for, Progress, Require, Neither, Patient<span class="ewhi">शब्द 291–295 · Level 2: रोज़मर्रा के</span></h2>
@@ -971,7 +1004,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew059"></div>
 </article>
-<article class="wrap story ew" id="ew-060" data-words="356">
+<article class="wrap story ew" id="ew-060" data-words="356" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 60 of 200 · Words 296–300</div>
     <h2><span class="sdn">5.60</span> Prove, Request, Busy, Conversation, Develop<span class="ewhi">शब्द 296–300 · Level 2: रोज़मर्रा के</span></h2>
@@ -979,7 +1012,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew060"></div>
 </article>
-<article class="wrap story ew" id="ew-061" data-words="412">
+<article class="wrap story ew" id="ew-061" data-words="412" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 61 of 200 · Words 301–305</div>
     <h2><span class="sdn">5.61</span> Fewer vs Less, Responsibility, Slightly, Suggest, Appreciate<span class="ewhi">शब्द 301–305 · Level 2: रोज़मर्रा के</span></h2>
@@ -987,7 +1020,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew061"></div>
 </article>
-<article class="wrap story ew" id="ew-062" data-words="364">
+<article class="wrap story ew" id="ew-062" data-words="364" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 62 of 200 · Words 306–310</div>
     <h2><span class="sdn">5.62</span> Go ahead, In addition, Injury, Strategy, Honest<span class="ewhi">शब्द 306–310 · Level 2: रोज़मर्रा के</span></h2>
@@ -995,7 +1028,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew062"></div>
 </article>
-<article class="wrap story ew" id="ew-063" data-words="395">
+<article class="wrap story ew" id="ew-063" data-words="395" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 63 of 200 · Words 311–315</div>
     <h2><span class="sdn">5.63</span> Medicine, Mention, Move on, Personal vs Personnel, Reduce<span class="ewhi">शब्द 311–315 · Level 2: रोज़मर्रा के</span></h2>
@@ -1003,7 +1036,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew063"></div>
 </article>
-<article class="wrap story ew" id="ew-064" data-words="357">
+<article class="wrap story ew" id="ew-064" data-words="357" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 64 of 200 · Words 316–320</div>
     <h2><span class="sdn">5.64</span> Wait for, Clothes, Emergency, Failure, Fair enough<span class="ewhi">शब्द 316–320 · Level 2: रोज़मर्रा के</span></h2>
@@ -1011,7 +1044,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew064"></div>
 </article>
-<article class="wrap story ew" id="ew-065" data-words="383">
+<article class="wrap story ew" id="ew-065" data-words="383" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 65 of 200 · Words 321–325</div>
     <h2><span class="sdn">5.65</span> Late vs Lately, Quarter, Remember vs Remind, Useful, Watch out<span class="ewhi">शब्द 321–325 · Level 2: रोज़मर्रा के</span></h2>
@@ -1019,7 +1052,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew065"></div>
 </article>
-<article class="wrap story ew" id="ew-066" data-words="413">
+<article class="wrap story ew" id="ew-066" data-words="413" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 66 of 200 · Words 326–330</div>
     <h2><span class="sdn">5.66</span> Accident, As long as, As well as, By the way, Capacity<span class="ewhi">शब्द 326–330 · Level 2: रोज़मर्रा के</span></h2>
@@ -1027,7 +1060,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew066"></div>
 </article>
-<article class="wrap story ew" id="ew-067" data-words="374">
+<article class="wrap story ew" id="ew-067" data-words="374" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 67 of 200 · Words 331–335</div>
     <h2><span class="sdn">5.67</span> Could you please, First of all, From now on, Let me know, Remove<span class="ewhi">शब्द 331–335 · Level 2: रोज़मर्रा के</span></h2>
@@ -1035,7 +1068,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew067"></div>
 </article>
-<article class="wrap story ew" id="ew-068" data-words="384">
+<article class="wrap story ew" id="ew-068" data-words="384" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 68 of 200 · Words 336–340</div>
     <h2><span class="sdn">5.68</span> Take your time, Tired, Why don't we, As if, Deal with<span class="ewhi">शब्द 336–340 · Level 2: रोज़मर्रा के</span></h2>
@@ -1043,7 +1076,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew068"></div>
 </article>
-<article class="wrap story ew" id="ew-069" data-words="394">
+<article class="wrap story ew" id="ew-069" data-words="394" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 69 of 200 · Words 341–345</div>
     <h2><span class="sdn">5.69</span> Depend on, Ensure, Profit, Turn down, Turn on<span class="ewhi">शब्द 341–345 · Level 2: रोज़मर्रा के</span></h2>
@@ -1051,7 +1084,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew069"></div>
 </article>
-<article class="wrap story ew" id="ew-070" data-words="391">
+<article class="wrap story ew" id="ew-070" data-words="391" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 70 of 200 · Words 346–350</div>
     <h2><span class="sdn">5.70</span> Turn out, Turn up, Behaviour, Check in, Check out<span class="ewhi">शब्द 346–350 · Level 2: रोज़मर्रा के</span></h2>
@@ -1059,7 +1092,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew070"></div>
 </article>
-<article class="wrap story ew" id="ew-071" data-words="360">
+<article class="wrap story ew" id="ew-071" data-words="360" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 71 of 200 · Words 351–355</div>
     <h2><span class="sdn">5.71</span> Expensive, Suddenly, Update, Kindly vs Please, Loan<span class="ewhi">शब्द 351–355 · Level 2: रोज़मर्रा के</span></h2>
@@ -1067,7 +1100,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew071"></div>
 </article>
-<article class="wrap story ew" id="ew-072" data-words="369">
+<article class="wrap story ew" id="ew-072" data-words="369" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 72 of 200 · Words 356–360</div>
     <h2><span class="sdn">5.72</span> Appropriate, Factor, Mistake, Regarding, Schedule<span class="ewhi">शब्द 356–360 · Level 2: रोज़मर्रा के</span></h2>
@@ -1075,7 +1108,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew072"></div>
 </article>
-<article class="wrap story ew" id="ew-073" data-words="414">
+<article class="wrap story ew" id="ew-073" data-words="414" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 73 of 200 · Words 361–365</div>
     <h2><span class="sdn">5.73</span> Angry, Comfortable, Hotel vs Restaurant, Affect vs Effect, Bring up<span class="ewhi">शब्द 361–365 · Level 2: रोज़मर्रा के</span></h2>
@@ -1083,7 +1116,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew073"></div>
 </article>
-<article class="wrap story ew" id="ew-074" data-words="353">
+<article class="wrap story ew" id="ew-074" data-words="353" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 74 of 200 · Words 366–370</div>
     <h2><span class="sdn">5.74</span> Journey, Maintain, Properly, Revenue, Basically<span class="ewhi">शब्द 366–370 · Level 2: रोज़मर्रा के</span></h2>
@@ -1091,7 +1124,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew074"></div>
 </article>
-<article class="wrap story ew" id="ew-075" data-words="423">
+<article class="wrap story ew" id="ew-075" data-words="423" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 75 of 200 · Words 371–375</div>
     <h2><span class="sdn">5.75</span> Blame, Come across, Obvious, Raise vs Rise, Lose vs Loose<span class="ewhi">शब्द 371–375 · Level 2: रोज़मर्रा के</span></h2>
@@ -1099,7 +1132,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew075"></div>
 </article>
-<article class="wrap story ew" id="ew-076" data-words="335">
+<article class="wrap story ew" id="ew-076" data-words="335" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 76 of 200 · Words 376–380</div>
     <h2><span class="sdn">5.76</span> Struggle, Unfortunately, Customer, Essential, Familiar<span class="ewhi">शब्द 376–380 · Level 2: रोज़मर्रा के</span></h2>
@@ -1107,7 +1140,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew076"></div>
 </article>
-<article class="wrap story ew" id="ew-077" data-words="404">
+<article class="wrap story ew" id="ew-077" data-words="404" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 77 of 200 · Words 381–385</div>
     <h2><span class="sdn">5.77</span> Recommend, Relevant, As a result, As for, Back up<span class="ewhi">शब्द 381–385 · Level 2: रोज़मर्रा के</span></h2>
@@ -1115,7 +1148,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew077"></div>
 </article>
-<article class="wrap story ew" id="ew-078" data-words="365">
+<article class="wrap story ew" id="ew-078" data-words="365" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 78 of 200 · Words 386–390</div>
     <h2><span class="sdn">5.78</span> Creative, In order to, More or less, Put on, Deserve<span class="ewhi">शब्द 386–390 · Level 2: रोज़मर्रा के</span></h2>
@@ -1123,7 +1156,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew078"></div>
 </article>
-<article class="wrap story ew" id="ew-079" data-words="395">
+<article class="wrap story ew" id="ew-079" data-words="395" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 79 of 200 · Words 391–395</div>
     <h2><span class="sdn">5.79</span> Lie vs Lay, Thank you for, Admit, Attitude, Dedicated<span class="ewhi">शब्द 391–395 · Level 2: रोज़मर्रा के</span></h2>
@@ -1131,7 +1164,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew079"></div>
 </article>
-<article class="wrap story ew" id="ew-080" data-words="369">
+<article class="wrap story ew" id="ew-080" data-words="369" data-part="Level 2 · रोज़मर्रा के">
   <header>
     <div class="kicker">English · Set 80 of 200 · Words 396–400</div>
     <h2><span class="sdn">5.80</span> Replace, Accurate, Achieve, Afford, Assume<span class="ewhi">शब्द 396–400 · Level 2: रोज़मर्रा के</span></h2>
@@ -1139,7 +1172,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew080"></div>
 </article>
-<article class="wrap story ew" id="ew-081" data-words="365">
+<article class="wrap story ew" id="ew-081" data-words="365" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 81 of 200 · Words 401–405</div>
     <h2><span class="sdn">5.81</span> Competitive, Detail, Hold on, Personally, Prefer<span class="ewhi">शब्द 401–405 · Level 3: काम और बातचीत के</span></h2>
@@ -1147,7 +1180,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew081"></div>
 </article>
-<article class="wrap story ew" id="ew-082" data-words="369">
+<article class="wrap story ew" id="ew-082" data-words="369" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 82 of 200 · Words 406–410</div>
     <h2><span class="sdn">5.82</span> Sometime vs Sometimes, Break down, Break up, Describe, Frequently<span class="ewhi">शब्द 406–410 · Level 3: काम और बातचीत के</span></h2>
@@ -1155,7 +1188,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew082"></div>
 </article>
-<article class="wrap story ew" id="ew-083" data-words="364">
+<article class="wrap story ew" id="ew-083" data-words="364" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 83 of 200 · Words 411–415</div>
     <h2><span class="sdn">5.83</span> Hopefully, Perspective, Suppose, You'd better, Attend<span class="ewhi">शब्द 411–415 · Level 3: काम और बातचीत के</span></h2>
@@ -1163,7 +1196,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew083"></div>
 </article>
-<article class="wrap story ew" id="ew-084" data-words="391">
+<article class="wrap story ew" id="ew-084" data-words="391" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 84 of 200 · Words 416–420</div>
     <h2><span class="sdn">5.84</span> Lonely vs Alone, Client, Manage, Constantly, Hardly<span class="ewhi">शब्द 416–420 · Level 3: काम और बातचीत के</span></h2>
@@ -1171,7 +1204,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew084"></div>
 </article>
-<article class="wrap story ew" id="ew-085" data-words="427">
+<article class="wrap story ew" id="ew-085" data-words="427" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 85 of 200 · Words 421–425</div>
     <h2><span class="sdn">5.85</span> Respond, Brief, Follow up, Recognise, Stand out<span class="ewhi">शब्द 421–425 · Level 3: काम और बातचीत के</span></h2>
@@ -1179,7 +1212,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew085"></div>
 </article>
-<article class="wrap story ew" id="ew-086" data-words="377">
+<article class="wrap story ew" id="ew-086" data-words="377" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 86 of 200 · Words 426–430</div>
     <h2><span class="sdn">5.86</span> Survive, Would you mind, Apart from, Trend, Approval<span class="ewhi">शब्द 426–430 · Level 3: काम और बातचीत के</span></h2>
@@ -1187,7 +1220,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew086"></div>
 </article>
-<article class="wrap story ew" id="ew-087" data-words="418">
+<article class="wrap story ew" id="ew-087" data-words="418" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 87 of 200 · Words 431–435</div>
     <h2><span class="sdn">5.87</span> As soon as possible, Come up with, Itself, Look after, On the other hand<span class="ewhi">शब्द 431–435 · Level 3: काम और बातचीत के</span></h2>
@@ -1195,7 +1228,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew087"></div>
 </article>
-<article class="wrap story ew" id="ew-088" data-words="343">
+<article class="wrap story ew" id="ew-088" data-words="343" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 88 of 200 · Words 436–440</div>
     <h2><span class="sdn">5.88</span> Permission, Appointment, Celebrate, It doesn't matter, Repeat<span class="ewhi">शब्द 436–440 · Level 3: काम और बातचीत के</span></h2>
@@ -1203,7 +1236,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew088"></div>
 </article>
-<article class="wrap story ew" id="ew-089" data-words="368">
+<article class="wrap story ew" id="ew-089" data-words="368" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 89 of 200 · Words 441–445</div>
     <h2><span class="sdn">5.89</span> Consistent, Relative, Temporary, Add up, Complicated<span class="ewhi">शब्द 441–445 · Level 3: काम और बातचीत के</span></h2>
@@ -1211,7 +1244,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew089"></div>
 </article>
-<article class="wrap story ew" id="ew-090" data-words="361">
+<article class="wrap story ew" id="ew-090" data-words="361" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 90 of 200 · Words 446–450</div>
     <h2><span class="sdn">5.90</span> I'd like to, Argue, Carefully, Establish, Pick up<span class="ewhi">शब्द 446–450 · Level 3: काम और बातचीत के</span></h2>
@@ -1219,7 +1252,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew090"></div>
 </article>
-<article class="wrap story ew" id="ew-091" data-words="429">
+<article class="wrap story ew" id="ew-091" data-words="429" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 91 of 200 · Words 451–455</div>
     <h2><span class="sdn">5.91</span> Transition, Compare, Curious, Encourage, Figure out<span class="ewhi">शब्द 451–455 · Level 3: काम और बातचीत के</span></h2>
@@ -1227,7 +1260,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew091"></div>
 </article>
-<article class="wrap story ew" id="ew-092" data-words="367">
+<article class="wrap story ew" id="ew-092" data-words="367" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 92 of 200 · Words 456–460</div>
     <h2><span class="sdn">5.92</span> Unusual, Historic vs Historical, Commitment, Confident, I'm afraid<span class="ewhi">शब्द 456–460 · Level 3: काम और बातचीत के</span></h2>
@@ -1235,7 +1268,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew092"></div>
 </article>
-<article class="wrap story ew" id="ew-093" data-words="346">
+<article class="wrap story ew" id="ew-093" data-words="346" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 93 of 200 · Words 461–465</div>
     <h2><span class="sdn">5.93</span> Assist, Disappointed, Efficient, Nervous, Participate<span class="ewhi">शब्द 461–465 · Level 3: काम और बातचीत के</span></h2>
@@ -1243,7 +1276,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew093"></div>
 </article>
-<article class="wrap story ew" id="ew-094" data-words="344">
+<article class="wrap story ew" id="ew-094" data-words="344" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 94 of 200 · Words 466–470</div>
     <h2><span class="sdn">5.94</span> Rarely, Skill, Cousin, Married to, Priority<span class="ewhi">शब्द 466–470 · Level 3: काम और बातचीत के</span></h2>
@@ -1251,7 +1284,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew094"></div>
 </article>
-<article class="wrap story ew" id="ew-095" data-words="401">
+<article class="wrap story ew" id="ew-095" data-words="401" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 95 of 200 · Words 471–475</div>
     <h2><span class="sdn">5.95</span> Promotion, Whereas, Write down, At the end vs In the end, Confirm<span class="ewhi">शब्द 471–475 · Level 3: काम और बातचीत के</span></h2>
@@ -1259,7 +1292,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew095"></div>
 </article>
-<article class="wrap story ew" id="ew-096" data-words="379">
+<article class="wrap story ew" id="ew-096" data-words="379" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 96 of 200 · Words 476–480</div>
     <h2><span class="sdn">5.96</span> Congratulations, Delay, Discuss vs Talk about, Either or, Get over<span class="ewhi">शब्द 476–480 · Level 3: काम और बातचीत के</span></h2>
@@ -1267,7 +1300,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew096"></div>
 </article>
-<article class="wrap story ew" id="ew-097" data-words="407">
+<article class="wrap story ew" id="ew-097" data-words="407" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 97 of 200 · Words 481–485</div>
     <h2><span class="sdn">5.97</span> Hire, Look forward to, Obtain, Track record, Wednesday<span class="ewhi">शब्द 481–485 · Level 3: काम और बातचीत के</span></h2>
@@ -1275,7 +1308,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew097"></div>
 </article>
-<article class="wrap story ew" id="ew-098" data-words="362">
+<article class="wrap story ew" id="ew-098" data-words="362" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 98 of 200 · Words 486–490</div>
     <h2><span class="sdn">5.98</span> What do you do, Occasionally, Refuse, Resource, In advance<span class="ewhi">शब्द 486–490 · Level 3: काम और बातचीत के</span></h2>
@@ -1283,7 +1316,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew098"></div>
 </article>
-<article class="wrap story ew" id="ew-099" data-words="357">
+<article class="wrap story ew" id="ew-099" data-words="357" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 99 of 200 · Words 491–495</div>
     <h2><span class="sdn">5.99</span> Sort out, Suitable, Introduce, Monitor, Summary<span class="ewhi">शब्द 491–495 · Level 3: काम और बातचीत के</span></h2>
@@ -1291,7 +1324,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew099"></div>
 </article>
-<article class="wrap story ew" id="ew-100" data-words="476">
+<article class="wrap story ew" id="ew-100" data-words="476" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 100 of 200 · Words 496–500</div>
     <h2><span class="sdn">5.100</span> A lot of, Get back to, Get used to, Initiative, Make up for<span class="ewhi">शब्द 496–500 · Level 3: काम और बातचीत के</span></h2>
@@ -1299,7 +1332,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew100"></div>
 </article>
-<article class="wrap story ew" id="ew-101" data-words="337">
+<article class="wrap story ew" id="ew-101" data-words="337" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 101 of 200 · Words 501–505</div>
     <h2><span class="sdn">5.101</span> Objective, Salary, Take part in, Discount, Grateful<span class="ewhi">शब्द 501–505 · Level 3: काम और बातचीत के</span></h2>
@@ -1307,7 +1340,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew101"></div>
 </article>
-<article class="wrap story ew" id="ew-102" data-words="336">
+<article class="wrap story ew" id="ew-102" data-words="336" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 102 of 200 · Words 506–510</div>
     <h2><span class="sdn">5.102</span> Indicate, Just a moment, Outcome, Contribute, Deny<span class="ewhi">शब्द 506–510 · Level 3: काम और बातचीत के</span></h2>
@@ -1315,7 +1348,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew102"></div>
 </article>
-<article class="wrap story ew" id="ew-103" data-words="421">
+<article class="wrap story ew" id="ew-103" data-words="421" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 103 of 200 · Words 511–515</div>
     <h2><span class="sdn">5.103</span> Depressed vs Sad, Extend, Strength vs Weakness, Advice vs Advise, Interested in<span class="ewhi">शब्द 511–515 · Level 3: काम और बातचीत के</span></h2>
@@ -1323,7 +1356,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew103"></div>
 </article>
-<article class="wrap story ew" id="ew-104" data-words="421">
+<article class="wrap story ew" id="ew-104" data-words="421" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 104 of 200 · Words 516–520</div>
     <h2><span class="sdn">5.104</span> Feedback, For instance, Take care of, Agenda, Belong to<span class="ewhi">शब्द 516–520 · Level 3: काम और बातचीत के</span></h2>
@@ -1331,7 +1364,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew104"></div>
 </article>
-<article class="wrap story ew" id="ew-105" data-words="455">
+<article class="wrap story ew" id="ew-105" data-words="455" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 105 of 200 · Words 521–525</div>
     <h2><span class="sdn">5.105</span> Discuss (no “about”), Get rid of, Give away, Go over, Good luck<span class="ewhi">शब्द 521–525 · Level 3: काम और बातचीत के</span></h2>
@@ -1339,7 +1372,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew105"></div>
 </article>
-<article class="wrap story ew" id="ew-106" data-words="401">
+<article class="wrap story ew" id="ew-106" data-words="401" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 106 of 200 · Words 526–530</div>
     <h2><span class="sdn">5.106</span> Invite, Myself vs I am, Run into, Sounds good, To be honest<span class="ewhi">शब्द 526–530 · Level 3: काम और बातचीत के</span></h2>
@@ -1347,7 +1380,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew106"></div>
 </article>
-<article class="wrap story ew" id="ew-107" data-words="388">
+<article class="wrap story ew" id="ew-107" data-words="388" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 107 of 200 · Words 531–535</div>
     <h2><span class="sdn">5.107</span> Turn into, Used for, Years old, Eligible, Estimate<span class="ewhi">शब्द 531–535 · Level 3: काम और बातचीत के</span></h2>
@@ -1355,7 +1388,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew107"></div>
 </article>
-<article class="wrap story ew" id="ew-108" data-words="383">
+<article class="wrap story ew" id="ew-108" data-words="383" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 108 of 200 · Words 536–540</div>
     <h2><span class="sdn">5.108</span> Excuse me, Furniture, Relax, Reliable, Touch base<span class="ewhi">शब्द 536–540 · Level 3: काम और बातचीत के</span></h2>
@@ -1363,7 +1396,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew108"></div>
 </article>
-<article class="wrap story ew" id="ew-109" data-words="351">
+<article class="wrap story ew" id="ew-109" data-words="351" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 109 of 200 · Words 541–545</div>
     <h2><span class="sdn">5.109</span> Crucial, Grow up, Principal vs Principle, Sit down, Submit<span class="ewhi">शब्द 541–545 · Level 3: काम और बातचीत के</span></h2>
@@ -1371,7 +1404,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew109"></div>
 </article>
-<article class="wrap story ew" id="ew-110" data-words="418">
+<article class="wrap story ew" id="ew-110" data-words="418" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 110 of 200 · Words 546–550</div>
     <h2><span class="sdn">5.110</span> Carry on, Carry out, Cost-effective, Overcome, Besides vs Beside<span class="ewhi">शब्द 546–550 · Level 3: काम और बातचीत के</span></h2>
@@ -1379,7 +1412,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew110"></div>
 </article>
-<article class="wrap story ew" id="ew-111" data-words="371">
+<article class="wrap story ew" id="ew-111" data-words="371" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 111 of 200 · Words 551–555</div>
     <h2><span class="sdn">5.111</span> Convince, Exam, Requirement, Catch up, Forgive<span class="ewhi">शब्द 551–555 · Level 3: काम और बातचीत के</span></h2>
@@ -1387,7 +1420,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew111"></div>
 </article>
-<article class="wrap story ew" id="ew-112" data-words="362">
+<article class="wrap story ew" id="ew-112" data-words="362" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 112 of 200 · Words 556–560</div>
     <h2><span class="sdn">5.112</span> Nevertheless, Run out of, Habit, Jealous, Lazy<span class="ewhi">शब्द 556–560 · Level 3: काम और बातचीत के</span></h2>
@@ -1395,7 +1428,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew112"></div>
 </article>
-<article class="wrap story ew" id="ew-113" data-words="352">
+<article class="wrap story ew" id="ew-113" data-words="352" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 113 of 200 · Words 561–565</div>
     <h2><span class="sdn">5.113</span> Step by step, Complain, Expense, Slow down, Strict<span class="ewhi">शब्द 561–565 · Level 3: काम और बातचीत के</span></h2>
@@ -1403,7 +1436,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew113"></div>
 </article>
-<article class="wrap story ew" id="ew-114" data-words="354">
+<article class="wrap story ew" id="ew-114" data-words="354" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 114 of 200 · Words 566–570</div>
     <h2><span class="sdn">5.114</span> Productive, Clever, Gradually, Highlight, In terms of<span class="ewhi">शब्द 566–570 · Level 3: काम और बातचीत के</span></h2>
@@ -1411,7 +1444,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew114"></div>
 </article>
-<article class="wrap story ew" id="ew-115" data-words="396">
+<article class="wrap story ew" id="ew-115" data-words="396" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 115 of 200 · Words 571–575</div>
     <h2><span class="sdn">5.115</span> Regardless of, Throw away, Vulnerable, Demonstrate, Generous<span class="ewhi">शब्द 571–575 · Level 3: काम और बातचीत के</span></h2>
@@ -1419,7 +1452,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew115"></div>
 </article>
-<article class="wrap story ew" id="ew-116" data-words="444">
+<article class="wrap story ew" id="ew-116" data-words="444" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 116 of 200 · Words 576–580</div>
     <h2><span class="sdn">5.116</span> Implement, In spite of, Not only but also, One of my friends, Apply for<span class="ewhi">शब्द 576–580 · Level 3: काम और बातचीत के</span></h2>
@@ -1427,7 +1460,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew116"></div>
 </article>
-<article class="wrap story ew" id="ew-117" data-words="413">
+<article class="wrap story ew" id="ew-117" data-words="413" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 117 of 200 · Words 581–585</div>
     <h2><span class="sdn">5.117</span> Economic vs Economical, Insight, Sustainable, Acknowledge, Cancel<span class="ewhi">शब्द 581–585 · Level 3: काम और बातचीत के</span></h2>
@@ -1435,7 +1468,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew117"></div>
 </article>
-<article class="wrap story ew" id="ew-118" data-words="362">
+<article class="wrap story ew" id="ew-118" data-words="362" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 118 of 200 · Words 586–590</div>
     <h2><span class="sdn">5.118</span> Compliance, Resolve, Apologise, Bored vs Boring, Moreover<span class="ewhi">शब्द 586–590 · Level 3: काम और बातचीत के</span></h2>
@@ -1443,7 +1476,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew118"></div>
 </article>
-<article class="wrap story ew" id="ew-119" data-words="368">
+<article class="wrap story ew" id="ew-119" data-words="368" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 119 of 200 · Words 591–595</div>
     <h2><span class="sdn">5.119</span> Shut down, Convenient, Eliminate, Inform, Timeline<span class="ewhi">शब्द 591–595 · Level 3: काम और बातचीत के</span></h2>
@@ -1451,7 +1484,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew119"></div>
 </article>
-<article class="wrap story ew" id="ew-120" data-words="396">
+<article class="wrap story ew" id="ew-120" data-words="396" data-part="Level 3 · काम और बातचीत के">
   <header>
     <div class="kicker">English · Set 120 of 200 · Words 596–600</div>
     <h2><span class="sdn">5.120</span> Urgent, Get along with, Instruction, Stick to, Combine<span class="ewhi">शब्द 596–600 · Level 3: काम और बातचीत के</span></h2>
@@ -1459,7 +1492,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew120"></div>
 </article>
-<article class="wrap story ew" id="ew-121" data-words="357">
+<article class="wrap story ew" id="ew-121" data-words="357" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 121 of 200 · Words 601–605</div>
     <h2><span class="sdn">5.121</span> Flexible, Homework, Mandatory, Precise, Roll out<span class="ewhi">शब्द 601–605 · Level 4: निखार लाने वाले</span></h2>
@@ -1467,7 +1500,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew121"></div>
 </article>
-<article class="wrap story ew" id="ew-122" data-words="388">
+<article class="wrap story ew" id="ew-122" data-words="388" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 122 of 200 · Words 606–610</div>
     <h2><span class="sdn">5.122</span> Deadline, Divide, Diplomatic, Neighbour, Selfish<span class="ewhi">शब्द 606–610 · Level 4: निखार लाने वाले</span></h2>
@@ -1475,7 +1508,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew122"></div>
 </article>
-<article class="wrap story ew" id="ew-123" data-words="402">
+<article class="wrap story ew" id="ew-123" data-words="402" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 123 of 200 · Words 611–615</div>
     <h2><span class="sdn">5.123</span> Hurry up, Keep in mind, Meanwhile, No worries, Point out<span class="ewhi">शब्द 611–615 · Level 4: निखार लाने वाले</span></h2>
@@ -1483,7 +1516,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew123"></div>
 </article>
-<article class="wrap story ew" id="ew-124" data-words="394">
+<article class="wrap story ew" id="ew-124" data-words="394" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 124 of 200 · Words 616–620</div>
     <h2><span class="sdn">5.124</span> Shall we, Try on, At the same time, For the time being, I'm on my way<span class="ewhi">शब्द 616–620 · Level 4: निखार लाने वाले</span></h2>
@@ -1491,7 +1524,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew124"></div>
 </article>
-<article class="wrap story ew" id="ew-125" data-words="417">
+<article class="wrap story ew" id="ew-125" data-words="417" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 125 of 200 · Words 621–625</div>
     <h2><span class="sdn">5.125</span> If I were you, It's up to you, Long time no see, Exhausted, Momentum<span class="ewhi">शब्द 621–625 · Level 4: निखार लाने वाले</span></h2>
@@ -1499,7 +1532,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew125"></div>
 </article>
-<article class="wrap story ew" id="ew-126" data-words="376">
+<article class="wrap story ew" id="ew-126" data-words="376" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 126 of 200 · Words 626–630</div>
     <h2><span class="sdn">5.126</span> Accomplish, Embarrassed, In my opinion, Enhance, I see your point<span class="ewhi">शब्द 626–630 · Level 4: निखार लाने वाले</span></h2>
@@ -1507,7 +1540,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew126"></div>
 </article>
-<article class="wrap story ew" id="ew-127" data-words="402">
+<article class="wrap story ew" id="ew-127" data-words="402" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 127 of 200 · Words 631–635</div>
     <h2><span class="sdn">5.127</span> Fill in, Once in a while, Evaluate, Arrange, Cut out<span class="ewhi">शब्द 631–635 · Level 4: निखार लाने वाले</span></h2>
@@ -1515,7 +1548,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew127"></div>
 </article>
-<article class="wrap story ew" id="ew-128" data-words="394">
+<article class="wrap story ew" id="ew-128" data-words="394" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 128 of 200 · Words 636–640</div>
     <h2><span class="sdn">5.128</span> Give in, Hand in, In the meantime, Inspire, Leave out<span class="ewhi">शब्द 636–640 · Level 4: निखार लाने वाले</span></h2>
@@ -1523,7 +1556,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew128"></div>
 </article>
-<article class="wrap story ew" id="ew-129" data-words="415">
+<article class="wrap story ew" id="ew-129" data-words="415" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 129 of 200 · Words 641–645</div>
     <h2><span class="sdn">5.129</span> Provided that, Put off, Today morning, Negotiate, Colleague<span class="ewhi">शब्द 641–645 · Level 4: निखार लाने वाले</span></h2>
@@ -1531,7 +1564,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew129"></div>
 </article>
-<article class="wrap story ew" id="ew-130" data-words="432">
+<article class="wrap story ew" id="ew-130" data-words="432" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 130 of 200 · Words 646–650</div>
     <h2><span class="sdn">5.130</span> Compelling, Hang out, Switch off, Admire, Headache<span class="ewhi">शब्द 646–650 · Level 4: निखार लाने वाले</span></h2>
@@ -1539,7 +1572,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew130"></div>
 </article>
-<article class="wrap story ew" id="ew-131" data-words="388">
+<article class="wrap story ew" id="ew-131" data-words="388" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 131 of 200 · Words 651–655</div>
     <h2><span class="sdn">5.131</span> Resign, Thorough, Action item, Ambitious, Annoyed<span class="ewhi">शब्द 651–655 · Level 4: निखार लाने वाले</span></h2>
@@ -1547,7 +1580,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew131"></div>
 </article>
-<article class="wrap story ew" id="ew-132" data-words="419">
+<article class="wrap story ew" id="ew-132" data-words="419" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 132 of 200 · Words 656–660</div>
     <h2><span class="sdn">5.132</span> Execute, Polite vs Rude, Vegetable, Best regards, Circle back<span class="ewhi">शब्द 656–660 · Level 4: निखार लाने वाले</span></h2>
@@ -1555,7 +1588,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew132"></div>
 </article>
-<article class="wrap story ew" id="ew-133" data-words="368">
+<article class="wrap story ew" id="ew-133" data-words="368" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 133 of 200 · Words 661–665</div>
     <h2><span class="sdn">5.133</span> Affection, Calm down, Competent, Receipt, Big deal<span class="ewhi">शब्द 661–665 · Level 4: निखार लाने वाले</span></h2>
@@ -1563,7 +1596,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew133"></div>
 </article>
-<article class="wrap story ew" id="ew-134" data-words="389">
+<article class="wrap story ew" id="ew-134" data-words="389" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 134 of 200 · Words 666–670</div>
     <h2><span class="sdn">5.134</span> Change your mind, Confidential, Count on, Drop off, Face to face<span class="ewhi">शब्द 666–670 · Level 4: निखार लाने वाले</span></h2>
@@ -1571,7 +1604,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew134"></div>
 </article>
-<article class="wrap story ew" id="ew-135" data-words="529">
+<article class="wrap story ew" id="ew-135" data-words="529" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 135 of 200 · Words 671–675</div>
     <h2><span class="sdn">5.135</span> Speak up, Step up, Leverage, Overwhelmed, Correlation<span class="ewhi">शब्द 671–675 · Level 4: निखार लाने वाले</span></h2>
@@ -1579,7 +1612,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew135"></div>
 </article>
-<article class="wrap story ew" id="ew-136" data-words="419">
+<article class="wrap story ew" id="ew-136" data-words="419" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 136 of 200 · Words 676–680</div>
     <h2><span class="sdn">5.136</span> Clarify, Analyse, As discussed, Oversight, Coordinate<span class="ewhi">शब्द 676–680 · Level 4: निखार लाने वाले</span></h2>
@@ -1587,7 +1620,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew136"></div>
 </article>
-<article class="wrap story ew" id="ew-137" data-words="469">
+<article class="wrap story ew" id="ew-137" data-words="469" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 137 of 200 · Words 681–685</div>
     <h2><span class="sdn">5.137</span> Persuade, Borrow vs Lend, Reluctant, Call off, Decisive<span class="ewhi">शब्द 681–685 · Level 4: निखार लाने वाले</span></h2>
@@ -1595,7 +1628,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew137"></div>
 </article>
-<article class="wrap story ew" id="ew-138" data-words="479">
+<article class="wrap story ew" id="ew-138" data-words="479" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 138 of 200 · Words 686–690</div>
     <h2><span class="sdn">5.138</span> Do me a favour, Luggage, Pass away, Rule out, Root cause<span class="ewhi">शब्द 686–690 · Level 4: निखार लाने वाले</span></h2>
@@ -1603,7 +1636,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew138"></div>
 </article>
-<article class="wrap story ew" id="ew-139" data-words="382">
+<article class="wrap story ew" id="ew-139" data-words="382" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 139 of 200 · Words 691–695</div>
     <h2><span class="sdn">5.139</span> Vendor, Collaborative, Nice to meet you, Stubborn, Attach<span class="ewhi">शब्द 691–695 · Level 4: निखार लाने वाले</span></h2>
@@ -1611,7 +1644,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew139"></div>
 </article>
-<article class="wrap story ew" id="ew-140" data-words="464">
+<article class="wrap story ew" id="ew-140" data-words="464" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 140 of 200 · Words 696–700</div>
     <h2><span class="sdn">5.140</span> Hanged vs Hung, Can you hear me, Feasible, Illustrate, Milestone<span class="ewhi">शब्द 696–700 · Level 4: निखार लाने वाले</span></h2>
@@ -1619,7 +1652,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew140"></div>
 </article>
-<article class="wrap story ew" id="ew-141" data-words="476">
+<article class="wrap story ew" id="ew-141" data-words="476" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 141 of 200 · Words 701–705</div>
     <h2><span class="sdn">5.141</span> Delegate, In the long run, Make a living, My bad, Red flag<span class="ewhi">शब्द 701–705 · Level 4: निखार लाने वाले</span></h2>
@@ -1627,7 +1660,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew141"></div>
 </article>
-<article class="wrap story ew" id="ew-142" data-words="457">
+<article class="wrap story ew" id="ew-142" data-words="457" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 142 of 200 · Words 706–710</div>
     <h2><span class="sdn">5.142</span> Responsive, Save up, Compliment vs Complement, Emphasise, Hidden agenda<span class="ewhi">शब्द 706–710 · Level 4: निखार लाने वाले</span></h2>
@@ -1635,7 +1668,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew142"></div>
 </article>
-<article class="wrap story ew" id="ew-143" data-words="505">
+<article class="wrap story ew" id="ew-143" data-words="505" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 143 of 200 · Words 711–715</div>
     <h2><span class="sdn">5.143</span> Rigorous, Keep in touch, Loop in, Versatile, Coherent<span class="ewhi">शब्द 711–715 · Level 4: निखार लाने वाले</span></h2>
@@ -1643,7 +1676,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew143"></div>
 </article>
-<article class="wrap story ew" id="ew-144" data-words="487">
+<article class="wrap story ew" id="ew-144" data-words="487" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 144 of 200 · Words 716–720</div>
     <h2><span class="sdn">5.144</span> Please find attached, Bandwidth, Comprise, Cross-functional, Back out<span class="ewhi">शब्द 716–720 · Level 4: निखार लाने वाले</span></h2>
@@ -1651,7 +1684,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew144"></div>
 </article>
-<article class="wrap story ew" id="ew-145" data-words="456">
+<article class="wrap story ew" id="ew-145" data-words="456" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 145 of 200 · Words 721–725</div>
     <h2><span class="sdn">5.145</span> Benchmark, Best practice, Black and white, Comfort zone, Fed up<span class="ewhi">शब्द 721–725 · Level 4: निखार लाने वाले</span></h2>
@@ -1659,7 +1692,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew145"></div>
 </article>
-<article class="wrap story ew" id="ew-146" data-words="492">
+<article class="wrap story ew" id="ew-146" data-words="492" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 146 of 200 · Words 726–730</div>
     <h2><span class="sdn">5.146</span> Live up to, Motivate, On the same page, Pass out vs Graduate, Speaking<span class="ewhi">शब्द 726–730 · Level 4: निखार लाने वाले</span></h2>
@@ -1667,7 +1700,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew146"></div>
 </article>
-<article class="wrap story ew" id="ew-147" data-words="472">
+<article class="wrap story ew" id="ew-147" data-words="472" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 147 of 200 · Words 731–735</div>
     <h2><span class="sdn">5.147</span> Support team, Take for granted, Trade-off, Wrap up, Ambiguous<span class="ewhi">शब्द 731–735 · Level 4: निखार लाने वाले</span></h2>
@@ -1675,7 +1708,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew147"></div>
 </article>
-<article class="wrap story ew" id="ew-148" data-words="515">
+<article class="wrap story ew" id="ew-148" data-words="515" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 148 of 200 · Words 736–740</div>
     <h2><span class="sdn">5.148</span> Concession, Lucrative, Articulate, Mitigate, Work-life balance<span class="ewhi">शब्द 736–740 · Level 4: निखार लाने वाले</span></h2>
@@ -1683,7 +1716,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew148"></div>
 </article>
-<article class="wrap story ew" id="ew-149" data-words="512">
+<article class="wrap story ew" id="ew-149" data-words="512" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 149 of 200 · Words 741–745</div>
     <h2><span class="sdn">5.149</span> Empower, Come around, Cut back on, Deep dive, Drop by<span class="ewhi">शब्द 741–745 · Level 4: निखार लाने वाले</span></h2>
@@ -1691,7 +1724,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew149"></div>
 </article>
-<article class="wrap story ew" id="ew-150" data-words="451">
+<article class="wrap story ew" id="ew-150" data-words="451" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 150 of 200 · Words 746–750</div>
     <h2><span class="sdn">5.150</span> Fall behind, Resilient, Running late, Pragmatic, Postpone<span class="ewhi">शब्द 746–750 · Level 4: निखार लाने वाले</span></h2>
@@ -1699,7 +1732,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew150"></div>
 </article>
-<article class="wrap story ew" id="ew-151" data-words="436">
+<article class="wrap story ew" id="ew-151" data-words="436" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 151 of 200 · Words 751–755</div>
     <h2><span class="sdn">5.151</span> Drill down, Concise, Simplify, Candid, Tentative<span class="ewhi">शब्द 751–755 · Level 4: निखार लाने वाले</span></h2>
@@ -1707,7 +1740,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew151"></div>
 </article>
-<article class="wrap story ew" id="ew-152" data-words="464">
+<article class="wrap story ew" id="ew-152" data-words="464" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 152 of 200 · Words 756–760</div>
     <h2><span class="sdn">5.152</span> Shout-out, Discreet, Cope with, Ubiquitous, Proactive<span class="ewhi">शब्द 756–760 · Level 4: निखार लाने वाले</span></h2>
@@ -1715,7 +1748,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew152"></div>
 </article>
-<article class="wrap story ew" id="ew-153" data-words="534">
+<article class="wrap story ew" id="ew-153" data-words="534" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 153 of 200 · Words 761–765</div>
     <h2><span class="sdn">5.153</span> Prudent, Go live, Heads-up, Locked in, Notice period<span class="ewhi">शब्द 761–765 · Level 4: निखार लाने वाले</span></h2>
@@ -1723,7 +1756,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew153"></div>
 </article>
-<article class="wrap story ew" id="ew-154" data-words="517">
+<article class="wrap story ew" id="ew-154" data-words="517" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 154 of 200 · Words 766–770</div>
     <h2><span class="sdn">5.154</span> Phase out, Revert, Think over, Win over, ROI<span class="ewhi">शब्द 766–770 · Level 4: निखार लाने वाले</span></h2>
@@ -1731,7 +1764,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew154"></div>
 </article>
-<article class="wrap story ew" id="ew-155" data-words="505">
+<article class="wrap story ew" id="ew-155" data-words="505" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 155 of 200 · Words 771–775</div>
     <h2><span class="sdn">5.155</span> Exemplary, As far as I know, ETA, Weigh up, Sooner or later<span class="ewhi">शब्द 771–775 · Level 4: निखार लाने वाले</span></h2>
@@ -1739,7 +1772,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew155"></div>
 </article>
-<article class="wrap story ew" id="ew-156" data-words="514">
+<article class="wrap story ew" id="ew-156" data-words="514" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 156 of 200 · Words 776–780</div>
     <h2><span class="sdn">5.156</span> Escalate, Reimbursement, Elevator pitch, Exponential, Consist of<span class="ewhi">शब्द 776–780 · Level 4: निखार लाने वाले</span></h2>
@@ -1747,7 +1780,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew156"></div>
 </article>
-<article class="wrap story ew" id="ew-157" data-words="462">
+<article class="wrap story ew" id="ew-157" data-words="462" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 157 of 200 · Words 781–785</div>
     <h2><span class="sdn">5.157</span> Receptive, Prioritise, Seamless, Stationary vs Stationery, Beside the point<span class="ewhi">शब्द 781–785 · Level 4: निखार लाने वाले</span></h2>
@@ -1755,7 +1788,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew157"></div>
 </article>
-<article class="wrap story ew" id="ew-158" data-words="477">
+<article class="wrap story ew" id="ew-158" data-words="477" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 158 of 200 · Words 786–790</div>
     <h2><span class="sdn">5.158</span> Game plan, Good name, Kudos, Sign-off, Valid<span class="ewhi">शब्द 786–790 · Level 4: निखार लाने वाले</span></h2>
@@ -1763,7 +1796,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew158"></div>
 </article>
-<article class="wrap story ew" id="ew-159" data-words="478">
+<article class="wrap story ew" id="ew-159" data-words="478" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 159 of 200 · Words 791–795</div>
     <h2><span class="sdn">5.159</span> Wind down, Proficient, Invoice, Low-hanging fruit, Break the bank<span class="ewhi">शब्द 791–795 · Level 4: निखार लाने वाले</span></h2>
@@ -1771,7 +1804,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew159"></div>
 </article>
-<article class="wrap story ew" id="ew-160" data-words="516">
+<article class="wrap story ew" id="ew-160" data-words="516" data-part="Level 4 · निखार लाने वाले">
   <header>
     <div class="kicker">English · Set 160 of 200 · Words 796–800</div>
     <h2><span class="sdn">5.160</span> Break the ice, Call it a day, Down to earth, Drop the ball, Fingers crossed<span class="ewhi">शब्द 796–800 · Level 4: निखार लाने वाले</span></h2>
@@ -1779,7 +1812,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew160"></div>
 </article>
-<article class="wrap story ew" id="ew-161" data-words="400">
+<article class="wrap story ew" id="ew-161" data-words="400" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 161 of 200 · Words 801–805</div>
     <h2><span class="sdn">5.161</span> Food for thought, Get cold feet, Get to the point, Heart to heart, In good hands<span class="ewhi">शब्द 801–805 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1787,7 +1820,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew161"></div>
 </article>
-<article class="wrap story ew" id="ew-162" data-words="413">
+<article class="wrap story ew" id="ew-162" data-words="413" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 162 of 200 · Words 806–810</div>
     <h2><span class="sdn">5.162</span> In hot water, Keep it up, Lead by example, Mixed feelings, Now and then<span class="ewhi">शब्द 806–810 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1795,7 +1828,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew162"></div>
 </article>
-<article class="wrap story ew" id="ew-163" data-words="458">
+<article class="wrap story ew" id="ew-163" data-words="458" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 163 of 200 · Words 811–815</div>
     <h2><span class="sdn">5.163</span> Off the record, Play it safe, Practice makes perfect, So far so good, Take it easy<span class="ewhi">शब्द 811–815 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1803,7 +1836,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew163"></div>
 </article>
-<article class="wrap story ew" id="ew-164" data-words="490">
+<article class="wrap story ew" id="ew-164" data-words="490" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 164 of 200 · Words 816–820</div>
     <h2><span class="sdn">5.164</span> Under the weather, Meticulous, Sync up, Word of mouth, Diligent<span class="ewhi">शब्द 816–820 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1811,7 +1844,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew164"></div>
 </article>
-<article class="wrap story ew" id="ew-165" data-words="497">
+<article class="wrap story ew" id="ew-165" data-words="497" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 165 of 200 · Words 821–825</div>
     <h2><span class="sdn">5.165</span> Last but not least, Pull your weight, Synergy, Eloquent, Bet<span class="ewhi">शब्द 821–825 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1819,7 +1852,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew165"></div>
 </article>
-<article class="wrap story ew" id="ew-166" data-words="494">
+<article class="wrap story ew" id="ew-166" data-words="494" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 166 of 200 · Words 826–830</div>
     <h2><span class="sdn">5.166</span> Blocker, Courteous, Fall out with, KPI, Make up your mind<span class="ewhi">शब्द 826–830 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1827,7 +1860,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew166"></div>
 </article>
-<article class="wrap story ew" id="ew-167" data-words="482">
+<article class="wrap story ew" id="ew-167" data-words="482" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 167 of 200 · Words 831–835</div>
     <h2><span class="sdn">5.167</span> Map out, Win-win, Assertive, From scratch, Streamline<span class="ewhi">शब्द 831–835 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1835,7 +1868,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew167"></div>
 </article>
-<article class="wrap story ew" id="ew-168" data-words="518">
+<article class="wrap story ew" id="ew-168" data-words="518" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 168 of 200 · Words 836–840</div>
     <h2><span class="sdn">5.168</span> Rapport, With all due respect, Constructive feedback, Make ends meet, Burnout<span class="ewhi">शब्द 836–840 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1843,7 +1876,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew168"></div>
 </article>
-<article class="wrap story ew" id="ew-169" data-words="466">
+<article class="wrap story ew" id="ew-169" data-words="466" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 169 of 200 · Words 841–845</div>
     <h2><span class="sdn">5.169</span> Half-hearted, Better late than never, Burn bridges, Adaptable, Bear with me<span class="ewhi">शब्द 841–845 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1851,7 +1884,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew169"></div>
 </article>
-<article class="wrap story ew" id="ew-170" data-words="482">
+<article class="wrap story ew" id="ew-170" data-words="482" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 170 of 200 · Words 846–850</div>
     <h2><span class="sdn">5.170</span> Miss the boat, No hard feelings, Frugal, Flex, Lit<span class="ewhi">शब्द 846–850 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1859,7 +1892,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew170"></div>
 </article>
-<article class="wrap story ew" id="ew-171" data-words="474">
+<article class="wrap story ew" id="ew-171" data-words="474" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 171 of 200 · Words 851–855</div>
     <h2><span class="sdn">5.171</span> Pitch in, Pivot, You're on mute, Cut corners, Meet halfway<span class="ewhi">शब्द 851–855 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1867,7 +1900,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew171"></div>
 </article>
-<article class="wrap story ew" id="ew-172" data-words="457">
+<article class="wrap story ew" id="ew-172" data-words="457" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 172 of 200 · Words 856–860</div>
     <h2><span class="sdn">5.172</span> Nuance, Easy come easy go, Commendable, How's it going, Sus<span class="ewhi">शब्द 856–860 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1875,7 +1908,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew172"></div>
 </article>
-<article class="wrap story ew" id="ew-173" data-words="498">
+<article class="wrap story ew" id="ew-173" data-words="498" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 173 of 200 · Words 861–865</div>
     <h2><span class="sdn">5.173</span> Tenacious, Out of scope, Give it a shot, Stakeholder, At your earliest convenience<span class="ewhi">शब्द 861–865 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1883,7 +1916,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew173"></div>
 </article>
-<article class="wrap story ew" id="ew-174" data-words="456">
+<article class="wrap story ew" id="ew-174" data-words="456" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 174 of 200 · Words 866–870</div>
     <h2><span class="sdn">5.174</span> Between jobs, GOAT, Hold the line, I hope this email finds you well, Mid<span class="ewhi">शब्द 866–870 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1891,7 +1924,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew174"></div>
 </article>
-<article class="wrap story ew" id="ew-175" data-words="530">
+<article class="wrap story ew" id="ew-175" data-words="530" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 175 of 200 · Words 871–875</div>
     <h2><span class="sdn">5.175</span> On second thought, Own up to, Ping, Point person, Run it by<span class="ewhi">शब्द 871–875 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1899,7 +1932,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew175"></div>
 </article>
-<article class="wrap story ew" id="ew-176" data-words="471">
+<article class="wrap story ew" id="ew-176" data-words="471" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 176 of 200 · Words 876–880</div>
     <h2><span class="sdn">5.176</span> Salty, Time flies, Behind the scenes, Brush up on, Deal-breaker<span class="ewhi">शब्द 876–880 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1907,7 +1940,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew176"></div>
 </article>
-<article class="wrap story ew" id="ew-177" data-words="510">
+<article class="wrap story ew" id="ew-177" data-words="510" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 177 of 200 · Words 881–885</div>
     <h2><span class="sdn">5.177</span> Bottleneck, Handover, Worst-case scenario, Hit the ground running, Piece of cake<span class="ewhi">शब्द 881–885 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1915,7 +1948,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew177"></div>
 </article>
-<article class="wrap story ew" id="ew-178" data-words="466">
+<article class="wrap story ew" id="ew-178" data-words="466" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 178 of 200 · Words 886–890</div>
     <h2><span class="sdn">5.178</span> Scalable, Out of the blue, Approachable, Eye-opener, Ate<span class="ewhi">शब्द 886–890 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1923,7 +1956,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew178"></div>
 </article>
-<article class="wrap story ew" id="ew-179" data-words="471">
+<article class="wrap story ew" id="ew-179" data-words="471" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 179 of 200 · Words 891–895</div>
     <h2><span class="sdn">5.179</span> Early bird, Hard stop, Iron out, Issue a refund, Learn by heart<span class="ewhi">शब्द 891–895 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1931,7 +1964,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew179"></div>
 </article>
-<article class="wrap story ew" id="ew-180" data-words="460">
+<article class="wrap story ew" id="ew-180" data-words="460" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 180 of 200 · Words 896–900</div>
     <h2><span class="sdn">5.180</span> Out of station, Slay, Zone out, All of a sudden, Asynchronous<span class="ewhi">शब्द 896–900 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1939,7 +1972,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew180"></div>
 </article>
-<article class="wrap story ew" id="ew-181" data-words="456">
+<article class="wrap story ew" id="ew-181" data-words="456" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 181 of 200 · Words 901–905</div>
     <h2><span class="sdn">5.181</span> Sorry to bother you, On cloud nine, Better safe than sorry, Punctual, Think outside the box<span class="ewhi">शब्द 901–905 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1947,7 +1980,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew181"></div>
 </article>
-<article class="wrap story ew" id="ew-182" data-words="488">
+<article class="wrap story ew" id="ew-182" data-words="488" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 182 of 200 · Words 906–910</div>
     <h2><span class="sdn">5.182</span> Contingency plan, Keep an eye on, See eye to eye, Get out of hand, Have a lot on my plate<span class="ewhi">शब्द 906–910 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1955,7 +1988,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew182"></div>
 </article>
-<article class="wrap story ew" id="ew-183" data-words="561">
+<article class="wrap story ew" id="ew-183" data-words="561" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 183 of 200 · Words 911–915</div>
     <h2><span class="sdn">5.183</span> It's giving, Value-add, W and L, Think on your feet, Pushback<span class="ewhi">शब्द 911–915 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1963,7 +1996,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew183"></div>
 </article>
-<article class="wrap story ew" id="ew-184" data-words="517">
+<article class="wrap story ew" id="ew-184" data-words="517" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 184 of 200 · Words 916–920</div>
     <h2><span class="sdn">5.184</span> Steep learning curve, Lowkey, Move the needle, Read between the lines, Pull someone's leg<span class="ewhi">शब्द 916–920 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1971,7 +2004,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew184"></div>
 </article>
-<article class="wrap story ew" id="ew-185" data-words="502">
+<article class="wrap story ew" id="ew-185" data-words="502" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 185 of 200 · Words 921–925</div>
     <h2><span class="sdn">5.185</span> Workaround, Better half, Do the needful, Key takeaway, Ballpark figure<span class="ewhi">शब्द 921–925 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1979,7 +2012,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew185"></div>
 </article>
-<article class="wrap story ew" id="ew-186" data-words="569">
+<article class="wrap story ew" id="ew-186" data-words="569" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 186 of 200 · Words 926–930</div>
     <h2><span class="sdn">5.186</span> Correct me if I'm wrong, Back to square one, Crash out, Hits different, Let him cook<span class="ewhi">शब्द 926–930 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1987,7 +2020,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew186"></div>
 </article>
-<article class="wrap story ew" id="ew-187" data-words="559">
+<article class="wrap story ew" id="ew-187" data-words="559" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 187 of 200 · Words 931–935</div>
     <h2><span class="sdn">5.187</span> No cap, Prepone, Rent-free, Vibe check, Tactful<span class="ewhi">शब्द 931–935 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1995,7 +2028,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew187"></div>
 </article>
-<article class="wrap story ew" id="ew-188" data-words="535">
+<article class="wrap story ew" id="ew-188" data-words="535" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 188 of 200 · Words 936–940</div>
     <h2><span class="sdn">5.188</span> Easier said than done, FOMO, Hop on a call, Chime in, Gaslighting<span class="ewhi">शब्द 936–940 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2003,7 +2036,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew188"></div>
 </article>
-<article class="wrap story ew" id="ew-189" data-words="512">
+<article class="wrap story ew" id="ew-189" data-words="512" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 189 of 200 · Words 941–945</div>
     <h2><span class="sdn">5.189</span> Ghosting, EOD, Agree to disagree, Hit the books, Go with the flow<span class="ewhi">शब्द 941–945 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2011,7 +2044,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew189"></div>
 </article>
-<article class="wrap story ew" id="ew-190" data-words="541">
+<article class="wrap story ew" id="ew-190" data-words="541" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 190 of 200 · Words 946–950</div>
     <h2><span class="sdn">5.190</span> Deliverable, Rule of thumb, Glow-up, IYKYK, Spill the tea<span class="ewhi">शब्द 946–950 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2019,7 +2052,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew190"></div>
 </article>
-<article class="wrap story ew" id="ew-191" data-words="510">
+<article class="wrap story ew" id="ew-191" data-words="510" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 191 of 200 · Words 951–955</div>
     <h2><span class="sdn">5.191</span> Take it offline, Touch grass, Touch wood, Go the extra mile, Hit the sack<span class="ewhi">शब्द 951–955 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2027,7 +2060,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew191"></div>
 </article>
-<article class="wrap story ew" id="ew-192" data-words="489">
+<article class="wrap story ew" id="ew-192" data-words="489" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 192 of 200 · Words 956–960</div>
     <h2><span class="sdn">5.192</span> I beg your pardon, Beat around the bush, Micromanage, Onboarding, JOMO<span class="ewhi">शब्द 956–960 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2035,7 +2068,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew192"></div>
 </article>
-<article class="wrap story ew" id="ew-193" data-words="491">
+<article class="wrap story ew" id="ew-193" data-words="491" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 193 of 200 · Words 961–965</div>
     <h2><span class="sdn">5.193</span> Cut to the chase, Lose your temper, Understood the assignment, Speak of the devil, Quiet quitting<span class="ewhi">शब्द 961–965 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2043,7 +2076,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew193"></div>
 </article>
-<article class="wrap story ew" id="ew-194" data-words="512">
+<article class="wrap story ew" id="ew-194" data-words="512" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 194 of 200 · Words 966–970</div>
     <h2><span class="sdn">5.194</span> Side hustle, Learn the ropes, Needless to say, Caught in 4K, Main character energy<span class="ewhi">शब्द 966–970 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2051,7 +2084,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew194"></div>
 </article>
-<article class="wrap story ew" id="ew-195" data-words="557">
+<article class="wrap story ew" id="ew-195" data-words="557" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 195 of 200 · Words 971–975</div>
     <h2><span class="sdn">5.195</span> Sit on the fence, Throw someone under the bus, Add fuel to the fire, Once in a blue moon, The sky is the limit<span class="ewhi">शब्द 971–975 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2059,7 +2092,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew195"></div>
 </article>
-<article class="wrap story ew" id="ew-196" data-words="528">
+<article class="wrap story ew" id="ew-196" data-words="528" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 196 of 200 · Words 976–980</div>
     <h2><span class="sdn">5.196</span> In a nutshell, Rizz, Periodt, Slip through the cracks, The ball is in your court<span class="ewhi">शब्द 976–980 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2067,7 +2100,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew196"></div>
 </article>
-<article class="wrap story ew" id="ew-197" data-words="530">
+<article class="wrap story ew" id="ew-197" data-words="530" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 197 of 200 · Words 981–985</div>
     <h2><span class="sdn">5.197</span> Keep your eye on the ball, Upskill, A blessing in disguise, Turn over a new leaf, At the eleventh hour<span class="ewhi">शब्द 981–985 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2075,7 +2108,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew197"></div>
 </article>
-<article class="wrap story ew" id="ew-198" data-words="540">
+<article class="wrap story ew" id="ew-198" data-words="540" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 198 of 200 · Words 986–990</div>
     <h2><span class="sdn">5.198</span> Overcommit, Cost an arm and a leg, Kill two birds with one stone, Out of sight, out of mind, Actions speak louder than words<span class="ewhi">शब्द 986–990 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2083,7 +2116,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew198"></div>
 </article>
-<article class="wrap story ew" id="ew-199" data-words="554">
+<article class="wrap story ew" id="ew-199" data-words="554" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 199 of 200 · Words 991–995</div>
     <h2><span class="sdn">5.199</span> A feather in your cap, Hit the nail on the head, Let the cat out of the bag, The tip of the iceberg, Every cloud has a silver lining<span class="ewhi">शब्द 991–995 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2091,7 +2124,7 @@ body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
   </header>
   <div class="body" data-lazy="ew199"></div>
 </article>
-<article class="wrap story ew" id="ew-200" data-words="557">
+<article class="wrap story ew" id="ew-200" data-words="557" data-part="Level 5 · मुहावरे और ख़ास शब्द">
   <header>
     <div class="kicker">English · Set 200 of 200 · Words 996–1000</div>
     <h2><span class="sdn">5.200</span> The more the merrier, Delulu, Doomscrolling, Take it with a pinch of salt, Bite off more than you can chew<span class="ewhi">शब्द 996–1000 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -3532,6 +3565,12 @@ html.gtbhid #gtbar{display:none!important}html.gtbhid #gmdrop{top:58px}
 @media(max-width:640px){#hlbar{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}}
 @media print{#gtbar,#gmdrop,#gtshow,#gtotop,#gtobot{display:none!important}}
 </style>
+<!--SUBJECTS-->
+<script>/*SUBJECTS*/window.TGSUBJ=[["Knowledge",[["History",["hs"]],["Geography",["gg"]],["Countries",["cty"]],["Science",["sci"]],["English words",["ew"]],["GK",["gk"]],["Current affairs",["ca"]],["Today in History",["itd"]]]],["Spiritual",[["Stotras",["sp"]],["Bhaktamar",["bk"]],["Puranas",["pu"]],["Dharam",["dh"]]]]];
+/* the parts of one subject: [{name,arts}] — by data-part, else by section name */
+window.tgParts=(name,panes,paneOf,artsOf)=>{const by=new Map();panes.forEach(k=>{const p=paneOf(k);if(!p)return;const h=p.querySelector('.secband h2');let sec=k;if(h){const c=h.cloneNode(true);c.querySelectorAll('.sdn').forEach(x=>x.remove());sec=c.textContent.replace(/\s+/g,' ').trim()}
+ if(sec.startsWith(name+' · '))sec=sec.slice(name.length+3);artsOf(p).forEach(a=>{const n=a.dataset.part||sec;by.has(n)||by.set(n,[]);by.get(n).push(a)})});return[...by].map(([name,arts])=>({name,arts}))};</script>
+<!--/SUBJECTS-->
 <script>/*GTBAR*/
 (()=>{
 const $=id=>document.getElementById(id);
@@ -3571,12 +3610,15 @@ const IDX={};SEQ.forEach((e,i)=>IDX[e.id]=i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let mh='';const fp=paneOf('front');if(fp)mh+='<div class="mg"><button data-go="front" data-p="front">Front page</button></div>';
 const used=new Set(['front']);
-GROUPS.forEach(([g,ps,subs])=>{const have=ps.filter(paneOf);if(!have.length)return;mh+='<div class="mg"><div class="mgt">'+esc(g)+'</div>';
- have.forEach(pid=>{used.add(pid);const p=paneOf(pid);const as=artsOf(p);const first=as[0]?as[0].id:(p.querySelector('[id]')||{}).id;
-  mh+='<button data-go="'+esc(first||pid)+'" data-p="'+pid+'">'+esc(NAME[pid]||pid)+(as.length>1?'<span class="mc">'+as.length+'</span>':'')+'</button>';
-  if(subs)as.forEach(a=>{mh+='<button class="sub" data-go="'+esc(a.id)+'" data-a="'+esc(a.id)+'">'+esc(clean(a.querySelector('h2')))+'</button>'});});
- if(g==='Study tools'){if(SC.length)mh+='<button data-go="summary" data-p="summary">Summary<span class="mc">'+SC.length+'</span></button>';if($('revise'))mh+='<button data-go="revise" data-p="revise">Revise</button>';}
- mh+='</div>';});
+/* one row per subject (window.TGSUBJ) → its parts → its topics; rows open and close */
+const mrow=(t,n,c)=>'<button type="button" class="mrow'+c+'" aria-expanded="false"><span class="mtog">▸</span>'+esc(t)+'<span class="mc">'+n+'</span></button>';
+const plain=(pid,t)=>{const p=paneOf(pid);if(!p)return'';used.add(pid);const as=artsOf(p);return '<button data-go="'+esc((as[0]||p.querySelector('[id]')||{}).id||pid)+'" data-p="'+pid+'">'+esc(t||NAME[pid]||pid)+'</button>'};
+if(paneOf('allt'))mh+='<div class="mg">'+plain('allt')+'</div>';
+(window.TGSUBJ||[]).forEach(([g,subj])=>{let x='';subj.forEach(([name,panes])=>{const parts=tgParts(name,panes,paneOf,artsOf);if(!parts.length)return;panes.forEach(k=>used.add(k));
+  const li=as=>as.map(a=>'<button class="sub" data-go="'+esc(a.id)+'" data-a="'+esc(a.id)+'">'+esc(clean(a.querySelector('h2')))+'</button>').join('');
+  x+=mrow(name,parts.reduce((n,q)=>n+q.arts.length,0),'')+'<div class="msubs">'+(name==='System Design'?plain('sdall','All on one page'):'')+(parts.length>1?parts.map(q=>mrow(q.name,q.arts.length,' m2')+'<div class="msubs m3">'+li(q.arts)+'</div>').join(''):li(parts[0].arts))+'</div>'});
+ if(x)mh+='<div class="mg"><div class="mgt">'+esc(g)+'</div>'+x+'</div>'});
+if(PANES.some(p=>['quiz','progress','library'].includes(p.dataset.pane)))mh+='<div class="mg"><div class="mgt">Study tools</div>'+['quiz','progress','library'].map(k=>plain(k)).join('')+(SC.length?'<button data-go="summary" data-p="summary">Summary<span class="mc">'+SC.length+'</span></button>':'')+($('revise')?'<button data-go="revise" data-p="revise">Revise</button>':'')+'</div>';
 const rest=PANES.filter(p=>!used.has(p.dataset.pane));
 if(rest.length){mh+='<div class="mg"><div class="mgt">More</div>';rest.forEach(p=>{const t=(artsOf(p)[0]||p.querySelector('[id]')||{}).id;if(t)mh+='<button data-go="'+esc(t)+'" data-p="'+p.dataset.pane+'">'+esc(NAME[p.dataset.pane]||p.dataset.pane)+'</button>'});mh+='</div>';}
 M.innerHTML=mh;
@@ -3601,7 +3643,7 @@ function go(id){M.hidden=true;if(location.hash==='#'+id)dispatchEvent(new HashCh
 function step(d){const k=(cur!=null?IDX[cur]:-1)+d;if(k<0||k>=SEQ.length)return;go(SEQ[k].id);}
 $('gprev').onclick=()=>step(-1);$('gnext').onclick=()=>step(1);
 $('gmbtn').onclick=e=>{e.stopPropagation();M.hidden=!M.hidden;if(!M.hidden){const o=M.querySelector('button.on');if(o)o.scrollIntoView({block:'center'});}};
-M.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+M.addEventListener('click',e=>{const r=e.target.closest('.mrow');if(r){const o=r.nextElementSibling.classList.toggle('open');r.querySelector('.mtog').classList.toggle('open',o);r.setAttribute('aria-expanded',o);return}const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
 document.addEventListener('click',e=>{if(!M.hidden&&!e.target.closest('#gmdrop,#gmbtn,#gtshow'))M.hidden=true;});
 addEventListener('keydown',e=>{if(e.key==='Escape')M.hidden=true;if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
 addEventListener('hashchange',()=>{setTimeout(title,60);setTimeout(title,350);});
@@ -3673,7 +3715,7 @@ if(M){
   if(!subs.length)return;const w=document.createElement('div');w.className='msubs';b.after(w);subs.forEach(s=>w.appendChild(s));
   const tg=document.createElement('span');tg.className='mtog';tg.textContent='▸';tg.title='Show topics';tg.setAttribute('aria-label','Show topics');b.insertBefore(tg,b.firstChild);
   tg.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();const o=!w.classList.contains('open');w.classList.toggle('open',o);tg.classList.toggle('open',o)})});
- const openCur=()=>{M.querySelectorAll('.msubs').forEach(w=>{const on=!!w.querySelector('.sub.on');if(on){w.classList.add('open');const t=w.previousElementSibling.querySelector('.mtog');t&&t.classList.add('open');const g=w.closest('.mg');g&&g.classList.remove('gshut')}})};
+ const openCur=()=>{M.querySelectorAll('.msubs').forEach(w=>{const on=!!w.querySelector('.sub.on');if(on){w.classList.add('open');const t=w.previousElementSibling.querySelector('.mtog');if(t){t.classList.add('open');t.closest('button').setAttribute('aria-expanded','true')}const g=w.closest('.mg');g&&g.classList.remove('gshut')}})};
  const mb=document.getElementById('gmbtn');if(mb)mb.addEventListener('click',()=>setTimeout(openCur,0));
 }
 })();
@@ -4115,7 +4157,8 @@ const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('
 const fams=[];const fm=new Map();
 document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if(SKIP.has(k))return;const arts=[...p.querySelectorAll(':scope>article[id]')].filter(a=>a.querySelector('h2'));if(!arts.length)return;
  const pname=clean(p.querySelector('.secband h2'))||k;const f=FAM[k]||pname;if(!fm.has(f)){const o={name:f,key:k,parts:[]};fm.set(f,o);fams.push(o)}
- fm.get(f).parts.push({key:k,name:pname,topics:arts.map(a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round(a.textContent.split(/\s+/).length/180+a.querySelectorAll('img.cspage').length*1.2))}})})});
+ const mkT=a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round(a.textContent.split(/\s+/).length/180+a.querySelectorAll('img.cspage').length*1.2))}};
+ const pre=f+' · ',by=new Map();arts.forEach(a=>{const n=a.dataset.part||(pname.startsWith(pre)?pname.slice(pre.length):pname);by.has(n)||by.set(n,[]);by.get(n).push(a)});by.forEach((as,n)=>fm.get(f).parts.push({key:k,name:n,topics:as.map(mkT)}))});
 let filt='all',q='';const SK='tg-allt-open';const open=new Set(J(SK,[]));
 const fmt=s=>s<60?'0m':s<3600?Math.round(s/60)+'m':(s/3600).toFixed(1)+'h';
 const status=(t,R,T,Q)=>R[t.pdf]?'d':((T[t.id]||0)>=60||Q[t.id])?'r':'n';
@@ -4355,6 +4398,7 @@ document.querySelectorAll('#front .toc>*').forEach(e=>{
  else if(p){const ks=keysOf(p);if(!ks.length)return;const n=mk('ixn');b.appendChild(n);many.push({n,keys:ks});if(grp)grp.keys.push(...ks)}});
 document.querySelectorAll('#gmdrop button.sub[data-a]').forEach(e=>{const a=document.getElementById(e.dataset.a);if(!a)return;e.appendChild(mk('ixt','Read'));one.push({e,k:key(a)})});
 document.querySelectorAll('#gmdrop button[data-p]').forEach(e=>{const p=R.querySelector(':scope>.pane[data-pane="'+e.dataset.p+'"]'),mc=e.querySelector('.mc');if(!p||e.dataset.p==='front')return;const ks=keysOf(p);if(!ks.length)return;const n=mk('ixn');e.insertBefore(n,mc);many.push({n,keys:ks})});
+document.querySelectorAll('#gmdrop .mrow').forEach(e=>{const ks=[...e.nextElementSibling.querySelectorAll('.sub[data-a]')].map(x=>document.getElementById(x.dataset.a)).filter(Boolean).map(key);const n=mk('ixn');e.insertBefore(n,e.querySelector('.mc'));many.push({n,keys:ks})});
 function paint(){let S={};try{S=JSON.parse(localStorage.getItem('tg-read-v1')||'{}')||{}}catch(e){}
  one.forEach(x=>x.e.classList.toggle('ixdone',!!S[x.k]));
  many.forEach(x=>{const u=[...new Set(x.keys)],d=u.filter(k=>S[k]).length;x.n.classList.toggle('has',d>0);x.n.classList.toggle('full',d>0&&d===u.length);
