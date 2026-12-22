@@ -222,6 +222,10 @@ figure.pf .fsl{margin:0 auto}
 .sxbar h3{font:800 24px/1.2 Inter,system-ui,sans-serif;margin:0 auto 0 0;padding:0;border:0;color:#25273a}
 .sxbar button,.sxbar a{border:1.5px solid #e8dcb2;background:#fff;border-radius:99px;padding:10px 15px;font:600 13.5px/1 Inter,system-ui,sans-serif;color:#3c3f58;cursor:pointer;text-decoration:none}
 .sxbar button:hover,.sxbar a:hover{background:#fffbe8}.sxbar button[aria-pressed=true]{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
+.sxt{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin:0 0 14px;font-size:15px;line-height:1.5;color:#4b4f66}.sxt b{color:#8a5a00;font-weight:800;font-variant-numeric:tabular-nums}.sxt>span:not(.sxsum) b{font-size:24px}.sxt a{color:#8a5a00;font-weight:600}.sxt .sxsum{flex-basis:100%}
+.sxi{min-width:34px;height:34px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:#ffe27a;color:#3a2c00;font:800 16px/34px Inter,system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.sxr{font-weight:600;font-size:13px;color:#8a5a00;margin-left:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gmdrop .mno{min-width:20px;font-weight:800;color:#8a5a00;font-variant-numeric:tabular-nums}#gmdrop .mrg{display:block;font-weight:600;font-size:12px;color:#8a5a00;margin-top:2px;font-variant-numeric:tabular-nums}
 .sxg{font-size:14px;font-weight:700;color:#6b6f86;margin:18px 0 8px}
 .sx{background:#fff;border:1px solid #e8dcb2;border-radius:14px;margin:0 0 10px;overflow:hidden}
 .sidx summary{list-style:none;cursor:pointer;display:grid;align-items:center;gap:4px 14px}
@@ -229,7 +233,7 @@ figure.pf .fsl{margin:0 auto}
 .sidx summary::before{content:"";width:8px;height:8px;border:solid #8a5a00;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-left:3px}
 .sidx details[open]>summary::before{transform:rotate(45deg)}
 .sidx summary:focus-visible,.sidx a:focus-visible,.sxbar button:focus-visible{outline:3px solid #e3bd3f;outline-offset:-3px}
-.sx>summary{grid-template-columns:14px minmax(0,1fr) auto;padding:15px 18px}
+.sx>summary{grid-template-columns:14px auto minmax(0,1fr) auto;padding:15px 18px}
 .sx>summary:hover{background:#fffbe8}.sx[open]>summary{background:#fff6cf;border-bottom:1px solid #e8dcb2}
 .sxn{font-weight:700;font-size:18px;line-height:1.3}
 .sxd{display:block;font-weight:400;font-size:13.5px;line-height:1.45;color:#6b6f86;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -250,10 +254,11 @@ figure.pf .fsl{margin:0 auto}
 .sidx.onlynew [data-nn="0"],.sidx.onlynew .sxl a:not(.nw),.sidx.onlynew .sxall{display:none}
 #gmdrop .mrow{font-weight:700}#gmdrop .mrow.m2{padding-left:24px;font-weight:600;font-size:14px}#gmdrop .msubs>button[data-p]{padding-left:52px;font-size:14px}#gmdrop .msubs button.sub{padding-left:42px}#gmdrop .m3 button.sub{padding-left:54px}
 @media(max-width:760px){.sxl{columns:1;padding:4px 12px 12px 16px}.sx>summary{padding:14px}.sxp>summary{padding:12px 14px 12px 20px}.sxall{padding-left:37px}.sxl a{padding:11px 2px}.sxbar h3{flex-basis:100%}}</style>
-<div class="sidx" id="sidx"><div class="sxbar"><h3>All 421 topics by subject</h3><button type="button" data-x="new" aria-pressed="false">New only (157)</button><button type="button" data-x="open">Expand all</button><button type="button" data-x="shut">Collapse all</button><a href="#alltopics">Done and not done →</a><a href="#quiz">Quiz desk →</a></div>
+<div class="sidx" id="sidx"><div class="sxbar"><h3>Your learning index</h3><button type="button" data-x="new" aria-pressed="false">New only (157)</button><button type="button" data-x="open">Expand all</button><button type="button" data-x="shut">Collapse all</button><a href="#alltopics">Done and not done →</a><a href="#quiz">Quiz desk →</a></div>
+<p class="sxt"><span><b>12</b> subjects</span><span><b>421</b> topics</span><span class="sxrd"><b data-x="read">0</b> read</span><a href="../tech/">Tech: 11 subjects, 348 topics →</a><span class="sxsum">Both reports together: <b>23</b> subjects, <b>769</b> topics</span></p>
 <div class="sxg">Knowledge</div>
-<details class="sx" data-k="History" data-nn="57"><summary><span class="sxn">History<span class="sxd">Class 6, Class 7, Class 8, Class 9, Class 10, Class 11, Class 12</span></span><span class="sxc">68 topics</span></summary>
-<details class="sxp" data-k="History/Class 6" data-nn="2"><summary><span>Class 6</span><span class="sxc">12 topics</span></summary><div class="sxl"><a href="#his6c1" data-k="1b7WzRaOVAOb1ztzS9h0OkYRYUOLtlWiJ:his6c1"><i>1.1</i><span>क्या, कब, कहाँ और कैसे?<small>What, Where, How and When?</small></span></a>
+<details class="sx" data-k="History" data-nn="57"><summary><b class="sxi">1</b><span class="sxn">History<span class="sxd">Class 6, Class 7, Class 8, Class 9, Class 10, Class 11, Class 12</span></span><span class="sxc">68 topics</span></summary>
+<details class="sxp" data-k="History/Class 6" data-nn="2"><summary><span>Class 6<small class="sxr">1.1–1.12</small></span><span class="sxc">12 topics</span></summary><div class="sxl"><a href="#his6c1" data-k="1b7WzRaOVAOb1ztzS9h0OkYRYUOLtlWiJ:his6c1"><i>1.1</i><span>क्या, कब, कहाँ और कैसे?<small>What, Where, How and When?</small></span></a>
 <a href="#his6c2" data-k="1b7WzRaOVAOb1ztzS9h0OkYRYUOLtlWiJ:his6c2"><i>1.2</i><span>आरंभिक मानव की खोज में<small>In Search of the Earliest People</small></span></a>
 <a href="#his6c3" data-k="1b7WzRaOVAOb1ztzS9h0OkYRYUOLtlWiJ:his6c3"><i>1.3</i><span>भोजन: संग्रह से उत्पादन तक<small>From Gathering to Growing Food</small></span></a>
 <a href="#his6c4" data-k="1b7WzRaOVAOb1ztzS9h0OkYRYUOLtlWiJ:his6c4" class=nw><i>1.4</i><span>आरंभिक नगर<small>In the Earliest Cities</small></span><em>New</em></a>
@@ -266,7 +271,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#his-08" data-k="nt:his-08"><i>1.11</i><span>नए साम्राज्य और राज्य<small>New Empires and Kingdoms</small></span></a>
 <a href="#his-09" data-k="nt:his-09"><i>1.12</i><span>इमारतें, चित्र तथा किताबें<small>Buildings, Paintings and Books</small></span></a>
 </div></details>
-<details class="sxp" data-k="History/Class 7" data-nn="9"><summary><span>Class 7</span><span class="sxc">10 topics</span></summary><div class="sxl"><a href="#his-10" data-k="nt:his-10"><i>1.13</i><span>हज़ार वर्षों के दौरान हुए परिवर्तनों की पड़ताल<small>Tracing Changes Through a Thousand Years</small></span></a>
+<details class="sxp" data-k="History/Class 7" data-nn="9"><summary><span>Class 7<small class="sxr">1.13–1.22</small></span><span class="sxc">10 topics</span></summary><div class="sxl"><a href="#his-10" data-k="nt:his-10"><i>1.13</i><span>हज़ार वर्षों के दौरान हुए परिवर्तनों की पड़ताल<small>Tracing Changes Through a Thousand Years</small></span></a>
 <a href="#his-11" data-k="nt:his-11" class=nw><i>1.14</i><span>नए राजा और उनके राज्य<small>New Kings and Kingdoms</small></span><em>New</em></a>
 <a href="#his-12" data-k="nt:his-12" class=nw><i>1.15</i><span>दिल्ली के सुलतान<small>The Delhi Sultans</small></span><em>New</em></a>
 <a href="#his-13" data-k="nt:his-13" class=nw><i>1.16</i><span>मुग़ल साम्राज्य<small>The Mughal Empire</small></span><em>New</em></a>
@@ -277,7 +282,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#his-18" data-k="nt:his-18" class=nw><i>1.21</i><span>क्षेत्रीय संस्कृतियों का निर्माण<small>The Making of Regional Cultures</small></span><em>New</em></a>
 <a href="#his-19" data-k="nt:his-19" class=nw><i>1.22</i><span>अठारहवीं शताब्दी में नए राजनीतिक गठन<small>Eighteenth-Century Political Formations</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="History/Class 8" data-nn="10"><summary><span>Class 8</span><span class="sxc">10 topics</span></summary><div class="sxl"><a href="#his-20" data-k="nt:his-20" class=nw><i>1.23</i><span>कैसे, कब और कहाँ<small>How, When and Where</small></span><em>New</em></a>
+<details class="sxp" data-k="History/Class 8" data-nn="10"><summary><span>Class 8<small class="sxr">1.23–1.32</small></span><span class="sxc">10 topics</span></summary><div class="sxl"><a href="#his-20" data-k="nt:his-20" class=nw><i>1.23</i><span>कैसे, कब और कहाँ<small>How, When and Where</small></span><em>New</em></a>
 <a href="#his-21" data-k="nt:his-21" class=nw><i>1.24</i><span>व्यापार से साम्राज्य तक: कंपनी की सत्ता स्थापित होती है<small>From Trade to Territory: The Company Establishes Power</small></span><em>New</em></a>
 <a href="#his-22" data-k="nt:his-22" class=nw><i>1.25</i><span>ग्रामीण क्षेत्र पर शासन चलाना<small>Ruling the Countryside</small></span><em>New</em></a>
 <a href="#his-23" data-k="nt:his-23" class=nw><i>1.26</i><span>आदिवासी, दीकु और एक स्वर्ण युग की कल्पना<small>Tribals, Dikus and the Vision of a Golden Age</small></span><em>New</em></a>
@@ -288,19 +293,19 @@ figure.pf .fsl{margin:0 auto}
 <a href="#his-28" data-k="nt:his-28" class=nw><i>1.31</i><span>राष्ट्रीय आंदोलन का संघटन: 1870 के दशक से 1947 तक<small>The Making of the National Movement: 1870s–1947</small></span><em>New</em></a>
 <a href="#his-29" data-k="nt:his-29" class=nw><i>1.32</i><span>स्वतंत्रता के बाद<small>India After Independence</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="History/Class 9" data-nn="5"><summary><span>Class 9</span><span class="sxc">5 topics</span></summary><div class="sxl"><a href="#his-30" data-k="nt:his-30" class=nw><i>1.33</i><span>फ़्रांसीसी क्रांति<small>The French Revolution</small></span><em>New</em></a>
+<details class="sxp" data-k="History/Class 9" data-nn="5"><summary><span>Class 9<small class="sxr">1.33–1.37</small></span><span class="sxc">5 topics</span></summary><div class="sxl"><a href="#his-30" data-k="nt:his-30" class=nw><i>1.33</i><span>फ़्रांसीसी क्रांति<small>The French Revolution</small></span><em>New</em></a>
 <a href="#his-31" data-k="nt:his-31" class=nw><i>1.34</i><span>यूरोप में समाजवाद एवं रूसी क्रांति<small>Socialism in Europe and the Russian Revolution</small></span><em>New</em></a>
 <a href="#his-32" data-k="nt:his-32" class=nw><i>1.35</i><span>नात्सीवाद और हिटलर का उदय<small>Nazism and the Rise of Hitler</small></span><em>New</em></a>
 <a href="#his-33" data-k="nt:his-33" class=nw><i>1.36</i><span>वन्य समाज एवं उपनिवेशवाद<small>Forest Society and Colonialism</small></span><em>New</em></a>
 <a href="#his-34" data-k="nt:his-34" class=nw><i>1.37</i><span>आधुनिक विश्व में चरवाहे<small>Pastoralists in the Modern World</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="History/Class 10" data-nn="5"><summary><span>Class 10</span><span class="sxc">5 topics</span></summary><div class="sxl"><a href="#his-35" data-k="nt:his-35" class=nw><i>1.38</i><span>यूरोप में राष्ट्रवाद का उदय<small>The Rise of Nationalism in Europe</small></span><em>New</em></a>
+<details class="sxp" data-k="History/Class 10" data-nn="5"><summary><span>Class 10<small class="sxr">1.38–1.42</small></span><span class="sxc">5 topics</span></summary><div class="sxl"><a href="#his-35" data-k="nt:his-35" class=nw><i>1.38</i><span>यूरोप में राष्ट्रवाद का उदय<small>The Rise of Nationalism in Europe</small></span><em>New</em></a>
 <a href="#his-36" data-k="nt:his-36" class=nw><i>1.39</i><span>भारत में राष्ट्रवाद<small>Nationalism in India</small></span><em>New</em></a>
 <a href="#his-37" data-k="nt:his-37" class=nw><i>1.40</i><span>भूमंडलीकृत विश्व का बनना<small>The Making of a Global World</small></span><em>New</em></a>
 <a href="#his-38" data-k="nt:his-38" class=nw><i>1.41</i><span>औद्योगीकरण का युग<small>The Age of Industrialisation</small></span><em>New</em></a>
 <a href="#his-39" data-k="nt:his-39" class=nw><i>1.42</i><span>मुद्रण संस्कृति और आधुनिक दुनिया<small>Print Culture and the Modern World</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="History/Class 11" data-nn="11"><summary><span>Class 11</span><span class="sxc">11 topics</span></summary><div class="sxl"><a href="#his-40" data-k="nt:his-40" class=nw><i>1.43</i><span>समय की शुरुआत से<small>From the Beginning of Time</small></span><em>New</em></a>
+<details class="sxp" data-k="History/Class 11" data-nn="11"><summary><span>Class 11<small class="sxr">1.43–1.53</small></span><span class="sxc">11 topics</span></summary><div class="sxl"><a href="#his-40" data-k="nt:his-40" class=nw><i>1.43</i><span>समय की शुरुआत से<small>From the Beginning of Time</small></span><em>New</em></a>
 <a href="#his-41" data-k="nt:his-41" class=nw><i>1.44</i><span>लेखन कला और शहरी जीवन<small>Writing and City Life</small></span><em>New</em></a>
 <a href="#his-42" data-k="nt:his-42" class=nw><i>1.45</i><span>तीन महाद्वीपों में फैला हुआ साम्राज्य<small>An Empire Across Three Continents</small></span><em>New</em></a>
 <a href="#his-43" data-k="nt:his-43" class=nw><i>1.46</i><span>इस्लाम का उदय और विस्तार<small>The Central Islamic Lands</small></span><em>New</em></a>
@@ -312,7 +317,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#his-49" data-k="nt:his-49" class=nw><i>1.52</i><span>मूल निवासियों का विस्थापन<small>Displacing Indigenous Peoples</small></span><em>New</em></a>
 <a href="#his-50" data-k="nt:his-50" class=nw><i>1.53</i><span>आधुनिकीकरण के रास्ते<small>Paths to Modernisation</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="History/Class 12" data-nn="15"><summary><span>Class 12</span><span class="sxc">15 topics</span></summary><div class="sxl"><a href="#his-51" data-k="nt:his-51" class=nw><i>1.54</i><span>ईंटें, मनके तथा अस्थियाँ: हड़प्पा सभ्यता<small>Bricks, Beads and Bones: The Harappan Civilisation</small></span><em>New</em></a>
+<details class="sxp" data-k="History/Class 12" data-nn="15"><summary><span>Class 12<small class="sxr">1.54–1.68</small></span><span class="sxc">15 topics</span></summary><div class="sxl"><a href="#his-51" data-k="nt:his-51" class=nw><i>1.54</i><span>ईंटें, मनके तथा अस्थियाँ: हड़प्पा सभ्यता<small>Bricks, Beads and Bones: The Harappan Civilisation</small></span><em>New</em></a>
 <a href="#his-52" data-k="nt:his-52" class=nw><i>1.55</i><span>राजा, किसान और नगर<small>Kings, Farmers and Towns</small></span><em>New</em></a>
 <a href="#his-53" data-k="nt:his-53" class=nw><i>1.56</i><span>बंधुत्व, जाति तथा वर्ग<small>Kinship, Caste and Class</small></span><em>New</em></a>
 <a href="#his-54" data-k="nt:his-54" class=nw><i>1.57</i><span>विचारक, विश्वास और इमारतें<small>Thinkers, Beliefs and Buildings</small></span><em>New</em></a>
@@ -329,8 +334,8 @@ figure.pf .fsl{margin:0 auto}
 <a href="#his-65" data-k="nt:his-65" class=nw><i>1.68</i><span>संविधान का निर्माण<small>Framing the Constitution</small></span><em>New</em></a>
 </div></details>
 </details>
-<details class="sx" data-k="Geography" data-nn="71"><summary><span class="sxn">Geography<span class="sxd">Class 6, Class 7, Class 8, Class 9, Class 10, Class 11, Class 12</span></span><span class="sxc">82 topics</span></summary>
-<details class="sxp" data-k="Geography/Class 6" data-nn="2"><summary><span>Class 6</span><span class="sxc">8 topics</span></summary><div class="sxl"><a href="#geo6c1" data-k="1iyc7uiK-FzD7PBcz2CXeVVyKRXitEC1l:geo6c1"><i>2.1</i><span>पृथ्वी: सौरमंडल में<small>The Earth in the Solar System</small></span></a>
+<details class="sx" data-k="Geography" data-nn="71"><summary><b class="sxi">2</b><span class="sxn">Geography<span class="sxd">Class 6, Class 7, Class 8, Class 9, Class 10, Class 11, Class 12</span></span><span class="sxc">82 topics</span></summary>
+<details class="sxp" data-k="Geography/Class 6" data-nn="2"><summary><span>Class 6<small class="sxr">2.1–2.8</small></span><span class="sxc">8 topics</span></summary><div class="sxl"><a href="#geo6c1" data-k="1iyc7uiK-FzD7PBcz2CXeVVyKRXitEC1l:geo6c1"><i>2.1</i><span>पृथ्वी: सौरमंडल में<small>The Earth in the Solar System</small></span></a>
 <a href="#geo6c2" data-k="1iyc7uiK-FzD7PBcz2CXeVVyKRXitEC1l:geo6c2"><i>2.2</i><span>ग्लोब: अक्षांश एवं देशांतर<small>Globe: Latitudes and Longitudes</small></span></a>
 <a href="#geo6c3" data-k="1iyc7uiK-FzD7PBcz2CXeVVyKRXitEC1l:geo6c3"><i>2.3</i><span>पृथ्वी की गतियाँ<small>Motions of the Earth</small></span></a>
 <a href="#geo6c4" data-k="1iyc7uiK-FzD7PBcz2CXeVVyKRXitEC1l:geo6c4" class=nw><i>2.4</i><span>मानचित्र<small>Maps</small></span><em>New</em></a>
@@ -339,7 +344,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#geo-04" data-k="nt:geo-04"><i>2.7</i><span>हमारा देश: भारत<small>Our Country: India</small></span></a>
 <a href="#geo-05" data-k="nt:geo-05"><i>2.8</i><span>भारत: जलवायु, वनस्पति तथा वन्य प्राणी<small>India: Climate, Vegetation and Wildlife</small></span></a>
 </div></details>
-<details class="sxp" data-k="Geography/Class 7" data-nn="5"><summary><span>Class 7</span><span class="sxc">10 topics</span></summary><div class="sxl"><a href="#geo-06" data-k="nt:geo-06"><i>2.9</i><span>पर्यावरण<small>Environment</small></span></a>
+<details class="sxp" data-k="Geography/Class 7" data-nn="5"><summary><span>Class 7<small class="sxr">2.9–2.18</small></span><span class="sxc">10 topics</span></summary><div class="sxl"><a href="#geo-06" data-k="nt:geo-06"><i>2.9</i><span>पर्यावरण<small>Environment</small></span></a>
 <a href="#geo-07" data-k="nt:geo-07"><i>2.10</i><span>हमारी पृथ्वी के अंदर<small>Inside Our Earth</small></span></a>
 <a href="#geo-08" data-k="nt:geo-08"><i>2.11</i><span>हमारी बदलती पृथ्वी<small>Our Changing Earth</small></span></a>
 <a href="#geo-09" data-k="nt:geo-09"><i>2.12</i><span>वायु<small>Air</small></span></a>
@@ -350,21 +355,21 @@ figure.pf .fsl{margin:0 auto}
 <a href="#geo-14" data-k="nt:geo-14" class=nw><i>2.17</i><span>शीतोष्ण घासस्थलों में जीवन<small>Life in the Temperate Grasslands</small></span><em>New</em></a>
 <a href="#geo-15" data-k="nt:geo-15" class=nw><i>2.18</i><span>रेगिस्तान में जीवन<small>Life in the Deserts</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="Geography/Class 8" data-nn="6"><summary><span>Class 8</span><span class="sxc">6 topics</span></summary><div class="sxl"><a href="#geo-16" data-k="nt:geo-16" class=nw><i>2.19</i><span>संसाधन<small>Resources</small></span><em>New</em></a>
+<details class="sxp" data-k="Geography/Class 8" data-nn="6"><summary><span>Class 8<small class="sxr">2.19–2.24</small></span><span class="sxc">6 topics</span></summary><div class="sxl"><a href="#geo-16" data-k="nt:geo-16" class=nw><i>2.19</i><span>संसाधन<small>Resources</small></span><em>New</em></a>
 <a href="#geo-17" data-k="nt:geo-17" class=nw><i>2.20</i><span>भूमि, मृदा, जल, प्राकृतिक वनस्पति और वन्य जीवन संसाधन<small>Land, Soil, Water, Natural Vegetation and Wildlife Resources</small></span><em>New</em></a>
 <a href="#geo-18" data-k="nt:geo-18" class=nw><i>2.21</i><span>खनिज और शक्ति संसाधन<small>Mineral and Power Resources</small></span><em>New</em></a>
 <a href="#geo-19" data-k="nt:geo-19" class=nw><i>2.22</i><span>कृषि<small>Agriculture</small></span><em>New</em></a>
 <a href="#geo-20" data-k="nt:geo-20" class=nw><i>2.23</i><span>उद्योग<small>Industries</small></span><em>New</em></a>
 <a href="#geo-21" data-k="nt:geo-21" class=nw><i>2.24</i><span>मानव संसाधन<small>Human Resources</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="Geography/Class 9" data-nn="6"><summary><span>Class 9</span><span class="sxc">6 topics</span></summary><div class="sxl"><a href="#geo-22" data-k="nt:geo-22" class=nw><i>2.25</i><span>भारत: आकार और स्थिति<small>India: Size and Location</small></span><em>New</em></a>
+<details class="sxp" data-k="Geography/Class 9" data-nn="6"><summary><span>Class 9<small class="sxr">2.25–2.30</small></span><span class="sxc">6 topics</span></summary><div class="sxl"><a href="#geo-22" data-k="nt:geo-22" class=nw><i>2.25</i><span>भारत: आकार और स्थिति<small>India: Size and Location</small></span><em>New</em></a>
 <a href="#geo-23" data-k="nt:geo-23" class=nw><i>2.26</i><span>भारत का भौतिक स्वरूप<small>Physical Features of India</small></span><em>New</em></a>
 <a href="#geo-24" data-k="nt:geo-24" class=nw><i>2.27</i><span>अपवाह<small>Drainage</small></span><em>New</em></a>
 <a href="#geo-25" data-k="nt:geo-25" class=nw><i>2.28</i><span>जलवायु<small>Climate</small></span><em>New</em></a>
 <a href="#geo-26" data-k="nt:geo-26" class=nw><i>2.29</i><span>प्राकृतिक वनस्पति तथा वन्य प्राणी<small>Natural Vegetation and Wildlife</small></span><em>New</em></a>
 <a href="#geo-27" data-k="nt:geo-27" class=nw><i>2.30</i><span>जनसंख्या<small>Population</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="Geography/Class 10" data-nn="7"><summary><span>Class 10</span><span class="sxc">7 topics</span></summary><div class="sxl"><a href="#geo-28" data-k="nt:geo-28" class=nw><i>2.31</i><span>संसाधन एवं विकास<small>Resources and Development</small></span><em>New</em></a>
+<details class="sxp" data-k="Geography/Class 10" data-nn="7"><summary><span>Class 10<small class="sxr">2.31–2.37</small></span><span class="sxc">7 topics</span></summary><div class="sxl"><a href="#geo-28" data-k="nt:geo-28" class=nw><i>2.31</i><span>संसाधन एवं विकास<small>Resources and Development</small></span><em>New</em></a>
 <a href="#geo-29" data-k="nt:geo-29" class=nw><i>2.32</i><span>वन एवं वन्य जीव संसाधन<small>Forest and Wildlife Resources</small></span><em>New</em></a>
 <a href="#geo-30" data-k="nt:geo-30" class=nw><i>2.33</i><span>जल संसाधन<small>Water Resources</small></span><em>New</em></a>
 <a href="#geo-31" data-k="nt:geo-31" class=nw><i>2.34</i><span>कृषि<small>Agriculture</small></span><em>New</em></a>
@@ -372,7 +377,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#geo-33" data-k="nt:geo-33" class=nw><i>2.36</i><span>विनिर्माण उद्योग<small>Manufacturing Industries</small></span><em>New</em></a>
 <a href="#geo-34" data-k="nt:geo-34" class=nw><i>2.37</i><span>राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ<small>Lifelines of National Economy</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="Geography/Class 11" data-nn="23"><summary><span>Class 11</span><span class="sxc">23 topics</span></summary><div class="sxl"><a href="#geo-35" data-k="nt:geo-35" class=nw><i>2.38</i><span>भूगोल एक विषय के रूप में<small>Geography as a Discipline</small></span><em>New</em></a>
+<details class="sxp" data-k="Geography/Class 11" data-nn="23"><summary><span>Class 11<small class="sxr">2.38–2.60</small></span><span class="sxc">23 topics</span></summary><div class="sxl"><a href="#geo-35" data-k="nt:geo-35" class=nw><i>2.38</i><span>भूगोल एक विषय के रूप में<small>Geography as a Discipline</small></span><em>New</em></a>
 <a href="#geo-36" data-k="nt:geo-36" class=nw><i>2.39</i><span>पृथ्वी की उत्पत्ति एवं विकास<small>The Origin and Evolution of the Earth</small></span><em>New</em></a>
 <a href="#geo-37" data-k="nt:geo-37" class=nw><i>2.40</i><span>पृथ्वी की आंतरिक संरचना<small>Interior of the Earth</small></span><em>New</em></a>
 <a href="#geo-38" data-k="nt:geo-38" class=nw><i>2.41</i><span>महासागरों और महाद्वीपों का वितरण<small>Distribution of Oceans and Continents</small></span><em>New</em></a>
@@ -396,7 +401,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#geo-56" data-k="nt:geo-56" class=nw><i>2.59</i><span>मृदा<small>Soils</small></span><em>New</em></a>
 <a href="#geo-57" data-k="nt:geo-57" class=nw><i>2.60</i><span>प्राकृतिक संकट तथा आपदाएँ<small>Natural Hazards and Disasters</small></span><em>New</em></a>
 </div></details>
-<details class="sxp" data-k="Geography/Class 12" data-nn="22"><summary><span>Class 12</span><span class="sxc">22 topics</span></summary><div class="sxl"><a href="#geo-58" data-k="nt:geo-58" class=nw><i>2.61</i><span>मानव भूगोल: प्रकृति एवं विषय क्षेत्र<small>Human Geography: Nature and Scope</small></span><em>New</em></a>
+<details class="sxp" data-k="Geography/Class 12" data-nn="22"><summary><span>Class 12<small class="sxr">2.61–2.82</small></span><span class="sxc">22 topics</span></summary><div class="sxl"><a href="#geo-58" data-k="nt:geo-58" class=nw><i>2.61</i><span>मानव भूगोल: प्रकृति एवं विषय क्षेत्र<small>Human Geography: Nature and Scope</small></span><em>New</em></a>
 <a href="#geo-59" data-k="nt:geo-59" class=nw><i>2.62</i><span>विश्व जनसंख्या: वितरण, घनत्व और वृद्धि<small>The World Population: Distribution, Density and Growth</small></span><em>New</em></a>
 <a href="#geo-60" data-k="nt:geo-60" class=nw><i>2.63</i><span>जनसंख्या संघटन<small>Population Composition</small></span><em>New</em></a>
 <a href="#geo-61" data-k="nt:geo-61" class=nw><i>2.64</i><span>मानव विकास<small>Human Development</small></span><em>New</em></a>
@@ -420,7 +425,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#geo-79" data-k="nt:geo-79" class=nw><i>2.82</i><span>भौगोलिक परिप्रेक्ष्य में चयनित कुछ मुद्दे एवं समस्याएँ<small>Geographical Perspective on Selected Issues and Problems</small></span><em>New</em></a>
 </div></details>
 </details>
-<details class="sx" data-k="Countries" data-nn="0"><summary><span class="sxn">Countries<span class="sxd">Nepal, Bhutan · भूटान, Bangladesh · बांग्लादेश, Sri Lanka · श्रीलंका</span></span><span class="sxc">7 topics</span></summary>
+<details class="sx" data-k="Countries" data-nn="0"><summary><b class="sxi">3</b><span class="sxn">Countries<span class="sxd">Nepal, Bhutan · भूटान, Bangladesh · बांग्लादेश, Sri Lanka · श्रीलंका</span></span><span class="sxc">7 topics</span></summary>
 <div class="sxl"><a href="#cty-np" data-k="nt:cty-np"><i>3.1</i><span>Nepal</span></a>
 <a href="#cty-bt" data-k="nt:cty-bt"><i>3.2</i><span>Bhutan · भूटान</span></a>
 <a href="#cty-bd" data-k="nt:cty-bd"><i>3.3</i><span>Bangladesh · बांग्लादेश</span></a>
@@ -430,7 +435,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#cty-id" data-k="nt:cty-id"><i>3.7</i><span>Indonesia · इंडोनेशिया</span></a>
 </div>
 </details>
-<details class="sx" data-k="Science" data-nn="0"><summary><span class="sxn">Science<span class="sxd">UPI कैसे काम करता है?, ChatGPT जैसे AI मॉडल कैसे जवाब बनाते हैं?, GPS को आपकी जगह कैसे पता चलती है?, 5G, 4G से तेज़ क्यों है?</span></span><span class="sxc">7 topics</span></summary>
+<details class="sx" data-k="Science" data-nn="0"><summary><b class="sxi">4</b><span class="sxn">Science<span class="sxd">UPI कैसे काम करता है?, ChatGPT जैसे AI मॉडल कैसे जवाब बनाते हैं?, GPS को आपकी जगह कैसे पता चलती है?, 5G, 4G से तेज़ क्यों है?</span></span><span class="sxc">7 topics</span></summary>
 <div class="sxl"><a href="#sci-01" data-k="nt:sci-01"><i>4.1</i><span>UPI कैसे काम करता है?<small>How does UPI work?</small></span></a>
 <a href="#sci-02" data-k="nt:sci-02"><i>4.2</i><span>ChatGPT जैसे AI मॉडल कैसे जवाब बनाते हैं?<small>How do AI models like ChatGPT write answers?</small></span></a>
 <a href="#sci-03" data-k="nt:sci-03"><i>4.3</i><span>GPS को आपकी जगह कैसे पता चलती है?<small>How does GPS know where you are?</small></span></a>
@@ -440,8 +445,8 @@ figure.pf .fsl{margin:0 auto}
 <a href="#sci-07" data-k="nt:sci-07"><i>4.7</i><span>सोलर पैनल धूप से बिजली कैसे बनाता है?<small>How does a solar panel make electricity from sunlight?</small></span></a>
 </div>
 </details>
-<details class="sx" data-k="English words" data-nn="0"><summary><span class="sxn">English words<span class="sxd">Level 1: सबसे ज़्यादा इस्तेमाल होने वाले, Level 2: रोज़मर्रा के, Level 3: काम और बातचीत के, Level 4: निखार लाने वाले, Level 5: मुहावरे और ख़ास शब्द</span></span><span class="sxc">200 topics</span></summary>
-<details class="sxp" data-k="English words/Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-nn="0"><summary><span>Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले</span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-001" data-k="ew-1000:ew-001"><i>5.1</i><span>In vs On vs At, Time, Get, People, Since vs For</span></a>
+<details class="sx" data-k="English words" data-nn="0"><summary><b class="sxi">5</b><span class="sxn">English words<span class="sxd">Level 1: सबसे ज़्यादा इस्तेमाल होने वाले, Level 2: रोज़मर्रा के, Level 3: काम और बातचीत के, Level 4: निखार लाने वाले, Level 5: मुहावरे और ख़ास शब्द</span></span><span class="sxc">200 topics</span></summary>
+<details class="sxp" data-k="English words/Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-nn="0"><summary><span>Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले<small class="sxr">5.1–5.40</small></span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-001" data-k="ew-1000:ew-001"><i>5.1</i><span>In vs On vs At, Time, Get, People, Since vs For</span></a>
 <a href="#ew-002" data-k="ew-1000:ew-002"><i>5.2</i><span>There vs Their, On time vs In time, Only, Can vs Could, Know</span></a>
 <a href="#ew-003" data-k="ew-1000:ew-003"><i>5.3</i><span>Its vs It's, Think, Make vs Do, Your vs You're, Must vs Have to</span></a>
 <a href="#ew-004" data-k="ew-1000:ew-004"><i>5.4</i><span>Want, So vs Such, Need, Really, Then vs Than</span></a>
@@ -482,7 +487,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#ew-039" data-k="ew-1000:ew-039"><i>5.39</i><span>Everyday vs Every day, Find out, Get into, Give up, Go back</span></a>
 <a href="#ew-040" data-k="ew-1000:ew-040"><i>5.40</i><span>Go on, Go through, Good at, Immediately, Keep up</span></a>
 </div></details>
-<details class="sxp" data-k="English words/Level 2 · रोज़मर्रा के" data-nn="0"><summary><span>Level 2 · रोज़मर्रा के</span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-041" data-k="ew-1000:ew-041"><i>5.41</i><span>Look for, Look into, Look like, Look out, Look up</span></a>
+<details class="sxp" data-k="English words/Level 2 · रोज़मर्रा के" data-nn="0"><summary><span>Level 2 · रोज़मर्रा के<small class="sxr">5.41–5.80</small></span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-041" data-k="ew-1000:ew-041"><i>5.41</i><span>Look for, Look into, Look like, Look out, Look up</span></a>
 <a href="#ew-042" data-k="ew-1000:ew-042"><i>5.42</i><span>Show up, Significant, Take off, Take over, Take place</span></a>
 <a href="#ew-043" data-k="ew-1000:ew-043"><i>5.43</i><span>Unless, Work on, Work out, Agree, Instead of</span></a>
 <a href="#ew-044" data-k="ew-1000:ew-044"><i>5.44</i><span>Manager, Set up, Spend, Definitely, Knowledge</span></a>
@@ -523,7 +528,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#ew-079" data-k="ew-1000:ew-079"><i>5.79</i><span>Lie vs Lay, Thank you for, Admit, Attitude, Dedicated</span></a>
 <a href="#ew-080" data-k="ew-1000:ew-080"><i>5.80</i><span>Replace, Accurate, Achieve, Afford, Assume</span></a>
 </div></details>
-<details class="sxp" data-k="English words/Level 3 · काम और बातचीत के" data-nn="0"><summary><span>Level 3 · काम और बातचीत के</span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-081" data-k="ew-1000:ew-081"><i>5.81</i><span>Competitive, Detail, Hold on, Personally, Prefer</span></a>
+<details class="sxp" data-k="English words/Level 3 · काम और बातचीत के" data-nn="0"><summary><span>Level 3 · काम और बातचीत के<small class="sxr">5.81–5.120</small></span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-081" data-k="ew-1000:ew-081"><i>5.81</i><span>Competitive, Detail, Hold on, Personally, Prefer</span></a>
 <a href="#ew-082" data-k="ew-1000:ew-082"><i>5.82</i><span>Sometime vs Sometimes, Break down, Break up, Describe, Frequently</span></a>
 <a href="#ew-083" data-k="ew-1000:ew-083"><i>5.83</i><span>Hopefully, Perspective, Suppose, You'd better, Attend</span></a>
 <a href="#ew-084" data-k="ew-1000:ew-084"><i>5.84</i><span>Lonely vs Alone, Client, Manage, Constantly, Hardly</span></a>
@@ -564,7 +569,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#ew-119" data-k="ew-1000:ew-119"><i>5.119</i><span>Shut down, Convenient, Eliminate, Inform, Timeline</span></a>
 <a href="#ew-120" data-k="ew-1000:ew-120"><i>5.120</i><span>Urgent, Get along with, Instruction, Stick to, Combine</span></a>
 </div></details>
-<details class="sxp" data-k="English words/Level 4 · निखार लाने वाले" data-nn="0"><summary><span>Level 4 · निखार लाने वाले</span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-121" data-k="ew-1000:ew-121"><i>5.121</i><span>Flexible, Homework, Mandatory, Precise, Roll out</span></a>
+<details class="sxp" data-k="English words/Level 4 · निखार लाने वाले" data-nn="0"><summary><span>Level 4 · निखार लाने वाले<small class="sxr">5.121–5.160</small></span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-121" data-k="ew-1000:ew-121"><i>5.121</i><span>Flexible, Homework, Mandatory, Precise, Roll out</span></a>
 <a href="#ew-122" data-k="ew-1000:ew-122"><i>5.122</i><span>Deadline, Divide, Diplomatic, Neighbour, Selfish</span></a>
 <a href="#ew-123" data-k="ew-1000:ew-123"><i>5.123</i><span>Hurry up, Keep in mind, Meanwhile, No worries, Point out</span></a>
 <a href="#ew-124" data-k="ew-1000:ew-124"><i>5.124</i><span>Shall we, Try on, At the same time, For the time being, I'm on my way</span></a>
@@ -605,7 +610,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#ew-159" data-k="ew-1000:ew-159"><i>5.159</i><span>Wind down, Proficient, Invoice, Low-hanging fruit, Break the bank</span></a>
 <a href="#ew-160" data-k="ew-1000:ew-160"><i>5.160</i><span>Break the ice, Call it a day, Down to earth, Drop the ball, Fingers crossed</span></a>
 </div></details>
-<details class="sxp" data-k="English words/Level 5 · मुहावरे और ख़ास शब्द" data-nn="0"><summary><span>Level 5 · मुहावरे और ख़ास शब्द</span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-161" data-k="ew-1000:ew-161"><i>5.161</i><span>Food for thought, Get cold feet, Get to the point, Heart to heart, In good hands</span></a>
+<details class="sxp" data-k="English words/Level 5 · मुहावरे और ख़ास शब्द" data-nn="0"><summary><span>Level 5 · मुहावरे और ख़ास शब्द<small class="sxr">5.161–5.200</small></span><span class="sxc">40 topics</span></summary><div class="sxl"><a href="#ew-161" data-k="ew-1000:ew-161"><i>5.161</i><span>Food for thought, Get cold feet, Get to the point, Heart to heart, In good hands</span></a>
 <a href="#ew-162" data-k="ew-1000:ew-162"><i>5.162</i><span>In hot water, Keep it up, Lead by example, Mixed feelings, Now and then</span></a>
 <a href="#ew-163" data-k="ew-1000:ew-163"><i>5.163</i><span>Off the record, Play it safe, Practice makes perfect, So far so good, Take it easy</span></a>
 <a href="#ew-164" data-k="ew-1000:ew-164"><i>5.164</i><span>Under the weather, Meticulous, Sync up, Word of mouth, Diligent</span></a>
@@ -647,14 +652,14 @@ figure.pf .fsl{margin:0 auto}
 <a href="#ew-200" data-k="ew-1000:ew-200"><i>5.200</i><span>The more the merrier, Delulu, Doomscrolling, Take it with a pinch of salt, Bite off more than you can chew</span></a>
 </div></details>
 </details>
-<details class="sx" data-k="GK" data-nn="1"><summary><span class="sxn">GK<span class="sxd">This week’s 35 GK facts, 35 facts about the world, This week’s 35 GK facts, World GK: 35 facts</span></span><span class="sxc">4 topics</span></summary>
+<details class="sx" data-k="GK" data-nn="1"><summary><b class="sxi">6</b><span class="sxn">GK<span class="sxd">This week’s 35 GK facts, 35 facts about the world, This week’s 35 GK facts, World GK: 35 facts</span></span><span class="sxc">4 topics</span></summary>
 <div class="sxl"><a href="#gk1" data-k="gk-2026w50:gk1"><i>6.1</i><span>This week’s 35 GK facts<small>इस हफ़्ते के 35 सामान्य ज्ञान तथ्य — आसान से कठिन</small></span></a>
 <a href="#gk1w" data-k="gk-2026w50:gk1w"><i>6.2</i><span>35 facts about the world<small>दुनिया के बारे में 35 तथ्य — आसान से कठिन</small></span></a>
 <a href="#gk2" data-k="gk-2026w51:gk2" class=nw><i>6.3</i><span>This week’s 35 GK facts<small>इस हफ़्ते के 35 सामान्य ज्ञान तथ्य — आसान से कठिन</small></span><em>New</em></a>
 <a href="#gk2w" data-k="gk-2026w51:gk2w"><i>6.4</i><span>World GK: 35 facts<small>विश्व सामान्य ज्ञान के 35 तथ्य</small></span></a>
 </div>
 </details>
-<details class="sx" data-k="Current affairs" data-nn="0"><summary><span class="sxn">Current affairs<span class="sxd">आसनसोल की कोयला खदान में धमाका: क़रीब 48 मज़दूरों के फंसे होने की आशंका, गुरु तेग बहादुर का शहीदी दिवस: दिल्ली, UP और उत्तराखंड में आज छुट्टी, जम्मू के सांबा में सीमा पार से खुदी क़रीब 150 मीटर लंबी सुरंग मिली, 1 जनवरी से WhatsApp जैसे ऐप्स के नए खातों पर “सिम बाइंडिंग”</span></span><span class="sxc">10 topics</span></summary>
+<details class="sx" data-k="Current affairs" data-nn="0"><summary><b class="sxi">7</b><span class="sxn">Current affairs<span class="sxd">आसनसोल की कोयला खदान में धमाका: क़रीब 48 मज़दूरों के फंसे होने की आशंका, गुरु तेग बहादुर का शहीदी दिवस: दिल्ली, UP और उत्तराखंड में आज छुट्टी, जम्मू के सांबा में सीमा पार से खुदी क़रीब 150 मीटर लंबी सुरंग मिली, 1 जनवरी से WhatsApp जैसे ऐप्स के नए खातों पर “सिम बाइंडिंग”</span></span><span class="sxc">10 topics</span></summary>
 <div class="sxl"><a href="#ca1" data-k="nt:ca1"><i>7.1</i><span>आसनसोल की कोयला खदान में धमाका: क़रीब 48 मज़दूरों के फंसे होने की आशंका<small>Blast in Asansol coal mine: about 48 workers feared trapped</small></span></a>
 <a href="#ca2" data-k="nt:ca2"><i>7.2</i><span>गुरु तेग बहादुर का शहीदी दिवस: दिल्ली, UP और उत्तराखंड में आज छुट्टी<small>Guru Tegh Bahadur martyrdom day: holiday today in Delhi, UP and Uttarakhand</small></span></a>
 <a href="#ca3" data-k="nt:ca3"><i>7.3</i><span>जम्मू के सांबा में सीमा पार से खुदी क़रीब 150 मीटर लंबी सुरंग मिली<small>A roughly 150-metre cross-border tunnel found in Samba, Jammu</small></span></a>
@@ -667,12 +672,12 @@ figure.pf .fsl{margin:0 auto}
 <a href="#ca10" data-k="nt:ca10"><i>7.10</i><span>आज आएंगे महंगाई के आंकड़े; बाज़ार की नज़र इसी पर<small>Inflation data due today; markets are watching</small></span></a>
 </div>
 </details>
-<details class="sx" data-k="Today in History" data-nn="0"><summary><span class="sxn">Today in History<span class="sxd">इतिहास में आज · 14 दिसंबर</span></span><span class="sxc">1 topic</span></summary>
+<details class="sx" data-k="Today in History" data-nn="0"><summary><b class="sxi">8</b><span class="sxn">Today in History<span class="sxd">इतिहास में आज · 14 दिसंबर</span></span><span class="sxc">1 topic</span></summary>
 <div class="sxl"><a href="#itd1" data-k="nt:itd1"><i>8.1</i><span>इतिहास में आज · 14 दिसंबर<small>Today in History · 14 December</small></span></a>
 </div>
 </details>
 <div class="sxg">Spiritual</div>
-<details class="sx" data-k="Stotras" data-nn="3"><summary><span class="sxn">Stotras<span class="sxd">श्री हनुमान चालीसा, श्री कल्याण मन्दिर स्तोत्र, जैन नवग्रह शांति स्तोत्र, उपसर्गहर स्तोत्र</span></span><span class="sxc">8 topics</span></summary>
+<details class="sx" data-k="Stotras" data-nn="3"><summary><b class="sxi">9</b><span class="sxn">Stotras<span class="sxd">श्री हनुमान चालीसा, श्री कल्याण मन्दिर स्तोत्र, जैन नवग्रह शांति स्तोत्र, उपसर्गहर स्तोत्र</span></span><span class="sxc">8 topics</span></summary>
 <div class="sxl"><a href="#sp-hanuman" data-k="1whJ063MDDiQ3ItClN6-2a9-8-0CqZtdu:sp-hanuman"><i>9.1</i><span>श्री हनुमान चालीसा</span></a>
 <a href="#sp-kalyan" data-k="1v76LSWNmRMXN4HyNgFMa3Vp-E-ZYyvKT:sp-kalyan"><i>9.2</i><span>श्री कल्याण मन्दिर स्तोत्र</span></a>
 <a href="#sp-navgrah" data-k="16p5zZxzYGr3anhZ1iGVBVFGFM6ke3Gmu:sp-navgrah"><i>9.3</i><span>जैन नवग्रह शांति स्तोत्र</span></a>
@@ -683,7 +688,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#sp-padma-hi" data-k="new:sp-padma-hi" class=nw><i>9.8</i><span>श्री पद्मावती स्तोत्र (हिंदी)</span><em>New</em></a>
 </div>
 </details>
-<details class="sx" data-k="Bhaktamar" data-nn="4"><summary><span class="sxn">Bhaktamar<span class="sxd">भक्तामर स्तोत्र · श्लोक 1–10, भक्तामर स्तोत्र · श्लोक 11–20, भक्तामर स्तोत्र · श्लोक 21–30, भक्तामर स्तोत्र · श्लोक 31–40</span></span><span class="sxc">5 topics</span></summary>
+<details class="sx" data-k="Bhaktamar" data-nn="4"><summary><b class="sxi">10</b><span class="sxn">Bhaktamar<span class="sxd">भक्तामर स्तोत्र · श्लोक 1–10, भक्तामर स्तोत्र · श्लोक 11–20, भक्तामर स्तोत्र · श्लोक 21–30, भक्तामर स्तोत्र · श्लोक 31–40</span></span><span class="sxc">5 topics</span></summary>
 <div class="sxl"><a href="#bk1" data-k="1JVPNYJa2t2fIO6NYasJcE9LlKghq4_-A:bk1-10"><i>10.1</i><span>भक्तामर स्तोत्र · श्लोक 1–10</span></a>
 <a href="#bk2" data-k="1JVPNYJa2t2fIO6NYasJcE9LlKghq4_-A:bk11-20" class=nw><i>10.2</i><span>भक्तामर स्तोत्र · श्लोक 11–20</span><em>New</em></a>
 <a href="#bk3" data-k="1JVPNYJa2t2fIO6NYasJcE9LlKghq4_-A:bk21-30" class=nw><i>10.3</i><span>भक्तामर स्तोत्र · श्लोक 21–30</span><em>New</em></a>
@@ -691,7 +696,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#bk5" data-k="1JVPNYJa2t2fIO6NYasJcE9LlKghq4_-A:bk41-48" class=nw><i>10.5</i><span>भक्तामर स्तोत्र · श्लोक 41–48</span><em>New</em></a>
 </div>
 </details>
-<details class="sx" data-k="Puranas" data-nn="21"><summary><span class="sxn">Puranas<span class="sxd">पर्व 1–2: पीठबंध विधान और श्रेणिक का प्रश्न, पर्व 3–4: विद्याधर लोक और भगवान ऋषभदेव, पर्व 5–6: राक्षसवंश और वानरवंश, पर्व 7–9: रावण का जन्म, दशग्रीव और बाली मुनि</span></span><span class="sxc">28 topics</span></summary>
+<details class="sx" data-k="Puranas" data-nn="21"><summary><b class="sxi">11</b><span class="sxn">Puranas<span class="sxd">पर्व 1–2: पीठबंध विधान और श्रेणिक का प्रश्न, पर्व 3–4: विद्याधर लोक और भगवान ऋषभदेव, पर्व 5–6: राक्षसवंश और वानरवंश, पर्व 7–9: रावण का जन्म, दशग्रीव और बाली मुनि</span></span><span class="sxc">28 topics</span></summary>
 <div class="sxl"><a href="#pb1" data-k="1tTp3cgo0-QBF2sLwzC-zCJs1mAsswvvl:pb1"><i>11.1</i><span>पर्व 1–2: पीठबंध विधान और श्रेणिक का प्रश्न</span></a>
 <a href="#pb2" data-k="1tTp3cgo0-QBF2sLwzC-zCJs1mAsswvvl:pb2"><i>11.2</i><span>पर्व 3–4: विद्याधर लोक और भगवान ऋषभदेव</span></a>
 <a href="#pb3" data-k="1tTp3cgo0-QBF2sLwzC-zCJs1mAsswvvl:pb3"><i>11.3</i><span>पर्व 5–6: राक्षसवंश और वानरवंश</span></a>
@@ -722,7 +727,7 @@ figure.pf .fsl{margin:0 auto}
 <a href="#pb28" data-k="1g1IyL8gX4QcgJul8rmopI1GabFCavRFU:pb28" class=nw><i>11.28</i><span>पर्व 119–123: राम का वैराग्य, केवलज्ञान और मोक्ष</span><em>New</em></a>
 </div>
 </details>
-<details class="sx" data-k="Dharam" data-nn="0"><summary><span class="sxn">Dharam<span class="sxd">श्री मंगलाष्टक स्तोत्र</span></span><span class="sxc">1 topic</span></summary>
+<details class="sx" data-k="Dharam" data-nn="0"><summary><b class="sxi">12</b><span class="sxn">Dharam<span class="sxd">श्री मंगलाष्टक स्तोत्र</span></span><span class="sxc">1 topic</span></summary>
 <div class="sxl"><a href="#mangal" data-k="1-c2_yErVtkkLvWeGRb2YY83Wqf-vBjzN"><i>12.1</i><span>श्री मंगलाष्टक स्तोत्र</span></a>
 </div>
 </details>
@@ -737,6 +742,7 @@ const all=v=>{D.forEach(d=>d.open=v)};
 X.querySelector('[data-x=open]').onclick=()=>all(true);X.querySelector('[data-x=shut]').onclick=()=>all(false);
 const nb=X.querySelector('[data-x=new]');if(nb)nb.onclick=()=>{only=!only;quiet=1;nb.setAttribute('aria-pressed',only);X.classList.toggle('onlynew',only);D.forEach(d=>d.open=only?d.dataset.nn!=='0':kept.has(d.dataset.k));setTimeout(()=>quiet=0,120)};
 const paint=()=>{const S=J('tg-read-v1',{});X.querySelectorAll('.sxl a').forEach(a=>a.classList.toggle('rdn',!!S[a.dataset.k]));
+ const rd=X.querySelector('[data-x=read]');rd.textContent=X.querySelectorAll('.sxl a.rdn').length;
  D.forEach(d=>{const n=d.querySelectorAll('.sxl a').length,r=d.querySelectorAll('.sxl a.rdn').length,c=d.querySelector(':scope>summary .sxc');c.textContent=r?(r===n?'✓ All '+n+' read':r+' of '+n+' read'):n+(n===1?' topic':' topics');c.classList.toggle('has',r>0)})};
 paint();document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.rd'))setTimeout(paint,80)});['storage','gyan-synced','hashchange'].forEach(v=>addEventListener(v,paint))})();</script>
 <!--/SUBJIDX-->
@@ -11829,7 +11835,7 @@ const AREA='#report article, #report .kpage, #summary .scard';
 const box=n=>{const e=n&&(n.nodeType===1?n:n.parentElement);return e&&(e.closest('.kpage')||e.closest('.pgw')||e.closest('#report article[id], #summary .scard[id]'))};
 const offIn=(c,node,o)=>{const r=document.createRange();r.setStart(c,0);r.setEnd(node,o);return r.toString().length};
 function wrap(h){const c=document.getElementById(h.c);if(!c||c.querySelector('mark.hl[data-h="'+h.id+'"]'))return;
- const txt=c.textContent;let s=h.s;if(txt.substr(s,h.t.length)!==h.t){s=txt.indexOf(h.t);if(s<0)return;}const e=s+h.t.length;
+ const txt=c.textContent;let s=h.s;if(txt.substr(s,h.t.length)!==h.t){let b=-1;for(let i=txt.indexOf(h.t);i>=0;i=txt.indexOf(h.t,i+1))if(b<0||Math.abs(i-h.s)<Math.abs(b-h.s))b=i;s=b;if(s<0)return;}const e=s+h.t.length;
  const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let pos=0,n,parts=[];
  while(n=w.nextNode()){const L=n.data.length,a=Math.max(s,pos),b=Math.min(e,pos+L);if(a<b&&n.data.slice(a-pos,b-pos).trim())parts.push([n,a-pos,b-pos]);pos+=L;if(pos>=e)break;}
  parts.forEach(([n,a,b])=>{let t=n;if(a>0)t=t.splitText(a);if(b-a<t.data.length)t.splitText(b-a);const m=document.createElement('mark');m.className='hl '+h.col;m.dataset.h=h.id;t.parentNode.insertBefore(m,t);m.appendChild(t);});}
@@ -11931,7 +11937,7 @@ const box=n=>{const e=n&&(n.nodeType===1?n:n.parentElement);return e&&(e.closest
 const offIn=(c,node,o)=>{const r=document.createRange();r.setStart(c,0);r.setEnd(node,o);return r.toString().length};
 const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.rd,.en,.ewhi,input,.entg,.memsum').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 function wrap(h){const c=document.getElementById(h.c);if(!c||c.querySelector('mark.hl[data-h="'+h.id+'"]'))return;
- const txt=c.textContent;let s=h.s;if(txt.substr(s,h.t.length)!==h.t){s=txt.indexOf(h.t);if(s<0)return;}const e=s+h.t.length;
+ const txt=c.textContent;let s=h.s;if(txt.substr(s,h.t.length)!==h.t){let b=-1;for(let i=txt.indexOf(h.t);i>=0;i=txt.indexOf(h.t,i+1))if(b<0||Math.abs(i-h.s)<Math.abs(b-h.s))b=i;s=b;if(s<0)return;}const e=s+h.t.length;
  const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let pos=0,n,parts=[];
  while(n=w.nextNode()){const L=n.data.length,a=Math.max(s,pos),b=Math.min(e,pos+L);if(a<b&&n.data.slice(a-pos,b-pos).trim()&&!n.parentElement.closest('svg,button,summary'))parts.push([n,a-pos,b-pos]);pos+=L;if(pos>=e)break;}
  parts.forEach(([n,a,b])=>{let t=n;if(a>0)t=t.splitText(a);if(b-a<t.data.length)t.splitText(b-a);const m=document.createElement('mark');m.className='hl '+(h.col||'y');m.dataset.h=h.id;t.parentNode.insertBefore(m,t);m.appendChild(t);});}
@@ -12146,12 +12152,13 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let mh='';const fp=paneOf('front');if(fp)mh+='<div class="mg"><button data-go="front" data-p="front">Front page</button></div>';
 const used=new Set(['front']);
 /* one row per subject (window.TGSUBJ) → its parts → its topics; rows open and close */
-const mrow=(t,n,c)=>'<button type="button" class="mrow'+c+'" aria-expanded="false"><span class="mtog">▸</span>'+esc(t)+'<span class="mc">'+n+'</span></button>';
+const mrow=(t,n,c,no)=>'<button type="button" class="mrow'+c+'" aria-expanded="false"><span class="mtog">▸</span>'+(c?'':'<span class="mno">'+no+'</span>')+'<span>'+esc(t)+(c?'<small class="mrg">'+no+'</small>':'')+'</span>'+'<span class="mc">'+n+'</span></button>';
 const plain=(pid,t)=>{const p=paneOf(pid);if(!p)return'';used.add(pid);const as=artsOf(p);return '<button data-go="'+esc((as[0]||p.querySelector('[id]')||{}).id||pid)+'" data-p="'+pid+'">'+esc(t||NAME[pid]||pid)+'</button>'};
 if(paneOf('allt'))mh+='<div class="mg">'+plain('allt')+'</div>';
-(window.TGSUBJ||[]).forEach(([g,subj])=>{let x='';subj.forEach(([name,panes])=>{const parts=tgParts(name,panes,paneOf,artsOf);if(!parts.length)return;panes.forEach(k=>used.add(k));
+let sno=0;const numOf=a=>{const n=a.querySelector('h2 .sdn');return n?n.textContent.trim():''},rng=as=>as.length>1?numOf(as[0])+'–'+numOf(as[as.length-1]):numOf(as[0]);
+(window.TGSUBJ||[]).forEach(([g,subj])=>{let x='';subj.forEach(([name,panes])=>{sno++;const parts=tgParts(name,panes,paneOf,artsOf);if(!parts.length)return;panes.forEach(k=>used.add(k));
   const li=as=>as.map(a=>'<button class="sub" data-go="'+esc(a.id)+'" data-a="'+esc(a.id)+'">'+esc(clean(a.querySelector('h2')))+'</button>').join('');
-  x+=mrow(name,parts.reduce((n,q)=>n+q.arts.length,0),'')+'<div class="msubs">'+(name==='System Design'?plain('sdall','All on one page'):'')+(parts.length>1?parts.map(q=>mrow(q.name,q.arts.length,' m2')+'<div class="msubs m3">'+li(q.arts)+'</div>').join(''):li(parts[0].arts))+'</div>'});
+  x+=mrow(name,parts.reduce((n,q)=>n+q.arts.length,0),'',sno)+'<div class="msubs">'+(name==='System Design'?plain('sdall','All on one page'):'')+(parts.length>1?parts.map(q=>mrow(q.name,q.arts.length,' m2',rng(q.arts))+'<div class="msubs m3">'+li(q.arts)+'</div>').join(''):li(parts[0].arts))+'</div>'});
  if(x)mh+='<div class="mg"><div class="mgt">'+esc(g)+'</div>'+x+'</div>'});
 if(PANES.some(p=>['quiz','progress','library'].includes(p.dataset.pane)))mh+='<div class="mg"><div class="mgt">Study tools</div>'+['quiz','progress','library'].map(k=>plain(k)).join('')+(SC.length?'<button data-go="summary" data-p="summary">Summary<span class="mc">'+SC.length+'</span></button>':'')+($('revise')?'<button data-go="revise" data-p="revise">Revise</button>':'')+'</div>';
 const rest=PANES.filter(p=>!used.has(p.dataset.pane));
@@ -12714,7 +12721,7 @@ function render(){const R=J('tg-read-v1',{}),T=J('tg-time-v1',{}),Q=J('tg-qc-v1'
   let ul='';let lastPart=null;
   vis.forEach(({t,st,p})=>{if(multi&&p!==lastPart){lastPart=p;const pd=p.topics.filter(x=>status(x,R,T,Q)==='d').length;ul+='<li class="sub"><b>'+p.name+'</b><span class="mm">'+pd+' / '+p.topics.length+' done</span></li>'}
    const qc=Q[t.id];ul+='<li class="'+(st==='d'?'dn':'')+'"><span class="st '+st+'">'+LBL[st]+'</span><a href="#'+t.id+'"><span class="sdn">'+t.num+'</span>'+t.title+'</a><span class="mm">~'+t.min+' min'+(T[t.id]?' · spent '+fmt(T[t.id]):'')+(qc&&qc.t?' · check '+qc.s+'/'+qc.t:'')+'</span></li>'});
-  h+='<section class="ovsec'+(isOpen?'':' shut')+'" data-k="'+f.name.replace(/"/g,'&quot;')+'"><header title="Open or close"><b>'+f.name+'</b>'+seg(d,r,n,'mt')+'<span class="pc">'+d+' / '+rows.length+' done</span></header><ul>'+(ul||'<li class="none">Nothing here for this filter.</li>')+'</ul></section>'});
+  h+='<section class="ovsec'+(isOpen?'':' shut')+'" data-k="'+f.name.replace(/"/g,'&quot;')+'"><header title="Open or close"><b><span class="sdn">'+f.parts[0].topics[0].num.split('.')[0]+'</span>'+f.name+'</b>'+seg(d,r,n,'mt')+'<span class="pc">'+d+' / '+rows.length+' done</span></header><ul>'+(ul||'<li class="none">Nothing here for this filter.</li>')+'</ul></section>'});
  box.innerHTML=h;
  box.querySelectorAll('.ovbar button[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;if(filt!=='all')fams.forEach(f=>open.add(f.name));render()});
  box.querySelectorAll('.ovbar button[data-x]').forEach(b=>b.onclick=()=>{if(b.dataset.x==='open')fams.forEach(f=>open.add(f.name));else open.clear();try{localStorage.setItem(SK,JSON.stringify([...open]))}catch(e){};render()});

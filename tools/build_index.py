@@ -7,11 +7,14 @@ Labels on <article>: data-part="Class 6" = its part inside the subject (default:
 data-new = shown as New (remove it from older topics in the next edition)."""
 import re,html,json,os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# group heading → subjects → the sections (panes) each subject is made of. Add a new section here.
+# group heading → subjects → the sections (panes) each subject is made of. Add a new section here,
+# in the order the sections have in the page. Subjects are numbered 1, 2, 3 … in this order and the topics of
+# subject 3 are numbered 3.1, 3.2 … — this script writes those numbers into the pages, so never type them by hand.
 SUBJ={'tech':[['Subjects',[
  ['System Design',['sd','sdi','sda','sdr','sdeb','sder']],
+ ['Python',['py']],
  ['C#',['csb','cv2','cv3','csa','cv5','cv6','csl','csd','cst','csy','csm','csp','csh']],
- ['Python',['py']],['Design Patterns',['dp','dpp']],['DSA',['dsa']],['Machine Learning',['ml']],
+ ['Design Patterns',['dp','dpp']],['Machine Learning',['ml']],['DSA',['dsa']],
  ['Kafka',['kf']],['Cassandra',['cas']],['Docker',['dk']],['Claude & AI',['cl']],['Microsoft & Azure',['ms']]]]],
 'nontech':[['Knowledge',[
  ['History',['hs']],['Geography',['gg']],['Countries',['cty']],['Science',['sci']],['English words',['ew']],
@@ -26,6 +29,10 @@ CSS='''/*SUBJIDX*/
 .sxbar h3{font:800 24px/1.2 Inter,system-ui,sans-serif;margin:0 auto 0 0;padding:0;border:0;color:#25273a}
 .sxbar button,.sxbar a{border:1.5px solid #e8dcb2;background:#fff;border-radius:99px;padding:10px 15px;font:600 13.5px/1 Inter,system-ui,sans-serif;color:#3c3f58;cursor:pointer;text-decoration:none}
 .sxbar button:hover,.sxbar a:hover{background:#fffbe8}.sxbar button[aria-pressed=true]{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
+.sxt{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin:0 0 14px;font-size:15px;line-height:1.5;color:#4b4f66}.sxt b{color:#8a5a00;font-weight:800;font-variant-numeric:tabular-nums}.sxt>span:not(.sxsum) b{font-size:24px}.sxt a{color:#8a5a00;font-weight:600}.sxt .sxsum{flex-basis:100%}
+.sxi{min-width:34px;height:34px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:#ffe27a;color:#3a2c00;font:800 16px/34px Inter,system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.sxr{font-weight:600;font-size:13px;color:#8a5a00;margin-left:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gmdrop .mno{min-width:20px;font-weight:800;color:#8a5a00;font-variant-numeric:tabular-nums}#gmdrop .mrg{display:block;font-weight:600;font-size:12px;color:#8a5a00;margin-top:2px;font-variant-numeric:tabular-nums}
 .sxg{font-size:14px;font-weight:700;color:#6b6f86;margin:18px 0 8px}
 .sx{background:#fff;border:1px solid #e8dcb2;border-radius:14px;margin:0 0 10px;overflow:hidden}
 .sidx summary{list-style:none;cursor:pointer;display:grid;align-items:center;gap:4px 14px}
@@ -33,7 +40,7 @@ CSS='''/*SUBJIDX*/
 .sidx summary::before{content:"";width:8px;height:8px;border:solid #8a5a00;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-left:3px}
 .sidx details[open]>summary::before{transform:rotate(45deg)}
 .sidx summary:focus-visible,.sidx a:focus-visible,.sxbar button:focus-visible{outline:3px solid #e3bd3f;outline-offset:-3px}
-.sx>summary{grid-template-columns:14px minmax(0,1fr) auto;padding:15px 18px}
+.sx>summary{grid-template-columns:14px auto minmax(0,1fr) auto;padding:15px 18px}
 .sx>summary:hover{background:#fffbe8}.sx[open]>summary{background:#fff6cf;border-bottom:1px solid #e8dcb2}
 .sxn{font-weight:700;font-size:18px;line-height:1.3}
 .sxd{display:block;font-weight:400;font-size:13.5px;line-height:1.45;color:#6b6f86;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -64,13 +71,48 @@ const all=v=>{D.forEach(d=>d.open=v)};
 X.querySelector('[data-x=open]').onclick=()=>all(true);X.querySelector('[data-x=shut]').onclick=()=>all(false);
 const nb=X.querySelector('[data-x=new]');if(nb)nb.onclick=()=>{only=!only;quiet=1;nb.setAttribute('aria-pressed',only);X.classList.toggle('onlynew',only);D.forEach(d=>d.open=only?d.dataset.nn!=='0':kept.has(d.dataset.k));setTimeout(()=>quiet=0,120)};
 const paint=()=>{const S=J('tg-read-v1',{});X.querySelectorAll('.sxl a').forEach(a=>a.classList.toggle('rdn',!!S[a.dataset.k]));
+ const rd=X.querySelector('[data-x=read]');rd.textContent=X.querySelectorAll('.sxl a.rdn').length;
  D.forEach(d=>{const n=d.querySelectorAll('.sxl a').length,r=d.querySelectorAll('.sxl a.rdn').length,c=d.querySelector(':scope>summary .sxc');c.textContent=r?(r===n?'✓ All '+n+' read':r+' of '+n+' read'):n+(n===1?' topic':' topics');c.classList.toggle('has',r>0)})};
 paint();document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.rd'))setTimeout(paint,80)});['storage','gyan-synced','hashchange'].forEach(v=>addEventListener(v,paint))})();'''
 def between(s,tag,new):
     a=s.index(f'<!--{tag}-->')+len(tag)+7;b=s.index(f'<!--/{tag}-->',a);return s[:a]+new+s[b:]
 def cnt(n): return f'{n} topic'+('' if n==1 else 's')
+PANE=re.compile(r'<div class="pane" data-pane="(\w+)">')
+def renumber(s,groups):
+    """number the subjects and topics by their place in the page; add a section nobody listed as its own subject"""
+    ms=list(PANE.finditer(s));known={p for _,g in groups for _,ps in g for p in ps}
+    for m in ms:
+        if m[1] not in NOSEC|known:
+            b=re.search(r'<div class="wrap secband[^"]*"[^>]*><h2>(.*?)</h2>',s[m.start():m.start()+4000],re.S)
+            nm=re.sub(r'^\d+\s*','',text(b[1])) if b else m[1];groups[-1][1].append([nm,[m[1]]]);print('new section added as its own subject:',nm)
+    no={};k=0
+    for _,g in groups:
+        for _,ps in g:
+            k+=1
+            for p in ps:no[p]=k
+    out=[s[:ms[0].start()]];cnt={}
+    for m,n in zip(ms,ms[1:]+[None]):
+        seg=s[m.start():n.start() if n else len(s)]
+        if m[1] in no:
+            q=no[m[1]]
+            seg=re.sub(r'(<div class="wrap secband[^"]*"[^>]*><h2>\s*<span class="sdn[^"]*">)[^<]*',lambda x:x[1]+str(q),seg,count=1)
+            def art(x):
+                cnt[q]=cnt.get(q,0)+1;v=f'{q}.{cnt[q]}'
+                if '<span class="sdn">' in x[3]: return x[1]+x[2]+re.sub(r'<span class="sdn">[^<]*',f'<span class="sdn">{v}',x[3],count=1)
+                return x[1]+x[2]+f'<span class="sdn">{v}</span> '+x[3]
+            seg=re.sub(r'(<article class="wrap story[^"]*" id="[^"]+"[^>]*>)((?:(?!</header>).)*?<h2[^>]*>)(.*?</h2>)',art,seg,flags=re.S)
+        out.append(seg)
+    s=''.join(out)
+    return re.sub(r'(<a href="#(\w+)"[^>]*><span class="sdn sdnm">)[\d–]+',lambda x:x[1]+str(no.get(x[2],'')),s)
+PAGE={};TOT={}
 for rep,groups in SUBJ.items():
-    f=f'{ROOT}/{rep}/index.html';s=open(f,encoding='utf-8').read()
+    PAGE[rep]=renumber(open(f'{ROOT}/{rep}/index.html',encoding='utf-8').read(),groups)
+    ps={p for _,g in groups for _,q in g for p in q};ms=list(PANE.finditer(PAGE[rep]));t=0
+    for m,n in zip(ms,ms[1:]+[None]):
+        if m[1] in ps:t+=len(re.findall(r'<article class="wrap story[^"]*" id=',PAGE[rep][m.start():n.start() if n else None]))
+    TOT[rep]=(sum(len(g) for _,g in groups),t)
+for rep,groups in SUBJ.items():
+    f=f'{ROOT}/{rep}/index.html';s=PAGE[rep]
     ms=list(re.finditer(r'<div class="pane" data-pane="(\w+)">',s));P={}
     for m,n in zip(ms,ms[1:]+[None]):
         if m[1] in NOSEC: continue
@@ -86,11 +128,11 @@ for rep,groups in SUBJ.items():
         P[m[1]]=(sec,A)
     known=[p for _,g in groups for _,ps in g for p in ps];lost=set(P)-set(known)
     assert not lost,f'{rep}: add these sections to SUBJ: {lost}'
-    tot=sum(len(v[1]) for v in P.values());nn=sum(a['new'] for v in P.values() for a in v[1]);o=[]
+    sn=0;tot=sum(len(v[1]) for v in P.values());nn=sum(a['new'] for v in P.values() for a in v[1]);o=[]
     for g,subj in groups:
         if len(groups)>1:o.append(f'<div class="sxg">{esc(g)}</div>')
         for name,panes in subj:
-            parts={}
+            sn+=1;parts={}
             for p in panes:
                 if p not in P: continue
                 sec,A=P[p]
@@ -100,14 +142,16 @@ for rep,groups in SUBJ.items():
             row=lambda L:'<div class="sxl">'+''.join(f'<a href="#{a["id"]}" data-k="{html.escape(a["k"])}"{" class=nw" if a["new"] else ""}><i>{a["num"]}</i><span>{esc(a["t"])}'+(f'<small>{esc(a["sub"])}</small>' if a['sub'] else '')+'</span>'+('<em>New</em>' if a['new'] else '')+'</a>\n' for a in L)+'</div>'
             multi=len(parts)>1
             desc=', '.join(p.replace(' · ',': ') for p in parts) if multi else ', '.join(a['t'] for a in list(parts.values())[0][:4])
-            o.append(f'<details class="sx" data-k="{html.escape(name)}" data-nn="{sum(map(new,parts.values()))}"><summary><span class="sxn">{esc(name)}<span class="sxd">{esc(desc)}</span></span><span class="sxc">{cnt(n)}</span></summary>')
+            o.append(f'<details class="sx" data-k="{html.escape(name)}" data-nn="{sum(map(new,parts.values()))}"><summary><b class="sxi">{sn}</b><span class="sxn">{esc(name)}<span class="sxd">{esc(desc)}</span></span><span class="sxc">{cnt(n)}</span></summary>')
             if name=='System Design': o.append(f'<a class="sxall" href="#sdall">All {n} on one page, with progress →</a>')
             for pn,L in parts.items():
-                o.append(f'<details class="sxp" data-k="{html.escape(name+"/"+pn)}" data-nn="{new(L)}"><summary><span>{esc(pn)}</span><span class="sxc">{cnt(len(L))}</span></summary>{row(L)}</details>' if multi else row(L))
+                o.append(f'<details class="sxp" data-k="{html.escape(name+"/"+pn)}" data-nn="{new(L)}"><summary><span>{esc(pn)}<small class="sxr">{L[0]["num"]+("–"+L[-1]["num"] if len(L)>1 else "")}</small></span><span class="sxc">{cnt(len(L))}</span></summary>{row(L)}</details>' if multi else row(L))
             o.append('</details>')
+    oth='nontech' if rep=='tech' else 'tech'
     idx=f'''
 <style>{CSS}</style>
-<div class="sidx" id="sidx"><div class="sxbar"><h3>All {tot} topics by subject</h3>'''+(f'<button type="button" data-x="new" aria-pressed="false">New only ({nn})</button>' if nn else '')+'''<button type="button" data-x="open">Expand all</button><button type="button" data-x="shut">Collapse all</button><a href="#alltopics">Done and not done →</a><a href="#quiz">Quiz desk →</a></div>
+<div class="sidx" id="sidx"><div class="sxbar"><h3>Your learning index</h3>'''+(f'<button type="button" data-x="new" aria-pressed="false">New only ({nn})</button>' if nn else '')+'''<button type="button" data-x="open">Expand all</button><button type="button" data-x="shut">Collapse all</button><a href="#alltopics">Done and not done →</a><a href="#quiz">Quiz desk →</a></div>
+'''+f'''<p class="sxt"><span><b>{TOT[rep][0]}</b> subjects</span><span><b>{tot}</b> topics</span><span class="sxrd"><b data-x="read">0</b> read</span><a href="../{oth}/">{'Tech' if oth=='tech' else 'Non-tech'}: {TOT[oth][0]} subjects, {TOT[oth][1]} topics →</a><span class="sxsum">Both reports together: <b>{sum(v[0] for v in TOT.values())}</b> subjects, <b>{sum(v[1] for v in TOT.values())}</b> topics</span></p>
 '''+'\n'.join(o)+f'\n</div>\n<script>{JS}</script>\n'
     s=between(s,'SUBJIDX',idx)
     s=between(s,'SUBJECTS','\n<script>/*SUBJECTS*/window.TGSUBJ='+json.dumps(groups,ensure_ascii=False,separators=(',',':'))+''';
