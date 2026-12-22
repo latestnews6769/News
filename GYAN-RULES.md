@@ -59,7 +59,7 @@ Content rules the reader asked for:
 - The `<!--EWSTATIC-->` block at the top of the pane holds the extra tag colours, the study plan and the A–Z list.
 
 ## Countries: detailed format (`/*CTYDG*/`)
-- Nepal (`cty-np`) is the model for a detailed country page: fact tiles, maps, then 14 numbered parts (how to study, identity, geography, history, people, government, economy, culture, India ties, world, today, mix-ups, revise, sources).
+- Nepal (`cty-np`) is the model for a detailed country page: fact tiles, maps, then 20 numbered parts (how to study, identity, geography, history, people, society, government, politics, economy, trade and routes, culture, India ties, side by side with India, world, today, extra, mix-ups, revise, exam practice, sources).
 - **Two languages**: Hindi by default, with the `.cylang` हिंदी / English switch. Headings above the switch (section, country name) stay in English. Each language is a full `<div class="body" data-cl="hi|en">` with the same parts in the same order, and the `/*CTYLANG*/` script goes right after `</article>`. The English map box takes `data-lang="en"`; add the country's labels to `EN` in `nontech/maps.js`.
 - The `/*CTYDG*/` style block just before the `cty-np` article holds the diagram classes (`cyflow` flow, `cytl` timeline, `cyblk` blocks, `cybar` bars, `cycomp` neighbours, `cygov` government, `cybal` balance). Copy it byte-for-byte and reuse it for other countries.
 - Check leaders, elections, money figures and other recent facts on the web and list the pages in the sources part.
