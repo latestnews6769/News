@@ -38,6 +38,7 @@ for i,ws in enumerate(S,1):
     <label class="rd" data-pdf="ew-1000:{aid(i)}" data-title="English {a}–{b}"><input type="checkbox"> <span>I’ve learnt these</span></label>
   </header>
   <div class="body" data-lazy="ew{i:03d}"></div>
+<div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:{aid(i)}" data-title="English {a}–{b}"><input type="checkbox"> <span>Finished words {a}–{b}? Tick to mark them read.</span></label></div>
 </article>
 ''')
     idx+=[(e['w'],i) for e in ws]

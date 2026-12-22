@@ -82,3 +82,7 @@ Content rules the reader asked for:
 - On an `<article>`: `data-part="Class 6"` is its part inside the subject (used by History, Geography, English, Machine Learning, Microsoft & Azure; other sections use the section name), and `data-new` shows the New label. In a new edition put `data-new` on new topics and remove it from the older ones.
 - Order after every edition: `tools/build_index.py`, then `tools/build_english.py`, then `tools/build_search.py`.
 - **Numbers are automatic.** `build_index.py` numbers the subjects 1, 2, 3 … (order of `SUBJ`, same as the order of the panes) and the topics 1.1, 1.2 … inside each subject, and writes them into the titles, section headings, index, menu and totals. Add a topic by adding its `<article>` in the right pane and running the script; never type or fix numbers by hand. A pane missing from `SUBJ` is added as a new subject at the end. Ticks and highlights use the article id, so changed numbers do not affect them.
+
+## End-of-topic checkbox (`/*ENDTICK*/`, 22 Dec 2026)
+- Every topic ends with a clearly labelled box, `<label class="rd big2" data-pdf="…">` with the same `data-pdf` as the tick beside its title, so ticking one ticks both. Never remove its text or hide it: the GTBAR script shortens only the tick beside the title.
+- `build_index.py` adds the box to any topic that has none; `build_english.py` writes it for the English sets.

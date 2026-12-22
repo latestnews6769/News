@@ -78,6 +78,14 @@ def between(s,tag,new):
     a=s.index(f'<!--{tag}-->')+len(tag)+7;b=s.index(f'<!--/{tag}-->',a);return s[:a]+new+s[b:]
 def cnt(n): return f'{n} topic'+('' if n==1 else 's')
 PANE=re.compile(r'<div class="pane" data-pane="(\w+)">')
+def endtick(m):
+    """every topic ends with its own "mark as read" box, the twin of the tick beside its title (same data-pdf)"""
+    a=m[0];l=re.search(r'<label class="rd"[^>]*data-pdf="([^"]*)"',a)
+    if 'rd big2' in a: return a
+    h=re.search(r'<h2[^>]*>(.*?)</h2>',a,re.S)
+    if not l or not h: print('no tick beside the title, so no end box:',a[:80]);return a
+    t=html.escape(text(re.sub(r'<span class="(?:sdn|en|ewhi)"[^>]*>.*?</span>|<label.*?</label>','',h[1],flags=re.S)))
+    return a[:-len('</article>')]+f'<div style="grid-column:1/-1"><label class="rd big2" data-pdf="{l[1]}" data-title="{t}"><input type="checkbox"> <span>Finished “{t}”? Tick to mark it read.</span></label></div>\n</article>'
 def renumber(s,groups):
     """number the subjects and topics by their place in the page; add a section nobody listed as its own subject"""
     ms=list(PANE.finditer(s));known={p for _,g in groups for _,ps in g for p in ps}
@@ -101,6 +109,7 @@ def renumber(s,groups):
                 if '<span class="sdn">' in x[3]: return x[1]+x[2]+re.sub(r'<span class="sdn">[^<]*',f'<span class="sdn">{v}',x[3],count=1)
                 return x[1]+x[2]+f'<span class="sdn">{v}</span> '+x[3]
             seg=re.sub(r'(<article class="wrap story[^"]*" id="[^"]+"[^>]*>)((?:(?!</header>).)*?<h2[^>]*>)(.*?</h2>)',art,seg,flags=re.S)
+            seg=re.sub(r'<article class="wrap story[^"]*" id="[^"]+".*?</article>',endtick,seg,flags=re.S)
         out.append(seg)
     s=''.join(out)
     return re.sub(r'(<a href="#(\w+)"[^>]*><span class="sdn sdnm">)[\d–]+',lambda x:x[1]+str(no.get(x[2],'')),s)
