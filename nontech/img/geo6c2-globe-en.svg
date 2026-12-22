@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Noto Sans Devanagari,Inter,sans-serif">
+<rect width="1200" height="520" rx="24" fill="#e6f6f8"/>
+<defs><clipPath id="c"><circle cx="330" cy="265" r="220"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect x="100" y="40" width="460" height="470" fill="#cfe6ff"/>
+<rect x="100" y="45" width="460" height="22" fill="#e9f4ff"/><rect x="100" y="463" width="460" height="22" fill="#e9f4ff"/>
+<rect x="100" y="67" width="460" height="111" fill="#d7f0dc"/><rect x="100" y="352" width="460" height="111" fill="#d7f0dc"/>
+<rect x="100" y="178" width="460" height="174" fill="#ffe2b8"/>
+</g>
+<circle cx="330" cy="265" r="220" fill="none" stroke="#137e8c" stroke-width="3"/>
+<g stroke="#137e8c" stroke-width="2" fill="none">
+<line x1="110" y1="265" x2="550" y2="265" stroke-width="3"/>
+<line x1="137" y1="178" x2="523" y2="178" stroke-dasharray="6 5"/><line x1="137" y1="352" x2="523" y2="352" stroke-dasharray="6 5"/>
+<line x1="230" y1="67" x2="430" y2="67" stroke-dasharray="6 5"/><line x1="230" y1="463" x2="430" y2="463" stroke-dasharray="6 5"/>
+<ellipse cx="330" cy="265" rx="70" ry="220"/></g>
+<g font-size="17" fill="#0b4f58">
+<text x="600" y="70">Arctic Circle — 66½° N</text>
+<text x="600" y="183">Tropic of Cancer — 23½° N</text>
+<text x="600" y="270" font-weight="700">Equator — 0°</text>
+<text x="600" y="357">Tropic of Capricorn — 23½° S</text>
+<text x="600" y="468">Antarctic Circle — 66½° S</text>
+</g>
+<rect x="600" y="94" width="16" height="16" fill="#ffe2b8" stroke="#e0b67a"/><text x="624" y="108" font-size="15" fill="#1e2333">Torrid zone — Cancer to Capricorn, direct rays, hottest</text>
+<rect x="600" y="118" width="16" height="16" fill="#d7f0dc" stroke="#9cc9a6"/><text x="624" y="132" font-size="15" fill="#1e2333">Temperate zone — moderate temperature</text>
+<rect x="600" y="142" width="16" height="16" fill="#e9f4ff" stroke="#a9c6e6"/><text x="624" y="156" font-size="15" fill="#1e2333">Frigid zone — near the poles, very cold</text>
+<text x="330" y="30" text-anchor="middle" font-size="15" fill="#0b4f58">North Pole 90° N</text>
+<text x="330" y="510" text-anchor="middle" font-size="15" fill="#0b4f58">South Pole 90° S</text>
+</svg>

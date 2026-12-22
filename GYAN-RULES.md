@@ -49,7 +49,7 @@ Content rules the reader asked for:
 - Search is phonetic: Hindi/Sanskrit words are found from English letters (the `PHONETIC` part of the block). The All topics search box uses it too, through `window.tgPhon`.
 
 ## Per-paragraph English (`<!--ENGPARA-->`)
-- History and Geography only. The script adds a small "English ▼ / ▲" button to every paragraph, list item, table, figure and box that has a `.en` part, so one paragraph's English can be opened and minimised. The chapter-wide `.entg` button still works. Keep the block byte-for-byte, after `ENGTOGGLE`.
+- History and Geography only. The script adds a small "▼ / ▲" button (arrow only, never the word English) to every paragraph, list item, table, figure and box that has a `.en` part, so one paragraph's English can be opened and minimised. The chapter-wide `.entg` button still works. Keep the block byte-for-byte, after `ENGTOGGLE`.
 - Every new History/Geography paragraph needs its own `<span class="en" lang="en">` straight after the `<p>`.
 - NCERT chapters are written in our own words from both the Hindi and the English book; never paste the book's text.
 
@@ -69,3 +69,9 @@ Content rules the reader asked for:
 ## Puranas text
 - `pb9`–`pb28` (Padma Purana Bhasha, parva 21–123) keep their text in `nontech/g/<article id>.json` and load through `LAZYBODY` when opened. Keep those files next to the page.
 - Only publish a Purana's text when the translator and date show it is out of copyright (Pt. Daulatram, 18th century, is).
+
+## H / E switch, arrows and labels (22 Dec 2026)
+- `<!--HELANG-->…<!--/HELANG-->` in `nontech/index.html`: the H/E switch of History and Geography. Keep it byte-for-byte. It needs a `.en` part for every Hindi paragraph, table, box and heading. Diagram text is translated by the `LAB` list inside the block: add an entry for each new Hindi diagram label. Picture files `img/his6c*.svg` / `geo6c*.svg` have an `-en.svg` twin.
+- Bottom previous/next links are arrows only (`.pnarr`), with no text, on every page of both reports.
+- The key words heading is only "Key words". No "About this article" note about NCERT copyright in chapters.
+- Light yellow theme on all pages. The three Azure guides (`msase`, `msdbx`, `msie`) are real text, not page pictures.

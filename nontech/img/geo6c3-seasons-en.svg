@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Noto Sans Devanagari,Inter,sans-serif">
+<rect width="1200" height="560" rx="24" fill="#e6f6f8"/>
+<ellipse cx="600" cy="285" rx="440" ry="190" fill="none" stroke="#7fb8c0" stroke-width="2" stroke-dasharray="8 6"/>
+<defs><radialGradient id="s" cx="40%" cy="40%"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff9a3d"/></radialGradient></defs>
+<circle cx="600" cy="285" r="62" fill="url(#s)"/><text x="600" y="292" text-anchor="middle" font-size="20" font-weight="700" fill="#7a3a00">Sun</text>
+<g>
+<circle cx="160" cy="285" r="30" fill="#4b8fe0"/><line x1="148" y1="252" x2="172" y2="318" stroke="#1e2333" stroke-width="2"/>
+<text x="160" y="345" text-anchor="middle" font-size="16" font-weight="700">21 June</text><text x="160" y="366" text-anchor="middle" font-size="14" fill="#3b4256">Summer solstice · summer in the north</text><text x="160" y="386" text-anchor="middle" font-size="13" fill="#3b4256">Direct rays on the Tropic of Cancer</text>
+<circle cx="1040" cy="285" r="30" fill="#4b8fe0"/><line x1="1028" y1="252" x2="1052" y2="318" stroke="#1e2333" stroke-width="2"/>
+<text x="1040" y="345" text-anchor="middle" font-size="16" font-weight="700">22 December</text><text x="1040" y="366" text-anchor="middle" font-size="14" fill="#3b4256">Winter solstice · winter in the north</text><text x="1040" y="386" text-anchor="middle" font-size="13" fill="#3b4256">Direct rays on the Tropic of Capricorn</text>
+<circle cx="600" cy="95" r="30" fill="#4b8fe0"/><line x1="588" y1="62" x2="612" y2="128" stroke="#1e2333" stroke-width="2"/>
+<text x="680" y="88" font-size="16" font-weight="700">23 September</text><text x="680" y="108" font-size="14" fill="#3b4256">Equinox · day = night</text>
+<circle cx="600" cy="475" r="30" fill="#4b8fe0"/><line x1="588" y1="442" x2="612" y2="508" stroke="#1e2333" stroke-width="2"/>
+<text x="680" y="470" font-size="16" font-weight="700">21 March</text><text x="680" y="490" font-size="14" fill="#3b4256">Equinox · day = night</text>
+</g>
+<text x="40" y="48" font-size="22" font-weight="700" fill="#0b4f58">Revolution and seasons</text>
+<text x="40" y="540" font-size="14" fill="#5d6478">The axis stays tilted (66½° to the orbital plane) · one revolution = 365¼ days · not to scale</text>
+</svg>

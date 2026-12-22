@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" font-family="Inter,Noto Sans Devanagari,sans-serif">
+<defs><radialGradient id="sun" cx="35%" cy="40%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".55" stop-color="#ffb84d"/><stop offset="1" stop-color="#ff7a3d"/></radialGradient>
+<linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#eef0ff"/><stop offset="1" stop-color="#e6f6f8"/></linearGradient></defs>
+<rect width="1200" height="380" rx="24" fill="url(#bg)"/>
+<circle cx="40" cy="190" r="150" fill="url(#sun)"/>
+<text x="40" y="196" font-size="22" font-weight="700" fill="#7a3a00">Sun</text>
+<g stroke="#b9bfe8" stroke-width="1.5" fill="none">
+<line x1="190" y1="300" x2="1180" y2="300" stroke-dasharray="4 6"/></g>
+<g font-size="15" text-anchor="middle" fill="#1e2333">
+<circle cx="250" cy="190" r="9" fill="#a7a29b"/><text x="250" y="240"></text><text x="250" y="260" fill="#5d6478">Mercury</text>
+<circle cx="330" cy="190" r="15" fill="#e8c27a"/><text x="330" y="240"></text><text x="330" y="260" fill="#5d6478">Venus</text>
+<circle cx="420" cy="190" r="16" fill="#3f8fe0"/><path d="M408 184c6-4 12-2 14 3s-4 9-9 7" fill="#5cb85c"/><text x="420" y="240" font-weight="700"></text><text x="420" y="260" fill="#5d6478">Earth</text>
+<circle cx="446" cy="168" r="5" fill="#c9c9c9"/>
+<circle cx="505" cy="190" r="12" fill="#d0603b"/><text x="505" y="240"></text><text x="505" y="260" fill="#5d6478">Mars</text>
+<g fill="#9aa0b5"><circle cx="560" cy="170" r="2.5"/><circle cx="572" cy="205" r="2"/><circle cx="585" cy="182" r="3"/><circle cx="598" cy="214" r="2"/><circle cx="610" cy="168" r="2.5"/><circle cx="620" cy="198" r="2"/></g>
+<text x="590" y="140" font-size="13" fill="#5d6478">asteroids</text>
+<circle cx="710" cy="190" r="46" fill="#d9a66b"/><path d="M668 180q42-10 84 0M666 198q44 10 88 0" stroke="#b97f45" stroke-width="5" fill="none"/><text x="710" y="270"></text><text x="710" y="290" fill="#5d6478">Jupiter</text>
+<ellipse cx="860" cy="190" rx="70" ry="14" fill="none" stroke="#cdb27a" stroke-width="6"/><circle cx="860" cy="190" r="38" fill="#e9cf8e"/><text x="860" y="270"></text><text x="860" y="290" fill="#5d6478">Saturn</text>
+<circle cx="995" cy="190" r="26" fill="#8fd6dd"/><text x="995" y="270"></text><text x="995" y="290" fill="#5d6478">Uranus</text>
+<circle cx="1110" cy="190" r="25" fill="#4b6fd8"/><text x="1110" y="270"></text><text x="1110" y="290" fill="#5d6478">Neptune</text>
+</g>
+<text x="1180" y="340" text-anchor="end" font-size="14" fill="#5d6478">Not to scale</text>
+</svg>

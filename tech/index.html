@@ -37568,7 +37568,7 @@ if(window.claude&&window.claude.use){window.claude.use('db').then(d=>{if(!d)retu
 /* tabs: Report / Summary */
 const PANES=[...document.querySelectorAll('#report>.pane')];
 const PNAME={allt:'All topics',sdall:'System Design · all topics',front:'Front page',sd:'System Design',py:'Python',dh:'Dharam',pu:'Puranas',hs:'History',gg:'Geography',sdi:'SD Intermediate',sda:'SD Advanced',sdr:'SD Real Systems',sdeb:'SD · Educative · Building Blocks',sder:'SD · Educative · Real Systems',ew:'English',gk:'GK',sp:'Spiritual',bk:'Bhaktamar',csb:'C# · Level 1 · Basics',cv2:'C# · Level 2 · OOP',cv3:'C# · Level 3 · Intermediate',csa:'C# · Level 4 · Advanced',cv5:'C# · Level 5 · Design & Architecture',cv6:'C# · Level 6 · Ecosystem & Frameworks',csl:'C# · LINQ & Comparers',csd:'C# · Delegates & DI',cst:'C# · Threads & Sync',csy:'C# · Async & Tasks',csm:'C# · Memory & EF Core',csp:'C# · Practice',csh:'C# · Visual Handbooks',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',ms:'Microsoft & Azure',quiz:'Quiz desk',library:'Library',progress:'Progress'};
-PANES.forEach((p,i)=>{const n=p.querySelector('.pnav');if(!n)return;const pv=PANES[i-1],nx=PANES[i+1];n.innerHTML=(pv?`<a href="#${pv.dataset.pane}">← ${PNAME[pv.dataset.pane]||''}</a>`:'<span></span>')+(nx?`<a href="#${nx.dataset.pane}">${PNAME[nx.dataset.pane]||''} →</a>`:'')});
+PANES.forEach((p,i)=>{let n=p.querySelector(':scope>.pnav')||p.querySelector('.pnav');if(!n){n=document.createElement('nav');n.className='wrap pnav';n.setAttribute('aria-label','Section navigation');p.append(n)}const pv=PANES[i-1],nx=PANES[i+1];n.innerHTML=(pv?`<a class="pnarr" aria-label="Previous" href="#${pv.dataset.pane}">`+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>'+'</a>':'<a class="pnarr off"></a>')+(nx?`<a class="pnarr" aria-label="Next" href="#${nx.dataset.pane}">`+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>'+'</a>':'<a class="pnarr off"></a>')});
 const SCARDS=[...document.querySelectorAll('#summary .scard')];
 let lastSum=SCARDS[0]?SCARDS[0].id:'';
 const route=()=>{const id=decodeURIComponent(location.hash.slice(1));const rv=['revise','cards','recall','week'].includes(id);const sum=!rv&&(id==='summary'||id.startsWith('s-'));
@@ -38388,7 +38388,7 @@ const name=a=>{const h=a.querySelector('h2').cloneNode(true);h.querySelectorAll(
 let curA=null;
 function bar(a){let b=a.parentElement.querySelector(':scope>.solobar');if(!b){b=document.createElement('nav');b.className='wrap solobar';b.setAttribute('aria-label','Previous and next topic');const pn=a.parentElement.querySelector(':scope>.pnav');a.parentElement.insertBefore(b,pn||null);}
  const i=arts.indexOf(a),p=arts[i-1],n=arts[i+1];
- b.innerHTML=(p?'<a href="#'+p.id+'">↑ '+name(p).replace(/[<&]/g,'')+'</a>':'<a class="off">.</a>')+(n?'<a href="#'+n.id+'">'+name(n).replace(/[<&]/g,'')+' ↓</a>':'<a class="off">.</a>');}
+ b.innerHTML=(p?'<a class="pnarr" aria-label="Previous" href="#'+p.id+'">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>'+'</a>':'<a class="pnarr off"></a>')+(n?'<a class="pnarr" aria-label="Next" href="#'+n.id+'">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>'+'</a>':'<a class="pnarr off"></a>');}
 function apply(){
  const id=decodeURIComponent(location.hash.slice(1));const t=id&&document.getElementById(id);
  const a=t&&R.contains(t)?(t.matches('article[id]')?t:t.closest('.pane>article[id]')):null;
@@ -39264,4 +39264,12 @@ addEventListener('hashchange',()=>setTimeout(locate,700));setTimeout(locate,1200
 })();
 </script>
 
+<style>/*PNARR*/
+.pnav,body.solo .pane.on .solobar{justify-content:space-between;flex-wrap:nowrap;margin:18px auto 84px}
+#report .pnarr{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;min-height:0;padding:0;border-radius:50%;background:#ffe27a;border:1.5px solid #e3bf3d;color:#3a2c00;overflow:visible}
+#report .pnarr:hover{background:#ffd84f;color:#3a2c00;border-color:#8a5a00}#report .pnarr.off{visibility:hidden}
+.pnarr svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.pnav,body.solo .pane.on .solobar{justify-content:flex-start;gap:18px}}
+@media print{.pnav,.solobar{display:none!important}}
+</style>
 </body></html>
