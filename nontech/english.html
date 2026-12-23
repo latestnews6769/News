@@ -529,6 +529,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 #ew.secband{padding-top:4px;padding-bottom:4px;margin-top:10px;align-items:center;justify-content:flex-start;gap:4px;cursor:pointer;border-radius:12px}#ew.secband h2{font-size:18px;line-height:1.3;margin:0}
 #ewtg{all:unset;box-sizing:border-box;width:44px;height:40px;display:grid;place-items:center;cursor:pointer;color:#6b4100}#ewtg::before{content:"▾";font-size:18px;line-height:1}#ewtg[aria-expanded=true]::before{content:"▴"}#ewtg:focus-visible{outline:2px solid #a15c00;border-radius:8px}
 .ewb{font-weight:700}
+body:has(.pane.on[data-pane="ew"]) #soloall{display:none}
 .ewk{width:22px;height:22px;margin:0 10px 0 0;vertical-align:-2px;accent-color:#16a34a;cursor:pointer;flex:none}.ewi{display:inline-flex;align-items:center}.ewi .ewk{width:18px;height:18px;margin:0 7px 0 0}
 .ewcnt{margin-top:10px;font-weight:700;font-size:15px;color:#16794a}
 .ewplan{font-size:15px;line-height:1.65;margin-top:12px}.ewplan a.ewsolo{font-weight:700;color:#a15c00}
@@ -545,7 +546,14 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <div class="wrap ewlv"><a href="#ew-001">Level 1 <small>1–200</small></a> <a href="#ew-041">Level 2 <small>201–400</small></a> <a href="#ew-081">Level 3 <small>401–600</small></a> <a href="#ew-121">Level 4 <small>601–800</small></a> <a href="#ew-161">Level 5 <small>801–1000</small></a></div>
 <details class="wrap ewaz"><summary>A–Z सूची: सभी 1,000 शब्द</summary><div class="ewazb">Loading…</div></details>
 </div>
-<script>/*EWSTATIC*/(()=>{const B=document.getElementById('ewtg'),X=document.getElementById('ewmore'),K='tg-ew-top';const set=o=>{X.hidden=!o;B.setAttribute('aria-expanded',o)};let O=false;try{O=localStorage.getItem(K)==='1'}catch(e){}set(O);document.getElementById('ew').addEventListener('click',()=>{O=!O;set(O);try{localStorage.setItem(K,O?'1':'0')}catch(e){}});
+<script>/*EWSTATIC*/(()=>{
+/* one set per page: the section address #ew opens the set last read (or the next one not done), never the whole list */
+const LAST='tg-ew-last',SET=/^#(ew-\d{3})$/,rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}};
+const one=()=>{if(location.hash==='#ew'){const R=rd('tg-read-v1',{}),id=n=>'ew-'+String(n).padStart(3,'0'),st=+(rd(LAST,'ew-001').slice(3))||1;let n=st;for(let i=0;i<200&&R['ew-1000:'+id(n)];i++)n=n%200+1;history.replaceState(null,'','#'+id(n))}
+ const m=SET.exec(location.hash);if(m)try{localStorage.setItem(LAST,JSON.stringify(m[1]))}catch(e){}};
+one();addEventListener('hashchange',one,true);
+document.addEventListener('DOMContentLoaded',()=>{const m=SET.exec(location.hash),a=m&&document.getElementById(m[1]);if(a){a.classList.add('solo-on');document.body.classList.add('solo')}});
+const B=document.getElementById('ewtg'),X=document.getElementById('ewmore'),K='tg-ew-top';const set=o=>{X.hidden=!o;B.setAttribute('aria-expanded',o)};let O=false;try{O=localStorage.getItem(K)==='1'}catch(e){}set(O);document.getElementById('ew').addEventListener('click',()=>{O=!O;set(O);try{localStorage.setItem(K,O?'1':'0')}catch(e){}});
 const d=document.querySelector('.ewaz'),b=d.querySelector('.ewazb');let on=0;
 /* a checkbox before every word: saved with the memorised ticks (tg-mem-v1), so it syncs between devices */
 const MK='tg-mem-v1',get=()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){return {}}};

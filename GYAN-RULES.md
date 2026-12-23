@@ -59,6 +59,7 @@ Content rules the reader asked for:
 - `nontech/english.html` is the same reader with only English in it, made from `nontech/index.html`. **Run the script after every change to `nontech/index.html`**, then `tools/build_search.py`.
 - `<!--EWGO-->` script (`/*EWGO*/`, first thing in `<head>` of `nontech/index.html`) sends direct `#ew…` links to `english.html` before the big report downloads. Keep it.
 - The English heading is one slim line, only "English" and an arrow (the reader asked, 23 Dec 2026). The guide, level links and A–Z list are inside `#ewmore`, closed by default; the choice is saved in `tg-ew-top`. No tagline in the heading.
+- English shows one set per page, never the whole list (the reader asked): `#ew` opens the set last read, or the next one not done (`tg-ew-last`). To jump, use the ☰ menu, the level links or the A–Z list.
 - Every English word has a checkbox before it (`.ewk`, in the sets and in the A–Z list), written by `build_english.py`. Ticks are saved in `tg-mem-v1` as `ew:<word in lower case>`; never change that form.
 - Ids are `ew-001`…`ew-200` with `data-pdf="ew-1000:ew-NNN"`. Never change these.
 
