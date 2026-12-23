@@ -99,7 +99,8 @@ Content rules the reader asked for:
 - Both reports, just before PROGPAGE. The bar starts as a small tab at the left edge with an arrow to open and close it (`tg-pen-min`). Copy it byte-for-byte; never show the full bar by default.
 
 ## Code practice, sample on csa41 only (`<!--LAB-->…<!--/LAB-->`, 23 Dec 2026)
-- Laptop only (1100px and wider). `tech/lab/lab.js` + `lab.css` are the panel, `cm.min.*` is CodeMirror 5 (MIT), `tech/lab/<article id>.json` holds that guide's programs, tasks, starters, Main methods and solutions. They load on the first click.
-- In the guide, `<div class="labrun" data-for="csa41">` before a code picture holds the buttons. Their words are in `data-t` (no text nodes), so saved highlights keep their place.
+- `tech/lab/run.js` draws a real code box with Run, Edit and Practice in place of each code picture; `lab.js` + `lab.css` are the editor panel; `cm.min.*` is CodeMirror 5 (MIT); `tech/lab/<article id>.json` holds that guide's programs, tasks, Main methods and solutions.
+- Never hide Run by screen width: the reader zooms the browser, which makes a laptop look narrow. The panel sits beside the guide from 800px and covers it below that.
+- In the guide, `<div class="runbox" data-for="csa41" data-prog="L1">` wraps the original picture (`crop` keeps its diagram part, `gone` hides it). The picture shows only if run.js cannot load. Boxes live in a shadow root, so saved highlights keep their place.
 - Code runs on Compiler Explorer (godbolt.org, .NET 10). Take code from the original PDF's text, never from the picture, and compile and run every program, starter and solution before publishing.
 - Saved in `tg-code-v1` on the device only. Do not add it to other guides until the reader approves the sample.

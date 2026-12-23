@@ -1,5 +1,5 @@
-/* code practice panel (laptop only) */
-body.labon{margin-right:var(--labw,48vw)}
+/* code practice panel (beside the guide; over it on narrow screens) */
+@media(min-width:800px){body.labon{margin-right:var(--labw,48vw)}}
 body.labon #sdock,body.labon .pgb,body.labon #gtotop,body.labon #gtobot,body.labon #solonav,body.labon #rdtm,body.labon #rdpct,body.labon #hlpen{display:none!important}
 body.labon .story{grid-template-columns:minmax(0,1fr)!important;padding:24px 22px!important}
 body.labon .story aside.side{display:none}
@@ -49,3 +49,5 @@ body.labon .story aside.side{display:none}
 #lab .CodeMirror-vscrollbar,#lab .CodeMirror-hscrollbar,#lab .l-out{color-scheme:dark;scrollbar-color:#5b647a transparent;scrollbar-width:thin}
 #lab .CodeMirror-scrollbar-filler,#lab .CodeMirror-gutter-filler{background:#1f2430}
 #lab .CodeMirror-hscrollbar{display:none!important}
+@media(max-width:799px){#lab{width:100%;border-left:0}#lab .l-grip{display:none}}
+@media(max-height:640px){#lab{overflow-y:auto}#lab .l-top{padding:4px 10px;position:sticky;top:0;z-index:4}#lab .l-ed{flex:0 0 230px}#lab .l-out{flex:0 0 150px}}

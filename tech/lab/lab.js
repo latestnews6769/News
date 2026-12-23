@@ -1,7 +1,6 @@
 /* Code practice: the guide on the left, a C# editor on the right. Programs and tasks: tech/lab/<article id>.json
    Code is compiled and run by Compiler Explorer (godbolt.org), so threads are real threads. */
 (()=>{
-const RUN='https://godbolt.org/api/compiler/dotnet100csharpcoreclr/compile';
 const K='tg-code-v1';let S={c:{},done:{},in:{},w:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -30,13 +29,11 @@ function show(){item=mode==='g'?D.programs.find(p=>p.id===pick.g):mode==='p'?D.t
 function files(){$('.l-files').innerHTML=(mode==='p'?[['code','Your code'],['main','Main and inputs']].concat(file==='sol'?[['sol','Solution']]:[]):[['code','Program.cs']]).map(f=>'<button data-f="'+f[0]+'" class="'+(f[0]===file?'on':'')+'">'+f[1]+'</button>').join('')}
 function out(){const r=last[A+':'+item.id];$('.l-outh').innerHTML='<button data-o="out" class="'+(outTab==='out'?'on':'')+'">Output</button>'+(mode==='g'?'<button data-o="exp" class="'+(outTab==='exp'?'on':'')+'">Output in the guide</button>':'');
  $('.l-out').innerHTML=outTab==='exp'?esc(item.out)+'\n\n<span class="l-dim">Thread numbers and line order can differ.</span>':r||'<span class="l-dim">Press Run to see the output here.</span>'}
-const lines=a=>(a||[]).map(x=>x.text).join('\n').replace(/\x1b\[[0-9;]*[A-Za-z]/g,'');
+const lines=LABX.lines;
 function source(){const code=text('code');return D.usings+'#line 1 "'+(mode==='p'?'Your code':'Program.cs')+'"\n'+code+(mode==='p'?'\n#line 1 "Main"\n'+text('main')+'\n#line hidden\n'+D.check:'')+'\n#line hidden\n// run '+Date.now()}
 async function run(){if(busy||!D)return;const me=item,id=A+':'+item.id,m=mode,b=$('.l-run');busy=new AbortController();b.disabled=true;b.textContent='Running…';outTab='out';last[id]='<span class="l-dim">Compiling and running…</span>';clear();out();
  const timer=setTimeout(()=>busy.abort(),60000);let h='',errs=[];
- try{const q=JSON.stringify({source:source(),lang:'csharp',allowStoreCodeDebug:false,options:{userArguments:'',executeParameters:{args:[],stdin:m==='m'?$('.l-inp textarea').value+'\n':''},compilerOptions:{executorRequest:true},filters:{execute:true},tools:[],libraries:[]}});
-  let r;for(let n=0;n<2;n++){r=await fetch(RUN,{method:'POST',signal:busy.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:q});if(r.ok||(r.status<500&&r.status!==429))break;await new Promise(f=>setTimeout(f,2000))}
-  if(!r.ok)throw Error('status '+r.status);const j=await r.json(),B=j.buildResult||{};
+ try{const j=await LABX.post(source(),m==='m'?$('.l-inp textarea').value+'\n':'',busy.signal),B=j.buildResult||{};
   if(j.didExecute===false||(B.code&&B.code!==0)){const t=[lines(B.stdout),lines(B.stderr),lines(j.stdout),lines(j.stderr)].join('\n');const seen=new Set();
    for(const x of t.matchAll(/(Your code|Main|Program\.cs)\((\d+),(\d+)(?:,\d+,\d+)?\): error (CS\d+): ([^\n\[]+)/g)){const k=x[1]+x[2]+x[3]+x[4];if(seen.has(k))continue;seen.add(k);errs.push({f:x[1]==='Main'?'main':'code',n:x[1],l:+x[2],c:+x[3],t:x[5].trim()})}
    h='<span class="l-no">Your code did not compile.</span>\n'+(errs.length?errs.map((e,i)=>'<button class="l-er" data-e="'+i+'">'+(e.n==='Program.cs'?'':esc(e.n)+', ')+'line '+e.l+': '+esc(e.t)+'</button>').join(''):esc(t.trim()||'The compiler gave no details.'))}
@@ -62,13 +59,13 @@ $('.l-inp textarea').oninput=e=>{S.in[A]=e.target.value;save()};
 el.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.defaultPrevented){e.preventDefault();run()}});
 ['keydown','keyup','mouseup'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation()));
 /* width */
-const W=v=>{const w=Math.max(420,Math.min(innerWidth-460,v));document.documentElement.style.setProperty('--labw',w+'px');return w};
+const W=v=>{const w=innerWidth<800?innerWidth:Math.max(380,Math.min(innerWidth-400,v));document.documentElement.style.setProperty('--labw',w+'px');return w};
 const g=$('.l-grip');g.onpointerdown=e=>{e.preventDefault();g.setPointerCapture(e.pointerId);g.classList.add('on');g.onpointermove=v=>{S.w=W(innerWidth-v.clientX)};g.onpointerup=g.onpointercancel=()=>{g.onpointermove=null;g.classList.remove('on');save();cm.refresh()}};
-const fit=()=>{if(el.hidden)return;if(innerWidth<1100)close();else{W(S.w||innerWidth*.48);cm.refresh()}};addEventListener('resize',fit);
+const fit=()=>{if(el.hidden)return;W(S.w||innerWidth*.48);cm.refresh()};addEventListener('resize',fit);
 function hold(at,f){const y=at&&at.getBoundingClientRect().top;f();if(at)requestAnimationFrame(()=>scrollBy(0,at.getBoundingClientRect().top-y))}
-function close(){const at=[...document.querySelectorAll('.solo-on .labrun')].find(x=>x.getBoundingClientRect().top>60);hold(at,()=>{el.hidden=true;document.body.classList.remove('labon')});}
+function close(){const at=[...document.querySelectorAll('.solo-on .runbox')].find(x=>x.getBoundingClientRect().top>60);hold(at,()=>{el.hidden=true;document.body.classList.remove('labon')});}
 addEventListener('hashchange',()=>setTimeout(()=>{const a=document.querySelector('.solo-on');if(!el.hidden&&(!a||a.id!==A))close()},50));
-window.LAB={open:async(id,what,at)=>{if(A!==id){const r=await fetch('lab/'+id+'.json',{cache:'no-cache'});if(!r.ok)throw Error();D=await r.json();A=id}
+window.LAB={open:async(id,what,at)=>{if(A!==id){D=await LABX.get(id);A=id}
  hold(at,()=>{el.hidden=false;document.body.classList.add('labon');W(S.w||innerWidth*.48)});
- if(what){mode=what[0]==='P'?'p':'g';pick[mode]=what}show();if(mode==='g'&&what){$('select').focus({preventScroll:true});run()}else cm.focus()}};
+ if(what){mode=what[0]==='P'?'p':'g';pick[mode]=what}show();cm.focus()}};
 })();
