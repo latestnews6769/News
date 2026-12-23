@@ -97,3 +97,9 @@ Content rules the reader asked for:
 
 ## Highlighter bar folds away (`<!--HLMIN-->…<!--/HLMIN-->`, 23 Dec 2026)
 - Both reports, just before PROGPAGE. The bar starts as a small tab at the left edge with an arrow to open and close it (`tg-pen-min`). Copy it byte-for-byte; never show the full bar by default.
+
+## Code practice, sample on csa41 only (`<!--LAB-->…<!--/LAB-->`, 23 Dec 2026)
+- Laptop only (1100px and wider). `tech/lab/lab.js` + `lab.css` are the panel, `cm.min.*` is CodeMirror 5 (MIT), `tech/lab/<article id>.json` holds that guide's programs, tasks, starters, Main methods and solutions. They load on the first click.
+- In the guide, `<div class="labrun" data-for="csa41">` before a code picture holds the buttons. Their words are in `data-t` (no text nodes), so saved highlights keep their place.
+- Code runs on Compiler Explorer (godbolt.org, .NET 10). Take code from the original PDF's text, never from the picture, and compile and run every program, starter and solution before publishing.
+- Saved in `tg-code-v1` on the device only. Do not add it to other guides until the reader approves the sample.

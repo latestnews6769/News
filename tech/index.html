@@ -15909,7 +15909,8 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
     <div class="src"><a href="https://drive.google.com/file/d/1QfbDwvFmEEa8FnKv4Da4tO5Em2ELjzJQ/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="1QfbDwvFmEEa8FnKv4Da4tO5Em2ELjzJQ" data-title="Multithreading"><input type="checkbox"> <span>I’ve read this — drop it from the next report</span></label>
   </header>
-  <div class="body">
+  <div class="body"><div class="labrun" data-for="csa41"><button type="button" data-lab="" data-t="⌨ Open code practice" aria-label="Open code practice"></button></div>
+
 <h3>How to use this guide</h3>
 <p>EVERY LESSON HAS THE SAME PARTS 🎯 In one line – the whole idea in one Explanation + everyday example + diagram Code you can run + its real output 🧠 Memory hook – a short line to remember it 📖 हिंदी में समझें – quick Hindi summary 💡 How to memorize: read a lesson, close the book, and say the 🧠 memory hook and the Hindi summary aloud. Then try the practice questions at the end without looking.</p>
 <p>⚠ About the outputs: threads run at the same time, so the order of printed lines can change from run to run. Where this happens the lesson says timing-dependent – your output may look a little different, and that is normal.</p>
@@ -15918,6 +15919,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>A process is a running program with its own memory; a thread is one worker inside it that runs code, and all threads of a process share its memory.</div>
 <p>Think of a restaurant. The restaurant building, its kitchen, its fridge and its money box are the process – everything the program owns. The cooks are the threads. Each cook follows his own recipe step by step, but all cooks use the same fridge and the same kitchen.</p>
 <p>Process – created by Windows when you start an .exe . It gets its own private memory. One process cannot directly touch another&#x27;s memory. Thread – the smallest unit of work the operating system (OS) can schedule. It has its own stack (its local variables and the list of methods it is inside), but it shares the heap (objects) with the other threads. Every C# program starts with one thread – the main thread, which runs your top-level code /</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L1" data-t="▶ Run this code" aria-label="Run the code of L1"></button></div>
 <figure class="pf"><img src="img/csa41-f001.webp" alt="Code or diagram" loading="lazy" width="584" height="853"></figure>
 <p>Even a tiny program has several OS threads: the .NET runtime starts helper threads (for garbage collection, timers and so on). Your own code still starts on just one – the main thread.</p>
 <div class="box"><b>Tip</b>ManagedThreadId is the number .NET gives each thread. It is great for printing &quot;who am I?&quot; in demos.</div>
@@ -15927,6 +15929,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>With one thread, jobs run one after another; with many threads, the OS switches between them so fast that they seem to run together.</div>
 <p>A single-threaded program is like a shop with one cashier: customer 2 waits until customer 1 is fully done. A multi-threaded program opens more counters.</p>
 <p>But how can 50 threads run on a laptop with only 8 CPU cores? The OS uses time slicing: each thread gets a tiny slice of CPU time (a few milliseconds), then the OS pauses it and gives the core to another thread. Saving one thread&#x27;s position and loading the next one is called a context switch. It happens so quickly that everything looks simultaneous.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L2" data-t="▶ Run this code" aria-label="Run the code of L2"></button></div>
 <figure class="pf"><img src="img/csa41-f002.webp" alt="Code or diagram" loading="lazy" width="583" height="843"></figure>
 <figure class="pf"><img src="img/csa41-f003.webp" alt="Code or diagram" loading="lazy" width="584" height="259"></figure>
 <p>The lines of the two threads are mixed – both loops make progress at the same time. The exact order is timing-dependent.</p>
@@ -15936,6 +15939,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <h4>L3 · Concurrency vs parallelism</h4>
 <div class="box"><b>In one line</b>Concurrency = many jobs are in progress at the same time (maybe taking turns); parallelism = many jobs are executing at the very same instant on different cores.</div>
 <p>One cook making tea and toast – putting the water on, then buttering bread while it boils – is concurrency: two jobs in progress, one pair of hands. Two cooks, one making tea and one making toast at the same moment, is parallelism. Parallelism needs more than one CPU core.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L3" data-t="▶ Run this code" aria-label="Run the code of L3"></button></div>
 <figure class="pf"><img src="img/csa41-f004.webp" alt="Code or diagram" loading="lazy" width="587" height="941"></figure>
 <figure class="pf"><img src="img/csa41-f005.webp" alt="Code or diagram" loading="lazy" width="584" height="154"></figure>
 <p>Each thread works on its own variable, so the results are always correct. On a multi-core machine the two loops really run in parallel.</p>
@@ -15947,6 +15951,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>The Thread class lives in System.Threading (already imported by default in modern projects). Making a thread is like hiring a new cook: create him ( new Thread ), tell him the recipe (the method), and say &quot;go&quot; ( Start ). Creating alone does nothing – the thread only runs after</p>
 <figure class="pf"><img src="img/csa41-f006.webp" alt="Code or diagram" loading="lazy" width="589" height="53"></figure>
 <p>Useful members: Thread.CurrentThread (the thread running this line), Name (a label you choose, very handy when debugging) and ManagedThreadId (a number given by .NET).</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L4" data-t="▶ Run this code" aria-label="Run the code of L4"></button><button type="button" class="alt" data-lab="P1" data-t="Practice: Start a named thread" aria-label="Practice: Start a named thread"></button></div>
 <figure class="pf"><img src="img/csa41-f007.webp" alt="Code or diagram" loading="lazy" width="584" height="922"></figure>
 <p>The same method Work ran on two different threads. The id numbers can differ on your machine – only &quot;different threads have different ids&quot; matters.</p>
 <div class="box"><b>Common mistake</b>calling worker.Work() or Work() directly does not make a new thread – it just runs the method on the current thread. Only Start() runs code on the new thread.</div>
@@ -15956,6 +15961,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>A thread needs a delegate – you can pass it as a ThreadStart object, a method name, an anonymous method or (best) a lambda.</div>
 <p>A delegate is a variable that holds a method – a &quot;pointer to a recipe&quot;. The Thread constructor wants a delegate of type ThreadStart , which means &quot;a method with no parameters that returns void &quot;. C# gives you four ways to write it; they all</p>
 <figure class="pf"><img src="img/csa41-f008.webp" alt="Code or diagram" loading="lazy" width="595" height="373"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L5" data-t="▶ Run this code" aria-label="Run the code of L5"></button></div>
 <figure class="pf"><img src="img/csa41-f009.webp" alt="Code or diagram" loading="lazy" width="584" height="724"></figure>
 <p>Each Thread object is a new OS thread, so each prints a different id.</p>
 <div class="box"><b>Tip</b>in modern code use the lambda form. It is short and it can capture variables (next lessons).</div>
@@ -15966,6 +15972,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <figure class="pf"><img src="img/csa41-f010.webp" alt="Code or diagram" loading="lazy" width="595" height="114"></figure>
 <p>Method(object? data) . You hand the value to Start(...) . Because the parameter is object , anything is accepted – a number, a string, a DateTime . That is the problem: the compiler cannot check the type, so a mistake shows up only when the program runs ( InvalidCastException ). This is called not type-</p>
 <figure class="pf"><img src="img/csa41-f011.webp" alt="Code or diagram" loading="lazy" width="595" height="398"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L6" data-t="▶ Run this code" aria-label="Run the code of L6"></button></div>
 <figure class="pf"><img src="img/csa41-f012.webp" alt="Code or diagram" loading="lazy" width="584" height="626"></figure>
 <div class="box"><b>Common mistake</b>writing int n = (int)data; – it compiles, but t2.Start(&quot;five&quot;) would crash the thread with InvalidCastException . Use pattern matching ( data is int n ) or, better, the type-safe ways in the next lesson.</div>
 <div class="box"><b>Memory hook</b>ParameterizedThreadStart = one object in, cast it out, hope it fits.</div>
@@ -15977,6 +15984,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <figure class="pf"><img src="img/csa41-f013.webp" alt="Code or diagram" loading="lazy" width="595" height="71"></figure>
 <p>Way 2 – lambda closure. A lambda can use local variables from the code around it. This is called capturing, and the lambda plus its</p>
 <figure class="pf"><img src="img/csa41-f014.webp" alt="Code or diagram" loading="lazy" width="595" height="393"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L7" data-t="▶ Run this code" aria-label="Run the code of L7"></button><button type="button" class="alt" data-lab="P2" data-t="Practice: One thread per number" aria-label="Practice: One thread per number"></button></div>
 <figure class="pf"><img src="img/csa41-f015.webp" alt="Code or diagram" loading="lazy" width="584" height="880"></figure>
 <p>class Counter(int max) is a primary constructor (C# 12+): the parameter max is available in the whole class.</p>
 <div class="box"><b>Tip</b>passing data in is even easier with Task.Run(() =&gt; ...) – the modern way (L19).</div>
@@ -15986,6 +15994,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>A lambda captures the variable, not its value – so threads started in a for loop may all see the final value; copy it into a fresh local first.</div>
 <p>Capturing means the lambda keeps a link to the variable, like a shared notice board – not a photo of what was written. In for (int i = 0; …) there is only one i for the whole loop. By the time a thread actually runs, the loop may already have moved i to 3. Fix: inside the loop write int copy = i; – each turn gets its own new variable. (A foreach variable is already fresh on every</p>
 <figure class="pf"><img src="img/csa41-f016.webp" alt="Code or diagram" loading="lazy" width="595" height="313"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L8" data-t="▶ Run this code" aria-label="Run the code of L8"></button><button type="button" class="alt" data-lab="P3" data-t="Practice: Fix the captured variable" aria-label="Practice: Fix the captured variable"></button></div>
 <figure class="pf"><img src="img/csa41-f017.webp" alt="Code or diagram" loading="lazy" width="584" height="697"></figure>
 <p>The bad version starts the threads after the loop to make the bug 100% visible. In real code, with Start() inside the loop, you may see a random mix like 1 3 3 – even harder to find. The order of the good numbers is timing-dependent.</p>
 <div class="box"><b>Memory hook</b>Lambdas grab the box, not the value – copy before you capture.</div>
@@ -15998,6 +16007,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <figure class="pf"><img src="img/csa41-f018.webp" alt="Code or diagram" loading="lazy" width="597" height="47"></figure>
 <p>work on a pool thread and gives back a Task&lt;int&gt; ; await it to get 42. This is what</p>
 <figure class="pf"><img src="img/csa41-f019.webp" alt="Code or diagram" loading="lazy" width="579" height="424"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L9" data-t="▶ Run this code" aria-label="Run the code of L9"></button><button type="button" class="alt" data-lab="P4" data-t="Practice: Get a result back" aria-label="Practice: Get a result back"></button></div>
 <figure class="pf"><img src="img/csa41-f020.webp" alt="Code or diagram" loading="lazy" width="584" height="784"></figure>
 <div class="box"><b>Common mistake</b>reading the shared variable without Join() . You may read 0 because the worker has not finished. Also, with a Thread , an exception inside the worker crashes the whole app; with Task&lt;T&gt; it is caught and re-thrown at the await .</div>
 <div class="box"><b>Memory hook</b>Field + Join, call me back, or best: await the Task.</div>
@@ -16008,6 +16018,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>Sometimes you don&#x27;t want to wait forever.</p>
 <p>Join(TimeSpan) or Join(int milliseconds)</p>
 <p>gives up after the timeout and tells you with a bool whether the thread really ended.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L10" data-t="▶ Run this code" aria-label="Run the code of L10"></button><button type="button" class="alt" data-lab="P5" data-t="Practice: Wait, but not forever" aria-label="Practice: Wait, but not forever"></button></div>
 <figure class="pf"><img src="img/csa41-f021.webp" alt="Code or diagram" loading="lazy" width="583" height="690"></figure>
 <figure class="pf"><img src="img/csa41-f022.webp" alt="Code or diagram" loading="lazy" width="584" height="188"></figure>
 <div class="box"><b>Tip</b>to wait for many threads, keep them in a list and call Join() on each one. The total wait is only as long as the slowest thread, because they all run at the same time.</div>
@@ -16021,6 +16032,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>Thread.Yield() – &quot;if someone else is waiting for this core, go ahead&quot;. Rarely needed in normal code.</p>
 <p>Join vs Sleep – Join waits for an event (thread ended); Sleep waits for a fixed time.</p>
 <p>Never use Sleep to &quot;hopefully&quot; wait for a thread.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L11" data-t="▶ Run this code" aria-label="Run the code of L11"></button></div>
 <figure class="pf"><img src="img/csa41-f024.webp" alt="Code or diagram" loading="lazy" width="584" height="770"></figure>
 <p>The number of dots is timing-dependent (about 200 / 50 = 4).</p>
 <div class="box"><b>Common mistake</b>a loop like while (t.IsAlive) { } with no Sleep is a busy wait – it burns 100% of a core doing nothing. Use Join() if you just want to wait.</div>
@@ -16034,6 +16046,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>Set t.IsBackground = true to make it</p>
 <figure class="pf"><img src="img/csa41-f025.webp" alt="Code or diagram" loading="lazy" width="579" height="160"></figure>
 <p>Thread-pool threads (and so Task.Run ) are</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L12" data-t="▶ Run this code" aria-label="Run the code of L12"></button></div>
 <figure class="pf"><img src="img/csa41-f026.webp" alt="Code or diagram" loading="lazy" width="584" height="877"></figure>
 <p>Main ended first, but the program waited for the foreground thread. The background thread was still sleeping when the app closed, so its line never printed.</p>
 <div class="box"><b>Common mistake</b>doing important work (saving a file) on a background thread or in a fire-and-forget Task.Run . If the app exits, the work is cut off. Wait for it ( Join / await ) before exiting.</div>
@@ -16043,6 +16056,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>A thread goes Unstarted → Running → (WaitSleepJoin ↔ Running) → Stopped; the ThreadState property tells you where it is now.</div>
 <p>Like a person&#x27;s working day: hired but not yet started (Unstarted), working (Running), taking a break or waiting for someone (WaitSleepJoin – caused by Sleep , Join or waiting for a lock), and finally gone home (Stopped). After Stopped, the day is over for good.</p>
 <figure class="pf"><img src="img/csa41-f027.webp" alt="Code or diagram" loading="lazy" width="579" height="378"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L13" data-t="▶ Run this code" aria-label="Run the code of L13"></button></div>
 <figure class="pf"><img src="img/csa41-f028.webp" alt="Code or diagram" loading="lazy" width="584" height="776"></figure>
 <p>The middle two lines are timing-dependent: at 100 ms the worker is still in its 300 ms busy loop (Running); at 600 ms it is inside its 1-second</p>
 <figure class="pf"><img src="img/csa41-f029.webp" alt="Code or diagram" loading="lazy" width="589" height="72"></figure>
@@ -16053,6 +16067,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>Each Thread object can be started only once; calling Start() again throws ThreadStateException – create a new Thread instead.</div>
 <p>A Thread object is like a one-time ticket. Once it has been used (started), you can&#x27;t use it again, even after the trip is over. If you need to run the same work again, make a new Thread (or, better, use the thread pool, which re-uses threads for you – Chapter 4).</p>
 <figure class="pf"><img src="img/csa41-f030.webp" alt="Code or diagram" loading="lazy" width="579" height="304"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L14" data-t="▶ Run this code" aria-label="Run the code of L14"></button></div>
 <figure class="pf"><img src="img/csa41-f031.webp" alt="Code or diagram" loading="lazy" width="584" height="732"></figure>
 <div class="box"><b>Memory hook</b>A Thread is a one-time ticket – used once, buy a new one.</div>
 <div class="hindi hi"><b>हिंदी में समझें</b>एक Thread object को सिर्फ़ एक बार start कर सकते हो। ख़त्म होने के बाद दोबारा Start() करोगे तो ThreadStateException आएगा। वही काम फिर से करना है तो नया Thread बनाओ – या thread pool use करो जो threads को reuse करता है।</div>
@@ -16060,6 +16075,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>Priority (Lowest … Highest) suggests to the OS which thread should get CPU time first; it is a hint, not a promise, and is rarely worth changing.</div>
 <p>The ThreadPriority enum has five levels:</p>
 <p>Lowest , BelowNormal , Normal (default), AboveNormal , Highest . When many threads want the same busy core, the OS prefers higher priority ones. But if there are free cores, every thread runs anyway, so you often see no difference. Like a &quot;priority&quot; sticker on a parcel: helpful when the post office is crowded, meaningless when it is empty.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L15" data-t="▶ Run this code" aria-label="Run the code of L15"></button></div>
 <figure class="pf"><img src="img/csa41-f032.webp" alt="Code or diagram" loading="lazy" width="584" height="827"></figure>
 <div class="box"><b>Common mistake</b>using Highest to &quot;make my code faster&quot;. It can starve other threads (they never get CPU time) and freeze the UI. Never use priority to control the order of work – use Join , tasks or signals.</div>
 <div class="box"><b>Memory hook</b>Priority is a sticker, not a schedule.</div>
@@ -16070,6 +16086,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>CancellationTokenSource (CTS) – the</p>
 <figure class="pf"><img src="img/csa41-f033.webp" alt="Code or diagram" loading="lazy" width="579" height="45"></figure>
 <p>CancellationToken – the &quot;ear&quot; given to the worker. It checks token.IsCancellationRequested in its loop. Interrupt() – wakes a thread that is in Sleep / Join /wait with a ThreadInterruptedException . Use it rarely.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L16" data-t="▶ Run this code" aria-label="Run the code of L16"></button><button type="button" class="alt" data-lab="P6" data-t="Practice: Stop a worker politely" aria-label="Practice: Stop a worker politely"></button></div>
 <figure class="pf"><img src="img/csa41-f034.webp" alt="Code or diagram" loading="lazy" width="583" height="932"></figure>
 <figure class="pf"><img src="img/csa41-f035.webp" alt="Code or diagram" loading="lazy" width="584" height="188"></figure>
 <div class="box"><b>Tip</b>a simple volatile bool _stop field also works for one thread, but CancellationToken is the standard: tasks, Parallel loops, HttpClient and almost every async API accept it. ( volatile is explained in Topic 42.)</div>
@@ -16081,6 +16098,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>Every new Thread asks the OS for a fresh thread:</p>
 <p>it reserves stack memory, registers it with the scheduler, and later destroys it. For one long job that is fine. For 1,000 tiny jobs it is like hiring and firing a new taxi driver for every single ride.</p>
 <p>The thread pool is a taxi stand: a few drivers wait there. A job (a work item) goes into a queue; a free driver takes it, does it, and comes back to the stand for the next one. .NET adds drivers when the queue grows and removes idle ones later.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L17" data-t="▶ Run this code" aria-label="Run the code of L17"></button></div>
 <figure class="pf"><img src="img/csa41-f036.webp" alt="Code or diagram" loading="lazy" width="584" height="1043"></figure>
 <p>The exact factor is timing-dependent (it depends on your PC), but the pool always wins for tiny jobs.</p>
 <div class="box"><b>Tip</b>in modern C# you almost never touch the pool directly – Task.Run , Parallel.For , PLINQ and async code all use it for you.</div>
@@ -16091,6 +16109,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>This is the &quot;classic&quot; low-level way to use the pool. You give a method (callback) and optionally some data (state). Since .NET Core 3.0 there is a generic version, QueueUserWorkItem&lt;TState&gt; (Action&lt;TState&gt;, TState, bool preferLocal) , which is type-safe. preferLocal: false means &quot;put it in the global queue&quot; – the normal choice.</p>
 <p>The method returns immediately. You get no handle to wait on and no result – you must arrange your own signal (here a CountdownEvent , a counter that opens when it</p>
 <figure class="pf"><img src="img/csa41-f037.webp" alt="Code or diagram" loading="lazy" width="595" height="71"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L18" data-t="▶ Run this code" aria-label="Run the code of L18"></button><button type="button" class="alt" data-lab="P7" data-t="Practice: Wait for pool jobs" aria-label="Practice: Wait for pool jobs"></button></div>
 <figure class="pf"><img src="img/csa41-f038.webp" alt="Code or diagram" loading="lazy" width="584" height="1002"></figure>
 <p>The city order is timing-dependent. name is a string here – no cast needed thanks to the</p>
 <figure class="pf"><img src="img/csa41-f039.webp" alt="Code or diagram" loading="lazy" width="595" height="63"></figure>
@@ -16102,6 +16121,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>A Task is a &quot;receipt&quot; for work that will finish later.</p>
 <p>With it you can wait ( await ), get the result ( Task&lt;T&gt; ), wait for many ( Task.WhenAll ) and catch errors normally. That&#x27;s why Task.Run replaced QueueUserWorkItem in everyday code. (Tasks and async/await are covered fully in Topic</p>
 <figure class="pf"><img src="img/csa41-f040.webp" alt="Code or diagram" loading="lazy" width="595" height="285"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L19" data-t="▶ Run this code" aria-label="Run the code of L19"></button><button type="button" class="alt" data-lab="P8" data-t="Practice: Many tasks, one answer" aria-label="Practice: Many tasks, one answer"></button></div>
 <figure class="pf"><img src="img/csa41-f041.webp" alt="Code or diagram" loading="lazy" width="584" height="802"></figure>
 <p>Task.WhenAll returns the results in the same order as the tasks, even if they finished in a different order.</p>
 <div class="box"><b>Tip</b>use a plain new Thread only for a long-running, dedicated job (for example a loop that lives for the whole app) or when you need thread settings like priority or a special name. For everything else: Task.Run .</div>
@@ -16111,6 +16131,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>The pool starts with about one thread per core and grows slowly; if your jobs block (Sleep, .Result , sync I/O) the pool runs out of free threads – this is thread-pool starvation.</div>
 <p>ThreadPool.GetMinThreads / GetMaxThreads show the limits. Up to the minimum, new threads are created at once. Above it, .NET adds threads only gradually (roughly one or two per second) so it does not over-create.</p>
 <p>Now imagine 100 jobs that each block for a long time. All pool threads sit waiting, the queue fills up, and even tiny jobs (like a web request) wait for seconds. That is starvation – like a taxi stand where every driver is stuck in a traffic jam.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L20" data-t="▶ Run this code" aria-label="Run the code of L20"></button></div>
 <figure class="pf"><img src="img/csa41-f042.webp" alt="Code or diagram" loading="lazy" width="584" height="934"></figure>
 <div class="box"><b>Common mistake</b>calling ThreadPool.SetMinThreads(500, …) to &quot;fix&quot; slowness. It hides the real problem (blocking code) and wastes memory. Remove the blocking instead: await I/O, avoid .Result / .Wait() .</div>
 <div class="box"><b>Memory hook</b>Pool threads are for short work – blocking them is like parking taxis on the stand.</div>
@@ -16120,6 +16141,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>When two threads change the same variable at the same time, updates get lost and the result is wrong – a race condition; protect shared data with lock or Interlocked .</div>
 <p>count++ looks like one step, but the CPU does three: read count, add 1, write it back. If two threads both read 10, both write 11 – one increment is lost. Like two people updating the same Excel cell from two laptops: the last save wins, the other change disappears.</p>
 <p>The result changes from run to run and the bug may hide for months. Topic 42 (Synchronization) covers all the tools in detail; here are the two quick fixes.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L21" data-t="▶ Run this code" aria-label="Run the code of L21"></button><button type="button" class="alt" data-lab="P9" data-t="Practice: Fix the race condition" aria-label="Practice: Fix the race condition"></button></div>
 <figure class="pf"><img src="img/csa41-f043.webp" alt="Code or diagram" loading="lazy" width="583" height="984"></figure>
 <figure class="pf"><img src="img/csa41-f044.webp" alt="Code or diagram" loading="lazy" width="584" height="179"></figure>
 <p>The plain counter ends up below 10,000,000 (2 threads × 5 million) – the exact number is different on every run (timing-dependent). The other two are always exact.</p>
@@ -16136,6 +16158,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>each item is independent (no shared variable to fight over); there is enough work to pay for the splitting overhead.</p>
 <p>Always measure with Stopwatch before and</p>
 <figure class="pf"><img src="img/csa41-f047.webp" alt="Code or diagram" loading="lazy" width="595" height="372"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L22" data-t="▶ Run this code" aria-label="Run the code of L22"></button></div>
 <figure class="pf"><img src="img/csa41-f048.webp" alt="Code or diagram" loading="lazy" width="584" height="989"></figure>
 <p>On a 4–8 core PC the parallel loop is usually 3– 6× faster (timing-dependent). On a 1-core machine it would be a bit slower.</p>
 <div class="box"><b>Common mistake</b>using Parallel.For for I/O (downloads, database calls). Those threads just sit and wait. For I/O use async/await with Task.WhenAll or Parallel.ForEachAsync .</div>
@@ -16146,6 +16169,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>The shape is just like a normal loop: start index (included), end index (excluded), and a lambda that gets i . Two big differences: the order is unpredictable, and the calling thread joins in the work and waits until every iteration has finished.</p>
 <p>Writing to different array slots ( squares[i] = … ) is safe, because no two iterations touch the</p>
 <figure class="pf"><img src="img/csa41-f049.webp" alt="Code or diagram" loading="lazy" width="595" height="255"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L23" data-t="▶ Run this code" aria-label="Run the code of L23"></button></div>
 <figure class="pf"><img src="img/csa41-f050.webp" alt="Code or diagram" loading="lazy" width="584" height="644"></figure>
 <p>The order of the i= lines and the thread numbers are timing-dependent; the final array is always 0 1 4 9 16 25 .</p>
 <div class="box"><b>Common mistake</b>total += i inside Parallel.For – that is a race condition (L21). Use Interlocked or thread-local totals (L25).</div>
@@ -16156,6 +16180,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>Parallel.ForEach is the parallel cousin of foreach . It works on any IEnumerable&lt;T&gt; : a list of files, orders, images… List&lt;T&gt;.Add is not thread-safe: two threads adding at once can lose items or even throw an exception. The System.Collections.Concurrent namespace has collections built for many threads:</p>
 <p>ConcurrentBag&lt;T&gt; (unordered pile), ConcurrentQueue&lt;T&gt; , ConcurrentDictionary&lt;K,V&gt; .</p>
 <figure class="pf"><img src="img/csa41-f051.webp" alt="Code or diagram" loading="lazy" width="579" height="237"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L24" data-t="▶ Run this code" aria-label="Run the code of L24"></button><button type="button" class="alt" data-lab="P10" data-t="Practice: Collect from a parallel loop" aria-label="Practice: Collect from a parallel loop"></button></div>
 <figure class="pf"><img src="img/csa41-f052.webp" alt="Code or diagram" loading="lazy" width="584" height="757"></figure>
 <div class="box"><b>Tip</b>if you need results in the original order, write into an array by index ( Parallel.For ) or use PLINQ with AsOrdered() (L29). The overload Parallel.ForEach(items, (item, state, index) =&gt; …) also gives you the index.</div>
 <div class="box"><b>Memory hook</b>Many hands adding → use a Concurrent box, not a List.</div>
@@ -16166,6 +16191,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <figure class="pf"><img src="img/csa41-f053.webp" alt="Code or diagram" loading="lazy" width="600" height="290"></figure>
 <p>total, sub) – merge, once per thread.</p>
 <figure class="pf"><img src="img/csa41-f054.webp" alt="Code or diagram" loading="lazy" width="579" height="238"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L25" data-t="▶ Run this code" aria-label="Run the code of L25"></button><button type="button" class="alt" data-lab="P11" data-t="Practice: A total for each thread" aria-label="Practice: A total for each thread"></button></div>
 <figure class="pf"><img src="img/csa41-f055.webp" alt="Code or diagram" loading="lazy" width="584" height="521"></figure>
 <div class="box"><b>Tip</b>for simple sums PLINQ is even shorter: Enumerable.Range(1, n).AsParallel().Sum(x =&gt; (long)x) – it uses the same trick inside.</div>
 <div class="box"><b>Memory hook</b>Count at your own counter, hand in once – init, body, finally.</div>
@@ -16179,6 +16205,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>The result ParallelLoopResult tells you IsCompleted and LowestBreakIteration .</p>
 <p>If iterations throw, Parallel.For stops starting new work and throws one AggregateException whose InnerExceptions list holds every error.</p>
 <figure class="pf"><img src="img/csa41-f056.webp" alt="Code or diagram" loading="lazy" width="579" height="263"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L26" data-t="▶ Run this code" aria-label="Run the code of L26"></button></div>
 <figure class="pf"><img src="img/csa41-f057.webp" alt="Code or diagram" loading="lazy" width="584" height="854"></figure>
 <p>Both errors were collected. (Depending on timing, a loop may stop before every failing iteration starts, so sometimes only one error is reported.)</p>
 <div class="box"><b>Memory hook</b>Stop = &quot;everyone out now&quot;; Break = &quot;finish the ones before me&quot;; errors arrive as a bag (AggregateException).</div>
@@ -16189,6 +16216,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>To cancel, put a token in the options. When it is cancelled, the loop stops starting new iterations and throws OperationCanceledException . (Inside</p>
 <figure class="pf"><img src="img/csa41-f058.webp" alt="Code or diagram" loading="lazy" width="595" height="400"></figure>
 <p>token.ThrowIfCancellationRequested()</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L27" data-t="▶ Run this code" aria-label="Run the code of L27"></button></div>
 <figure class="pf"><img src="img/csa41-f059.webp" alt="Code or diagram" loading="lazy" width="583" height="997"></figure>
 <figure class="pf"><img src="img/csa41-f060.webp" alt="Code or diagram" loading="lazy" width="584" height="154"></figure>
 <p>new CancellationTokenSource(100) cancels itself after 100 ms – a handy timeout.</p>
@@ -16200,6 +16228,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <div class="box"><b>In one line</b>Parallel.Invoke(a, b, c) runs several different methods in parallel and returns when all are finished.</div>
 <p>Parallel.For runs the same body many times. Parallel.Invoke runs different actions – like a kitchen where one cook makes rice, another dal and a third salad, and dinner is served when all three are ready. It takes any number of Action delegates (and optionally ParallelOptions ).</p>
 <p>It has no return value. To collect results, let each action write into its own variable. For async work or when you need results, await Task.WhenAll(...) is usually nicer.</p>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L28" data-t="▶ Run this code" aria-label="Run the code of L28"></button></div>
 <figure class="pf"><img src="img/csa41-f061.webp" alt="Code or diagram" loading="lazy" width="584" height="914"></figure>
 <div class="box"><b>Memory hook</b>For = same job many times; Invoke = different jobs, all at once.</div>
 <div class="hindi hi"><b>हिंदी में समझें</b>Parallel.Invoke कई अलग-अलग methods को एक साथ चलाता है और सब पूरे होने पर ही return करता है – जैसे एक cook चावल, दू सरा दाल, तीसरा salad बनाए; कु ल समय सबसे लंबे काम जितना। Result चाहिए तो हर action अपने variable में लिखे, या async काम के लिए Task.WhenAll use करो।</div>
@@ -16213,6 +16242,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>result in parallel, without merging back to one thread.</p>
 <p>Same rule as L22: only worth it for heavy work per item. For tiny work, plain LINQ is faster.</p>
 <figure class="pf"><img src="img/csa41-f064.webp" alt="Code or diagram" loading="lazy" width="579" height="320"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L29" data-t="▶ Run this code" aria-label="Run the code of L29"></button><button type="button" class="alt" data-lab="P12" data-t="Practice: First primes with PLINQ" aria-label="Practice: First primes with PLINQ"></button></div>
 <figure class="pf"><img src="img/csa41-f065.webp" alt="Code or diagram" loading="lazy" width="584" height="784"></figure>
 <div class="box"><b>Common mistake</b>expecting PLINQ results in order without AsOrdered() . Also: an exception in PLINQ comes back as an AggregateException .</div>
 <div class="box"><b>Memory hook</b>AsParallel = many cores; AsOrdered = keep the queue.</div>
@@ -16223,6 +16253,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <figure class="pf"><img src="img/csa41-f066.webp" alt="Code or diagram" loading="lazy" width="595" height="80"></figure>
 <p>Async – one waiter takes order 1, gives it to the kitchen and, instead of standing there waiting, takes order 2. Waiting is not wasted. Perfect for I/O: web calls, database, files. Parallel – four cooks chop one huge pile of onions together. Perfect for CPU work: maths, images, compression. Multithreading – the general tool underneath: more than one thread. Both parallel code and (sometimes) async code use threads, but async is about not wasting threads.</p>
 <figure class="pf"><img src="img/csa41-f067.webp" alt="Code or diagram" loading="lazy" width="587" height="665"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L30" data-t="▶ Run this code" aria-label="Run the code of L30"></button></div>
 <figure class="pf"><img src="img/csa41-f068.webp" alt="Code or diagram" loading="lazy" width="584" height="653"></figure>
 <div class="box"><b>Common mistake</b>wrapping I/O in Task.Run or Parallel.For &quot;to make it async&quot;. That just blocks pool threads (L20). Call the real async API ( ReadAsync , GetStringAsync ) and await it.</div>
 <div class="box"><b>Memory hook</b>Waiting → async. Working → parallel. Threads are the engine under both.</div>
@@ -16234,6 +16265,7 @@ print(flaky_service.__name__) # flaky_service (thanks to @wraps)</pre>
 <p>&quot;Downloader&quot; . Names appear in the debugger.</p>
 <p>Debug → Windows → Threads – list of all threads; double-click to switch, right-click to freeze one. Parallel Stacks – a picture of what every thread (or task) is doing right now. Great for finding a deadlock: two threads each waiting on the other. Conditional breakpoint – condition Thread.CurrentThread.Name == &quot;Worker-2&quot; stops only on that thread. Logging – print the thread id and a timestamp; read the log to see the real order of events.</p>
 <figure class="pf"><img src="img/csa41-f070.webp" alt="Code or diagram" loading="lazy" width="579" height="319"></figure>
+<div class="labrun" data-for="csa41"><button type="button" data-lab="L31" data-t="▶ Run this code" aria-label="Run the code of L31"></button></div>
 <figure class="pf"><img src="img/csa41-f071.webp" alt="Code or diagram" loading="lazy" width="584" height="784"></figure>
 <div class="box"><b>Common mistake</b>adding Thread.Sleep to make a race &quot;go away&quot;. It only hides the bug until the machine is faster or busier. Fix the real cause with proper synchronization (Topic 42).</div>
 <div class="box"><b>Memory hook</b>Name it, log it, freeze it, stack it.</div>
@@ -39483,6 +39515,25 @@ document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.r
 addEventListener('storage',paint);addEventListener('gyan-synced',paint);addEventListener('hashchange',paint);
 })();
 </script>
+<!--LAB-->
+<style>/*LAB*/
+.labrun{display:none}
+@media(min-width:1100px){.labrun{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}}
+.labrun button{border:1.5px solid #16794a;background:#16794a;color:#fff;border-radius:8px;padding:10px 15px;font:600 14.5px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.labrun button::before{content:attr(data-t)}.labrun button:hover{background:#0f6038}
+.labrun .alt{background:#fff;color:#16794a}.labrun .alt:hover{background:#e6f7ea}.labrun button[disabled]{opacity:.6}
+@media print{.labrun{display:none}}
+</style>
+<script>/*LAB*/
+/* code practice (laptop only): files in tech/lab/ load on the first click. Button words come from data-t, so highlights keep their place. */
+(()=>{let ready=null;const V='1';
+const js=u=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
+const css=u=>new Promise((ok,no)=>{const x=document.createElement('link');x.rel='stylesheet';x.href=u;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
+const get=()=>ready||(ready=Promise.all([css('lab/cm.min.css'),css('lab/lab.css?v='+V),js('lab/cm.min.js')]).then(()=>js('lab/lab.js?v='+V)).catch(e=>{ready=null;throw e}));
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lab]');if(!b)return;e.preventDefault();b.disabled=true;
+ get().then(()=>LAB.open(b.parentElement.dataset.for,b.dataset.lab,b)).catch(()=>alert('Code practice could not load. Check your internet and try again.')).finally(()=>b.disabled=false)})})();
+</script>
+<!--/LAB-->
 <!--HLMIN-->
 <style>/*HLMIN*/
 #hlpen[hidden]{display:flex!important}
