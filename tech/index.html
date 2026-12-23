@@ -39526,7 +39526,7 @@ addEventListener('storage',paint);addEventListener('gyan-synced',paint);addEvent
 </style>
 <script>/*LAB*/
 /* code practice (laptop only): files in tech/lab/ load on the first click. Button words come from data-t, so highlights keep their place. */
-(()=>{let ready=null;const V='2';
+(()=>{let ready=null;const V='3';
 const js=u=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
 const css=u=>new Promise((ok,no)=>{const x=document.createElement('link');x.rel='stylesheet';x.href=u;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
 const get=()=>ready||(ready=Promise.all([css('lab/cm.min.css'),css('lab/lab.css?v='+V),js('lab/cm.min.js')]).then(()=>js('lab/lab.js?v='+V)).catch(e=>{ready=null;throw e}));

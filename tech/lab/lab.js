@@ -23,7 +23,7 @@ function show(){item=mode==='g'?D.programs.find(p=>p.id===pick.g):mode==='p'?D.t
  $('.l-pick').style.display=mode==='m'?'none':'';
  $('select').innerHTML=mode==='g'?D.programs.map(p=>'<option value="'+p.id+'">'+p.id+' · '+esc(p.title)+'</option>').join(''):mode==='p'?D.tasks.map((t,i)=>'<option value="'+t.id+'">'+(S.done[A+':'+t.id]?'✓ ':'')+(i+1)+'. '+esc(t.title)+' ('+t.lesson+')</option>').join(''):'';
  $('select').value=item.id;$('.l-cnt').textContent=mode==='p'?D.tasks.filter(t=>S.done[A+':'+t.id]).length+' of '+D.tasks.length+' solved':'';
- $('.l-desc').textContent=mode==='p'?item.desc:mode==='m'?'A blank program to try anything. Main is ready, and it reads the Input box below.':'';$('.l-desc').style.display=mode==='g'?'none':'';
+ $('.l-desc').textContent=mode==='p'?item.desc:mode==='m'?'A blank program to try anything. Main is ready, and it reads the Input box below.':item.note||'';$('.l-desc').style.display=mode==='g'&&!item.note?'none':'';
  $('.l-inp').style.display=mode==='m'?'':'none';$('.l-inp textarea').value=S.in[A]??D.input;$('.l-hint').hidden=true;
  $('.l-bar').innerHTML='<button class="l-run" title="Ctrl + Enter">▶ Run</button>'+(mode==='p'?'<button data-a="hint">Hint</button><button data-a="sol">Solution</button>':'')+'<button data-a="reset">Reset</button><button data-a="copy">Copy</button><small>Ctrl + Enter</small>';
  files();load();out()}
@@ -70,5 +70,5 @@ function close(){const at=[...document.querySelectorAll('.solo-on .labrun')].fin
 addEventListener('hashchange',()=>setTimeout(()=>{const a=document.querySelector('.solo-on');if(!el.hidden&&(!a||a.id!==A))close()},50));
 window.LAB={open:async(id,what,at)=>{if(A!==id){const r=await fetch('lab/'+id+'.json',{cache:'no-cache'});if(!r.ok)throw Error();D=await r.json();A=id}
  hold(at,()=>{el.hidden=false;document.body.classList.add('labon');W(S.w||innerWidth*.48)});
- if(what){mode=what[0]==='P'?'p':'g';pick[mode]=what}show();if(mode==='g'&&what){$('select').focus({preventScroll:true});run()}}};
+ if(what){mode=what[0]==='P'?'p':'g';pick[mode]=what}show();if(mode==='g'&&what){$('select').focus({preventScroll:true});run()}else cm.focus()}};
 })();

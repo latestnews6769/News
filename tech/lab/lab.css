@@ -48,3 +48,4 @@ body.labon .story aside.side{display:none}
 #lab .errl{background:#5a2730}
 #lab .CodeMirror-vscrollbar,#lab .CodeMirror-hscrollbar,#lab .l-out{color-scheme:dark;scrollbar-color:#5b647a transparent;scrollbar-width:thin}
 #lab .CodeMirror-scrollbar-filler,#lab .CodeMirror-gutter-filler{background:#1f2430}
+#lab .CodeMirror-hscrollbar{display:none!important}
