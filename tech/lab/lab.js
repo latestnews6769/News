@@ -59,6 +59,7 @@ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  else if(d.a==='copy'){const t=mode==='p'&&file!=='sol'?text('code')+'\n\n'+text('main')+'\n\n'+D.check:cm.getValue();navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{})}});
 $('select').onchange=e=>{pick[mode]=e.target.value;show()};
 $('.l-inp textarea').oninput=e=>{S.in[A]=e.target.value;save()};
+el.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.defaultPrevented){e.preventDefault();run()}});
 ['keydown','keyup','mouseup'].forEach(n=>el.addEventListener(n,e=>e.stopPropagation()));
 /* width */
 const W=v=>{const w=Math.max(420,Math.min(innerWidth-460,v));document.documentElement.style.setProperty('--labw',w+'px');return w};
@@ -69,5 +70,5 @@ function close(){const at=[...document.querySelectorAll('.solo-on .labrun')].fin
 addEventListener('hashchange',()=>setTimeout(()=>{const a=document.querySelector('.solo-on');if(!el.hidden&&(!a||a.id!==A))close()},50));
 window.LAB={open:async(id,what,at)=>{if(A!==id){const r=await fetch('lab/'+id+'.json',{cache:'no-cache'});if(!r.ok)throw Error();D=await r.json();A=id}
  hold(at,()=>{el.hidden=false;document.body.classList.add('labon');W(S.w||innerWidth*.48)});
- if(what){mode=what[0]==='P'?'p':'g';pick[mode]=what}show()}};
+ if(what){mode=what[0]==='P'?'p':'g';pick[mode]=what}show();if(mode==='g'&&what){$('select').focus({preventScroll:true});run()}}};
 })();

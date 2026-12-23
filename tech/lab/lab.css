@@ -46,3 +46,5 @@ body.labon .story aside.side{display:none}
 #lab .cm-keyword{color:#8ab8ff}#lab .cm-atom,#lab .cm-number{color:#c4e08a}#lab .cm-string,#lab .cm-string-2{color:#f0b48a}#lab .cm-comment{color:#8fbf86}#lab .cm-type,#lab .cm-variable-3{color:#6fd6c4}#lab .cm-def{color:#ffe08a}#lab .cm-variable,#lab .cm-operator,#lab .cm-meta{color:#e3e6ee}
 #lab .CodeMirror-matchingbracket{color:#ffe27a!important;outline:1px solid #ffe27a}
 #lab .errl{background:#5a2730}
+#lab .CodeMirror-vscrollbar,#lab .CodeMirror-hscrollbar,#lab .l-out{color-scheme:dark;scrollbar-color:#5b647a transparent;scrollbar-width:thin}
+#lab .CodeMirror-scrollbar-filler,#lab .CodeMirror-gutter-filler{background:#1f2430}
