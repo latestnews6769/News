@@ -105,3 +105,7 @@ Content rules the reader asked for:
 - While writing, the code fills the panel and the output and input are hidden; Run or the Show button opens them, and typing hides them again. Full screen (all three tabs) puts the output beside the code. The reader asked for both.
 - Code runs on Compiler Explorer (godbolt.org, .NET 10). Take code from the original PDF's text, never from the picture, and compile and run every program, starter and solution before publishing.
 - Saved in `tg-code-v1` on the device only. Do not add it to other guides until the reader approves the sample.
+
+## Coding report (23 Dec 2026)
+- `coding/` is the owner's own coding report, complete and unchanged (she asked for it to be public). Never edit it by hand: update it with `tools/coding_report.py <folder with coding-summary.html and sol/>`. The files come from her Drive folder `Spiritual/Other/Learning/Summary`.
+- Keep the links to it: the menu on Home and Progress, and "My coding report" at the top of the Tech report's DSA section.
