@@ -16,9 +16,10 @@ LV=['सबसे ज़्यादा इस्तेमाल होने �
 TASK=['आज इन 5 में से कम-से-कम 2 शब्द किसी message, email या बातचीत में इस्तेमाल कीजिए।','हर शब्द से अपने बारे में एक सच्चा वाक्य लिखिए।','पाँचों शब्दों के पहले उदाहरण ज़ोर से 3 बार बोलिए।','हिंदी वाक्य देखकर English में बोलिए, फिर मिलाइए।','इन 5 शब्दों से एक छोटी कहानी या email बनाइए।']
 CL=lambda k:'evd' if k=='day' else k  # .day is taken by the Revise tab
 aid=lambda i:f'ew-{i:03d}'
+tick=lambda w:f'<input type="checkbox" class="ewk" data-w="{html.escape(w.lower())}" aria-label="I remember: {html.escape(w)}" title="I remember this">'
 def card(e):
     off=esc(e['office']).replace('“','‘').replace('”','’')
-    return f'''<h3>{esc(e['w'])} <small class="ewtag {CL(e['tag'])}">{TAG[e['tag']]}</small></h3>
+    return f'''<h3>{tick(e['w'])}{esc(e['w'])} <small class="ewtag {CL(e['tag'])}">{TAG[e['tag']]}</small></h3>
 <div class="ewcard"><p class="ewpron">🔊 {esc(e['pron'])}</p>
 <p><b>Meaning:</b> {esc(e['mean'])}</p>
 <p><b>हिंदी में:</b> {esc(e['hi'])}</p>
@@ -43,7 +44,7 @@ for i,ws in enumerate(S,1):
 ''')
     idx+=[(e['w'],i) for e in ws]
 gr={}
-for w,i in sorted(idx,key=lambda x:x[0].lower()): gr.setdefault(w[0].upper(),[]).append(f'<a href="#{aid(i)}">{esc(w)} <small>5.{i}</small></a>')
+for w,i in sorted(idx,key=lambda x:x[0].lower()): gr.setdefault(w[0].upper(),[]).append(f'<span class="ewi">{tick(w)}<a href="#{aid(i)}">{esc(w)} <small>5.{i}</small></a></span>')
 json.dump({'html':''.join(f'<p><b>{g}</b>{"".join(v)}</p>' for g,v in gr.items())},open(NT+'g/ewaz.json','w',encoding='utf-8'),ensure_ascii=False)
 levels=' '.join(f'<a href="#{aid(k*40+1)}">Level {k+1} <small>{k*200+1}–{k*200+200}</small></a>' for k in range(5))
 def pane(link):
@@ -54,20 +55,34 @@ def pane(link):
 .ewtag.evd{{background:#e9edf3;color:#33475f}}.ewtag.lnk{{background:#f4efc6;color:#6a5800}}.ewtag.say{{background:#ffe4e1;color:#a32c20}}
 #report .story.ew h2{{font-size:clamp(22px,2.6vw,32px);line-height:1.3}}
 #report .story.ew .body[data-lazy]{{min-height:50vh}}
-body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{{display:none}}
+#ew.secband{{padding-top:4px;padding-bottom:4px;margin-top:10px;align-items:center;justify-content:flex-start;gap:4px;cursor:pointer;border-radius:12px}}#ew.secband h2{{font-size:18px;line-height:1.3;margin:0}}
+#ewtg{{all:unset;box-sizing:border-box;width:44px;height:40px;display:grid;place-items:center;cursor:pointer;color:#6b4100}}#ewtg::before{{content:"▾";font-size:18px;line-height:1}}#ewtg[aria-expanded=true]::before{{content:"▴"}}#ewtg:focus-visible{{outline:2px solid #a15c00;border-radius:8px}}
 .ewb{{font-weight:700}}
+.ewk{{width:22px;height:22px;margin:0 10px 0 0;vertical-align:-2px;accent-color:#16a34a;cursor:pointer;flex:none}}.ewi{{display:inline-flex;align-items:center}}.ewi .ewk{{width:18px;height:18px;margin:0 7px 0 0}}
+.ewcnt{{margin-top:10px;font-weight:700;font-size:15px;color:#16794a}}
 .ewplan{{font-size:15px;line-height:1.65;margin-top:12px}}.ewplan a.ewsolo{{font-weight:700;color:#a15c00}}
 .ewlv{{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}}.ewlv a{{text-decoration:none;color:#6b4100;background:#fff1c7;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px}}.ewlv small{{font-weight:500}}
 .ewaz{{margin-top:12px;font-size:15px}}.ewaz summary{{cursor:pointer;font-weight:700;color:#a15c00;padding:10px 0}}
 .ewaz p{{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:8px 0;border-top:1px solid #f1e6c8}}.ewaz p>b{{min-width:20px;color:#a15c00}}
 .ewaz a{{text-decoration:none;color:inherit;padding:3px 0}}.ewaz a:hover{{text-decoration:underline}}.ewaz a small{{color:var(--mute)}}
 </style>
-<div class="wrap secband" id="ew"><h2><span class="sdn sdns">5</span> English · अंग्रेज़ी</h2><span>1,000 शब्द · {N} set · सबसे ज़्यादा इस्तेमाल होने वाले पहले</span></div>
+<div class="wrap secband" id="ew"><h2><span class="sdn sdns">5</span> English</h2><button type="button" id="ewtg" aria-expanded="false" aria-controls="ewmore" aria-label="Show or hide the English guide and A–Z list" title="Guide and A–Z list"></button></div>
+<div id="ewmore" hidden>
+<div class="wrap ewcnt"></div>
 <div class="wrap ewlegend">{' '.join(f'<span class="ewtag {CL(k)}">{v}</span> {INFO[k]}' for k,v in TAG.items())}</div>
 <div class="wrap ewplan"><b>कैसे पढ़ें:</b> सोमवार से शुक्रवार रोज़ एक set (5 शब्द), शनिवार-रविवार दोहराई। 1,000 शब्द 40 हफ़्तों में पूरे होंगे।{link}</div>
 <div class="wrap ewlv">{levels}</div>
 <details class="wrap ewaz"><summary>A–Z सूची: सभी 1,000 शब्द</summary><div class="ewazb">Loading…</div></details>
-<script>/*EWSTATIC*/(()=>{{const d=document.querySelector('.ewaz'),b=d.querySelector('.ewazb');let on=0;d.addEventListener('toggle',()=>{{if(!d.open||on)return;on=1;fetch('g/ewaz.json').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(j=>{{b.innerHTML=j.html}}).catch(()=>{{on=0;b.textContent='Could not load the list. Close it and open it again.'}})}})}})()</script>
+</div>
+<script>/*EWSTATIC*/(()=>{{const B=document.getElementById('ewtg'),X=document.getElementById('ewmore'),K='tg-ew-top';const set=o=>{{X.hidden=!o;B.setAttribute('aria-expanded',o)}};let O=false;try{{O=localStorage.getItem(K)==='1'}}catch(e){{}}set(O);document.getElementById('ew').addEventListener('click',()=>{{O=!O;set(O);try{{localStorage.setItem(K,O?'1':'0')}}catch(e){{}}}});
+const d=document.querySelector('.ewaz'),b=d.querySelector('.ewazb');let on=0;
+/* a checkbox before every word: saved with the memorised ticks (tg-mem-v1), so it syncs between devices */
+const MK='tg-mem-v1',get=()=>{{try{{return JSON.parse(localStorage.getItem(MK)||'{{}}')||{{}}}}catch(e){{return {{}}}}}};
+const paint=()=>{{const m=get();document.querySelectorAll('.ewk').forEach(i=>{{i.checked=!!m['ew:'+i.dataset.w]}});document.querySelector('.ewcnt').textContent=Object.keys(m).filter(k=>k.startsWith('ew:')).length+' of 1,000 words remembered'}};
+document.addEventListener('click',e=>{{if(e.target.classList&&e.target.classList.contains('ewk'))e.stopPropagation()}},true);
+document.addEventListener('change',e=>{{const i=e.target;if(!i.classList||!i.classList.contains('ewk'))return;const m=get(),k='ew:'+i.dataset.w;if(i.checked)m[k]={{at:new Date().toISOString()}};else delete m[k];try{{localStorage.setItem(MK,JSON.stringify(m))}}catch(x){{}}paint()}});
+['tg-lazy','DOMContentLoaded'].forEach(n=>document.addEventListener(n,()=>setTimeout(paint,0)));['storage','gyan-synced','pageshow'].forEach(n=>addEventListener(n,paint));paint();
+d.addEventListener('toggle',()=>{{if(!d.open||on)return;on=1;fetch('g/ewaz.json').then(r=>{{if(!r.ok)throw 0;return r.json()}}).then(j=>{{b.innerHTML=j.html;paint()}}).catch(()=>{{on=0;b.textContent='Could not load the list. Close it and open it again.'}})}})}})()</script>
 {''.join(arts)}<nav class="wrap pnav" aria-label="Section navigation"></nav>
 </div>
 '''

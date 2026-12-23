@@ -526,20 +526,34 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 .ewtag.evd{background:#e9edf3;color:#33475f}.ewtag.lnk{background:#f4efc6;color:#6a5800}.ewtag.say{background:#ffe4e1;color:#a32c20}
 #report .story.ew h2{font-size:clamp(22px,2.6vw,32px);line-height:1.3}
 #report .story.ew .body[data-lazy]{min-height:50vh}
-body.solo .ewlegend,body.solo .ewplan,body.solo .ewlv{display:none}
+#ew.secband{padding-top:4px;padding-bottom:4px;margin-top:10px;align-items:center;justify-content:flex-start;gap:4px;cursor:pointer;border-radius:12px}#ew.secband h2{font-size:18px;line-height:1.3;margin:0}
+#ewtg{all:unset;box-sizing:border-box;width:44px;height:40px;display:grid;place-items:center;cursor:pointer;color:#6b4100}#ewtg::before{content:"▾";font-size:18px;line-height:1}#ewtg[aria-expanded=true]::before{content:"▴"}#ewtg:focus-visible{outline:2px solid #a15c00;border-radius:8px}
 .ewb{font-weight:700}
+.ewk{width:22px;height:22px;margin:0 10px 0 0;vertical-align:-2px;accent-color:#16a34a;cursor:pointer;flex:none}.ewi{display:inline-flex;align-items:center}.ewi .ewk{width:18px;height:18px;margin:0 7px 0 0}
+.ewcnt{margin-top:10px;font-weight:700;font-size:15px;color:#16794a}
 .ewplan{font-size:15px;line-height:1.65;margin-top:12px}.ewplan a.ewsolo{font-weight:700;color:#a15c00}
 .ewlv{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ewlv a{text-decoration:none;color:#6b4100;background:#fff1c7;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px}.ewlv small{font-weight:500}
 .ewaz{margin-top:12px;font-size:15px}.ewaz summary{cursor:pointer;font-weight:700;color:#a15c00;padding:10px 0}
 .ewaz p{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:8px 0;border-top:1px solid #f1e6c8}.ewaz p>b{min-width:20px;color:#a15c00}
 .ewaz a{text-decoration:none;color:inherit;padding:3px 0}.ewaz a:hover{text-decoration:underline}.ewaz a small{color:var(--mute)}
 </style>
-<div class="wrap secband" id="ew"><h2><span class="sdn sdns">5</span> English · अंग्रेज़ी</h2><span>1,000 शब्द · 200 set · सबसे ज़्यादा इस्तेमाल होने वाले पहले</span></div>
+<div class="wrap secband" id="ew"><h2><span class="sdn sdns">5</span> English</h2><button type="button" id="ewtg" aria-expanded="false" aria-controls="ewmore" aria-label="Show or hide the English guide and A–Z list" title="Guide and A–Z list"></button></div>
+<div id="ewmore" hidden>
+<div class="wrap ewcnt"></div>
 <div class="wrap ewlegend"><span class="ewtag evd">Everyday</span> रोज़ के शब्द <span class="ewtag mix">Right usage</span> अक्सर होने वाली ग़लतियाँ <span class="ewtag phr">Phrasal verb</span> रोज़ बोले जाने वाले verb <span class="ewtag lnk">Linking word</span> वाक्य जोड़ने वाले शब्द <span class="ewtag say">Ready phrase</span> सीधे बोलने लायक वाक्यांश <span class="ewtag word">Power word</span> reports और interviews के असरदार शब्द <span class="ewtag corp">Corporate</span> office की भाषा <span class="ewtag idm">Idiom</span> मुहावरे <span class="ewtag genz">Gen Z</span> सिर्फ़ दोस्तों के साथ</div>
 <div class="wrap ewplan"><b>कैसे पढ़ें:</b> सोमवार से शुक्रवार रोज़ एक set (5 शब्द), शनिवार-रविवार दोहराई। 1,000 शब्द 40 हफ़्तों में पूरे होंगे। <a class="ewsolo" href="index.html">पूरा report खोलें →</a></div>
 <div class="wrap ewlv"><a href="#ew-001">Level 1 <small>1–200</small></a> <a href="#ew-041">Level 2 <small>201–400</small></a> <a href="#ew-081">Level 3 <small>401–600</small></a> <a href="#ew-121">Level 4 <small>601–800</small></a> <a href="#ew-161">Level 5 <small>801–1000</small></a></div>
 <details class="wrap ewaz"><summary>A–Z सूची: सभी 1,000 शब्द</summary><div class="ewazb">Loading…</div></details>
-<script>/*EWSTATIC*/(()=>{const d=document.querySelector('.ewaz'),b=d.querySelector('.ewazb');let on=0;d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{b.innerHTML=j.html}).catch(()=>{on=0;b.textContent='Could not load the list. Close it and open it again.'})})})()</script>
+</div>
+<script>/*EWSTATIC*/(()=>{const B=document.getElementById('ewtg'),X=document.getElementById('ewmore'),K='tg-ew-top';const set=o=>{X.hidden=!o;B.setAttribute('aria-expanded',o)};let O=false;try{O=localStorage.getItem(K)==='1'}catch(e){}set(O);document.getElementById('ew').addEventListener('click',()=>{O=!O;set(O);try{localStorage.setItem(K,O?'1':'0')}catch(e){}});
+const d=document.querySelector('.ewaz'),b=d.querySelector('.ewazb');let on=0;
+/* a checkbox before every word: saved with the memorised ticks (tg-mem-v1), so it syncs between devices */
+const MK='tg-mem-v1',get=()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){return {}}};
+const paint=()=>{const m=get();document.querySelectorAll('.ewk').forEach(i=>{i.checked=!!m['ew:'+i.dataset.w]});document.querySelector('.ewcnt').textContent=Object.keys(m).filter(k=>k.startsWith('ew:')).length+' of 1,000 words remembered'};
+document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('ewk'))e.stopPropagation()},true);
+document.addEventListener('change',e=>{const i=e.target;if(!i.classList||!i.classList.contains('ewk'))return;const m=get(),k='ew:'+i.dataset.w;if(i.checked)m[k]={at:new Date().toISOString()};else delete m[k];try{localStorage.setItem(MK,JSON.stringify(m))}catch(x){}paint()});
+['tg-lazy','DOMContentLoaded'].forEach(n=>document.addEventListener(n,()=>setTimeout(paint,0)));['storage','gyan-synced','pageshow'].forEach(n=>addEventListener(n,paint));paint();
+d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{b.innerHTML=j.html;paint()}).catch(()=>{on=0;b.textContent='Could not load the list. Close it and open it again.'})})})()</script>
 <article class="wrap story ew" id="ew-001" data-words="418" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
   <header>
     <div class="kicker">English · Set 1 of 200 · Words 1–5</div>
@@ -3680,7 +3694,7 @@ const cnt={};boxes.forEach(v=>{const art=v.closest('article');if(!art)return;cnt
 const arts=[...document.querySelectorAll('[data-pane="sp"] article,[data-pane="bk"] article')];
 function paint(){boxes.forEach(v=>{const on=!!M[v.dataset.mem];v.classList.toggle('memok',on);const i=v.querySelector('.memck input');if(i)i.checked=on;});
  arts.forEach(a=>{const s=a.querySelector('.memsum');if(!s)return;const vs=[...a.querySelectorAll('.kverse[data-mem]')];const d=vs.filter(v=>M[v.dataset.mem]).length;s.textContent='याद किए: '+d+' / '+vs.length+(d===vs.length&&d?' · सब याद! 🎉':'');});}
-document.addEventListener('change',e=>{const i=e.target.closest('.memck input');if(!i)return;const v=i.closest('.kverse');const k=v.dataset.mem;
+document.addEventListener('change',e=>{const i=e.target.closest('.memck input');if(!i)return;try{M=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){};const v=i.closest('.kverse');const k=v.dataset.mem;
  if(i.checked)M[k]={at:new Date().toISOString()};else delete M[k];saveL();paint();
  if(mdb){const r=mdb.collection('memlog').doc(k);(i.checked?r.set({mem:true,at:M[k].at}):r.delete()).catch(()=>{});}});
 document.addEventListener('click',e=>{if(e.target.closest('.memck'))e.stopPropagation();},true);
@@ -3688,7 +3702,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.memck'))e.stopPropag
 ['sp','bk'].forEach(k=>{const band=document.getElementById(k);if(!band)return;const bar=document.createElement('div');bar.className='wrap membar';
  const ex=document.createElement('button');ex.type='button';ex.textContent='⬇ Save my ticks';ex.onclick=async()=>{const data=JSON.stringify(M);let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}if(dl){try{await dl.save({filename:'tech-gyan-yaad.json',data})}catch(e){}return;}const b=new Blob([data],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tech-gyan-yaad.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
  const im=document.createElement('label');im.textContent='⬆ Load ticks';const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.hidden=true;im.appendChild(f);
- f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);Object.assign(M,x);saveL();paint();if(mdb)Object.keys(x).forEach(id=>mdb.collection('memlog').doc(id).set({mem:true,at:x[id].at||new Date().toISOString()}).catch(()=>{}));}catch(err){}};r.readAsText(f.files[0]);};
+ f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);try{M=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){};Object.assign(M,x);saveL();paint();if(mdb)Object.keys(x).forEach(id=>mdb.collection('memlog').doc(id).set({mem:true,at:x[id].at||new Date().toISOString()}).catch(()=>{}));}catch(err){}};r.readAsText(f.files[0]);};
  const note=document.createElement('small');note.textContent='Ticks are saved automatically. For a copy on GitHub: Save here, Load there.';
  bar.append(ex,im,note);band.after(bar);});
 paint();
