@@ -86,3 +86,8 @@ Content rules the reader asked for:
 ## End-of-topic checkbox (`/*ENDTICK*/`, 22 Dec 2026)
 - Every topic ends with a clearly labelled box, `<label class="rd big2" data-pdf="…">` with the same `data-pdf` as the tick beside its title, so ticking one ticks both. Its only text is "Done", with a green checkbox (no long sentence). Never hide it: the GTBAR script shortens only the tick beside the title.
 - `build_index.py` adds the box to any topic that has none; `build_english.py` writes it for the English sets.
+
+## Progress page in the tech report (`<!--PROGPAGE-->…<!--/PROGPAGE-->`, 23 Dec 2026)
+- `tech/index.html#progress` is live: the pane holds only `<div id="pgx"></div>` and the `#pgbk` backup fold, and the PROGPAGE block (just before GSEARCH) works everything out from the articles and the saved progress. Never put typed-in counts, "New in this edition" or "Up next" lists back. Copy the block byte-for-byte.
+- The full highlights list is not shown on this page (the reader asked). Highlights stay in the text and in the side panel; `#hlrev` must stay because it holds the backup buttons.
+- Page choices (hidden parts, sort, filter, pace) are saved in `tg-prog-v1`. A new section also goes in `FAM` in this block.
