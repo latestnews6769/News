@@ -50,4 +50,19 @@ body.labon .story aside.side{display:none}
 #lab .CodeMirror-scrollbar-filler,#lab .CodeMirror-gutter-filler{background:#1f2430}
 #lab .CodeMirror-hscrollbar{display:none!important}
 @media(max-width:799px){#lab{width:100%;border-left:0}#lab .l-grip{display:none}}
-@media(max-height:640px){#lab{overflow-y:auto}#lab .l-top{padding:4px 10px;position:sticky;top:0;z-index:4}#lab .l-ed{flex:0 0 230px}#lab .l-out{flex:0 0 150px}}
+#lab:not(.showout) .l-inp,#lab:not(.showout) .l-outh,#lab:not(.showout) .l-out,#lab:not(.showout) .l-foot{display:none!important}
+#lab.showout .l-out{flex-basis:32%}
+#lab .l-full{margin-left:auto;border:1.5px solid #e0cf95;background:#fff;border-radius:8px;padding:9px 12px;white-space:nowrap}#lab .l-full:hover{background:#fff6cf}
+#lab .l-x{margin-left:0}
+#lab.full{left:0;width:100%}#lab.full .l-grip{display:none}#lab.full .CodeMirror{font-size:16px}#lab.full::backdrop{background:#fffdf4}
+#lab.full .l-ed,#lab.full .l-out{margin-left:20px;margin-right:20px}#lab.full .l-pick,#lab.full .l-files,#lab.full .l-bar,#lab.full .l-outh,#lab.full .l-inp{padding-left:20px;padding-right:20px}
+@media(max-width:520px){#lab .l-tab{padding:9px 8px}#lab .l-full{font-size:0;padding:8px 10px}#lab .l-full::before{content:"⛶";font-size:17px}}
+@media(max-height:640px){#lab .l-top{padding:4px 10px}#lab .l-pick{padding-top:6px}#lab .l-files{padding-top:6px}#lab .l-bar{padding-top:7px;padding-bottom:7px}#lab .l-foot{display:none}
+ #lab.showout{overflow-y:auto}#lab.showout .l-top{position:sticky;top:0;z-index:4}#lab.showout .l-ed{flex:0 0 38%}#lab.showout .l-out{flex:1 0 130px;margin-bottom:10px}}
+#lab pre{max-width:none}
+/* full screen on a laptop: output beside the code, so the code keeps its height */
+@media(min-width:800px){#lab.full.showout{display:grid;overflow:hidden;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto auto auto}
+#lab.full.showout>*{grid-column:1/-1}#lab.full.showout .l-top{grid-row:1}#lab.full.showout .l-pick{grid-row:2}#lab.full.showout .l-desc{grid-row:3}
+#lab.full.showout .l-files{grid-row:4;grid-column:1}#lab.full.showout .l-outh{grid-row:4;grid-column:2;padding:10px 20px 0 0;align-self:end}
+#lab.full.showout .l-ed{grid-row:5;grid-column:1;margin-right:12px;min-height:0}#lab.full.showout .l-out{grid-row:5;grid-column:2;margin:0 20px 0 0;min-height:0}
+#lab.full.showout .l-bar{grid-row:6}#lab.full.showout .l-hint{grid-row:7}#lab.full.showout .l-inp{grid-row:8}#lab.full.showout .l-foot{grid-row:9}}

@@ -102,5 +102,6 @@ Content rules the reader asked for:
 - `tech/lab/run.js` draws a real code box with Run, Edit and Practice in place of each code picture; `lab.js` + `lab.css` are the editor panel; `cm.min.*` is CodeMirror 5 (MIT); `tech/lab/<article id>.json` holds that guide's programs, tasks, Main methods and solutions.
 - Never hide Run by screen width: the reader zooms the browser, which makes a laptop look narrow. The panel sits beside the guide from 800px and covers it below that.
 - In the guide, `<div class="runbox" data-for="csa41" data-prog="L1">` wraps the original picture (`crop` keeps its diagram part, `gone` hides it). The picture shows only if run.js cannot load. Boxes live in a shadow root, so saved highlights keep their place.
+- While writing, the code fills the panel and the output and input are hidden; Run or the Show button opens them, and typing hides them again. Full screen (all three tabs) puts the output beside the code. The reader asked for both.
 - Code runs on Compiler Explorer (godbolt.org, .NET 10). Take code from the original PDF's text, never from the picture, and compile and run every program, starter and solution before publishing.
 - Saved in `tg-code-v1` on the device only. Do not add it to other guides until the reader approves the sample.
