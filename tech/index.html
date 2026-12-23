@@ -39486,7 +39486,7 @@ addEventListener('storage',paint);addEventListener('gyan-synced',paint);addEvent
 <!--PROGPAGE-->
 <style>/*PROGPAGE*/
 #report #progress{background:transparent;padding:8px clamp(14px,2vw,24px) 0!important}
-#hlrev>h3,#hlrev>#hllist{display:none!important}
+#progress #hlrev>h3,#progress #hlrev>#hllist{display:none!important}
 #pgx{--g:#0aac23;--a:#fbb315;--n:#e8dcb2;--ink:#25273a;--mut:#666;--acc:#8a5a00;font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.5}
 #pgx *{box-sizing:border-box}
 #pgx h2,#pgx h3,#pgx p,#pgx ul{margin:0;padding:0;border:0}
@@ -39559,7 +39559,7 @@ addEventListener('storage',paint);addEventListener('gyan-synced',paint);addEvent
 const box=document.getElementById('pgx');if(!box)return;
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const REP=/\/nontech\//.test(location.pathname)?'nontech':'tech';
-const PK='tg-prog-v1';const P=Object.assign({hide:[],filt:'all',sort:'course',by:'min',next:'',pace:2,open:[]},J(PK,{}));
+const PK=REP==='tech'?'tg-prog-v1':'tg-prog-nt-v1';const P=Object.assign({hide:[],filt:'all',sort:'course',by:'min',next:'',pace:2,open:[]},J(PK,{}));
 const keep=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const day=(t=new Date())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -39580,11 +39580,13 @@ document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if
    min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+a.querySelectorAll('img.cspage').length*1.2))};
   byId[t.id]=t;sm.get(f).topics.push(t);all.push(t)})});
 const uniq=[...new Map(all.map(t=>[t.pdf,t])).values()];
+if(P.next&&!sm.has(P.next))P.next='';P.open=P.open.filter(x=>sm.has(x));
 let R,T,Q,D,N,q='',sel=null,cus=false;
 const load=()=>{R=J('tg-read-v1',{});T=J('tg-time-v1',{});Q=J('tg-qc-v1',{});D=J('tg-day-v1',{});N=J('tg-done-v1',{})};
 const st=t=>R[t.pdf]?'d':((T[t.id]||0)>=60||Q[t.id])?'r':'n';
 const dd=t=>{const r=R[t.pdf];if(!r)return null;if(N[t.pdf]&&N[t.pdf].d)return N[t.pdf].d;const d=new Date(r.at);return isNaN(d)?null:day(d)};
-const secs=k=>{const o=D[k];return o&&o.r?(o.r[REP]||0):0};
+const ONE=subs.length===1; /* the light English page holds one subject: count only its own reading time */
+const secs=k=>{const o=D[k];if(!o)return 0;if(ONE){let n=0;for(const id in (o.a||{}))if(byId[id])n+=o.a[id];return n}return o.r?(o.r[REP]||0):0};
 const seg=(d,r,n,c)=>'<span class="pgs '+(c||'')+'" role="img" aria-label="'+d+' done, '+r+' reading, '+n+' not started">'+[[d,'g'],[r,'a'],[n,'n']].map(x=>x[0]?'<i style="flex:'+x[0]+';background:var(--'+x[1]+')"></i>':'').join('')+'</span>';
 const cnt=ts=>{const c={d:0,r:0,n:0};ts.forEach(t=>c[st(t)]++);return c};
 const link=t=>'<a href="#'+esc(t.id)+'">'+esc(t.title)+'</a>';
@@ -39637,7 +39639,7 @@ function pace(){const c=cnt(uniq),left=c.d<uniq.length?uniq.length-c.d:0;let n=0
  return '<div class="cd"><div class="hd"><h3>Finish date</h3></div>'+(left?'<div class="pace">At <button type="button" data-pace="-1" aria-label="Fewer topics a day">−</button><output>'+P.pace+'</output><button type="button" data-pace="1" aria-label="More topics a day">+</button> '+(P.pace===1?'topic':'topics')+' a day, you finish on <b>'+f(P.pace)+'</b></div><p class="mu" style="margin-top:12px">'+(n?'Your last 14 days: '+pl(n,'topic')+' done. At that speed you finish on '+f(n/14)+'.':'No topic ticked in the last 14 days.')+'</p>':'<p class="em">Every topic is done.</p>')+'</div>'}
 
 function render(){load();const F={next,act,sub,rev,pace};
- let h='<div class="top"><h2>Progress</h2><button type="button" data-cus="1" aria-expanded="'+cus+'">Customise</button></div><div class="cd cus'+(cus?' open':'')+'"><div class="hd"><h3>Show on this page</h3></div><div class="rw">'+SEC.map(s=>chip('sec',s[0],s[1],on(s[0]))).join('')+'</div></div>'+overview();
+ let h='<div class="top"><h2>'+(ONE?esc(subs[0].name)+' progress':'Progress')+'</h2><button type="button" data-cus="1" aria-expanded="'+cus+'">Customise</button></div><div class="cd cus'+(cus?' open':'')+'"><div class="hd"><h3>Show on this page</h3></div><div class="rw">'+SEC.map(s=>chip('sec',s[0],s[1],on(s[0]))).join('')+'</div></div>'+overview();
  ['next','act','sub'].forEach(k=>{if(on(k))h+=F[k]()});
  const b=['rev','pace'].filter(on);if(b.length)h+='<div class="two'+(b.length===1?' one':'')+'">'+b.map(k=>F[k]()).join('')+'</div>';
  box.innerHTML=h}

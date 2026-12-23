@@ -2402,40 +2402,8 @@ footer{padding:28px 0 48px;font-size:13.5px;color:var(--mute)}
 </div>
 <div class="pane" data-pane="progress">
 <section class="wrap desk" id="progress" style="border-bottom:0">
-  <h2>Progress desk</h2>
-  <div class="prog">
-    <div>
-      <div class="big">6 <span style="font-size:.4em;color:var(--mute)">new topics this week · 86 in the report</span></div>
-      <div class="bar"><i style="width:6%"></i></div>
-      <div class="cap">Nothing from Edition 1 was ticked yet, so every earlier topic is carried over unchanged (your highlights stay on them). About 379 PDFs are still to start, plus the NCERT books chapter by chapter.</div>
-      <div class="trk">
-        <div><strong>Dharam</strong> · 1 of 3 PDFs (the other two are Bhaktamar)<div class="bar"><i style="width:33.3%"></i></div></div>
-        <div><strong>Puranas</strong> · पद्मपुराण भाषा: pages 10–214 of 616 (parvas 1–20)<div class="bar"><i style="width:33.8%"></i></div></div>
-        <div><strong>History</strong> · NCERT class 6: 5 of 12 chapters · then classes 7–12 and KGS<div class="bar"><i style="width:41.7%"></i></div></div>
-        <div><strong>Geography</strong> · NCERT class 6: 5 of 8 chapters · then classes 7–12<div class="bar"><i style="width:62.5%"></i></div></div>
-        <div><strong>English</strong> · 1,000 words in 200 sets · fixed list<div class="bar"><i style="width:100.0%"></i></div></div>
-        <div><strong>GK</strong> · 140 facts shown (70 new) · 0 ticked<div class="bar"><i style="width:100.0%"></i></div></div>
-        <div><strong>Bhaktamar</strong> · kavya 1–20 of 48 shown · 0 memorized<div class="bar"><i style="width:41.7%"></i></div></div>
-      </div>
-      <p class="cap" style="margin-top:16px">Revision: your saved review state has no flashcard boxes or finished days yet — the 7-day plan in the Revise tab starts on Tuesday 15 December. The record lives in your Test folder as <strong>TechGyan_Progress.json</strong>.</p>
-    </div>
-    <div class="list">
-      <h3>New in this edition</h3><p class="syncnote" id="readstat">Read: 0 of 86 ticked. Unticked topics come back in the next report.</p>
-      <ol>
-        <li>पद्मपुराण भाषा पृ. 114–214 (पर्व 10–20)<small>Puranas</small></li>
-        <li>आरंभिक नगर · क्या बताती हैं हमें किताबें और कब्रें<small>History · class 6, ch 4–5</small></li>
-        <li>मानचित्र · पृथ्वी के प्रमुख परिमंडल<small>Geography · class 6, ch 4–5</small></li>
-        <li>English: 1,000-word list · 70 GK facts · Bhaktamar 11–20<small>English · GK · Bhaktamar</small></li>
-      </ol>
-      <h3>Up next (Edition 3)</h3>
-      <ol>
-        <li>पद्मपुराण भाषा पृ. 215 से (पर्व 21 से)<small>Puranas</small></li>
-        <li>अध्याय 6–7: राज्य, राजा और एक प्राचीन गणराज्य · नए प्रश्न नए विचार<small>History · class 6</small></li>
-        <li>अध्याय 6–7: पृथ्वी के प्रमुख स्थलरूप · हमारा देश: भारत<small>Geography · class 6</small></li>
-      </ol>
-      <p class="cap">Each week: carried-over topics first, then new ones across every subject.</p>
-    </div>
-  </div>
+  <div id="pgx"></div>
+  <details id="pgbk"><summary>Backup and restore</summary></details>
 </section>
 
 <nav class="wrap pnav" aria-label="Section navigation"></nav>
@@ -3784,7 +3752,7 @@ window.tgParts=(name,panes,paneOf,artsOf)=>{const by=new Map();panes.forEach(k=>
 const $=id=>document.getElementById(id);
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const NAME={allt:'All topics',front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',sdeb:'System Design · Educative · Building Blocks',sder:'System Design · Educative · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',hs:'History',cty:'Countries',sci:'Science',ca:'Current affairs',itd:'Today in History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress & highlights'};
+const NAME={allt:'All topics',front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',sdeb:'System Design · Educative · Building Blocks',sder:'System Design · Educative · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',hs:'History',cty:'Countries',sci:'Science',ca:'Current affairs',itd:'Today in History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress'};
 const GROUPS=[['Knowledge',['allt','hs','gg','cty','sci','ew','gk','ca','itd'],true],['Spiritual',['sp','bk','pu','dh']],['Study tools',['quiz','progress','library']]];
 const GOF={};GROUPS.forEach(g=>g[1].forEach(p=>GOF[p]=g[0]));
 const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.rd,.en,.ewhi,input,.entg,.memsum,.cz').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
@@ -4617,6 +4585,187 @@ document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.r
 addEventListener('storage',paint);addEventListener('gyan-synced',paint);addEventListener('hashchange',paint);
 })();
 </script>
+<!--PROGPAGE-->
+<style>/*PROGPAGE*/
+#report #progress{background:transparent;padding:8px clamp(14px,2vw,24px) 0!important}
+#progress #hlrev>h3,#progress #hlrev>#hllist{display:none!important}
+#pgx{--g:#0aac23;--a:#fbb315;--n:#e8dcb2;--ink:#25273a;--mut:#666;--acc:#8a5a00;font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.5}
+#pgx *{box-sizing:border-box}
+#pgx h2,#pgx h3,#pgx p,#pgx ul{margin:0;padding:0;border:0}
+#pgx h2{font:800 26px/1.2 Inter,system-ui,sans-serif}
+#pgx h3{font:700 17px/1.3 Inter,system-ui,sans-serif;color:var(--ink)}
+#pgx ul{list-style:none}
+#pgx button,#pgx select,#pgx input{font:600 13.5px/1.2 Inter,system-ui,sans-serif;color:#3c3f58}
+#pgx button{cursor:pointer;border:1.5px solid var(--n);background:#fff;border-radius:99px;padding:9px 14px;min-height:38px}
+#pgx button.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
+#pgx select,#pgx input[type=search]{border:1.5px solid var(--n);background:#fff;border-radius:99px;padding:9px 14px;min-height:38px}
+#pgx input[type=search]{flex:1 1 170px;min-width:0}
+#pgx :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#pgx .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+#pgx .cd{background:#fff;border:1px solid var(--n);border-radius:16px;padding:18px 20px;margin:0 0 16px;min-width:0}
+#pgx .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 12px}
+#pgx .rw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#pgx .mu{color:var(--mut);font-size:13.5px}
+#pgx .cus{display:none}#pgx .cus.open{display:block}
+#pgx .ov{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
+#pgx .big{font:800 56px/1 Inter,system-ui,sans-serif;color:var(--acc);letter-spacing:-.02em}
+#pgx .big small{display:block;font:600 14px/1.3 Inter,system-ui,sans-serif;color:var(--mut);letter-spacing:0;margin-top:6px}
+#pgx .pgs{display:flex;gap:2px;height:16px;border-radius:99px;overflow:hidden;background:var(--n)}
+#pgx .pgs.s{height:9px}#pgx .pgs i{display:block;height:100%;min-width:2px}
+#pgx .lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px}
+#pgx .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+#pgx .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-top:1px solid var(--n);margin-top:18px;padding-top:16px}
+#pgx .nums b{display:block;font:800 22px/1.2 Inter,system-ui,sans-serif}
+#pgx .nums span{font-size:13.5px;color:var(--mut)}
+#pgx .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#pgx .two.one{grid-template-columns:minmax(0,1fr)}
+#pgx .tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid #f4ecd0}
+#pgx .tl li:first-child{border-top:0}
+#pgx a{color:var(--acc);text-decoration:none;font-weight:600}#pgx a:hover{text-decoration:underline}
+#pgx .tl small{display:block;font-size:13px;color:var(--mut);font-weight:400}
+#pgx .hm{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:760px}
+#pgx .hm button{all:unset;cursor:pointer;aspect-ratio:1;border-radius:4px;background:#f3ecd6;min-width:0}
+#pgx .hm button:focus-visible{outline:2px solid var(--acc)}
+#pgx .hm button.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px #25273a}#pgx .hm i{visibility:hidden}
+#pgx .hm .l1{background:#f8dc7c}#pgx .hm .l2{background:#efb92a}#pgx .hm .l3{background:#c07f00}#pgx .hm .l4{background:#7a4c00}
+#pgx .hmk{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mut);margin-top:10px}
+#pgx .hmk i{width:12px;height:12px;border-radius:3px;background:#f3ecd6}
+#pgx .hmk .l1{background:#f8dc7c}#pgx .hmk .l2{background:#efb92a}#pgx .hmk .l3{background:#c07f00}#pgx .hmk .l4{background:#7a4c00}
+#pgx .dayd{margin-top:12px;border-top:1px solid var(--n);padding-top:12px}
+#pgx .sb{border-top:1px solid var(--n)}
+#pgx .sb>button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:18px minmax(0,1.2fr) minmax(0,1fr) 92px 74px;gap:14px;align-items:center;padding:13px 4px}
+#pgx .sb>button:hover{background:#fffbe8}
+#pgx .sb .ar{color:var(--acc);transition:transform .15s}#pgx .sb.open .ar{transform:rotate(90deg)}
+#pgx .sb .nm{font-weight:700;font-size:15.5px}#pgx .sb .r{text-align:right;font-size:13.5px;color:var(--mut)}
+#pgx .sb .r b{color:var(--ink)}
+#pgx .tp{padding:0 4px 12px 32px}
+#pgx .tp .pt{font-weight:700;font-size:13.5px;color:var(--mut);padding:12px 0 4px}
+#pgx .tp li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;min-height:42px}
+#pgx .tp input{width:20px;height:20px;margin:0;accent-color:#16a34a;cursor:pointer}
+#pgx .tp .m{font-size:13px;color:var(--mut);text-align:right}
+#pgx .tp .rd1{color:#8a5a00;font-weight:700}
+#pgx .em{color:var(--mut);font-size:14.5px;padding:6px 0}
+#pgx .pace{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:16px}
+#pgx .pace button{width:40px;padding:0;font-size:18px}#pgx .pace output{font:800 22px/1 Inter,system-ui,sans-serif;min-width:28px;text-align:center}
+#progress #hlrev{border:0;padding:0;margin:12px 0 0;background:none}
+#pgbk{background:#fff;border:1px solid #e8dcb2;border-radius:16px;padding:14px 20px;margin:0 0 16px;font-family:Inter,system-ui,sans-serif}
+#pgbk summary{cursor:pointer;font-weight:700;font-size:15.5px;color:#25273a}
+@media(max-width:760px){#pgx .two{grid-template-columns:minmax(0,1fr);gap:0}#pgx .ov{grid-template-columns:minmax(0,1fr);gap:14px}#pgx .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pgx .cd{padding:16px 14px}#pgx .hm{gap:3px}
+ #pgx .sb>button{grid-template-columns:14px minmax(0,1fr) auto;gap:8px 10px}#pgx .sb .pgs{grid-column:2/-1;order:5}#pgx .sb .tm{display:none}
+ #pgx .tp{padding-left:4px}#pgx .tp li{grid-template-columns:26px minmax(0,1fr)}#pgx .tp .m{grid-column:2;text-align:left}}
+</style>
+<script>/*PROGPAGE*/
+/* the Progress page: everything is worked out live from the topics on this page and the saved progress */
+(()=>{
+const box=document.getElementById('pgx');if(!box)return;
+const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const REP=/\/nontech\//.test(location.pathname)?'nontech':'tech';
+const PK=REP==='tech'?'tg-prog-v1':'tg-prog-nt-v1';const P=Object.assign({hide:[],filt:'all',sort:'course',by:'min',next:'',pace:2,open:[]},J(PK,{}));
+const keep=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=(t=new Date())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const nice=k=>new Date(k+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const fm=s=>s<60?'0 min':s<3600?Math.round(s/60)+' min':(s/3600).toFixed(1)+' h';
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.rd,.en,input,.entg,.sdn,.cz,button,.ewhi').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+/* topics, grouped by subject and part: same grouping as the front-page index (SUBJ order) */
+const SKIP=new Set(['front','quiz','library','progress','sdall','allt','summary','revise']);
+const FAM={sd:'System Design',sdi:'System Design',sda:'System Design',sdr:'System Design',sdeb:'System Design',sder:'System Design',py:'Python',csb:'C#',csa:'C#',dp:'Design Patterns',dpp:'Design Patterns',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',ms:'Microsoft & Azure',hs:'History',gg:'Geography',cty:'Countries',sci:'Science',ew:'English words',gk:'GK',ca:'Current affairs',itd:'Today in History',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam'};
+const subs=[],all=[],sm=new Map(),byId={};
+document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if(SKIP.has(k))return;
+ const as=[...p.querySelectorAll(':scope>article[id]')].filter(a=>a.querySelector('h2'));if(!as.length)return;
+ const pn=clean(p.querySelector('.secband h2'))||k,f=FAM[k]||pn;if(!sm.has(f)){const o={name:f,topics:[]};sm.set(f,o);subs.push(o)}
+ as.forEach(a=>{const l=a.querySelector('.rd[data-pdf]'),n=a.querySelector('h2 .sdn');
+  const t={id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),sub:f,part:a.dataset.part||(pn.startsWith(f+' · ')?pn.slice(f.length+3):pn),
+   min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+a.querySelectorAll('img.cspage').length*1.2))};
+  byId[t.id]=t;sm.get(f).topics.push(t);all.push(t)})});
+const uniq=[...new Map(all.map(t=>[t.pdf,t])).values()];
+if(P.next&&!sm.has(P.next))P.next='';P.open=P.open.filter(x=>sm.has(x));
+let R,T,Q,D,N,q='',sel=null,cus=false;
+const load=()=>{R=J('tg-read-v1',{});T=J('tg-time-v1',{});Q=J('tg-qc-v1',{});D=J('tg-day-v1',{});N=J('tg-done-v1',{})};
+const st=t=>R[t.pdf]?'d':((T[t.id]||0)>=60||Q[t.id])?'r':'n';
+const dd=t=>{const r=R[t.pdf];if(!r)return null;if(N[t.pdf]&&N[t.pdf].d)return N[t.pdf].d;const d=new Date(r.at);return isNaN(d)?null:day(d)};
+const ONE=subs.length===1; /* the light English page holds one subject: count only its own reading time */
+const secs=k=>{const o=D[k];if(!o)return 0;if(ONE){let n=0;for(const id in (o.a||{}))if(byId[id])n+=o.a[id];return n}return o.r?(o.r[REP]||0):0};
+const seg=(d,r,n,c)=>'<span class="pgs '+(c||'')+'" role="img" aria-label="'+d+' done, '+r+' reading, '+n+' not started">'+[[d,'g'],[r,'a'],[n,'n']].map(x=>x[0]?'<i style="flex:'+x[0]+';background:var(--'+x[1]+')"></i>':'').join('')+'</span>';
+const cnt=ts=>{const c={d:0,r:0,n:0};ts.forEach(t=>c[st(t)]++);return c};
+const link=t=>'<a href="#'+esc(t.id)+'">'+esc(t.title)+'</a>';
+const score=t=>{const x=Q[t.id];return x&&x.t?x.s/x.t:null};
+const SEC=[['next','Read next'],['act','Reading calendar'],['sub','Subjects'],['rev','Revise again'],['pace','Finish date']];
+const on=k=>!P.hide.includes(k);
+const chip=(a,v,l,o)=>'<button type="button" data-'+a+'="'+v+'" aria-pressed="'+!!o+'" class="'+(o?'on':'')+'">'+l+'</button>';
+
+function overview(){const c=cnt(uniq),tot=uniq.length||1,k=day();let spent=0,left=0,w=0,wt=0,qs=0,qt=0;
+ all.forEach(t=>{spent+=T[t.id]||0;const x=Q[t.id];if(x&&x.t){qs+=x.s;qt+=x.t}});uniq.forEach(t=>{if(st(t)!=='d')left+=t.min});
+ for(let i=0;i<7;i++){const y=day(ago(i));wt+=secs(y);w+=uniq.filter(t=>dd(t)===y).length}
+ return '<div class="cd"><div class="ov"><div class="big">'+Math.round(c.d*100/tot)+'%<small>'+c.d+' of '+uniq.length+' topics done</small></div><div>'+seg(c.d,c.r,c.n)+
+ '<div class="lg"><span><i style="background:var(--g)"></i>Done '+c.d+'</span><span><i style="background:var(--a)"></i>Reading '+c.r+'</span><span><i style="background:var(--n)"></i>Not started '+c.n+'</span></div></div></div>'+
+ '<div class="nums"><div><b>'+uniq.filter(t=>dd(t)===k).length+' done · '+fm(secs(k))+'</b><span>today</span></div><div><b>'+w+' done · '+fm(wt)+'</b><span>last 7 days</span></div><div><b>'+fm(spent)+'</b><span>spent so far, about '+fm(left*60)+' left</span></div><div><b>'+(qt?Math.round(qs*100/qt)+'%':'–')+'</b><span>'+(qt?'right in quick checks':'no quick check tried yet')+'</span></div></div></div>'}
+
+function next(){const last={};Object.keys(D).sort().forEach(k=>{for(const id in (D[k].a||{}))last[id]=k});
+ const go=all.filter(t=>st(t)==='r').sort((a,b)=>(last[b.id]||'').localeCompare(last[a.id]||'')).slice(0,4);
+ const pool=P.next?subs.filter(s=>s.name===P.next):subs;
+ const up=P.next?(pool[0]?pool[0].topics.filter(t=>st(t)==='n').slice(0,4):[]):pool.map(s=>s.topics.find(t=>st(t)==='n')).filter(Boolean).slice(0,4);
+ return '<div class="two"><div class="cd"><div class="hd"><h3>Continue reading</h3></div>'+(go.length?'<ul class="tl">'+go.map(t=>'<li><span>'+link(t)+'<small>'+esc(t.sub)+'</small></span><span class="mu">'+(T[t.id]?fm(T[t.id])+' of ~':'~')+t.min+' min</span></li>').join('')+'</ul>':'<p class="em">Nothing half-read. Topics you open and leave unticked show here.</p>')+
+ '</div><div class="cd"><div class="hd"><h3>Start next</h3><select id="pgnx" aria-label="Subject to start next"><option value="">Every subject</option>'+subs.map(s=>'<option'+(P.next===s.name?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select></div>'+
+ (up.length?'<ul class="tl">'+up.map(t=>'<li><span>'+link(t)+'<small>'+esc(t.sub)+(t.part&&t.part!==t.sub?' · '+esc(t.part):'')+'</small></span><span class="mu">~'+t.min+' min</span></li>').join('')+'</ul>':'<p class="em">You have started every topic here.</p>')+'</div></div>'}
+
+function act(){const W=18,dow=(new Date().getDay()+6)%7,tot=(W-1)*7+dow;const V={};let h='',active=0;const mins=P.by==='min';
+ const fin={};uniq.forEach(t=>{const k=dd(t);if(k)(fin[k]=fin[k]||[]).push(t)});
+ for(let i=tot;i>=0;i--){const k=day(ago(i)),m=secs(k)/60,n=(fin[k]||[]).length,v=mins?m:n;if(m>=1||n)active++;
+  const l=mins?(v<1?0:v<15?1:v<30?2:v<60?3:4):Math.min(4,v);
+  h+='<button type="button" data-day="'+k+'" class="l'+l+(sel===k?' sel':'')+'" title="'+nice(k)+': '+fm(m*60)+', '+pl(n,'topic')+' done" aria-label="'+nice(k)+': '+fm(m*60)+', '+pl(n,'topic')+' done"></button>'}
+ let d='<p class="mu" style="margin-top:12px">Tap a day to see what you read.</p>';
+ if(sel){const a=(D[sel]||{}).a||{},f=fin[sel]||[],o=Object.keys(a).filter(id=>byId[id]&&!f.includes(byId[id])&&a[id]>=30).sort((x,y)=>a[y]-a[x]).map(id=>byId[id]);
+  d='<div class="dayd"><b>'+nice(sel)+'</b> <span class="mu">'+fm(secs(sel))+' of reading · '+pl(f.length,'topic')+' done</span>'+(f.length+o.length?'<ul class="tl">'+f.map(t=>'<li>'+link(t)+'<span class="mu">Done</span></li>').join('')+o.slice(0,8).map(t=>'<li>'+link(t)+'<span class="mu">read '+fm(a[t.id])+'</span></li>').join('')+'</ul>':'<p class="em">Nothing read on this day.</p>')+'</div>'}
+ return '<div class="cd"><div class="hd"><div><h3>Reading calendar</h3><span class="mu">'+pl(active,'active day')+' in the last '+W+' weeks</span></div><div class="rw">'+chip('by','min','Minutes',mins)+chip('by','top','Topics done',!mins)+'</div></div><div class="hm">'+h+'</div><div class="hmk">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>'+d+'</div>'}
+
+function sub(){const rows=subs.map((s,i)=>{const c=cnt(s.topics);return {s,i,c,p:c.d/s.topics.length,t:s.topics.reduce((a,t)=>a+(T[t.id]||0),0)}});
+ if(P.sort==='most')rows.sort((a,b)=>b.p-a.p||a.i-b.i);if(P.sort==='least')rows.sort((a,b)=>a.p-b.p||a.i-b.i);if(P.sort==='time')rows.sort((a,b)=>b.t-a.t||a.i-b.i);
+ const ok=t=>{const s=st(t);return (P.filt==='all'||(P.filt==='todo'?s!=='d':s===P.filt))&&(!q||(t.title+' '+t.sub).toLowerCase().includes(q)||(window.tgPhon&&tgPhon(q,t.title)))};
+ const nar=!!q||P.filt!=='all';let out='';
+ rows.forEach(({s,c,t})=>{const v=s.topics.filter(ok);if(nar&&!v.length)return;const op=q?true:P.open.includes(s.name);let last=null;
+  out+='<div class="sb'+(op?' open':'')+'"><button type="button" data-sub="'+esc(s.name)+'" aria-expanded="'+op+'"><span class="ar">▸</span><span class="nm">'+esc(s.name)+'</span>'+seg(c.d,c.r,c.n,'s')+'<span class="r"><b>'+c.d+'</b> / '+s.topics.length+' done</span><span class="r tm">'+fm(t)+'</span></button>'+
+  (op?'<div class="tp"><ul>'+v.map(x=>{const z=st(x),sc=score(x);let h='';if(x.part!==last){last=x.part;if(x.part!==s.name)h='<li class="pt" style="display:block;min-height:0">'+esc(x.part)+'</li>'}
+   return h+'<li><input type="checkbox" data-tick="'+esc(x.pdf)+'" aria-label="Done: '+esc(x.title)+'"'+(z==='d'?' checked':'')+'><span><span class="mu">'+esc(x.num)+'</span> '+link(x)+'</span><span class="m">'+(z==='r'?'<span class="rd1">Reading</span> · ':'')+'~'+x.min+' min'+(sc!=null?' · check '+Q[x.id].s+'/'+Q[x.id].t:'')+'</span></li>'}).join('')+'</ul></div>':'')+'</div>'});
+ return '<div class="cd"><div class="hd"><h3>Subjects</h3><div class="rw"><select id="pgso" aria-label="Sort subjects">'+[['course','Course order'],['least','Least done first'],['most','Most done first'],['time','Most time first']].map(x=>'<option value="'+x[0]+'"'+(P.sort===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select><button type="button" data-all="1">'+(P.open.length?'Close all':'Open all')+'</button></div></div>'+
+ '<div class="rw" style="margin-bottom:12px">'+[['all','All'],['todo','Not done'],['r','Reading'],['d','Done']].map(x=>chip('filt',x[0],x[1],P.filt===x[0])).join('')+'<input type="search" id="pgq" placeholder="Find a topic" aria-label="Find a topic" value="'+esc(q)+'"></div>'+(out||'<p class="em">No topic matches. Try another filter or word.</p>')+'</div>'}
+
+function rev(){const lim=day(ago(7));const L=uniq.filter(t=>st(t)==='d').map(t=>({t,s:score(t),d:dd(t)||''})).filter(x=>(x.s!=null&&x.s<.6)||(x.d&&x.d<=lim)).sort((a,b)=>((a.s!=null&&a.s<.6)?0:1)-((b.s!=null&&b.s<.6)?0:1)||a.d.localeCompare(b.d));
+ return '<div class="cd"><div class="hd"><div><h3>Revise again</h3><span class="mu">Low quick-check scores first, then topics finished over a week ago</span></div></div>'+(L.length?'<ul class="tl">'+L.slice(0,6).map(x=>'<li><span>'+link(x.t)+'<small>'+esc(x.t.sub)+'</small></span><span class="mu">'+(x.s!=null&&x.s<.6?'check '+Q[x.t.id].s+'/'+Q[x.t.id].t:'done '+nice(x.d))+'</span></li>').join('')+'</ul>'+(L.length>6?'<p class="mu">and '+(L.length-6)+' more</p>':''):'<p class="em">Nothing to revise yet.</p>')+'</div>'}
+
+function pace(){const c=cnt(uniq),left=c.d<uniq.length?uniq.length-c.d:0;let n=0;for(let i=0;i<14;i++){const k=day(ago(i));n+=uniq.filter(t=>dd(t)===k).length}
+ const f=x=>new Date(Date.now()+Math.ceil(left/x)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ return '<div class="cd"><div class="hd"><h3>Finish date</h3></div>'+(left?'<div class="pace">At <button type="button" data-pace="-1" aria-label="Fewer topics a day">−</button><output>'+P.pace+'</output><button type="button" data-pace="1" aria-label="More topics a day">+</button> '+(P.pace===1?'topic':'topics')+' a day, you finish on <b>'+f(P.pace)+'</b></div><p class="mu" style="margin-top:12px">'+(n?'Your last 14 days: '+pl(n,'topic')+' done. At that speed you finish on '+f(n/14)+'.':'No topic ticked in the last 14 days.')+'</p>':'<p class="em">Every topic is done.</p>')+'</div>'}
+
+function render(){load();const F={next,act,sub,rev,pace};
+ let h='<div class="top"><h2>'+(ONE?esc(subs[0].name)+' progress':'Progress')+'</h2><button type="button" data-cus="1" aria-expanded="'+cus+'">Customise</button></div><div class="cd cus'+(cus?' open':'')+'"><div class="hd"><h3>Show on this page</h3></div><div class="rw">'+SEC.map(s=>chip('sec',s[0],s[1],on(s[0]))).join('')+'</div></div>'+overview();
+ ['next','act','sub'].forEach(k=>{if(on(k))h+=F[k]()});
+ const b=['rev','pace'].filter(on);if(b.length)h+='<div class="two'+(b.length===1?' one':'')+'">'+b.map(k=>F[k]()).join('')+'</div>';
+ box.innerHTML=h}
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.cus)cus=!cus;else if(d.sec)P.hide=on(d.sec)?P.hide.concat(d.sec):P.hide.filter(x=>x!==d.sec);
+ else if(d.by)P.by=d.by;else if(d.day)sel=sel===d.day?null:d.day;
+ else if(d.filt){P.filt=d.filt;if(d.filt!=='all'&&!P.open.length)P.open=subs.map(s=>s.name)}
+ else if(d.sub)P.open=P.open.includes(d.sub)?P.open.filter(x=>x!==d.sub):P.open.concat(d.sub);
+ else if(d.all)P.open=P.open.length?[]:subs.map(s=>s.name);
+ else if(d.pace)P.pace=Math.max(1,Math.min(20,P.pace+ +d.pace));else return;
+ const key=Object.keys(d)[0],val=d[key];keep();render();
+ const f=[...box.querySelectorAll('[data-'+key+']')].find(x=>x.dataset[key]===val);if(f)f.focus({preventScroll:true})});
+box.addEventListener('change',e=>{const t=e.target;if(t.id==='pgnx'){P.next=t.selectedIndex?t.value:'';keep();render()}else if(t.id==='pgso'){P.sort=t.value;keep();render()}
+ else if(t.dataset.tick){const l=[...document.querySelectorAll('#report article .rd[data-pdf] input')].find(i=>i.closest('.rd').dataset.pdf===t.dataset.tick);if(l&&l.checked!==t.checked)l.click()}});
+let qt;box.addEventListener('input',e=>{if(e.target.id!=='pgq')return;const v=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{q=v.trim().toLowerCase();const p=e.target.selectionStart;render();const n=document.getElementById('pgq');if(n){n.value=v;n.focus({preventScroll:true});n.setSelectionRange(p,p)}},180)});
+/* backup buttons made by the highlighter move into their own fold; the full highlights list is not shown here */
+const bk=document.getElementById('pgbk'),hr=document.getElementById('hlrev');if(bk&&hr)bk.appendChild(hr);
+render();
+const again=()=>{if(location.hash==='#progress')render()};
+addEventListener('hashchange',again);addEventListener('storage',again);addEventListener('gyan-synced',again);
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.rd'))setTimeout(render,80)});
+})();
+</script>
+<!--/PROGPAGE-->
 <!--GSEARCH-->
 <style>/*GSEARCH*/
 #gsbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
