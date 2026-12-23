@@ -94,3 +94,6 @@ Content rules the reader asked for:
 - `tech/index.html#progress` and `nontech/index.html#progress` are live (same block, only `FAM` differs; `build_english.py` carries it into `english.html`, where it counts English only): the pane holds only `<div id="pgx"></div>` and the `#pgbk` backup fold, and the PROGPAGE block (just before GSEARCH) works everything out from the articles and the saved progress. Never put typed-in counts, "New in this edition" or "Up next" lists back. Copy the block byte-for-byte.
 - The full highlights list is not shown on this page (the reader asked). Highlights stay in the text and in the side panel; `#hlrev` must stay because it holds the backup buttons.
 - Page choices (hidden parts, sort, filter, pace) are saved in `tg-prog-v1` (tech) and `tg-prog-nt-v1` (non-tech). A new section also goes in `FAM` in this block.
+
+## Highlighter bar folds away (`<!--HLMIN-->…<!--/HLMIN-->`, 23 Dec 2026)
+- Both reports, just before PROGPAGE. The bar starts as a small tab at the left edge with an arrow to open and close it (`tg-pen-min`). Copy it byte-for-byte; never show the full bar by default.

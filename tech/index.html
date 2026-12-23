@@ -39483,6 +39483,35 @@ document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.r
 addEventListener('storage',paint);addEventListener('gyan-synced',paint);addEventListener('hashchange',paint);
 })();
 </script>
+<!--HLMIN-->
+<style>/*HLMIN*/
+#hlpen[hidden]{display:flex!important}
+#hlpen .mn{flex:none;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:#fff;font:700 20px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center}
+#hlpen .mn:hover{background:#444}#hlpen .mn:focus-visible{outline:2px solid #ffe95c}
+#hlpen .mn i{display:none}
+#hlpen.min{left:0;padding:0;border-radius:0 12px 12px 0;opacity:.82}
+#hlpen.min:hover,#hlpen.min:focus-within,#hlpen.min.ask{opacity:1}
+#hlpen.min>:not(.mn){display:none}
+#hlpen.min .mn{width:46px;height:38px;border-radius:0 12px 12px 0;grid-template-columns:auto auto;justify-content:center;gap:7px}
+#hlpen.min .mn i{display:block;width:13px;height:13px;border-radius:50%;box-sizing:border-box;border:2px solid #999}
+</style>
+<script>/*HLMIN*/
+/* the highlighter bar folds to a small tab at the left edge; the dot shows the pen colour, an empty ring means the pen is off */
+(()=>{
+const P=document.getElementById('hlpen');if(!P)return;const K='tg-pen-min';
+let min=true;try{min=localStorage.getItem(K)!=='0'}catch(e){}
+const b=document.createElement('button');b.type='button';b.className='mn';b.innerHTML='<i></i><span></span>';P.appendChild(b);
+const dot=b.firstChild,ar=b.lastChild;
+const paint=()=>{P.classList.toggle('min',min);const on=P.classList.contains('pon')&&P.querySelector('[data-pc].on');
+ dot.style.background=on?on.style.background:'';dot.style.borderColor=on?'transparent':'';ar.textContent=min?'›':'‹';
+ b.title=min?'Open the highlighter ('+(on?'on':'off')+')':'Minimise the highlighter';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',!min)};
+const set=v=>{min=v;try{localStorage.setItem(K,v?'1':'0')}catch(e){}paint()};
+b.addEventListener('click',e=>{e.stopPropagation();set(!min)});
+P.addEventListener('click',e=>{if(e.target.closest('.off'))set(true);else paint()});
+paint();
+})();
+</script>
+<!--/HLMIN-->
 <!--PROGPAGE-->
 <style>/*PROGPAGE*/
 #report #progress{background:transparent;padding:8px clamp(14px,2vw,24px) 0!important}
