@@ -116,7 +116,10 @@ Content rules the reader asked for:
 - Order in the body: `<details class="gtoc">` contents, `h3` section, `h4` lesson, "In one line" box, text, code, output, "Memory hook" box, `.hindi` box. Diagrams are inline SVG with real text. Styles are in the `/*HOLG*/` block.
 - The folder `_builder kit` in Drive is not published.
 
-## Always-visible contents (`<!--GUIDEIDX-->`, trial on SQL, 28 Dec 2026)
-- `data-gx` on an `<article>` turns it on. So far only `dbssql`; she will say if she wants it on the other guides (then add `data-gx` to every article whose body starts with `details.gtoc`).
-- From 900px wide the contents stay on the left; below that (or when closed) it is a slim bar under the top bar that shows the current lesson. Headings `h3`/`h4` get the same `.czs`/`.czh` minimize boxes as other topics; minimized ones are saved in `tg-gx-v1`, the contents open/closed choice in `tg-gtoc-v1`.
-- Never put new text inside the article body for this (highlights count characters): labels are drawn with CSS.
+## Always-visible contents (`<!--GUIDEIDX-->`, all Tech topics, 28 Dec 2026)
+- Every topic with 3 or more headings gets a contents list that stays in view, and `h3`/`h4` headings that can be minimized. It is made on the page when the topic opens, so new topics need nothing extra: just use proper `h3` (section) and `h4` (lesson) headings directly inside `.body`.
+- Topics that already have `<details class="gtoc">` as the first thing in `.body` keep their own list. Small repeated headings (Task, Solution, Starter Code, Step-by-step walkthrough, whole sentences) are left out of the list.
+- When the topic is 840px or wider the list stays on the left; below that (phone, zoomed in, code panel open) or when closed, it is a slim bar under the top bar that shows the current lesson.
+- Minimized headings are saved in `tg-gx-v1`, list open/closed in `tg-gtoc-v1`. Headings without an id get `<article id>-n<number>` on the page.
+- Never put new text inside an article for this (highlights count characters): words are drawn with CSS from `data-t` / `aria-label`.
+- 94 older C# guides (`cv..`) have some lesson titles missing from the text (first lesson of each section); their lists skip those numbers.

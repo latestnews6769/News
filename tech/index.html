@@ -35935,7 +35935,7 @@ G,AlreadyFormatted,SilentMode,AlreadyEncrypted,060456-014509-…-411631</pre>
 </div>
 <div class="pane" data-pane="dbs">
 <div class="wrap secband" id="dbs"><h2><span class="sdn sdns">15</span> Databases</h2><span>SQL, MongoDB and Redis from zero · English + हिंदी</span></div>
-<article class="wrap story sd" id="dbssql" data-new data-gx data-words="10410">
+<article class="wrap story sd" id="dbssql" data-new data-words="10410">
   <header>
     <h2><span class="sdn">15.1</span> SQL — Complete Guide</h2>
     <p class="dek">From zero – questions, joins, reports, table design, speed, transactions, security and a real project. 59 lessons with diagrams, code, real output and a Hindi summary in every lesson.</p>
@@ -39420,11 +39420,13 @@ document.addEventListener('click',()=>setTimeout(upd,120));document.addEventList
 </style>
 <!--GUIDEIDX-->
 <style>/*GUIDEIDX*/
+#report .story>header p,#report .story>.body :is(h3,h4,h5,p,li,dd,dt),#report .story>.body .box{overflow-wrap:anywhere}#report .story>.body td{overflow-wrap:break-word}@media(max-width:560px){#report .story>.body td{overflow-wrap:anywhere;min-width:60px}}
 /* guides marked data-gx: contents always in view, headings can be minimized */
 #report article[data-gx]>.body{--gt:58px}
 #report article[data-gx]>.body h3[id],#report article[data-gx]>.body h4[id]{scroll-margin-top:62px}
-#report article[data-gx] .czs.l4>.czh{font-size:21px;line-height:1.35;color:#3a2c00;margin:30px 0 10px}
-#report article[data-gx] .czs.l4.cz>.czh{margin:12px 0}
+#report article[data-gb] .czs.l4>.czh{font-size:21px;line-height:1.35;color:#3a2c00;margin:30px 0 10px}
+#report article[data-gb] .czs.l4>.czh.gxs{font-size:17px;margin:18px 0 8px}
+#report article[data-gb] .czs.l4.cz>.czh{margin:12px 0}
 #report article[data-gx] .czs .tw code{overflow-wrap:break-word;word-break:normal}
 #report article[data-gx] .gtoc{position:sticky;top:calc(var(--gt) + 6px);z-index:4;padding:0;margin:0 0 18px;background:#fffdf3;box-shadow:0 4px 14px rgba(60,45,0,.12)}
 #report article[data-gx] .gtoc>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;box-sizing:border-box}
@@ -39438,65 +39440,93 @@ document.addEventListener('click',()=>setTimeout(upd,120));document.addEventList
 #report article[data-gx] .gtoc>ul{margin:0;padding:4px 14px 14px;overflow:auto;overscroll-behavior:contain;font-size:15px;scrollbar-width:thin}
 #report article[data-gx] .gtoc a{display:block;padding:4px 8px;border-radius:7px}
 #report article[data-gx] .gtoc a.on{background:#ffe27a}
+/* contents made on the page: the words are drawn from data-t, so no text is added to the topic */
+#report article[data-gx] .gtoc [data-t]::before{content:attr(data-t)}
+#report article[data-gx] .gtoc.gen li{list-style:none;margin:1px 0;padding:0}#report article[data-gx] .gtoc.gen li::before{content:none}
+#report article[data-gx] .gtoc.gen li.a1>a{font-weight:700;margin-top:7px}#report article[data-gx] .gtoc.gen li.a2{padding-left:12px}
+#report article[data-gx] .gtoc.gen a{line-height:1.4}
+#report article[data-gx][data-gw]>aside.side{grid-column:1/-1;position:static;max-width:none}
 /* narrow screens, or the list closed: one slim bar under the top bar, the list opens over the text */
 #report article[data-gx] .gtoc[open]>ul{max-height:min(60vh,520px)}
 #report article[data-gx] .gtoc[open]{margin-bottom:18px}
-@media(max-width:899px){
- #report article[data-gx] .gtoc a{padding:8px}
- #report article[data-gx] .gtoc[open]{height:44px}
- #report article[data-gx] .gtoc[open]>.gxb{position:absolute;left:-1px;right:-1px;top:43px;background:#fffdf3;border:solid #e8dcb2;border-width:0 1px;padding-top:4px;z-index:2}
- #report article[data-gx] .gtoc[open]>ul{position:absolute;left:-1px;right:-1px;top:91px;background:#fffdf3;border:1px solid #e8dcb2;border-top:0;border-radius:0 0 12px 12px;box-shadow:0 14px 26px rgba(60,45,0,.22)}
-}
+ #report article[data-gx]:not([data-gw]) .gtoc a{padding:8px}
+ #report article[data-gx]:not([data-gw]) .gtoc[open]{height:44px}
+ #report article[data-gx]:not([data-gw]) .gtoc[open]>.gxb{position:absolute;left:-1px;right:-1px;top:43px;background:#fffdf3;border:solid #e8dcb2;border-width:0 1px;padding-top:4px;z-index:2}
+ #report article[data-gx]:not([data-gw]) .gtoc[open]>ul{position:absolute;left:-1px;right:-1px;top:91px;background:#fffdf3;border:1px solid #e8dcb2;border-top:0;border-radius:0 0 12px 12px;box-shadow:0 14px 26px rgba(60,45,0,.22)}
 /* wide screens: the list stays open on the left */
-@media(min-width:900px){
- #report article[data-gx]>.body{grid-column:1/-1;padding-right:56px}
- #report article[data-gx]>.body:has(>.gtoc[open]){display:grid;grid-template-columns:minmax(230px,280px) minmax(0,1fr);column-gap:34px;align-content:start;align-items:start}
- #report article[data-gx]>.body:has(>.gtoc[open])>*{grid-column:2;min-width:0}
- #report article[data-gx]>.body>.gtoc[open]{grid-column:1;grid-row:1/span 200;align-self:start;display:flex;flex-direction:column;max-height:calc(100vh - var(--gt) - 76px);box-sizing:border-box}
- #report article[data-gx] .gtoc[open]>ul{max-height:calc(100vh - var(--gt) - 178px)}
- #report article[data-gx] .gtoc[open]>summary::after{content:none}
- #report article[data-gx]>.body:has(>.gtoc[open]) :is(h3,h4)[id]{scroll-margin-top:14px}
-}
+ #report article[data-gx][data-gw]>.body{grid-column:1/-1;padding-right:56px}
+ #report article[data-gx][data-gw]>.body:has(>.gtoc[open]){display:grid;grid-template-columns:minmax(230px,280px) minmax(0,1fr);column-gap:34px;align-content:start;align-items:start}
+ #report article[data-gx][data-gw]>.body:has(>.gtoc[open])>*{grid-column:2;min-width:0}
+ #report article[data-gx][data-gw]>.body>.gtoc[open]{grid-column:1;grid-row:1/span 200;align-self:start;display:flex;flex-direction:column;max-height:calc(100vh - var(--gt) - 76px);box-sizing:border-box}
+ #report article[data-gx][data-gw] .gtoc[open]>ul{max-height:calc(100vh - var(--gt) - 178px)}
+ #report article[data-gx][data-gw] .gtoc[open]>summary::after{content:none}
+ #report article[data-gx][data-gw]>.body:has(>.gtoc[open]) :is(h3,h4)[id]{scroll-margin-top:14px}
 @media print{#report article[data-gx] .gtoc{position:static}}
 </style>
 <script>/*GUIDEIDX*/
 (()=>{
-const OK='tg-gtoc-v1',CK='tg-gx-v1',W=matchMedia('(min-width:900px)');
+const OK='tg-gtoc-v1',CK='tg-gx-v1';
 const G=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+const label=e=>{const c=e.cloneNode(true);c.querySelectorAll('small,button,input,label,.sdn,.memsum,svg').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim().replace(/(\D)\d+ terms?$/,'$1')};
 /* put each heading and what follows it into a box that the ⌄ arrow can close (same .czs/.czh boxes as the other topics) */
 function boxes(root,tag,lvl,key,S,stop){[...root.children].filter(h=>h.tagName===tag).forEach((h,i)=>{
  const w=document.createElement('div');w.className='czs l'+lvl;w.dataset.cz=key+':'+(h.id||tag+i);h.before(w);h.classList.add('czh');w.append(h);
- while(w.nextSibling&&!(w.nextSibling.nodeType===1&&stop.includes(w.nextSibling.tagName)))w.append(w.nextSibling);
+ while(w.nextSibling&&!(w.nextSibling.nodeType===1&&(stop.includes(w.nextSibling.tagName)||w.nextSibling.matches('.czs'))))w.append(w.nextSibling);
  if(S[w.dataset.cz])w.classList.add('cz')})}
-function setup(a){const b=a.querySelector(':scope>.body'),t=b&&b.querySelector(':scope>.gtoc');if(!t||t.dataset.gx)return;t.dataset.gx=1;
- const S=G(CK,{});boxes(b,'H3',3,a.id,S,['H3']);b.querySelectorAll('.czs.l3').forEach(s=>boxes(s,'H4',4,a.id,S,['H4','H3']));
- const sum=t.querySelector('summary'),ul=t.querySelector('ul'),links=[...ul.querySelectorAll('a')],heads=links.map(l=>document.getElementById(l.hash.slice(1)));
- const bar=document.createElement('div');bar.className='gxb';
- [['Minimize all',1],['Open all',0]].forEach(([n,c])=>{const x=document.createElement('button');x.type='button';x.setAttribute('aria-label',n);x.onclick=()=>{const keep=heads[cur];b.querySelectorAll('.czs').forEach(s=>s.classList.toggle('cz',!!c));store();if(!W.matches)t.open=false;const h=keep&&(c?keep.closest('.czs.l3').firstElementChild:keep);h&&h.scrollIntoView({block:'start'})};bar.append(x)});
- sum.after(bar);
- const store=()=>{const s=G(CK,{});b.querySelectorAll('.czs').forEach(x=>{if(x.classList.contains('cz'))s[x.dataset.cz]=1;else delete s[x.dataset.cz]});try{localStorage.setItem(CK,JSON.stringify(s))}catch(e){}};
+/* contents list for topics that have none: section and lesson headings, without the small repeated ones */
+const SMALL=/^(task|solution|starter code|step[- ]by[- ]step walkthrough|guide \d+ of \d+|output|answer)\b(?!s)(?!-)/i;
+function make(a,b){const L=[];let last='';
+ [...b.querySelectorAll('h3,h4,th,td,p'),...a.querySelectorAll(':scope>aside.side :is(h3,h4)')].forEach(h=>{const H=/^H/.test(h.tagName);
+  if(h.closest('.box,.flash,.hindi,.gtoc'))return;const t=label(h);
+  if(!H&&!(t.length<110&&/^L\d+\. \S/.test(t)))return;
+  if(!/[\p{L}\p{N}]{2}/u.test(t)||t===last)return;const one=h.tagName==='H3';
+  if(H&&!one&&(SMALL.test(t)||t.length>100||t.length>45&&/[.:]$/.test(t))){h.classList.add('gxs');return}
+  last=t;L.push([h,t,one?1:2])});
+ if(L.length<3)return null;
+ const d=document.createElement('details');d.className='gtoc gen';const s=document.createElement('summary'),w=document.createElement('b'),u=document.createElement('ul');w.dataset.t='Contents';s.setAttribute('aria-label','Contents');s.append(w);
+ L.forEach(([h,t,l],i)=>{if(!h.id)h.id=a.id+'-n'+(i+1);const li=document.createElement('li'),x=document.createElement('a');li.className='a'+l;x.href='#'+h.id;x.dataset.t=t;x.setAttribute('aria-label',t);li.append(x);u.append(li)});
+ d.append(s,u);b.prepend(d);return d}
+const MARK=new Map();
+function setup(a){const b=a.querySelector(':scope>.body');if(!b||b.dataset.lazy||a.dataset.gs)return;a.dataset.gs=1;
+ const S=G(CK,{});
+ if(!b.querySelector('.czs')){boxes(b,'H3',3,a.id,S,['H3']);[...b.querySelectorAll('.czs.l3'),b].forEach((s,i)=>boxes(s,'H4',4,a.id+(b.querySelector(':scope>.gtoc')?'':':'+i),S,['H4','H3']));a.dataset.gb=1}
+ const store=()=>{const s=G(CK,{});a.querySelectorAll('.czs').forEach(x=>{if(x.classList.contains('cz'))s[x.dataset.cz]=1;else delete s[x.dataset.cz]});try{localStorage.setItem(CK,JSON.stringify(s))}catch(e){}};
  /* opening a topic opens all its headings: put back the ones minimized before */
- const back=()=>{if(location.hash.slice(1).split('-')[0]!==a.id)return;const s=G(CK,{});b.querySelectorAll('.czs').forEach(x=>x.classList.toggle('cz',!!s[x.dataset.cz]))};
- addEventListener('hashchange',()=>setTimeout(back,40));setTimeout(back,300);b.addEventListener('click',e=>{if(e.target.closest('.czh'))setTimeout(store,0)});
- const fit=()=>{t.open=W.matches&&G(OK,1)!==0};fit();W.addEventListener('change',fit);
- sum.addEventListener('click',()=>{if(W.matches)try{localStorage.setItem(OK,t.open?0:1)}catch(e){}});
+ const back=()=>{const s=G(CK,{});a.querySelectorAll('.czs').forEach(x=>x.classList.toggle('cz',!!s[x.dataset.cz]))};
+ a.addEventListener('click',e=>{if(e.target.closest('.czh'))setTimeout(store,0)});
+ const t=b.querySelector(':scope>.gtoc')||make(a,b);if(!t){MARK.set(a,{mark(){},back});back();return}
+ a.dataset.gx='';
+ const wide=()=>a.hasAttribute('data-gw');
+ const sum=t.querySelector('summary'),ul=t.querySelector('ul'),links=[...ul.querySelectorAll('a')],name=l=>l.dataset.t||l.textContent,heads=links.map(l=>document.getElementById(decodeURIComponent(l.hash.slice(1))));
+ if(b.querySelector('.czs')){const bar=document.createElement('div');bar.className='gxb';
+ [['Minimize all',1],['Open all',0]].forEach(([n,c])=>{const x=document.createElement('button');x.type='button';x.setAttribute('aria-label',n);x.onclick=()=>{const keep=heads[cur];a.querySelectorAll('.czs').forEach(s=>s.classList.toggle('cz',!!c));store();if(!wide())t.open=false;const o=keep&&keep.closest('.czs.l3'),h=c&&o?o.firstElementChild:keep;h&&h.scrollIntoView({block:'start'})};bar.append(x)});
+ sum.after(bar)}else t.classList.add('nob');
+ const fit=()=>{const w=a.clientWidth>=840;if(!a.clientWidth||w===wide()&&t.dataset.gx)return;t.dataset.gx=1;a.toggleAttribute('data-gw',w);t.open=w&&G(OK,1)!==0;cur=-1;mark()};
+ sum.addEventListener('click',()=>{if(wide())try{localStorage.setItem(OK,t.open?0:1)}catch(e){}});
  t.addEventListener('toggle',()=>{if(t.open){cur=-1;mark()}});
- document.addEventListener('click',e=>{if(!W.matches&&t.open&&!t.contains(e.target))t.open=false});
+ document.addEventListener('click',e=>{if(!wide()&&t.open&&!t.contains(e.target))t.open=false});
  /* jump without opening everything that was minimized */
- ul.addEventListener('click',e=>{const l=e.target.closest('a');if(!l||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();const h=document.getElementById(l.hash.slice(1));if(!h)return;
-  if(window.tgReveal)tgReveal(h);store();if(!W.matches)t.open=false;history.replaceState(null,'',l.hash);h.scrollIntoView({block:'start'})},true);
- let cur=-1,q=0;
- function mark(){q=0;if(!a.offsetHeight)return;const gb=document.getElementById('gtbar'),r=gb&&gb.getBoundingClientRect(),g=r&&r.height?Math.max(0,Math.round(r.bottom)):0;
+ ul.addEventListener('click',e=>{const l=e.target.closest('a');if(!l||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();const h=heads[links.indexOf(l)];if(!h)return;
+  if(window.tgReveal)tgReveal(h);store();if(!wide())t.open=false;history.replaceState(null,'',l.hash);h.scrollIntoView({block:'start'});
+  /* pictures above may still be loading: hold the place until the reader moves */
+  const y=()=>Math.round(h.getBoundingClientRect().top),y0=y();let mv=0;['wheel','touchstart','keydown','mousedown'].forEach(v=>addEventListener(v,()=>mv=1,{once:true,passive:true}));[150,500,1100].forEach(d=>setTimeout(()=>{if(!mv&&Math.abs(y()-y0)>3)h.scrollIntoView({block:'start'})},d))},true);
+ let cur=-1;
+ function mark(){if(!a.offsetHeight)return;const gb=document.getElementById('gtbar'),r=gb&&gb.getBoundingClientRect(),g=r&&r.height?Math.max(0,Math.round(r.bottom)):0;
   if(b.style.getPropertyValue('--gt')!==g+'px')b.style.setProperty('--gt',g+'px');
-  let k=0;heads.forEach((h,i)=>{if(h&&h.offsetParent&&h.getBoundingClientRect().top<g+100)k=i});
-  if(k===cur)return;cur=k;links.forEach((l,i)=>l.classList.toggle('on',i===k));sum.dataset.now=links[k].textContent;
+  let k=0;heads.forEach((h,i)=>{if(h&&h.offsetParent&&h.getBoundingClientRect().top<g+(wide()?32:76))k=i});
+  if(k===cur)return;cur=k;links.forEach((l,i)=>l.classList.toggle('on',i===k));sum.dataset.now=name(links[k]);
   if(t.open){const l=links[k],y=l.getBoundingClientRect().top-ul.getBoundingClientRect().top;if(y<30||y>ul.clientHeight-60)ul.scrollTop+=y-ul.clientHeight/3}}
- const ask=()=>{if(!q)q=requestAnimationFrame(mark)};['scroll','resize','hashchange'].forEach(v=>addEventListener(v,ask,{passive:true}));document.addEventListener('click',()=>setTimeout(ask,60));mark();}
-document.addEventListener('tg-lazy',e=>{const a=e.detail;if(a&&a.matches&&a.matches('article[data-gx]'))setup(a)});
-document.querySelectorAll('#report article[data-gx]').forEach(setup);
-/* a refresh or a link straight to a lesson: open the guide first, then go to the lesson when its text has come */
-const m=decodeURIComponent(location.hash.slice(1)).match(/^(.+)-[Lsx]\d+$/),A=m&&!document.getElementById(m[0])&&document.getElementById(m[1]);
-if(A&&A.matches('article')){const go=e=>{if(e.detail!==A)return;document.removeEventListener('tg-lazy',go);let moved=0;['wheel','touchstart','keydown','mousedown'].forEach(v=>addEventListener(v,()=>moved=1,{once:true,passive:true}));[350,900,1700].forEach(d=>setTimeout(()=>{const h=document.getElementById(m[0]);if(!h||moved)return;if(window.tgReveal)tgReveal(h);history.replaceState(null,'','#'+m[0]);h.scrollIntoView({block:'start'})},d))};document.addEventListener('tg-lazy',go);location.hash=m[1]}
+ MARK.set(a,{mark,back});back();fit();new ResizeObserver(fit).observe(a);mark()}
+/* only the topic that is open is prepared and followed */
+const now=()=>document.querySelector('#report .solo-on');let q=0;
+const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;const a=now(),m=a&&MARK.get(a);if(m)m.mark();else if(a)setup(a)})};
+['scroll','resize'].forEach(v=>addEventListener(v,ask,{passive:true}));document.addEventListener('click',()=>setTimeout(ask,60));
+addEventListener('hashchange',()=>setTimeout(()=>{const a=now(),m=a&&MARK.get(a);if(m){m.back();const h=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(h&&h!==a&&window.tgReveal)tgReveal(h)}ask()},40));
+document.addEventListener('tg-lazy',ask);[0,300,1200].forEach(d=>setTimeout(ask,d));
+/* a refresh or a link straight to a lesson: open the topic first, then go to the lesson when its text has come */
+const m=decodeURIComponent(location.hash.slice(1)).match(/^(.+)-[Lsxn]\d+$/),A=m&&!document.getElementById(m[0])&&document.getElementById(m[1]);
+if(A&&A.matches('article')){let moved=0,n=0,ok=0;['wheel','touchstart','keydown','mousedown'].forEach(v=>addEventListener(v,()=>moved=1,{once:true,passive:true}));
+ const iv=setInterval(()=>{const h=document.getElementById(m[0]);if(moved||++n>60||ok>5)return clearInterval(iv);if(!h||!MARK.has(A))return;ok++;if(window.tgReveal)tgReveal(h);history.replaceState(null,'','#'+m[0]);h.scrollIntoView({block:'start'})},300);location.hash=m[1]}
 })();
 </script>
 <!--/GUIDEIDX-->
