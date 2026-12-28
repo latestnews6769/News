@@ -124,7 +124,7 @@ Content rules the reader asked for:
 - Never put new text inside an article for this (highlights count characters): words are drawn with CSS from `data-t` / `aria-label`.
 - 94 older C# guides (`cv..`) have some lesson titles missing from the text (first lesson of each section); their lists skip those numbers.
 
-## Hindi of each paragraph (`<!--HIPARA-->`, trial on `sda01`, 28 Dec 2026)
-- `data-hi` on an `<article>` turns it on. The Hindi is in `tech/g/hi/<article id>.json`: `[[first words of the English block, Hindi HTML], …]` in page order. The page adds a small down arrow to each paragraph, list, picture caption and box; the Hindi stays closed until it is pressed. She will say if she wants it on other topics.
+## Hindi of each paragraph (`<!--HIPARA-->`, for all Tech topics, subject by subject, started 28 Dec 2026)
+- `data-hi` on an `<article>` turns it on. The Hindi is in `tech/g/hi/<article id>.json`: `[[first words of the English block, Hindi HTML], …]` in page order. The page adds a small down arrow to each paragraph, list, picture caption and box; the Hindi stays closed until it is pressed. She liked the trial and asked for the entire Tech report: topics without `data-hi` are still to do. Each JSON row is `[first 28 letters, Hindi, block number]`; the block number counts `p, .box, figcaption, ul, ol, table` in `.body` as the page script does.
 - Simple everyday Hindi, technical words stay in English (hash, node, key), meaning first, not word by word. Blocks that are already Hindi get none. The "हिंदी में" boxes of the guide stay as they are.
 - If an English block is edited, keep the first words in the JSON the same as the page.
