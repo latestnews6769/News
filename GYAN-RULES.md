@@ -152,3 +152,9 @@ Content rules the reader asked for:
 - `spiritual/books.html` is made by `python3 tools/build_books.py` from `spiritual/index.html` and `tools/books.json`: never edit it by hand, and **run the script after every change to `spiritual/index.html`**.
 - Article ids `pv-<book>-<nnn>` and ticks `pv:<book>:<nnn>` never change; a new book goes at the end of `books.json`. Ticks count towards the non-tech daily goal; the chapters are not in the Home totals or in search.
 - Inside a chapter: `.pvv` original verses, `.pvf` footnotes, `.dw` a word that was doubtful in the scan (dotted line).
+
+## NCERT books, Hindi + English (`nontech/books.html`, 28 Dec 2026)
+- Her 7 combined class books (Class 6 to 12, 145 chapters; Class 8 History Part 1 and Class 9 Geography are missing because she has no English book for them yet). Made by the same `tools/build_books.py`, from `tools/ncert.json` (titles and word counts only). Run it after every change to `spiritual/index.html`; never edit the page by hand.
+- NCERT text and pictures are in copyright: they are **only** in her private sync repo, `books/n6` … `books/n12` (`<nnn>.json`, pictures `i/<nnn>.webp`, loaded with her key by `/*PVIMG*/`). Never copy them here, into `search.json` or a commit message.
+- Article ids `pv-n<class>-<nnn>`, ticks `pv:n<class>:<nnn>` never change: add missing chapters at the end of a class. The look follows her PDFs: Hindi in the yellow dashed box, English under it.
+- The button `<!--NBLINK-->` on the non-tech front page and the link in the Library block open it. Keep both.
