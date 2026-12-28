@@ -10,7 +10,7 @@
     kf: 'Kafka', cas: 'Cassandra', dk: 'Docker', cl: 'Claude & AI', ms: 'Microsoft & Azure',
     nw: '.NET Web', wb: 'Web', jv: 'Java', dbs: 'Databases', kb: 'Kubernetes',
     hs: 'History', gg: 'Geography', cty: 'Countries', sci: 'Science', ew: 'English words', gk: 'GK', ca: 'Current affairs',
-    itd: 'Today in History', sp: 'Stotras', bk: 'Bhaktamar', pu: 'Puranas', dh: 'Dharam'
+    itd: 'Today in History', sp: 'Stotras', bk: 'Bhaktamar', pu: 'Puranas', dh: 'Dharam', nv: 'Navkar Mantra'
   };
   const SKIP = new Set(['front', 'quiz', 'library', 'progress', 'sdall', 'summary', 'revise']);
   const REPORTS = [{ key: 'tech', name: 'Tech', url: '../tech/' }, { key: 'nontech', name: 'Non-tech', url: '../nontech/' }, { key: 'spiritual', name: 'Spiritual', url: '../spiritual/' }];

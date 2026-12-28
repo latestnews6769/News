@@ -20,7 +20,7 @@ SUBJ={'tech':[['Subjects',[
 'nontech':[['Knowledge',[
  ['History',['hs']],['Geography',['gg']],['Countries',['cty']],['Science',['sci']],['English words',['ew']],
  ['GK',['gk']],['Current affairs',['ca']],['Today in History',['itd']]]]],
-'spiritual':[['Spiritual',[['Stotras',['sp']],['Bhaktamar',['bk']],['Puranas',['pu']],['Dharam',['dh']]]]]}
+'spiritual':[['Spiritual',[['Stotras',['sp']],['Bhaktamar',['bk']],['Puranas',['pu']],['Dharam',['dh']],['Navkar Mantra',['nv']]]]]}
 NOSEC={'front','allt','sdall','quiz','library','progress'}
 esc=lambda t:html.escape(t,quote=False)
 def text(h): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',h))).strip()

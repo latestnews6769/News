@@ -52,7 +52,7 @@ for G in PAGES:
     BK=json.load(open(ROOT+'/tools/'+G['src'],encoding='utf-8'));s=open(SP+'index.html',encoding='utf-8').read()
     keys=[b['k'] for b in BK];tot=sum(len(b['ch']) for b in BK)
     # the spiritual topics go out (their shared styles stay); the books come in
-    for k in ('dh','pu','bk','sp','allt'):
+    for k in ('nv','dh','pu','bk','sp','allt'):
         i=s.index(f'<div class="pane" data-pane="{k}">');j=pend(i);s=s[:i]+''.join(re.findall(r'<style>[\s\S]*?</style>',s[i:j]))+('<!--BOOKS-->' if k=='sp' else '')+s[j:]
     P=[]
     for n,b in enumerate(BK,1):
@@ -70,7 +70,6 @@ for G in PAGES:
     sub('<!--BOOKS-->','\n'.join(P))
     # front: where you stopped, then all the books with progress
     cut('  <!--PVLINK-->','<!--/PVLINK-->');sub('<!--/PVLINK-->','')
-    cut('  <div id="spnav"','  <div id="spcont"');cut('<script>/*SPJAAP','<script>/*SPCONT')
     cut('<!--SUBJIDX-->','<!--/SUBJIDX-->','''<div class="wrap secband" id="alltopics"><h2>'''+G['name']+'''</h2><span>'''+G['sum'].format(b=len(BK),c=tot)+'''</span></div>
 <p id="pvkey" class="wrap" hidden></p>
 <div class="alov" id="alov" aria-live="polite"></div>
@@ -80,7 +79,7 @@ for G in PAGES:
     s=s.replace('<h1>Spiritual <span>Gyan</span></h1>','<h1>'+G['h1']+'</h1>')
     m=re.search(r'window\.TGSUBJ=\[.*?\];\n',s);s=s[:m.start()]+'window.TGSUBJ='+json.dumps([[G['name'],[[b['t'],[b['k']]] for b in BK]]],ensure_ascii=False,separators=(',',':'))+';\n'+s[m.end():]
     names=','.join(f"{b['k']}:{json.dumps(b['t'],ensure_ascii=False)}" for b in BK);assert s.count("dh:'Dharam'")>=5;s=s.replace("dh:'Dharam'","dh:'Dharam',"+names)
-    sub("['Spiritual',['allt','sp','bk','pu','dh'],true]","['"+G['name']+"',"+json.dumps(keys)+",true]")
+    sub("['Spiritual',['allt','sp','bk','pu','dh','nv'],true]","['"+G['name']+"',"+json.dumps(keys)+",true]")
     a,b=G['store'];s=s.replace("'tg-prog-sp-v1'",f"'tg-prog-{a}-v1'").replace("'tg-allt-open'",f"'tg-allt-{b}'")
     if a!='pv': s=s.replace("'tg-prog-nt-v1'",f"'tg-prog-{a}-v1'")
     s=s.replace("return e.textContent='Spiritual'","")
