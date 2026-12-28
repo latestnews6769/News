@@ -39572,9 +39572,9 @@ const auto=a=>{if(!a||a.hasAttribute('data-hi')||a.dataset.hs)return;const b=a.q
   (e.closest('figure')||e).after(d);if(e.matches('ul,ol,table')){x.classList.add('own');e.after(x)}else e.append(x)})};
 const link=(d,why)=>{d.textContent=why+' ';const l=document.createElement('a');l.href='https://translate.google.com/?sl=en&tl=hi&op=translate&text='+encodeURIComponent(parts(d._src).join('\n').slice(0,4500));l.target='_blank';l.rel='noopener';l.textContent='Google Translate में हिंदी देखें';d.append(l);d._st=0};
 const fill=d=>{if(d._st)return;if(!('Translator' in self)){link(d,'इस browser में अपने आप अनुवाद नहीं चलता।');return}
- d._st=1;say(d,'अनुवाद हो रहा है…');
+ d._st=1;say(d,'अनुवाद हो रहा है…');setTimeout(()=>{if(d._st===1){link(d,'थोड़ा समय लग रहा है, रुकिए। या');d._st=1}},8000);
  /* create() must start inside the press itself: the first press also downloads the Hindi pack */
- if(!TR){TR=Translator.create({...O,monitor(m){m.addEventListener('downloadprogress',e=>{const t='पहली बार हिंदी download हो रही है… '+Math.round(e.loaded*100)+'%';document.querySelectorAll('.hip.auto').forEach(h=>{if(h._st===1)say(h,t)})})}});TR.catch(()=>{TR=null})}
+ if(!TR){TR=Translator.create({...O,monitor(m){m.addEventListener('downloadprogress',e=>{const t='पहली बार हिंदी download हो रही है… '+Math.round(e.loaded*100)+'%';document.querySelectorAll('.hip.auto').forEach(h=>{if(h._st===1&&!h.querySelector('a'))say(h,t)})})}});TR.catch(()=>{TR=null})}
  const P=parts(d._src),list=d._src.matches('ul,ol,table');
  Q=Q.then(()=>TR||Promise.reject()).then(async T=>{const R=[];for(const t of P)R.push(await T.translate(t));d.textContent='';if(list){const u=document.createElement('ul');R.forEach(r=>{const i=document.createElement('li');i.textContent=r;u.append(i)});d.append(u)}else d.textContent=R[0];d._st=2}).catch(()=>link(d,'अनुवाद नहीं हो पाया। Arrow को दोबारा दबाइए, या'))};
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('.hib');if(!x)return;const d=document.getElementById(x.getAttribute('aria-controls'));if(d&&d._src&&!d.hidden)fill(d)},true);
