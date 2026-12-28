@@ -115,3 +115,8 @@ Content rules the reader asked for:
 - Each guide has its own `tech/g/<article id>.json` (`data-lazy` is the article id). Lesson anchors are `<article id>-L<n>`, sections `<article id>-s<n>`; never change them.
 - Order in the body: `<details class="gtoc">` contents, `h3` section, `h4` lesson, "In one line" box, text, code, output, "Memory hook" box, `.hindi` box. Diagrams are inline SVG with real text. Styles are in the `/*HOLG*/` block.
 - The folder `_builder kit` in Drive is not published.
+
+## Always-visible contents (`<!--GUIDEIDX-->`, trial on SQL, 28 Dec 2026)
+- `data-gx` on an `<article>` turns it on. So far only `dbssql`; she will say if she wants it on the other guides (then add `data-gx` to every article whose body starts with `details.gtoc`).
+- From 900px wide the contents stay on the left; below that (or when closed) it is a slim bar under the top bar that shows the current lesson. Headings `h3`/`h4` get the same `.czs`/`.czh` minimize boxes as other topics; minimized ones are saved in `tg-gx-v1`, the contents open/closed choice in `tg-gtoc-v1`.
+- Never put new text inside the article body for this (highlights count characters): labels are drawn with CSS.
