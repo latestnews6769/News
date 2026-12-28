@@ -2980,7 +2980,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div class="pane" data-pane="sda">
 <div class="wrap secband sdband" id="sda"><h2><span class="sdn sdns">1</span> System Design · Advanced</h2><span>carried over: guides 01–05 · new this week: 06 Probabilistic Data Structures, 07 Multi-Region, 08 Idempotency</span></div>
-<article class="wrap story sd" id="sda01">
+<article class="wrap story sd" id="sda01" data-hi>
   <header>
     <h2><span class="sdn">1.22</span> Consistent Hashing</h2>
     <p class="dek">Six stages, seven hand-drawn diagrams, one glossary. Every section carries a plain-language explanation, a diagram, intermediate depth, and a Hindi restatement.</p>
@@ -39530,6 +39530,39 @@ if(A&&A.matches('article')){let moved=0,n=0,ok=0;['wheel','touchstart','keydown'
 })();
 </script>
 <!--/GUIDEIDX-->
+<!--HIPARA-->
+<style>/*HIPARA*/
+/* Hindi of each paragraph: closed until its ⌄ is pressed. The arrow is drawn with CSS, so it adds no text to the topic. */
+#report .hib{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:34px;height:26px;margin:0 0 0 8px;border:1px solid #e3bd3f;border-radius:99px;background:#fff6cf;cursor:pointer;vertical-align:middle;position:relative}
+#report .hib::before{content:"";width:7px;height:7px;border-right:2.2px solid #8a5a00;border-bottom:2.2px solid #8a5a00;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#report .hib::after{content:"";position:absolute;inset:-10px -6px}
+#report .hib:hover{background:#ffe27a}#report .hib:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}
+#report .hib[aria-expanded=true]{background:#ffe27a}#report .hib[aria-expanded=true]::before{transform:translateY(2px) rotate(-135deg)}
+#report .hib.own{display:flex;margin:-6px 0 16px}
+#report .body .hip{margin:-4px 0 20px;padding:12px 16px;border-left:4px solid #f2c530;border-radius:0 10px 10px 0;background:#fffbe8;color:#25273a;font:400 17px/1.85 "Noto Sans Devanagari",Inter,system-ui,sans-serif;max-width:720px;box-sizing:border-box;overflow-wrap:anywhere}
+#report .body .hip[hidden]{display:none!important}
+#report .body .hip :is(ul,ol){margin:0;padding-left:22px}#report .body .hip li{margin:4px 0;line-height:1.8}
+@media print{#report .hib{display:none!important}}
+</style>
+<script>/*HIPARA*/
+/* topics marked data-hi keep their Hindi in g/hi/<topic id>.json: [[first words of the English block, Hindi], …] in page order */
+(()=>{
+const plain=e=>e.textContent.replace(/\s+/g,' ').trim();
+const run=a=>{if(!a||!a.hasAttribute('data-hi')||a.dataset.hs)return;const b=a.querySelector(':scope>.body');if(!b||b.dataset.lazy)return;a.dataset.hs=1;
+ fetch('g/hi/'+a.id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(T=>{
+  const B=[...b.querySelectorAll('p,.box,figcaption,ul,ol,table')].filter(e=>!e.closest('.gtoc,.hindi,.qchk')&&!e.parentElement.closest('.box,ul,ol,table'));let k=0;
+  T.forEach(([w,h],n)=>{for(let i=k;i<B.length;i++)if(plain(B[i]).startsWith(w)){k=i+1;const e=B[i],fig=e.closest('figure'),x=document.createElement('button'),d=document.createElement('div');
+   x.type='button';x.className='hib';x.setAttribute('aria-label','हिंदी');x.title='हिंदी';x.setAttribute('aria-expanded','false');
+   d.className='hip';d.lang='hi';d.hidden=true;d.id=a.id+'-hi'+(n+1);x.setAttribute('aria-controls',d.id);d.innerHTML=h;
+   (fig||e).after(d);if(e.matches('ul,ol,table')){x.classList.add('own');e.after(x)}else e.append(x);return}});
+  /* let saved highlights that lie in the Hindi come back */
+  document.dispatchEvent(new CustomEvent('tg-lazy',{detail:a}))}).catch(()=>{delete a.dataset.hs})};
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('.hib');if(!x)return;e.preventDefault();e.stopPropagation();const d=document.getElementById(x.getAttribute('aria-controls')),o=d.hidden;d.hidden=!o;x.setAttribute('aria-expanded',o)},true);
+const now=()=>run(document.querySelector('#report .solo-on'));
+addEventListener('hashchange',()=>setTimeout(now,60));document.addEventListener('tg-lazy',now);[0,400,1500].forEach(d=>setTimeout(now,d));
+})();
+</script>
+<!--/HIPARA-->
 <style>/*LAZYBODY*/
 #report .body[data-lazy]{min-height:70vh}
 #report .body .lzmsg{color:#6b6f86;font-style:italic}

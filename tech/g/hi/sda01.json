@@ -1,0 +1,186 @@
+[
+[
+"Six stages, seven hand-drawn",
+"छह stages, सात हाथ से बने diagrams और एक glossary। हर section में आसान भाषा में समझाया गया है, एक diagram है, थोड़ी गहराई वाली जानकारी है, और वही बात हिंदी में भी दी गई है।"
+],
+[
+"1 · Why modulo hashing breaks",
+"<ol><li>Modulo hashing क्यों टूट जाती है</li><li>Hash ring क्या है</li><li>Key को जगह देना: घड़ी की दिशा में चलिए</li><li>Node जोड़ना और हटाना</li><li>Virtual nodes और load का संतुलन</li><li>Replication और failure</li><li>पूरी बात, एक साँस में</li></ol>"
+],
+[
+"The obvious way to shard",
+"Data को servers में बाँटने का सबसे सीधा तरीका है <code>hash(key) % N</code>। यह बहुत बढ़िया चलता है, लेकिन सिर्फ़ तब तक, जब तक N (servers की गिनती) नहीं बदलता।"
+],
+[
+"You run four cache servers",
+"मान लीजिए आपके पास चार cache servers हैं। <code>user:42</code> कहाँ रखा है, यह जानने के लिए आप key को hash करके एक बड़ा number बनाते हैं और उसे 4 से भाग देकर शेषफल (modulo) लेते हैं। यह तरीका तेज़ है, keys बराबर बँटती हैं, और हर client बिना किसी से पूछे एक ही जवाब निकाल लेता है। फिर Black Friday की sale आती है और आप पाँचवाँ server जोड़ देते हैं। अब हर key को 4 की जगह 5 से भाग दिया जाता है, और लगभग हर key किसी दूसरी machine पर पहुँच जाती है। Cache सिर्फ़ खाली नहीं हुआ, वह <strong>गलत</strong> हो गया: data अब भी पुराने node पर पड़ा है, लेकिन अब कोई उस node से उसे माँगेगा ही नहीं।"
+],
+[
+"Figure 2 — The modulo cliff",
+"चित्र 2: modulo की खाई। Nodes 4 से 5 करने पर इन 5 में से 4 keys का घर बदल जाता है। गलती hash function की नहीं है। गलती यह है कि <code>% N</code> हर जवाब के अंदर nodes की गिनती को पक्का जोड़ देता है।"
+],
+[
+"Going deeperWhen N",
+"<strong>थोड़ा और गहराई से:</strong> जब N बदलकर N′ होता है, तो लगभग 1 − 1/N′ हिस्से की keys का मालिक बदल जाता है। 4 से 5 nodes करने पर करीब 80% keys हिलती हैं। 9 में 10वाँ node जोड़ने पर भी करीब 90% keys हिल जाती हैं। यानी system जितना बड़ा होता है, हालत उतनी खराब होती है, जबकि हमें ठीक इसका उल्टा चाहिए।"
+],
+[
+"Watch outEvery relocated",
+"<strong>सावधान:</strong> जिस key की जगह बदली, वह अब cache में पक्का नहीं मिलेगी (miss), और ये सारे miss एक ही पल में होते हैं। इसे <em>thundering herd</em> कहते हैं, यानी एक साथ दौड़ पड़ने वाली भीड़। पूरे cache का सारा read load एकदम से database पर आ जाता है, और वह भी ठीक उसी समय, जब आप क्षमता बढ़ाने की कोशिश कर रहे थे।"
+],
+[
+"One-line summary: ›› Modulo",
+"<strong>एक line में:</strong> modulo हर key को nodes की <strong>गिनती</strong> से बाँध देता है। गिनती बदली, तो हर जवाब बदल गया।"
+],
+[
+"The fix is one idea",
+"हल बस एक विचार है: key को सीधे किसी <strong>node</strong> से जोड़ना बंद कीजिए। उसे एक गोल घेरे पर किसी <strong>जगह</strong> (position) से जोड़िए।"
+],
+[
+"Take the output space",
+"अपने hash function के सारे संभव जवाब लीजिए, जैसे 0 से 2³²−1 तक, और इस सीधी line को मोड़कर गोल घेरा बना दीजिए, ताकि सबसे बड़ा number 0 के ठीक बगल में आ जाए। अब थोड़ा अजीब काम कीजिए: <strong>nodes को भी hash कीजिए</strong>। हर node का नाम या IP उसी function में डालिए और उसे उसी घेरे पर निशान लगाकर रख दीजिए। अब nodes और keys दोनों एक ही जगह में रहते हैं। सबसे ज़रूरी बात: इस पूरी तस्वीर में कहीं भी N की गिनती नहीं है। नया node जोड़ने से किसी का number नहीं बदलता, क्योंकि number कभी दिए ही नहीं गए थे।"
+],
+[
+"Figure 3 — The ring",
+"चित्र 3: ring। एक hash space, जिसे मोड़कर गोल बंद कर दिया गया है। Node की जगह उसकी पहचान (नाम या IP) को hash करके निकलती है, इसलिए वह जगह पक्की रहती है, हर बार वही आती है, और हर client पर एक जैसी होती है।"
+],
+[
+"Going deeperThe hash needs",
+"<strong>थोड़ा और गहराई से:</strong> यहाँ hash का काम keys को <strong>बराबर फैलाना</strong> है, उसे cryptography जितना मज़बूत होने की ज़रूरत नहीं। इसलिए यहाँ murmur3 और xxhash, SHA-256 से बेहतर हैं: वे बहुत तेज़ हैं और keys को उतना ही बराबर फैलाते हैं। पुराने systems (जैसे memcached का ketama) में MD5 सिर्फ़ पुरानी आदत की वजह से मिलता है।"
+],
+[
+"TipThe “ring”",
+"<strong>Tip:</strong> “ring” सिर्फ़ समझने के लिए मन की एक तस्वीर है, कोई data structure नहीं। Code में यह positions का एक <strong>sorted array</strong> है, और साथ में एक table, जो बताती है कि किस position पर कौन-सा node है। गोल कुछ भी नहीं है, बस आखिर में लगा <code>% len</code> उसे गोल बनाता है।"
+],
+[
+"One-line summary: ›› The ring",
+"<strong>एक line में:</strong> ring सवाल ही बदल देती है। “N में से कौन-सा?” की जगह अब सवाल है “घेरे पर कहाँ?”, और इसका जवाब N पर निर्भर नहीं करता।"
+],
+[
+"The rule, in full",
+"पूरा नियम बस इतना है: घड़ी की दिशा (clockwise) में चलते हुए key को जो <strong>पहला node</strong> मिले, key उसी की है।"
+],
+[
+"Hash the key, land",
+"Key को hash कीजिए, ring पर उसकी जगह पर पहुँचिए, और घड़ी की दिशा में तब तक चलिए, जब तक कोई node न मिल जाए। वही node उस key का मालिक है। अब इसी बात को उल्टा देखिए, यह ज़्यादा काम की है: हर node <strong>अपने पीछे वाले arc</strong> का मालिक है, यानी पिछले node की जगह से लेकर अपनी जगह तक का पूरा हिस्सा। ध्यान दीजिए कि यहाँ क्या-क्या नहीं चाहिए: कोई coordinator नहीं, कोई lookup service नहीं, nodes की आपसी बातचीत (gossip) नहीं। हर client के पास वही छोटा-सा sorted array होता है, और वह कुछ nanoseconds में खुद ही सही मालिक निकाल लेता है।"
+],
+[
+"Figure 4 — Ownership",
+"चित्र 4: arc से मालिक तय होता है। हर key घड़ी की दिशा में चलकर अपने पहले node तक पहुँचती है। तीन nodes, तीन arcs, और किसी भी key का मालिक ढूँढने के लिए बस एक binary search।"
+],
+[
+"The whole lookupp = hash",
+"<strong>पूरा lookup इतना ही है:</strong> पहले key को hash करके उसकी position <code>p</code> निकालिए। फिर sorted ring में binary search (<code>bisect</code>) से देखिए कि <code>p</code> के बाद पहला node कौन-से index <code>i</code> पर है। वही मालिक है। <code>% len(ring)</code> इसलिए लगाया है कि अगर आप ring के अंत से आगे निकल जाएँ, तो घूमकर फिर पहले node पर आ जाएँ।"
+],
+[
+"Going deeperLookup is",
+"<strong>थोड़ा और गहराई से:</strong> Lookup की cost O(log N) है, क्योंकि यह sorted positions पर एक binary search है। असल में यह O(1) जैसा ही लगता है, क्योंकि N छोटा होता है और पूरा array CPU के cache में समा जाता है। Ring तभी बदलती है, जब कोई node जुड़ता या हटता है, इसलिए reads को कभी lock नहीं लेना पड़ता।"
+],
+[
+"Watch outLook at the arc",
+"<strong>सावधान:</strong> चित्र 4 में arcs का size देखिए, वे ज़रा भी बराबर नहीं हैं। घेरे पर तीन random points उसे तीन बराबर हिस्सों में नहीं बाँटते। Nodes कम हों, तो एक ही machine पर आधा traffic आ सकता है। इसका हल stage 5 में है।"
+],
+[
+"One-line summary: ›› Own the arc",
+"<strong>एक line में:</strong> हर node अपने पीछे वाले arc का मालिक है। एक lookup मतलब एक hash और एक binary search। न network चाहिए, न coordinator।"
+],
+[
+"This is the whole payoff",
+"पूरा फ़ायदा यही है: node जुड़ने या हटने का असर सिर्फ़ <strong>एक arc</strong> पर पड़ता है, पूरी ring पर नहीं।"
+],
+[
+"Add node D",
+"Node D जोड़िए। Hash होकर वह ring पर किसी जगह बैठता है और अपने पीछे वाला arc ले लेता है। यानी वह keys सिर्फ़ <strong>एक ही machine</strong> से लेता है: घड़ी की दिशा में अपने अगले node (successor) से, जो पहले उस हिस्से का मालिक था। बाकी किसी को कुछ नहीं होता। Node हटाने पर इसका उल्टा होता है: उसका arc चुपचाप उसके successor में मिल जाता है। औसतन एक node के जुड़ने या हटने पर करीब <strong>K/N keys</strong> ही हिलती हैं (K = कुल keys, N = nodes)। दस लाख keys और दस nodes हों, तो नौ लाख की जगह सिर्फ़ एक लाख keys हिलती हैं।"
+],
+[
+"Figure 5 — A join",
+"चित्र 5: node का जुड़ना सिर्फ़ अपने पड़ोस की घटना है। D, B और C के बीच में आता है और C के arc को दो हिस्सों में बाँट देता है। A और B इसमें शामिल नहीं होते, उनकी keys नहीं हिलतीं, और उन्हें बताने की ज़रूरत भी नहीं।"
+],
+[
+"Going deeperFor a cache",
+"<strong>थोड़ा और गहराई से:</strong> Cache में आपको कुछ भी नहीं करना पड़ता: जो keys हिलीं, वे एक बार नहीं मिलेंगी (miss) और फिर अपने आप भर जाएँगी। लेकिन database में वह arc <strong>असली data</strong> है। पुराने मालिक को वह data नए node तक भेजना पड़ता है, और इस अदला-बदली के बीच भी reads का जवाब सही आना चाहिए।"
+],
+[
+"Watch outK/N is",
+"<strong>सावधान:</strong> K/N सिर्फ़ <strong>औसत</strong> है, कोई वादा नहीं। किस्मत खराब हो, तो नए node के हिस्से में बहुत बड़ा arc आ सकता है, और देने वाला node भेजते-भेजते थक जाता है। और अगर हर node का एक ही token है, तो data देने का सारा काम एक ही machine करती है, काम आपस में बँटता नहीं।"
+],
+[
+"One-line summary: ›› Add or remove",
+"<strong>एक line में:</strong> node जोड़िए या हटाइए, असर सिर्फ़ उसके ठीक अगले पड़ोसी पर होता है। सारी नहीं, सिर्फ़ करीब K/N keys हिलती हैं।"
+],
+[
+"Three random points",
+"घेरे पर तीन random points कभी बराबर दूरी पर नहीं आते। इसलिए तीन मत रखिए, तीन सौ रखिए।"
+],
+[
+"With one point per node",
+"हर node का एक ही point हो, तो load किस्मत के भरोसे रहता है। तीन servers को hash कीजिए, हो सकता है एक के पास आधी ring आ जाए, और आप इसे ठीक भी नहीं कर सकते, क्योंकि जगह तो नाम से ही तय होती है। तरकीब यह है कि एक machine को एक point मत मानिए। उसे कई बार hash कीजिए: <code>A#1</code>, <code>A#2</code>, … <code>A#150</code>, और उसके 150 छोटे-छोटे <strong>tokens</strong> ring पर बिखेर दीजिए। अब हर असली node के पास एक बड़े arc की जगह 150 छोटे arcs हैं। इतने सारे points होने से औसत अपने आप बराबर हो जाता है, और सबके load में कुछ ही percent का फ़र्क रह जाता है। एक और बड़ा फ़ायदा: जब कोई node मरता है, तो उसके 150 arcs अलग-अलग successors में बँट जाते हैं। सारा बोझ किसी एक बेचारे पड़ोसी पर नहीं गिरता।"
+],
+[
+"Figure 6 — Tokens",
+"चित्र 6: machines नहीं, tokens। वही तीन servers, वही hash function। बदला सिर्फ़ इतना है कि हर server ring पर कितनी जगहों पर बैठा है।"
+],
+[
+"Going deeperHeterogeneous",
+"<strong>थोड़ा और गहराई से:</strong> अलग-अलग ताकत वाली machines का हल भी इसी में मुफ़्त मिल जाता है: जिस machine में दोगुनी RAM है, उसे दोगुने tokens दे दीजिए, वह दोगुनी keys सँभाल लेगी। यानी किसी machine की क्षमता बताने के लिए हर node पर बस एक number काफ़ी है।"
+],
+[
+"Watch outTokens aren",
+"<strong>सावधान:</strong> Tokens मुफ़्त नहीं हैं। उनके साथ ring का array और हर node की जानकारी (metadata) भी बढ़ती है। Cassandra में पहले हर node के 256 tokens होते थे। बाद में tokens रखने का ज़्यादा समझदार तरीका आ गया, तो default घटाकर 16 कर दिया गया।"
+],
+[
+"One-line summary: ›› More tokens",
+"<strong>एक line में:</strong> हर node के जितने ज़्यादा tokens, load उतना बराबर। और failure का बोझ एक की जगह कई पड़ोसियों में बँट जाता है।"
+],
+[
+"One node owning",
+"अगर key सिर्फ़ एक node के पास है, तो उस एक के बंद होते ही सब रुक जाता है (single point of failure)। इसलिए पहले node पर मत रुकिए, आगे चलते रहिए।"
+],
+[
+"For a replication factor",
+"Replication factor 3 का मतलब है हर key की 3 copies। इसके लिए key से घड़ी की दिशा में चलिए और पहले <strong>तीन अलग-अलग असली (physical) nodes</strong> चुन लीजिए। क्रम से बनी यही list उस key की <strong>preference list</strong> है। यहाँ “अलग-अलग” शब्द बहुत ज़रूरी है: हर machine के 150 tokens हैं, तो ring पर अगला token उसी node का हो सकता है, जो आप पहले ही चुन चुके हैं। और तीनों copies एक ही machine पर हों, तो वह replication नहीं है। पहला node बंद हो, तो client बस list का अगला नाम आज़माता है। यह list न कहीं save होती है, न इस पर कोई आपस में सहमति बनानी पड़ती है। हर कोई इसे ring से खुद निकाल लेता है, और सबका जवाब एक ही आता है।"
+],
+[
+"Figure 7 — The preference",
+"चित्र 7: preference list। चलिए, nodes इकट्ठे कीजिए, जो दोबारा आए उसे छोड़ दीजिए, और R nodes मिलते ही रुक जाइए। फिर failure सँभालना बहुत आसान है: list का अगला नाम आज़माइए।"
+],
+[
+"Going deeperReal systems",
+"<strong>थोड़ा और गहराई से:</strong> असली systems चलते समय यह भी देखते हैं कि machine रखी कहाँ है। वे tokens तब तक छोड़ते जाते हैं, जब तक copies <strong>अलग-अलग racks या availability zones</strong> में न पहुँच जाएँ, ताकि एक rack की बिजली जाने से तीनों copies एक साथ न चली जाएँ। Dynamo इसमें <strong>hinted handoff</strong> भी जोड़ता है: कोई चालू node, बंद पड़े node के लिए आया write अपने पास रख लेता है और बाद में उसे पहुँचा देता है।"
+],
+[
+"TipYou have already met",
+"<strong>Tip:</strong> असली दुनिया में आप इससे पहले ही मिल चुके हैं: Amazon Dynamo और Cassandra, Riak, memcached clients (ketama), Envoy का ring-hash load balancer, और ज़्यादातर CDN के edge caches।"
+],
+[
+"One-line summary: ›› The replica",
+"<strong>एक line में:</strong> copies कहाँ रहेंगी? घड़ी की दिशा में अगले R अलग-अलग nodes पर। यह हिसाब से निकलता है, किसी से पूछना नहीं पड़ता।"
+],
+[
+"Modulo sharding fails",
+"Modulo sharding इसलिए टूटती है कि वह nodes की गिनती को हर key के पते में जोड़ देती है। गिनती बदली, तो सबका पता बदल गया (1)। Consistent hashing गिनती को पूरी तरह हटा देती है: hash space को मोड़कर ring बनाइए और nodes को भी उसी पर hash कीजिए (2)। अब key उस node की है, जो घड़ी की दिशा में सबसे पहले मिले। इसलिए हर node अपने पीछे वाले arc का मालिक है, और कोई भी client यह अकेले निकाल सकता है (3)। मालिक <strong>जगह</strong> से तय होता है, इसलिए node जोड़ने या हटाने से सिर्फ़ एक arc बँटता या मिलता है: करीब K/N keys हिलती हैं और सिर्फ़ एक पड़ोसी पर असर होता है (4)। हर machine को एक की जगह कुछ सौ tokens दीजिए, तो load बराबर हो जाता है और failure कई successors में बँट जाता है (5)। पहले node से आगे चलते रहिए और R अलग-अलग machines चुन लीजिए, तो replication और failover भी मिल गए, और वह भी सिर्फ़ हिसाब लगाकर, बिना किसी coordinator के (6)।"
+],
+[
+"Figure 8 — The lookup",
+"चित्र 8: lookup के सारे कदम, एक के नीचे एक। आखिरी पट्टी से ऊपर का सब कुछ उसी machine की memory में होता है, एक microsecond से भी कम समय में। इसीलिए यह design हज़ारों clients तक आराम से चलता है।"
+],
+[
+"Why pros careIt makes",
+"<strong>Experts को यह क्यों पसंद है:</strong> इससे machines घटाना-बढ़ाना (elasticity) सुरक्षित हो जाता है। ज़्यादा load के बीच cache को autoscale करना तभी समझदारी है, जब नया server जोड़ने से सारी भीड़ database पर न टूट पड़े। Consistent hashing उस गहरी खाई को हल्की-सी ढलान बना देती है।"
+],
+[
+"Why pros careIt removes",
+"<strong>Experts को यह क्यों पसंद है:</strong> इससे coordinator की ज़रूरत ही खत्म हो जाती है। रास्ता बताने वाली अलग layer नहीं, config service नहीं, और read करते समय nodes में आपसी सहमति (consensus) नहीं। बस एक array, जो हर client के पास पहले से है। जो चीज़ आपने बनाई ही नहीं, वह रात के 3 बजे खराब होकर आपको जगा भी नहीं सकती।"
+],
+[
+"G L O S S A RY",
+"<ul><li><strong>Ring / hash space:</strong> hash के सारे संभव जवाब (अक्सर 0 से 2³²−1), जिन्हें एक गोल घेरा माना जाता है, ताकि सबसे बड़ा number 0 के बगल में आ जाए।</li><li><strong>Successor:</strong> किसी जगह से घड़ी की दिशा में मिलने वाला पहला token। उसके पीछे जो भी key आती है, उसका मालिक वही है।</li><li><strong>Preference list:</strong> key से घड़ी की दिशा में पहले R अलग-अलग असली nodes। इसे हिसाब से निकाला जाता है, कभी save नहीं किया जाता।</li><li><strong>Hinted handoff:</strong> कोई चालू node, बंद पड़े साथी का write कुछ देर अपने पास रखता है, और उसके लौटने पर उसे दे देता है।</li></ul>"
+],
+[
+"Token / vnode",
+"<ul><li><strong>Token / vnode:</strong> ring पर node की एक जगह। एक node के कई tokens होते हैं, और हर token एक छोटे arc का मालिक होता है।</li><li><strong>Arc / partition:</strong> ring का वह हिस्सा जो एक token का है, यानी पिछले token से लेकर उस token तक।</li><li><strong>Replication factor (R):</strong> कितने अलग-अलग nodes के पास copy रहेगी। आम तौर पर 3।</li></ul>"
+],
+[
+"Rendezvous / jump hash",
+"<strong>Rendezvous / jump hash:</strong> ये दूसरे तरीके हैं, जिनमें भी बहुत कम keys हिलती हैं। इनमें ring नहीं होती, लेकिन अलग-अलग ताकत वाली machines को कम-ज़्यादा हिस्सा देना आसान नहीं होता।"
+]
+]
