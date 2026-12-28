@@ -158,3 +158,9 @@ Content rules the reader asked for:
 - NCERT text and pictures are in copyright: they are **only** in her private sync repo, `books/n6` … `books/n12` (`<nnn>.json`, pictures `i/<nnn>.webp`, loaded with her key by `/*PVIMG*/`). Never copy them here, into `search.json` or a commit message.
 - Article ids `pv-n<class>-<nnn>`, ticks `pv:n<class>:<nnn>` never change: add missing chapters at the end of a class. The look follows her PDFs: Hindi in the yellow dashed box, English under it.
 - The button `<!--NBLINK-->` on the non-tech front page and the link in the Library block open it. Keep both.
+
+## Private documents on the Tech page (`<!--PVDOC-->`, 28 Dec 2026)
+- The 15 Microsoft work documents (`data-part="Work documents"`), the Claude prompts guide (`cl01`), the Cassandra course (`cas01`) and the System Design course files (`sdr-note`) are shown to the owner in a viewer inside the topic: the file comes straight from her own Google Drive (`/preview`), only where her sync key is saved. Visitors see the old text and no viewer.
+- **Never copy the text or pictures of these files** into this repo or the private repo: the work documents are internal Microsoft papers, the courses are paid. Never change the sharing of the files in Drive.
+- The names and Drive ids of the course files are only in `tech-docs.json` in her private sync repo (`{article id: {folder, g: [[group, [[drive id, title], …]], …]}}`). Add new files there.
+- Ticks of these files are `pv:doc:<drive id>`; `learn/gyan.js` counts them in the tech goal. Keep the block byte-for-byte, just before `</body>`.

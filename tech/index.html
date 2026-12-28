@@ -40458,4 +40458,55 @@ addEventListener('hashchange',()=>setTimeout(locate,700));setTimeout(locate,1200
 @media(max-width:760px){.pnav,body.solo .pane.on .solobar{justify-content:flex-start;gap:18px}}
 @media print{.pnav,.solobar{display:none!important}}
 </style>
+<!--PVDOC-->
+<style>/*PVDOC*/
+.pvd{grid-column:1/-1;margin:18px 0 22px;border:1.5px solid #e3bf3d;border-radius:14px;background:#fff;overflow:hidden;font-family:system-ui,"Segoe UI",sans-serif}
+.pvd-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:#fff6cf;border-bottom:1px solid #eadfb0;font-size:15px;color:#3a2c00}
+.pvd-b b{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.pvd-b a,.pvd-b button,.pvd-b select{font:600 14.5px/1.3 system-ui,"Segoe UI",sans-serif;color:#3a2c00;background:#fff;border:1px solid #e3bf3d;border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.pvd-b select{flex:1 1 260px;min-width:0;max-width:100%}.pvd-b button:disabled{opacity:.4;cursor:default}
+.pvd-f{display:block;width:100%;height:82vh;min-height:420px;border:0;background:#f4f4f4}
+.pvd-n{margin:0;padding:10px 12px;font-size:14px;line-height:1.5;color:#5d5a50;border-top:1px solid #eadfb0}
+.pvd:fullscreen{border-radius:0;border:0;display:flex;flex-direction:column}.pvd:fullscreen .pvd-f{flex:1;height:auto;min-height:0}.pvd:fullscreen .pvd-n{display:none}
+#report article.pvd-only>.body{display:none}
+</style>
+<script>/*PVDOC — documents that must not be copied to this public page: the owner sees them here straight from her own Google Drive*/
+(()=>{
+/* only where her sync key is saved; Google Drive itself checks who is signed in, so nobody else can open the files */
+let c=null;try{c=JSON.parse(localStorage.getItem('gs-sync')||'null')}catch(e){}
+if(!c||!c.token)return;
+const V=i=>'https://drive.google.com/file/d/'+i,J=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}};
+const el=(t,k,x)=>{const n=document.createElement(t);if(k)n.className=k;if(x!=null)n.textContent=x;return n};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target._go){io.unobserve(e.target);e.target._go()}}),{rootMargin:'200px 0px'});
+function box(a,docs,folder){ /* docs: [[drive id, title, group]] */
+ const many=docs.length>1,w=el('div','pvd'),b=el('div','pvd-b'),f=el('iframe','pvd-f'),n=el('p','pvd-n','Only you can see this: it opens from your own Google Drive. If it stays empty or asks for access, sign in to Google in this browser with the account that has these files, then reload the page.');
+ f.allow='fullscreen';f.title='Document from your Google Drive';
+ const op=el('a','','Open in Drive ↗'),fs=el('button','','Full screen');op.target='_blank';op.rel='noopener';fs.type='button';
+ fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():w.requestFullscreen&&w.requestFullscreen();
+ let at=0,on=false,go=()=>{};
+ if(many){
+  const s=el('select');s.setAttribute('aria-label','Choose a document');let g=null,gn=null;
+  docs.forEach((d,i)=>{if(d[2]!==gn){gn=d[2];g=el('optgroup');g.label=gn;s.append(g)}const o=el('option');o.value=i;g.append(o)});
+  const p=el('button','','← Previous'),x=el('button','','Next →'),r=el('label','rd'),ci=el('input');p.type=x.type='button';ci.type='checkbox';r.append(ci,' ',el('span','','I’ve read this'));
+  const names=()=>{const R=J('tg-read-v1');[...s.options].forEach((o,i)=>o.textContent=(R['pv:doc:'+docs[i][0]]?'✓ ':'')+docs[i][1])};
+  go=()=>{const d=docs[at],k='pv:doc:'+d[0];s.value=at;p.disabled=!at;x.disabled=at===docs.length-1;op.href=V(d[0])+'/view';if(on)f.src=V(d[0])+'/preview';
+   r.dataset.pdf=k;r.dataset.title=d[1];ci.checked=!!J('tg-read-v1')[k];r.classList.toggle('on',ci.checked);
+   try{const m=J('tg-pvd-v1');m[a.id]=d[0];localStorage.setItem('tg-pvd-v1',JSON.stringify(m))}catch(e){}};
+  s.onchange=()=>{at=+s.value;go()};p.onclick=()=>{at--;go()};x.onclick=()=>{at++;go()};
+  ci.addEventListener('change',()=>{r.classList.toggle('on',ci.checked);setTimeout(names,50)});
+  names();const last=J('tg-pvd-v1')[a.id];at=Math.max(0,docs.findIndex(d=>d[0]===last));b.append(s,p,x,op,fs,r);
+  if(folder){const l=el('a','','All files in Drive ↗');l.href='https://drive.google.com/drive/folders/'+folder;l.target='_blank';l.rel='noopener';b.append(l)}
+ }else{b.append(el('b','',docs[0][1]),op,fs);go=()=>{op.href=V(docs[0][0])+'/view';if(on)f.src=V(docs[0][0])+'/preview'}}
+ go();w._go=()=>{on=true;go()};w.append(b,f,n);(a.querySelector(':scope>.body')||a.lastElementChild).after(w);io.observe(w)}
+const id1=a=>{const l=a.querySelector('.rd[data-pdf]');return l&&l.dataset.pdf};
+document.querySelectorAll('#report article[data-part="Work documents"]').forEach(a=>{const l=a.querySelector('.rd[data-title]');a.classList.add('pvd-only');box(a,[[id1(a),l.dataset.title.replace(/^MS · /,'')]])});
+const cl=document.getElementById('cl01');if(cl)box(cl,[[id1(cl),'Full guide with all 50 prompt templates']]);
+/* names of the course files: only in her private repo */
+fetch('https://api.github.com/repos/'+(c.repo||'latestnews6769/6769261226-d')+'/contents/tech-docs.json',{cache:'no-store',headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'}}).then(r=>r.ok?r.json():null).then(m=>{if(!m)return;
+ for(const k in m){const a=document.getElementById(k);if(a)box(a,m[k].g.flatMap(([g,d])=>d.map(x=>[x[0],x[1],g])),m[k].folder)}}).catch(()=>{});
+/* reading inside the Drive frame sends no scroll events here: count it as reading, at most 10 minutes after the last touch */
+let since=0,was=null;setInterval(()=>{const x=document.activeElement,y=x&&x.classList&&x.classList.contains('pvd-f')?x:null;if(y!==was){was=y;since=Date.now()}if(y&&document.visibilityState==='visible'&&Date.now()-since<600000)dispatchEvent(new Event('wheel'))},30000);
+})();
+</script>
+<!--/PVDOC-->
 </body></html>
