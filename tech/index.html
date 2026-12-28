@@ -1810,7 +1810,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div class="pane" data-pane="sdi">
 <div class="wrap secband sdband" id="sdi"><h2><span class="sdn sdns">1</span> System Design · Intermediate</h2><span>carried over: guides 02–06 · new this week: 07 Rate Limiting, 08 API Gateway, 09 Microservices vs Monolith</span></div>
-<article class="wrap story sd" id="sdi02">
+<article class="wrap story sd" id="sdi02" data-hi>
   <header>
     <h2><span class="sdn">1.10</span> Caching Strategies — a visual guide</h2>
     <p class="dek">How systems remember expensive answers so they never have to compute them twice — from cache-aside and write-back to eviction policies, invalidation, and CDNs at the edge.</p>
@@ -1910,7 +1910,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1376FDcmHmMJ7LYSy6TQYcJpxdsUR5-_N" data-title="Caching Strategies — a visual guide"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story sd" id="sdi03">
+<article class="wrap story sd" id="sdi03" data-hi>
   <header>
     <h2><span class="sdn">1.11</span> Database Scaling</h2>
     <p class="dek">How to serve more reads, more writes, and more data than one machine can — replication, sharding, and indexing, explained visually.</p>
@@ -2001,7 +2001,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1RWxXGR7O1afSUvC2PYNXvpVdXPwO53eo" data-title="Database Scaling"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story sd" id="sdi04">
+<article class="wrap story sd" id="sdi04" data-hi>
   <header>
     <h2><span class="sdn">1.12</span> SQL vs NoSQL</h2>
     <p class="dek">Key-value, document, wide-column, or graph — when each one beats a relational DB, and how your access patterns make the call.</p>
@@ -2094,7 +2094,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1Wpm9uiV0NMVNXlzqKENEax5eEJXnXUhJ" data-title="SQL vs NoSQL"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story sd" id="sdi05">
+<article class="wrap story sd" id="sdi05" data-hi>
   <header>
     <h2><span class="sdn">1.13</span> CAP Theorem &amp; Consistency Models</h2>
     <p class="dek">What a distributed database can and cannot promise when the network breaks — and the consistency models that live in between.</p>
@@ -2195,7 +2195,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="14qnBoZFyp7UjS57BNeXM-oCTz4bLEPBb" data-title="CAP Theorem &amp; Consistency Models"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story sd" id="sdi06">
+<article class="wrap story sd" id="sdi06" data-hi>
   <header>
     <h2><span class="sdn">1.14</span> Message Queues &amp; Async Processing</h2>
     <p class="dek">How systems push slow work off the request path — to stay fast, resilient, and loosely coupled.</p>
@@ -2313,7 +2313,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1ArEwWGEEBOGd7qx6YXAk94Afjhbq8lfn" data-title="Message Queues &amp; Async Processing"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story sd" id="sdi07">
+<article class="wrap story sd" id="sdi07" data-hi>
   <header>
     <h2><span class="sdn">1.15</span> Rate Limiting</h2>
     <p class="dek">How services stay fast and fair under pressure — token bucket, leaky bucket and sliding windows, explained from scratch.</p>
@@ -2419,7 +2419,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <p>Atomic op — A read-modify-write that can&#x27;t be interrupted — e.g. Redis INCR — so concurrent servers don&#x27;t miscount.</p>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="14AunBXfW4doJv3PpvXiBz7yCq7rqyfV6" data-title="Rate Limiting"><input type="checkbox"> <span>Done</span></label></div>
-</article><article class="wrap story sd" id="sdi08">
+</article><article class="wrap story sd" id="sdi08" data-hi>
   <header>
     <h2><span class="sdn">1.16</span> API Gateway &amp; Reverse Proxy</h2>
     <p class="dek">One front door for every request — handling TLS, auth, routing, and rate limits so your services don&#x27;t have to.</p>
@@ -2548,7 +2548,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 <p>Routing a small slice of traffic to a new version before rolling it out fully.</p>
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1hGkzWmglHx2VE4EiFun4nBRUz1eAx4H1" data-title="API Gateway &amp; Reverse Proxy"><input type="checkbox"> <span>Done</span></label></div>
-</article><article class="wrap story sd" id="sdi09">
+</article><article class="wrap story sd" id="sdi09" data-hi>
   <header>
     <h2><span class="sdn">1.17</span> Microservices vs. Monolith</h2>
     <p class="dek">One codebase or many services? A visual, plain-language tour of the tradeoffs, where to draw service boundaries, and the real operational cost of going distributed.</p>
@@ -2598,7 +2598,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1ekdin_eahsiWOYcsji26lDtjshG2gH2V" data-title="Microservices vs. Monolith"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story sd" id="sdi10" data-words="2930">
+<article class="wrap story sd" id="sdi10" data-hi data-words="2930">
   <header>
     <h2><span class="sdn">1.18</span> Blob &amp; Object Storage</h2>
     <p class="dek">How real apps store images and video outside the database — the S3-style model, presigned uploads, CDNs, durability and access control.</p>
@@ -2693,7 +2693,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="18uwzewaAxLAgdGNEDQwx6FIj07jQt8Ch" data-title="Blob &amp; Object Storage"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story sd" id="sdi11" data-words="1264">
+<article class="wrap story sd" id="sdi11" data-hi data-words="1264">
   <header>
     <h2><span class="sdn">1.19</span> Search Basics</h2>
     <p class="dek">How full-text search really works under the hood — and the exact moment plain LIKE &#x27;%query%&#x27; stops being enough for your app.</p>
@@ -2763,7 +2763,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="1hgp1s0Atf-c5OxY5Ii_cPGQVjnf48nWW" data-title="Search Basics"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story sd" id="sdi15" data-words="2435">
+<article class="wrap story sd" id="sdi15" data-hi data-words="2435">
   <header>
     <h2><span class="sdn">1.20</span> Design a Rate Limiter</h2>
     <p class="dek">A standalone service that decides who gets through and who waits — the algorithms, the shared state, and the polite “try again soon.”</p>
@@ -2870,7 +2870,7 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
   </div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="10RvqecgFnpTAW_AvmA9YKy_rbWHE7IqC" data-title="Design a Rate Limiter"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story sd" id="sdi16" data-words="2214">
+<article class="wrap story sd" id="sdi16" data-hi data-words="2214">
   <header>
     <h2><span class="sdn">1.21</span> Ride-Hailing &amp; Geo Indexing</h2>
     <p class="dek">A gentle introduction to geospatial indexing — how an app finds the cars near you, prices the trip, and estimates arrival, fast, at massive read scale.</p>
