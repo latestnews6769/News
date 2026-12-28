@@ -13,7 +13,7 @@
     itd: 'Today in History', sp: 'Stotras', bk: 'Bhaktamar', pu: 'Puranas', dh: 'Dharam'
   };
   const SKIP = new Set(['front', 'quiz', 'library', 'progress', 'sdall', 'summary', 'revise']);
-  const REPORTS = [{ key: 'tech', name: 'Tech', url: '../tech/' }, { key: 'nontech', name: 'Non-tech', url: '../nontech/' }];
+  const REPORTS = [{ key: 'tech', name: 'Tech', url: '../tech/' }, { key: 'nontech', name: 'Non-tech', url: '../nontech/' }, { key: 'spiritual', name: 'Spiritual', url: '../spiritual/' }];
   const clean = el => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('.rd,.en,input,.entg,.sdn,.cz,button,.ewhi').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim() };
 
   function parse(html, rep) {
@@ -38,13 +38,13 @@
   }
 
   async function catalog(onUpdate) {
-    const cached = J('tg-cat-v3', null);
+    const cached = J('tg-cat-v4', null);
     const fresh = async () => {
       const out = { at: Date.now(), panes: [], topics: [] };
       for (const r of REPORTS) {
         try { const res = await fetch(r.url, { cache: 'no-cache' }); if (!res.ok) throw 0; const p = parse(await res.text(), r); out.panes.push(...p.panes); out.topics.push(...p.topics) } catch (e) { if (cached) { out.panes.push(...cached.panes.filter(x => x.rep === r.key)); out.topics.push(...cached.topics.filter(x => x.rep === r.key)) } }
       }
-      S('tg-cat-v3', out); return out;
+      S('tg-cat-v4', out); return out;
     };
     if (cached && cached.topics && cached.topics.length) { fresh().then(c => { if (onUpdate) onUpdate(c) }); return cached }
     return fresh();
@@ -62,10 +62,10 @@
   /* date a topic was finished (local day) */
   function doneDay(t, st) { const r = st.read[t.pdf]; if (!r) return null; if (st.done[t.pdf] && st.done[t.pdf].d) return st.done[t.pdf].d; const d = r.at ? new Date(r.at) : null; return d && !isNaN(d) ? day(d) : null }
 
-  function counts(cat, st, k) { const c = { tech: 0, nontech: 0 }; const seen = new Set(); cat.topics.forEach(t => { if (seen.has(t.pdf)) return; if (doneDay(t, st) === k) { seen.add(t.pdf); c[t.rep]++ } }); return c }
+  function counts(cat, st, k) { const c = { tech: 0, nontech: 0 }; const seen = new Set(); cat.topics.forEach(t => { if (seen.has(t.pdf)) return; if (doneDay(t, st) === k) { seen.add(t.pdf); c[t.rep === 'tech' ? 'tech' : 'nontech']++ } }); return c } /* spiritual topics count towards the non-tech goal */
   function goalMet(cat, st, k) { const c = counts(cat, st, k), g = st.goal; const gt = +g.tech || 0, gn = +g.nontech || 0; return (gt + gn) > 0 && c.tech >= gt && c.nontech >= gn }
   function streak(cat, st) { let n = 0; const d = new Date(); const today = goalMet(cat, st, day(d)); if (today) n = 1; d.setDate(d.getDate() - 1); for (let i = 0; i < 1000; i++) { if (!goalMet(cat, st, day(d))) break; n++; d.setDate(d.getDate() - 1) } return { n, today } }
-  function minutes(st, k, rep) { const o = st.days[k]; if (!o) return 0; if (rep && o.r) return (o.r[rep] || 0) / 60; if (rep) { return 0 } return (o.s || 0) / 60 }
+  function minutes(st, k, rep) { const o = st.days[k]; if (!o) return 0; if (rep === 'tech' && o.r) return (o.r.tech || 0) / 60; if (rep && o.r) { /* until 28 Dec 2026 spiritual reading was saved under nontech */ let a = 0; for (const id in (o.a || {})) if (/^(pb\d+|sp-.+|bk\d+|mangal)$/.test(id)) a += o.a[id]; const w = o.r.spiritual || 0, old = Math.min(o.r.nontech || 0, Math.max(0, a - w)); return (rep === 'spiritual' ? w + old : (o.r.nontech || 0) - old) / 60 } if (rep) { return 0 } return (o.s || 0) / 60 }
 
   /* ---- backup / move progress between devices ---- */
   const SYNC_KEYS = ['tg-read-v1', 'tg-time-v1', 'tg-qc-v1', 'tg-day-v1', 'tg-done-v1', 'tg-goal-v1', 'tg-hl-v1', 'tg-cm-v1', 'tg-mem-v1', 'tg-pct-v1', 'tg-rev', 'tg-cz-v1', 'gs-read'];

@@ -163,9 +163,9 @@ details.tbl summary{cursor:pointer;font-size:13px;color:var(--acc);margin-top:8p
 </style>
 </head>
 <body class="viz-root">
-<header class="top"><div class="wrap"><h1>📊 Your progress</h1><nav><a href="./">Home</a><a href="progress.html" class="on">Progress</a><a href="../tech/">Tech</a><a href="../nontech/">Non-tech</a><a href="../coding/">Coding</a></nav></div></header>
+<header class="top"><div class="wrap"><h1>📊 Your progress</h1><nav><a href="./">Home</a><a href="progress.html" class="on">Progress</a><a href="../tech/">Tech</a><a href="../nontech/">Non-tech</a><a href="../spiritual/">Spiritual</a><a href="../coding/">Coding</a></nav></div></header>
 <main class="wrap" id="app"><div class="loading">Loading your progress…</div></main>
-<script src="gyan.js?v=3"></script>
+<script src="gyan.js?v=4"></script>
 <script>
 (async()=>{
 const G=window.Gyan;const app=document.getElementById('app');
@@ -185,12 +185,12 @@ function draw(){
  const period=(days,label,from)=>{let topics=0,mins=0,met=0;const keys=[];for(let i=0;i<days;i++){const k=G.day(dayOffset(i));keys.push(k);topics+=doneOn(k);mins+=minOn(k);if(G.goalMet(cat,st,k))met++}return {label,topics,mins,met,days,keys,pct:pc(topics,tot)}};
  const now=new Date();const dow=(now.getDay()+6)%7;const dom=now.getDate();
  const P=[period(1,'Today'),period(5,'Last 5 days'),period(dow+1,'This week'),period(dom,'This month')];
- let h='<div class="tabs" role="tablist">'+[['all','Everything'],['tech','Tech'],['nontech','Non-tech']].map(([k,l])=>'<button type="button" data-r="'+k+'" class="'+(rep===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
+ let h='<div class="tabs" role="tablist">'+[['all','Everything'],['tech','Tech'],['nontech','Non-tech'],['spiritual','Spiritual']].map(([k,l])=>'<button type="button" data-r="'+k+'" class="'+(rep===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
  /* hero: donut + period tiles */
  h+='<div class="hero"><div class="card donutc"><b style="align-self:flex-start">Overall</b>'+donut([[d,C.d,'Done'],[r,C.r,'Reading'],[n,C.n,'Not started']],Math.round(pc(d,tot))+'%',d+' of '+tot+' done')+
   '<div class="lg"><span><i style="background:'+C.d+'"></i>✓ Done '+d+'</span><span><i style="background:'+C.r+'"></i>▸ Reading '+r+'</span><span><i style="background:'+C.n+'"></i>○ Not started '+n+'</span></div></div>'+
   '<div><div class="tiles">'+P.map((p,pi)=>'<div class="tile'+(openP===pi?' on':'')+'" data-p="'+pi+'" role="button" tabindex="0" title="Show the topics finished in this period"><span class="tl">'+p.label+' ›</span><span class="tv">+'+f1(p.pct)+'%<small>of all topics</small></span><span class="tm"><b>'+p.topics+'</b> topic'+(p.topics===1?'':'s')+' finished · <b>'+G.fmtMin(p.mins)+'</b> reading</span>'+
-   (p.days>1?'<span class="tm">Daily goal met on <b>'+p.met+' of '+p.days+'</b> days</span><span class="dots" aria-hidden="true">'+p.keys.slice(0,31).reverse().map(k=>'<i class="'+(G.goalMet(cat,st,k)?'y':'')+'" title="'+k+'"></i>').join('')+'</span>':'<span class="tm">'+(G.goalMet(cat,st,p.keys[0])?'✅ Daily goal met':'Goal: '+st.goal.tech+' tech + '+st.goal.nontech+' non-tech topics')+'</span>')+'</div>').join('')+'</div>'+
+   (p.days>1?'<span class="tm">Daily goal met on <b>'+p.met+' of '+p.days+'</b> days</span><span class="dots" aria-hidden="true">'+p.keys.slice(0,31).reverse().map(k=>'<i class="'+(G.goalMet(cat,st,k)?'y':'')+'" title="'+k+'"></i>').join('')+'</span>':'<span class="tm">'+(G.goalMet(cat,st,p.keys[0])?'✅ Daily goal met':'Goal: '+st.goal.tech+' tech + '+st.goal.nontech+' non-tech or spiritual topics')+'</span>')+'</div>').join('')+'</div>'+
   (openP!=null?periodPanel(P[openP],uniq,st):'')+'<div class="card" style="margin-top:12px"><div class="chartbar"><b>Reading time per day</b><div class="rng">'+[[5,'5 days'],[7,'7 days'],[30,'30 days']].map(([k,l])=>'<button type="button" data-rg="'+k+'" class="'+(range===k?'on':'')+'">'+l+'</button>').join('')+'</div></div><div class="chart" id="c1"></div>'+daytable(range,doneOn,minOn)+'</div></div></div>';
  /* weekly + report split */
  const W=[];for(let w=7;w>=0;w--){let tp=0,mn=0;const start=dayOffset(dow+7*w);for(let i=0;i<7;i++){const dd=new Date(start);dd.setDate(start.getDate()+i);if(dd>now)break;const k=G.day(dd);tp+=doneOn(k);mn+=minOn(k)}W.push({label:(start.getDate())+' '+start.toLocaleString('en',{month:'short'}),v:tp,m:mn})}
@@ -201,7 +201,7 @@ function draw(){
  /* families */
  const fams=[];const fm=new Map();T.forEach(t=>{const k=t.rep+'|'+t.fam;if(!fm.has(k)){const o={k,rep:t.rep,fam:t.fam,topics:[]};fm.set(k,o);fams.push(o)}fm.get(k).topics.push(t)});
  h+='<h2 class="sec">By section</h2><p class="sub">Tap a section to see every topic in it, done and not done.</p><div class="card fams" style="padding:0">'+fams.map(f=>{let dd=0,rr=0;f.topics.forEach(t=>{const s=G.status(t,st);if(s==='d')dd++;else if(s==='r')rr++});const nn=f.topics.length-dd-rr;
-  return '<div class="fam" data-f="'+esc(f.k)+'" role="button" tabindex="0"><div><span class="rp">'+(f.rep==='tech'?'Tech':'Non-tech')+'</span><b>'+esc(f.fam)+'</b></div>'+meter(dd,rr,nn)+'<div class="num">'+Math.round(pc(dd,f.topics.length))+'%<small>'+dd+' / '+f.topics.length+' done</small></div><span class="go">›</span></div>'}).join('')+'</div>';
+  return '<div class="fam" data-f="'+esc(f.k)+'" role="button" tabindex="0"><div><span class="rp">'+({tech:'Tech',nontech:'Non-tech',spiritual:'Spiritual'}[f.rep])+'</span><b>'+esc(f.fam)+'</b></div>'+meter(dd,rr,nn)+'<div class="num">'+Math.round(pc(dd,f.topics.length))+'%<small>'+dd+' / '+f.topics.length+' done</small></div><span class="go">›</span></div>'}).join('')+'</div>';
  h+='<div id="detail"></div>';
  h+='<p class="note">How this works: a topic is <b>Done</b> when you tick it as read, <b>Reading</b> once you have spent a minute on it or tried its quick check, otherwise <b>Not started</b>. Reading time is counted while a report is open in front of you and you were active in the last 2 minutes. With sync on (see <a href="./#backup">Sync across your devices</a> on the home page) the same progress shows on every phone, laptop and browser.</p>';
  app.innerHTML=h;

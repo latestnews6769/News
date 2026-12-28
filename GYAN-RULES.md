@@ -1,6 +1,6 @@
 # Rules for updating the Gyan reports in this repo
 
-Read this before changing anything under `tech/`, `nontech/` or `learn/`.
+Read this before changing anything under `tech/`, `nontech/`, `spiritual/` or `learn/`.
 
 ## Fixed addresses (never change them)
 
@@ -8,14 +8,16 @@ Read this before changing anything under `tech/`, `nontech/` or `learn/`.
 |---|---|---|
 | Tech report | `tech/index.html` (+ `tech/img/`) | https://latestnews6769.github.io/News/tech/ |
 | Non-tech report | `nontech/index.html` (+ `nontech/img/`, `nontech/maps.js`) | https://latestnews6769.github.io/News/nontech/ |
+| Spiritual report | `spiritual/index.html` (+ `spiritual/g/`) | https://latestnews6769.github.io/News/spiritual/ |
 | Home (goal, streak, continue, backup) | `learn/index.html` | https://latestnews6769.github.io/News/learn/ |
 | Detailed progress | `learn/progress.html` (+ `learn/gyan.js`) | https://latestnews6769.github.io/News/learn/progress.html |
 
 - A new edition **overwrites** `tech/index.html` / `nontech/index.html` in place. Never create a new folder with a new name for an edition.
 - The old folders `37085277-…/` and `d1229708-…/` only redirect to the fixed paths. Keep them.
 - Tech subjects (System Design, Python, C#, Design Patterns, Machine Learning, DSA, Kafka, Cassandra, Docker, Claude) go to `tech/`.
-  Non-tech subjects (History, Geography, Countries, Science, English, GK, Current affairs, Today in History, Stotras, Bhaktamar, Puranas, Dharam) go to `nontech/`.
-- The weekly Hindi newspaper (`index.html`, `reports.html`, `gyan.html`, `archive/`, `pdf/`) is separate. Its sync must never delete or change `tech/`, `nontech/`, `learn/` or the two redirect folders.
+  Non-tech subjects (History, Geography, Countries, Science, English, GK, Current affairs, Today in History) go to `nontech/`.
+  Spiritual subjects (Stotras, Bhaktamar, Puranas, Dharam) go to `spiritual/`, never to `nontech/`.
+- The weekly Hindi newspaper (`index.html`, `reports.html`, `gyan.html`, `archive/`, `pdf/`) is separate. Its sync must never delete or change `tech/`, `nontech/`, `spiritual/`, `learn/` or the two redirect folders.
 
 ## Build each new edition from the current page
 
@@ -70,7 +72,7 @@ Content rules the reader asked for:
 - Check leaders, elections, money figures and other recent facts on the web and list the pages in the sources part.
 
 ## Puranas text
-- `pb9`–`pb28` (Padma Purana Bhasha, parva 21–123) keep their text in `nontech/g/<article id>.json` and load through `LAZYBODY` when opened. Keep those files next to the page.
+- `pb9`–`pb28` (Padma Purana Bhasha, parva 21–123) keep their text in `spiritual/g/<article id>.json` and load through `LAZYBODY` when opened. Keep those files next to the page.
 - Only publish a Purana's text when the translator and date show it is out of copyright (Pt. Daulatram, 18th century, is).
 
 ## H / E switch, arrows and labels (22 Dec 2026)
@@ -129,3 +131,10 @@ Content rules the reader asked for:
 - Simple everyday Hindi, technical words stay in English (hash, node, key), meaning first, not word by word. Blocks that are already Hindi get none. The "हिंदी में" boxes of the guide stay as they are.
 - If an English block is edited, keep the first words in the JSON the same as the page.
 - **Automatic Hindi** (28 Dec 2026): a topic *without* `data-hi` gets the same arrows (`.hip.auto`); the text is translated on press by Chrome's built-in `Translator` (nothing is stored), or a Google Translate link is shown where the browser has none. Adding `g/hi/<id>.json` + `data-hi` replaces it with the hand-written Hindi.
+
+## Spiritual report (28 Dec 2026)
+- The reader asked for a separate page because she uses it often. `spiritual/index.html` has the panes `sp`, `bk`, `pu`, `dh` with their summaries, quiz questions and revision cards. It uses the same marked blocks as the other two reports, so a change to a shared block goes into `tech/`, `nontech/` and `spiritual/` (HELANG, EWSTATIC, EWGO and `maps.js` are not needed there).
+- `<!--SPGO-->` in the `<head>` of `nontech/index.html` sends old spiritual links (`#pb12`, `#bk3`, `#sp-…`, `#mangal`, `#s-pb5` …) to `spiritual/`. Keep it. A new spiritual id must match its pattern only if it was ever published under `nontech/`.
+- Front page: the Navkar mantra box (`#spnav`, with the link to her jaap PDF in Drive) stays first, then "where you stopped" (`/*SPCONT*/`), then the subject index.
+- Spiritual topics count towards the **non-tech daily goal** (label "Non-tech + Spiritual"), so old streaks stay the same. Reading time from before the split was saved under `nontech`; PROGPAGE and `learn/gyan.js` give it back to Spiritual by article id.
+- Search uses the key `s` for this report. `build_index.py` and `build_search.py` read all three reports.

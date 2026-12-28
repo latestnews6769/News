@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build /search.json for the tech + non-tech reports (run from the repo root after every edition)."""
+"""Build /search.json for the tech, non-tech and spiritual reports (run from the repo root after every edition)."""
 import re, json, html, math, os
 from collections import Counter
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,7 +33,7 @@ def elem_end(s,i):
         if d==0: return i+m.end()
     return len(s)
 docs=[];raw=[];rep_key=[]
-for rep,key in (('tech','t'),('nontech','n')):
+for rep,key in (('tech','t'),('nontech','n'),('spiritual','s')):
     s=open(f'{ROOT}/{rep}/index.html',encoding='utf-8').read();lazy={}
     for pm in re.finditer(r'<div class="pane" data-pane="(\w+)">',s):
         pane=pm.group(1)

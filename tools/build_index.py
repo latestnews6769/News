@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build the subject index on the front page of both reports (run from anywhere; safe to re-run).
-Reads the panes and articles that are already in tech/index.html and nontech/index.html and writes
+"""Build the subject index on the front page of the three reports (run from anywhere; safe to re-run).
+Reads the panes and articles that are already in tech/, nontech/ and spiritual/index.html and writes
   <!--SUBJIDX-->…<!--/SUBJIDX-->    the front-page index: one row per subject → parts → topics
   <!--SUBJECTS-->…<!--/SUBJECTS-->  the subject list used by the ☰ menu
 Labels on <article>: data-part="Class 6" = its part inside the subject (default: the section name);
@@ -19,8 +19,8 @@ SUBJ={'tech':[['Subjects',[
  ['.NET Web',['nw']],['Web',['wb']],['Java',['jv']],['Databases',['dbs']],['Kubernetes',['kb']]]]],
 'nontech':[['Knowledge',[
  ['History',['hs']],['Geography',['gg']],['Countries',['cty']],['Science',['sci']],['English words',['ew']],
- ['GK',['gk']],['Current affairs',['ca']],['Today in History',['itd']]]],
- ['Spiritual',[['Stotras',['sp']],['Bhaktamar',['bk']],['Puranas',['pu']],['Dharam',['dh']]]]]}
+ ['GK',['gk']],['Current affairs',['ca']],['Today in History',['itd']]]]],
+'spiritual':[['Spiritual',[['Stotras',['sp']],['Bhaktamar',['bk']],['Puranas',['pu']],['Dharam',['dh']]]]]}
 NOSEC={'front','allt','sdall','quiz','library','progress'}
 esc=lambda t:html.escape(t,quote=False)
 def text(h): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',h))).strip()
@@ -157,11 +157,11 @@ for rep,groups in SUBJ.items():
             for pn,L in parts.items():
                 o.append(f'<details class="sxp" data-k="{html.escape(name+"/"+pn)}" data-nn="{new(L)}"><summary><span>{esc(pn)}<small class="sxr">{L[0]["num"]+("–"+L[-1]["num"] if len(L)>1 else "")}</small></span><span class="sxc">{cnt(len(L))}</span></summary>{row(L)}</details>' if multi else row(L))
             o.append('</details>')
-    oth='nontech' if rep=='tech' else 'tech'
+    oth=[r for r in SUBJ if r!=rep];NM={'tech':'Tech','nontech':'Non-tech','spiritual':'Spiritual'}
     idx=f'''
 <style>{CSS}</style>
 <div class="sidx" id="sidx"><div class="sxbar"><h3>Your learning index</h3>'''+(f'<button type="button" data-x="new" aria-pressed="false">New only ({nn})</button>' if nn else '')+'''<button type="button" data-x="open">Expand all</button><button type="button" data-x="shut">Collapse all</button><a href="#alltopics">Done and not done →</a><a href="#quiz">Quiz desk →</a></div>
-'''+f'''<p class="sxt"><span><b>{TOT[rep][0]}</b> subjects</span><span><b>{tot}</b> topics</span><span class="sxrd"><b data-x="read">0</b> read</span><a href="../{oth}/">{'Tech' if oth=='tech' else 'Non-tech'}: {TOT[oth][0]} subjects, {TOT[oth][1]} topics →</a><span class="sxsum">Both reports together: <b>{sum(v[0] for v in TOT.values())}</b> subjects, <b>{sum(v[1] for v in TOT.values())}</b> topics</span></p>
+'''+f'''<p class="sxt"><span><b>{TOT[rep][0]}</b> subjects</span><span><b>{tot}</b> topics</span><span class="sxrd"><b data-x="read">0</b> read</span>{''.join(f'<a href="../{r}/">{NM[r]}: {TOT[r][0]} subjects, {TOT[r][1]} topics →</a>' for r in oth)}<span class="sxsum">All reports together: <b>{sum(v[0] for v in TOT.values())}</b> subjects, <b>{sum(v[1] for v in TOT.values())}</b> topics</span></p>
 '''+'\n'.join(o)+f'\n</div>\n<script>{JS}</script>\n'
     s=between(s,'SUBJIDX',idx)
     s=between(s,'SUBJECTS','\n<script>/*SUBJECTS*/window.TGSUBJ='+json.dumps(groups,ensure_ascii=False,separators=(',',':'))+''';

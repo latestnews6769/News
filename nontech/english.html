@@ -1,4 +1,4 @@
-<!doctype html><html><head><script>/*EWONLY*/(()=>{const E=/^#ew(-\d{3})?$/;if(!E.test(location.hash))history.replaceState(null,'','#ew');const go=h=>location.href='index.html'+h;document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2||E.test(h)||a.closest('.rail')&&h==='#ew')return;e.preventDefault();e.stopImmediatePropagation();go(h)},true)})()</script>
+<!doctype html><html><head><script>/*EWONLY*/(()=>{const E=/^#ew(-\d{3})?$/;if(!E.test(location.hash))history.replaceState(null,'','#ew');const go=h=>location.href='index.html'+h;document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2||E.test(h)||a.closest('.rail')&&h==='#ew')return;e.preventDefault();e.stopImmediatePropagation();go(h)},true)})()</script><!--SPGO--><script>/*SPGO — the spiritual topics have their own page: old links and bookmarks go there*/(()=>{const f=()=>{const h=decodeURIComponent(location.hash);if(/^#(s-)?(pb\d+|sp(-.*)?|bk\d*(-p\d+)?|dp-\d+|pu|dh|mangal)$/.test(h))location.replace('../spiritual/'+h)};f();addEventListener('hashchange',f)})()</script><!--/SPGO-->
 <!--GYANSYNC-->
 <script>/*GYANSYNC — progress sync through the same private GitHub repo as the weekly report*/
 (()=>{
@@ -175,16 +175,15 @@ figure.pf .fsl{margin:0 auto}
 @media(max-width:900px){.rail{position:static}}
 </style>
 <header class="wrap mast">
-  <div class="meta"><span>Edition 2 · Monday, 14 December 2026</span><span>Source: your “Test” folder → Test.txt (15 links)</span><span>421 topics in this edition · 156 new + carried over · tick “I’ve read this” on each one</span></div>
+  <div class="meta"><span>Edition 2 · Monday, 14 December 2026</span><span>Source: your “Test” folder → Test.txt (15 links)</span><span>379 topics in this edition · 129 new + carried over · tick “I’ve read this” on each one</span></div>
   <h1>English <span>1,000 words</span></h1>
 </header>
 <div class="wrap tabs" role="tablist"><a href="#front" id="t-rep" class="on">Report</a><a href="#summary" id="t-sum">Summary</a><a href="#revise" id="t-rev">Revise</a></div>
 <nav class="rail"><div class="wrap scroll">
-  <a href="#front">Front page</a><a href="#hs" data-g="nt">Knowledge ▾</a><a href="#sp" data-g="spi">Spiritual ▾</a><a href="#summary" data-g="tools">Study Tools ▾</a>
+  <a href="#front">Front page</a><a href="#hs" data-g="nt">Knowledge ▾</a><a href="../spiritual/">Spiritual</a><a href="#summary" data-g="tools">Study Tools ▾</a>
 </div><div class="subrail">
   <div class="wrap scroll" data-g="tools" hidden><a href="#summary">Summary</a><a href="#revise">Revise</a><a href="#quiz">Quiz desk</a><a href="#progress">Progress</a><a href="#library">Library</a></div>
   <div class="wrap scroll" data-g="nt" hidden><a href="#hs"><span class="sdn sdnm">1</span> History</a><a href="#gg"><span class="sdn sdnm">2</span> Geography</a><a href="#cty"><span class="sdn sdnm">3</span> Countries</a><a href="#sci"><span class="sdn sdnm">4</span> Science</a><a href="#ew"><span class="sdn sdnm">5</span> English</a><a href="#gk"><span class="sdn sdnm">6</span> GK</a><a href="#ca"><span class="sdn sdnm">7</span> Current affairs</a><a href="#itd"><span class="sdn sdnm">8</span> Today in History</a></div>
-  <div class="wrap scroll" data-g="spi" hidden><a href="#sp"><span class="sdn sdnm">9</span> Stotras · स्तोत्र</a><a href="#bk"><span class="sdn sdnm">10</span> Bhaktamar</a><a href="#pu"><span class="sdn sdnm">11</span> Puranas</a><a href="#dh"><span class="sdn sdnm">12</span> Dharam</a></div>
 </div></nav>
 
 <style>
@@ -2367,14 +2366,10 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
 
 
 
-
-
-
-
 <div class="pane" data-pane="quiz">
 <section class="wrap desk" id="quiz">
   <h2>Quiz desk</h2>
-  <p class="dek" style="margin-top:0">Tap an answer to check it. 156 questions — this week’s new topics plus everything carried over, grouped by topic.</p>
+  <p class="dek" style="margin-top:0">Tap an answer to check it. 32 questions — this week’s new topics plus everything carried over, grouped by topic.</p>
   <div class="score"><span><strong id="sc">0</strong> / <span id="tot">18</span> correct</span><span id="att">0 answered</span><button class="reset" id="reset" type="button">Start again</button></div>
   <div class="qgrid" id="mcq"></div>
   <h3 style="font-size:26px;margin:34px 0 6px">Think it through · open questions</h3>
@@ -2508,16 +2503,6 @@ body.sum #report{display:none}body:not(.sum) #summary{display:none}
 
 
 
-
-
-
-
-
-
-
-
-
-
 </div>
 
 <style>
@@ -2611,7 +2596,7 @@ body:not(.rvw) #revise{display:none}body.rvw #report,body.rvw #summary{display:n
 </section>
 </div>
 
-<footer class="wrap">Tech Gyan · Edition 2 · Made 14 December 2026 from your Google Drive. Your own guides are shown as written (layout, code indentation and Hindi lettering restored); NCERT chapters are study notes in my own words; the Padma Purana pages are Pt. Daulatram’s public-domain text, verbatim. Quiz questions are new.</footer>
+<footer class="wrap">Tech Gyan · Edition 2 · Made 14 December 2026 from your Google Drive. Your own guides are shown as written (layout, code indentation and Hindi lettering restored); NCERT chapters are study notes in my own words. Quiz questions are new.</footer>
 
 <script>
 {
@@ -2935,10 +2920,6 @@ print(count_up(1_000_000))
 
 /* quiz */
 const mcq=[
-["Dharam", "पञ्च परमेष्ठी में कौन शामिल नहीं है?", ["सिद्ध", "आचार्य", "चक्रवर्ती", "उपाध्याय"], 2, "पाँच परमेष्ठी: अरिहन्त, सिद्ध, आचार्य, उपाध्याय, साधु। चक्रवर्ती 63 शलाका पुरुषों में आते हैं।"],
-["Dharam", "63 शलाका पुरुषों में तीर्थंकर कितने हैं?", ["12", "24", "27", "9"], 1, "24 तीर्थंकर + 12 चक्रवर्ती + 27 (9 नारायण, 9 प्रतिनारायण, 9 बलभद्र)।"],
-["Dharam", "महावीर स्वामी की निर्वाण-भूमि?", ["कैलाश", "चम्पापुर", "पावापुर", "सम्मेद शिखर"], 2, "कैलाश — ऋषभदेव, चम्पापुर — वासुपूज्य, गिरनार — नेमिनाथ, सम्मेद शिखर — शेष 20।"],
-["Dharam", "रत्नत्रय में क्या नहीं है?", ["सम्यग्दर्शन", "सम्यग्ज्ञान", "सम्यक्चारित्र", "सम्यक्दान"], 3, "रत्नत्रय = सम्यग्दर्शन, सम्यग्ज्ञान, सम्यक्चारित्र।"],
 ["History", "Where were wheat and barley first grown, about 8000 years ago?", ["Garo hills", "Sulaiman and Kirthar hills", "Banks of the Ganga", "Vindhya hills"], 1, "The Sulaiman and Kirthar hills in the north-west; sheep, goats and cattle were also tamed there."],
 ["History", "The name “Bharata” is found in…", ["The Rigveda", "An Ashokan inscription", "A Greek book", "A Tamil poem"], 0, "The Rigveda, about 3500 years old, used Bharata for a group of people in the north-west."],
 ["History", "Writing carved on stone or metal is called…", ["A manuscript", "An inscription", "Archaeology", "A tributary"], 1, "Manuscripts are handwritten on palm leaf or birch bark."],
@@ -2959,15 +2940,6 @@ const mcq=[
 ["Geography", "21 जून को सूर्य की सीधी किरणें कहाँ पड़ती हैं?", ["विषुवत् वृत्त", "कर्क रेखा", "मकर रेखा", "आर्कटिक वृत्त"], 1, "यह ग्रीष्म (उत्तर) अयनांत है।"],
 ["Geography", "पूरी पृथ्वी पर दिन और रात बराबर कब होते हैं?", ["21 जून और 22 दिसंबर", "21 मार्च और 23 सितंबर", "1 जनवरी", "29 फ़रवरी"], 1, "इन्हें विषुव कहते हैं।"],
 ["Geography", "लीप वर्ष में कितने दिन होते हैं?", ["364", "365", "366", "365¼"], 2, "हर चौथे साल फ़रवरी 29 दिन की।"],
-["Puranas", "पद्मपुराण भाषा के भाषाकार?", ["पं. पन्नालाल जैन", "पं. दौलतरामजी", "आचार्य रविषेण", "विमलसूरि"], 1, "जयपुर के पं. दौलतरामजी ने रविषेण के संस्कृत ग्रंथ की भाषा वचनिका लिखी।"],
-["Puranas", "राजा श्रेणिक ने रामकथा किससे पूछी?", ["भगवान ऋषभदेव", "गौतम गणधर", "सुमाली", "नारद"], 1, "विपुलाचल पर महावीर के समोसरण में।"],
-["Puranas", "गौतम के अनुसार रावण था —", ["मांसाहारी राक्षस", "मनुष्य, विद्याधरों का अधिपति", "देवता", "वानर"], 1, "वह विनमि के वंश में जन्मा विद्याधर था।"],
-["Puranas", "ऋषभदेव को पहला आहार (इक्षुरस) किसने दिया?", ["भरत", "श्रेयांस", "बाहुबली", "नाभिराज"], 1, "वर्षभर के उपवास का पारणा; पाँच आश्चर्य हुए।"],
-["Puranas", "मेघवाहन को लंका और हार किसने दिया?", ["इंद्र विद्याधर", "राक्षसों का इंद्र भीम", "अनावृत यक्ष", "वैश्रवण"], 1, "भीम पूर्वजन्म में उसका पिता था।"],
-["Puranas", "वानरवंश नाम किस कारण पड़ा?", ["वे बंदर थे", "ध्वजा-मुकुट पर बंदर के चिह्न से", "वानर द्वीप के बंदर राजा थे", "शाप से"], 1, "राजा अमरप्रभ ने वासुपूज्य के समय चिह्न बनवाए।"],
-["Puranas", "कुंभकर्ण को कितनी विद्याएँ सिद्ध हुईं?", ["4", "5", "1000", "16"], 1, "विभीषण को 4।"],
-["Puranas", "रावण को पुष्पक विमान किससे मिला?", ["मय", "वैश्रवण", "बाली", "यम"], 1, "वैश्रवण हारकर दिगंबर मुनि बना।"],
-["Puranas", "कैलाश पर रावण का विमान किसके प्रभाव से रुका?", ["धरणेंद्र", "बाली मुनि", "सुग्रीव", "नल-नील"], 1, "फिर रावण की स्तुति से धरणेंद्र प्रसन्न हुआ।"],
 ["History 6 · ch 4", "The Great Bath was found at…", ["Harappa", "Lothal", "Mohenjodaro", "Kalibangan"], 2, "A tank sealed with plaster and bitumen."],
 ["History 6 · ch 4", "Which city was divided into three parts?", ["Dholavira", "Lothal", "Harappa", "Mehrgarh"], 0, "Most cities had two parts."],
 ["History 6 · ch 4", "Harappans imported tin from…", ["Karnataka", "Iran and Afghanistan", "Oman", "Gujarat"], 1, "Tin + copper = bronze."],
@@ -2979,29 +2951,16 @@ const mcq=[
 ["Geography 6 · ch 4", "Brown colour on a map shows…", ["Water", "Mountains", "Plains", "Plateaus"], 1, "Blue water, brown mountains, yellow plateaus, green plains."],
 ["Geography 6 · ch 5", "Nitrogen in the air by volume is about…", ["21%", "50%", "78%", "99%"], 2, "Oxygen ≈ 21%, others ≈ 1%."],
 ["Geography 6 · ch 5", "The only ocean named after a country is…", ["Pacific", "Indian", "Atlantic", "Arctic"], 1, "Named after India."],
-["Geography 6 · ch 5", "North and South America are joined by…", ["A strait", "An isthmus", "A canal only", "A plateau"], 1, "The Isthmus of Panama."],
-["Padma Purana", "Sahasrarashmi ruled…", ["Ayodhya", "Mahishmati", "Lanka", "Rathanupura"], 1, "On the Narmada."],
-["Padma Purana", "Who stopped King Marutta’s animal sacrifice?", ["Indra", "Ravana", "Hanuman", "Vasu"], 1, "After Narada objected."],
-["Padma Purana", "The Vidyadhara Indra rode the elephant…", ["Airavata", "Gajendra", "Supratika", "Kumuda"], 0, "He was defeated and captured by Ravana."],
-["Padma Purana", "Who awakened the defeated Indra to renunciation?", ["Anantavirya", "Nirvanasangama", "Amitagati", "Shatabahu"], 1, "A flying (charana) sage."],
-["Padma Purana", "Ravana vowed before Anantavirya Kevali that he would…", ["Never fight again", "Never take a woman against her will", "Give up Lanka", "Fast every month"], 1, "This vow matters later in the Sita story."],
-["Padma Purana", "What made Pavananjaya regret neglecting Anjana?", ["A letter", "A grieving ruddy goose", "A dream", "His father"], 1, "He saw a chakvi separated from its mate."],
-["Padma Purana", "Who drove the pregnant Anjana out?", ["Her father", "Her mother-in-law Ketumati", "Ravana", "Vasantamala"], 1, "Her own father also refused shelter."],
-["Padma Purana", "Hanuman was named Shrishaila because…", ["He was born on a mountain top", "He fell and shattered a rock", "He ruled Shrishaila", "A sage named him"], 1, "Hanuman comes from Hanuruha island."],
-["Padma Purana", "Book 19 ends with…", ["Sita’s birth", "Ravana’s coronation as half-emperor", "Hanuman’s diksha", "Indra’s return"], 1, "The colophon calls it चक्रराज्याभिषेक."]
+["Geography 6 · ch 5", "North and South America are joined by…", ["A strait", "An isthmus", "A canal only", "A plateau"], 1, "The Isthmus of Panama."]
 ];
 const openq=[
-["Dharam", "मंगलाष्टक के 10 श्लोक किन-किन के लिए मंगल माँगते हैं? क्रम से बताइए।", "पञ्च परमेष्ठी (1–2), धर्म/रत्नत्रय (3), 63 शलाका पुरुष (4), ऋद्धिधारी मुनि (5), अकृत्रिम चैत्यालय (6), निर्वाण क्षेत्र (7), पञ्च कल्याणक (8), धर्म का प्रभाव (9), पाठ का फल (10)।"],
 ["History", "Name the three kinds of sources historians use, and give one example of what each tells us.", "Manuscripts (handwritten books on palm leaf/birch bark — religious beliefs, kings’ lives, medicine, plays), inscriptions (carved on stone/metal — kings’ orders and victories), archaeology (remains such as tools, pots, coins, bones — what people used and ate)."],
 ["Geography", "Why is the Earth called a unique planet?", "Its temperature is neither too hot nor too cold, it has water and air, and gases like oxygen that support life — so far it’s the only planet known to have life."],
 ["History", "मेहरगढ़ के स्तरों से हमें खेती और पशुपालन के बारे में क्या पता चलता है?", "सबसे नीचे के (पुराने) स्तरों में हिरण-सूअर जैसे जंगली जानवरों की हड्डियाँ, बाद के स्तरों में भेड़-बकरी की, और ऊपर के स्तरों में ज़्यादातर मवेशियों की — यानी लोग धीरे-धीरे शिकार से पशुपालन की ओर गए। यहीं जौ-गेहूँ पहली बार उगाए गए।"],
 ["Geography", "ऋतुएँ क्यों बदलती हैं? 21 जून और 22 दिसंबर के उदाहरण से समझाइए।", "पृथ्वी का अक्ष झुका रहता है और वह सूर्य का परिक्रमण करती है। 21 जून को उत्तरी गोलार्ध सूर्य की ओर झुका होता है — कर्क रेखा पर सीधी किरणें, उत्तर में गर्मी। 22 दिसंबर को दक्षिणी गोलार्ध झुका होता है — मकर रेखा पर सीधी किरणें, दक्षिण में गर्मी, उत्तर में सर्दी।"],
-["Puranas", "गौतम ने श्रेणिक के संदेह कैसे दूर किए? राक्षसवंश और वानरवंश के नामों का कारण बताइए।", "रावण मनुष्य, विद्याधरों का अधिपति, विनमि के वंश का — मांसाहारी नहीं; सुग्रीव आदि विद्याधर राजा। राक्षसवंश: मेघवाहन को राक्षस द्वीप (लंका) मिला। वानरवंश: अमरप्रभ ने मुकुट-ध्वजा पर बंदर के चिह्न बनवाए।"],
-["Puranas", "रावण के जन्म से कैलाश प्रसंग तक मुख्य घटनाएँ क्रम से लिखिए।", "केकसी के स्वप्न → जन्म, हार खींचना, दशानन नाम → विद्या-साधना, अनावृत का विघ्न, विद्याएँ सिद्ध → मंदोदरी से विवाह → वैश्रवण की हार, पुष्पक → बाली की दीक्षा → कैलाश पर विमान रुकना, पर्वत उठाने का प्रयास, क्षमा और स्तुति, धरणेंद्र का आगमन।"],
 ["History 6 · ch 4", "Give three reasons historians suggest for the end of the Harappan cities.", "Rivers may have dried up; forests and grasslands were destroyed (fuel for bricks, large herds); floods in some areas — and perhaps rulers lost control. None explains every city, so the end remains a mystery."],
 ["History 6 · ch 5", "How do burials show differences in status?", "Objects in a grave are thought to belong to the dead person. At Brahmagiri one grave had 33 gold beads and conch shells while others had only pots; at Inamgaon a probable chief was buried in a big jar in a five-roomed house with a granary."],
-["Geography 6 · ch 5", "Why is Earth called the blue planet, yet we face water shortages?", "71% of the surface is water, so it looks blue from space. But over 97% is salty ocean water, and most of the rest is locked in ice and groundwater, so very little fresh water is usable."],
-["Padma Purana", "Retell the story of Hanuman’s birth from pages 173–198.", "Pavananjaya neglected Anjana; seeing a grieving ruddy goose he repented, met her secretly and left his ring. When she conceived, Ketumati drove her out and her father refused her. With Vasantamala she lived in a forest cave, where Hanuman was born. Her uncle Pratisurya carried them away; the baby fell and shattered a rock (Shrishaila) and was celebrated at Hanuruha (Hanuman). Pavananjaya later found them there."]
+["Geography 6 · ch 5", "Why is Earth called the blue planet, yet we face water shortages?", "71% of the surface is water, so it looks blue from space. But over 97% is salty ocean water, and most of the rest is locked in ice and groundwater, so very little fresh water is usable."]
 ];
 document.getElementById('tot').textContent=mcq.length;
 const box=document.getElementById('mcq');
@@ -3043,7 +3002,7 @@ const route=()=>{const id=decodeURIComponent(location.hash.slice(1));const rv=['
  else if(rv){key='revise';}
  else{const el=id&&document.getElementById(id);const pane=(el&&el.closest('#report>.pane'))||PANES[0];PANES.forEach(p=>p.classList.toggle('on',p===pane));key=pane.dataset.pane;}
  document.querySelectorAll('.rail a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));
- {const G={nt:['hs','gg','cty','sci','ew','gk','ca','itd'],spi:['sp','bk','pu','dh'],tools:['summary','revise','quiz','progress','library']};document.querySelectorAll('.rail a[data-g]').forEach(a=>a.classList.toggle('cur',G[a.dataset.g].includes(key)));document.querySelectorAll('.subrail [data-g]').forEach(d=>{d.hidden=!G[d.dataset.g].includes(key);});const SDX=['sd','sdi','sda','sdr'];document.querySelectorAll('.subrail [data-g3]').forEach(d=>{d.hidden=!SDX.includes(key);});document.querySelectorAll('.subrail a[data-g2]').forEach(a=>a.classList.toggle('cur',SDX.includes(key)));document.querySelectorAll('.subrail2 a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));}
+ {const G={nt:['hs','gg','cty','sci','ew','gk','ca','itd'],tools:['summary','revise','quiz','progress','library']};document.querySelectorAll('.rail a[data-g]').forEach(a=>a.classList.toggle('cur',G[a.dataset.g].includes(key)));document.querySelectorAll('.subrail [data-g]').forEach(d=>{d.hidden=!G[d.dataset.g].includes(key);});const SDX=['sd','sdi','sda','sdr'];document.querySelectorAll('.subrail [data-g3]').forEach(d=>{d.hidden=!SDX.includes(key);});document.querySelectorAll('.subrail a[data-g2]').forEach(a=>a.classList.toggle('cur',SDX.includes(key)));document.querySelectorAll('.subrail2 a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+key));}
  {const c=document.querySelector('.rail a.cur'),r=c&&c.parentElement;if(r){r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth/2+c.offsetWidth/2);}}
  const tgt=id&&document.getElementById(id);
  requestAnimationFrame(()=>{if(tgt&&!['summary','revise',key].includes(id)&&!(sum&&id.startsWith('s-')))tgt.scrollIntoView();else window.scrollTo(0,0);});};
@@ -3059,23 +3018,15 @@ document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',(
 {
 const TOP=[
 {"id": "his6c4", "pdf": "1b7WzRaOVAOb1ztzS9h0OkYRYUOLtlWiJ", "en": "History 6 · In the Earliest Cities", "hi": "इतिहास 6 · आरंभिक नगर"},
-{"id": "pb5", "pdf": "1tTp3cgo0-QBF2sLwzC-zCJs1mAsswvvl", "en": "Padma Purana Bhasha · Books 10–12", "hi": "पद्मपुराण भाषा · पर्व 10–12"},
 {"id": "geo6c4", "pdf": "1iyc7uiK-FzD7PBcz2CXeVVyKRXitEC1l", "en": "Geography 6 · Maps", "hi": "भूगोल 6 · मानचित्र"},
 {"id": "his6c5", "pdf": "1b7WzRaOVAOb1ztzS9h0OkYRYUOLtlWiJ", "en": "History 6 · What Books and Burials Tell Us", "hi": "इतिहास 6 · किताबें और कब्रें"},
-{"id": "pb6", "pdf": "1tTp3cgo0-QBF2sLwzC-zCJs1mAsswvvl", "en": "Padma Purana Bhasha · Books 13–15", "hi": "पद्मपुराण भाषा · पर्व 13–15"},
-{"id": "geo6c5", "pdf": "1iyc7uiK-FzD7PBcz2CXeVVyKRXitEC1l", "en": "Geography 6 · Major Domains of the Earth", "hi": "भूगोल 6 · पृथ्वी के प्रमुख परिमंडल"},
-{"id": "pb7", "pdf": "1tTp3cgo0-QBF2sLwzC-zCJs1mAsswvvl", "en": "Padma Purana Bhasha · Books 16–18", "hi": "पद्मपुराण भाषा · पर्व 16–18"},
-{"id": "pb8", "pdf": "1tTp3cgo0-QBF2sLwzC-zCJs1mAsswvvl", "en": "Padma Purana Bhasha · Books 19–20", "hi": "पद्मपुराण भाषा · पर्व 19–20"}
+{"id": "geo6c5", "pdf": "1iyc7uiK-FzD7PBcz2CXeVVyKRXitEC1l", "en": "Geography 6 · Major Domains of the Earth", "hi": "भूगोल 6 · पृथ्वी के प्रमुख परिमंडल"}
 ];
 const RECALL={
  his6c4:[{"en": "Describe the plan of a Harappan city.", "hi": "हड़प्पा नगर की योजना लिखिए।", "aen": "Two parts: a smaller raised citadel (west) and a larger lower town (east); baked-brick walls; houses of 1–2 storeys around courtyards with bathrooms and wells; covered drains with slopes and manholes; special buildings like the Great Bath, fire altars and storehouses.", "ahi": "दो हिस्से: पश्चिम में ऊँचा नगर-दुर्ग, पूर्व में बड़ा निचला नगर; पकी ईंटों की दीवारें; आँगन, स्नानघर, कुएँ वाले घर; ढके नाले, ढलान, मेनहोल; महान स्नानागार, अग्निकुंड, भंडार-गृह।"}, {"en": "Where did Harappans get copper, tin, gold and precious stones?", "hi": "हड़प्पा के लोग ताँबा, टिन, सोना और बहुमूल्य पत्थर कहाँ से लाते थे?", "aen": "Copper: Rajasthan, also Oman. Tin: Iran and Afghanistan. Gold: Karnataka. Precious stones: Gujarat, Iran and Afghanistan.", "ahi": "ताँबा: राजस्थान, ओमान। टिन: ईरान, अफ़ग़ानिस्तान। सोना: कर्नाटक। बहुमूल्य पत्थर: गुजरात, ईरान, अफ़ग़ानिस्तान।"}],
- pb5:[{"en": "Tell the Sahasrarashmi episode in four lines.", "hi": "सहस्ररश्मि प्रसंग चार पंक्तियों में।", "aen": "King of Mahishmati playing in the Narmada dammed and released its water; the flood spoiled Ravana’s Jina worship; Ravana captured him; his father, the sage Shatabahu, came, and Sahasrarashmi took vows — and his friend Aranya of Ayodhya renounced too.", "ahi": "माहिष्मती के राजा ने नर्मदा का पानी रोका-छोड़ा; रावण की पूजा बही; रावण ने उसे बाँधा; पिता शतबाहु मुनि आए, सहस्ररश्मि ने दीक्षा ली; मित्र अरण्य (अयोध्या) ने भी वैराग्य लिया।"}, {"en": "How did animal sacrifice begin, according to book 11?", "hi": "पर्व 11 के अनुसार हिंसा-यज्ञ कैसे शुरू हुआ?", "aen": "Pupils Narada and Parvata argued over “aja” — old grain or goat; King Vasu falsely sided with Parvata and fell; the wrong meaning spread. Later Narada opposed Marutta’s sacrifice and Ravana destroyed it.", "ahi": "नारद और पर्वत में “अज” (पुराना धान या बकरा) पर विवाद; राजा वसु ने झूठा पक्ष लिया और गिरा; ग़लत अर्थ फैला। फिर नारद के विरोध पर रावण ने मरुत का यज्ञ नष्ट किया।"}],
  geo6c4:[{"en": "Name the three components of a map and explain scale with an example.", "hi": "मानचित्र के तीन घटक और पैमाना उदाहरण सहित।", "aen": "Distance, direction, symbols. Scale = ratio of map distance to real distance: 10 km shown as 2 cm → 1 cm = 5 km.", "ahi": "दूरी, दिशा, प्रतीक। पैमाना = अनुपात; 10 किमी → 2 सेमी ⇒ 1 सेमी = 5 किमी।"}, {"en": "Differentiate map, sketch and plan.", "hi": "मानचित्र, रेखाचित्र और खाका में अंतर।", "aen": "Map: to scale. Sketch: rough, from memory, no scale. Plan: a large-scale drawing of a small area like a room.", "ahi": "मानचित्र पैमाने पर; रेखाचित्र बिना पैमाने, याद से; खाका छोटे क्षेत्र का बड़े पैमाने पर।"}],
  his6c5:[{"en": "What does the Rigveda tell us about war and leadership?", "hi": "ऋग्वेद युद्ध और नेतृत्व के बारे में क्या बताता है?", "aen": "Wars for cattle, land, water and captives; wealth shared by leaders, priests and people; no standing army; assemblies chose brave leaders (rajas) — no palaces, armies or taxes, no automatic succession.", "ahi": "मवेशी, ज़मीन, पानी, बंदियों के लिए युद्ध; धन बँटता; स्थायी सेना नहीं; सभाएँ सरदार चुनतीं; राजा के न महल, न कर।"}, {"en": "Describe a megalithic burial.", "hi": "महापाषाण कब्र का वर्णन।", "aen": "Big stones (circle or a standing stone) mark it; a stone cist with Black and Red Ware, iron tools and weapons, horse gear and ornaments; some have port-holes for later burials of the same family.", "ahi": "पत्थरों का घेरा; सिस्ट में काले-लाल बर्तन, लोहे के औज़ार, घोड़े का सामान, गहने; पोर्ट-होल से परिवार के बाद के शव।"}],
- pb6:[{"en": "What did Ravana vow before Anantavirya Kevali?", "hi": "अनंतवीर्य केवली के सामने रावण ने क्या नियम लिया?", "aen": "Never to take any other man’s wife or any woman who does not desire him — a vow that shapes the later Sita story.", "ahi": "इच्छा न रखने वाली परनारी को कभी नहीं सेवेगा — यह नियम आगे सीता-प्रसंग में अहम है।"}, {"en": "Who were Pavananjaya’s parents and Anjana’s father, and why did Pavananjaya neglect her?", "hi": "पवनंजय के माता-पिता, अंजना के पिता, और उपेक्षा का कारण?", "aen": "Prahlada and Ketumati of Adityapura; Anjana’s father was King Mahendra. He took offence at her silence when a friend praised another suitor.", "ahi": "प्रह्लाद-केतुमती (आदित्यपुर); अंजना के पिता महेंद्र; सखी की बात पर अंजना की चुप्पी से नाराज़गी।"}],
- geo6c5:[{"en": "List the seven continents with one fact each.", "hi": "सात महाद्वीप, हर एक का एक तथ्य।", "aen": "Asia largest (⅓); Europe — Arctic Circle; Africa — all three lines, Sahara, Nile; North America — Isthmus of Panama; South America — Andes, Amazon; Australia — island continent; Antarctica — South Pole, Maitri & Dakshin Gangotri.", "ahi": "एशिया सबसे बड़ा; यूरोप — आर्कटिक वृत्त; अफ़्रीका — तीनों रेखाएँ; उत्तर अमेरिका — पनामा; दक्षिण अमेरिका — एंडीज़; ऑस्ट्रेलिया — द्वीपीय; अंटार्कटिका — मैत्री।"}, {"en": "Name the layers of the atmosphere and its main gases.", "hi": "वायुमंडल की परतें और मुख्य गैसें।", "aen": "Troposphere, stratosphere, mesosphere, thermosphere (ionosphere), exosphere; nitrogen 78%, oxygen 21%, others 1% (CO₂, argon).", "ahi": "क्षोभ, समताप, मध्य, आयन, बहिर्मंडल; N₂ 78%, O₂ 21%, अन्य 1%।"}],
- pb7:[{"en": "Why did Pavananjaya return to Anjana?", "hi": "पवनंजय अंजना के पास क्यों लौटे?", "aen": "On the way to war he saw a ruddy goose crying for its separated mate and realised Anjana’s pain; he returned secretly at night and left his ring as proof.", "ahi": "चकवी का विरह देखकर अंजना का दुख समझा; रात को लौटे और मुद्रिका दी।"}, {"en": "Explain Hanuman’s two names.", "hi": "हनुमान के दो नाम समझाइए।", "aen": "Shrishaila — as a baby he fell from Pratisurya’s vimana and shattered a rock; Hanuman — his birth was celebrated at Hanuruha island.", "ahi": "श्रीशैल — विमान से गिरकर पर्वत चूर्ण किया; हनुमान — हनूरुह द्वीप में जन्मोत्सव।"}],
- pb8:[{"en": "What happened in book 19?", "hi": "पर्व 19 में क्या हुआ?", "aen": "Hanuman fought bravely for Ravana against Varuna; Ravana gave him Anangakusuma, daughter of Chandranakha; Ravana was anointed as half-emperor (prati-narayana).", "ahi": "हनुमान का वरुण युद्ध में पराक्रम; अनंगकुसुमा से विवाह; रावण का अर्धचक्री अभिषेक।"}, {"en": "List the counts of the great persons in book 20.", "hi": "पर्व 20 के महापुरुषों की संख्याएँ।", "aen": "14 kulakaras, 24 tirthankaras, 12 chakravartis, 9 narayanas, 9 prati-narayanas, 9 balabhadras, 11 rudras.", "ahi": "14 कुलकर, 24 तीर्थंकर, 12 चक्रवर्ती, 9-9-9 नारायण-प्रतिनारायण-बलभद्र, 11 रुद्र।"}]
+ geo6c5:[{"en": "List the seven continents with one fact each.", "hi": "सात महाद्वीप, हर एक का एक तथ्य।", "aen": "Asia largest (⅓); Europe — Arctic Circle; Africa — all three lines, Sahara, Nile; North America — Isthmus of Panama; South America — Andes, Amazon; Australia — island continent; Antarctica — South Pole, Maitri & Dakshin Gangotri.", "ahi": "एशिया सबसे बड़ा; यूरोप — आर्कटिक वृत्त; अफ़्रीका — तीनों रेखाएँ; उत्तर अमेरिका — पनामा; दक्षिण अमेरिका — एंडीज़; ऑस्ट्रेलिया — द्वीपीय; अंटार्कटिका — मैत्री।"}, {"en": "Name the layers of the atmosphere and its main gases.", "hi": "वायुमंडल की परतें और मुख्य गैसें।", "aen": "Troposphere, stratosphere, mesosphere, thermosphere (ionosphere), exosphere; nitrogen 78%, oxygen 21%, others 1% (CO₂, argon).", "ahi": "क्षोभ, समताप, मध्य, आयन, बहिर्मंडल; N₂ 78%, O₂ 21%, अन्य 1%।"}]
 };
 const esc2=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -3773,7 +3724,7 @@ html.gtbhid #gtbar{display:none!important}html.gtbhid #gmdrop{top:58px}
 @media print{#gtbar,#gmdrop,#gtshow,#gtotop,#gtobot{display:none!important}}
 </style>
 <!--SUBJECTS-->
-<script>/*SUBJECTS*/window.TGSUBJ=[["Knowledge",[["History",["hs"]],["Geography",["gg"]],["Countries",["cty"]],["Science",["sci"]],["English words",["ew"]],["GK",["gk"]],["Current affairs",["ca"]],["Today in History",["itd"]]]],["Spiritual",[["Stotras",["sp"]],["Bhaktamar",["bk"]],["Puranas",["pu"]],["Dharam",["dh"]]]]];
+<script>/*SUBJECTS*/window.TGSUBJ=[["Knowledge",[["History",["hs"]],["Geography",["gg"]],["Countries",["cty"]],["Science",["sci"]],["English words",["ew"]],["GK",["gk"]],["Current affairs",["ca"]],["Today in History",["itd"]]]]];
 /* the parts of one subject: [{name,arts}] — by data-part, else by section name */
 window.tgParts=(name,panes,paneOf,artsOf)=>{const by=new Map();panes.forEach(k=>{const p=paneOf(k);if(!p)return;const h=p.querySelector('.secband h2');let sec=k;if(h){const c=h.cloneNode(true);c.querySelectorAll('.sdn').forEach(x=>x.remove());sec=c.textContent.replace(/\s+/g,' ').trim()}
  if(sec.startsWith(name+' · '))sec=sec.slice(name.length+3);artsOf(p).forEach(a=>{const n=a.dataset.part||sec;by.has(n)||by.set(n,[]);by.get(n).push(a)})});return[...by].map(([name,arts])=>({name,arts}))};</script>
@@ -3784,7 +3735,7 @@ const $=id=>document.getElementById(id);
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const NAME={allt:'All topics',front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',sdeb:'System Design · Educative · Building Blocks',sder:'System Design · Educative · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',dpg:'Design Patterns · 23 easy guides',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',ms:'Microsoft & Azure',nw:'.NET Web',wb:'Web',jv:'Java',dbs:'Databases',kb:'Kubernetes',hs:'History',cty:'Countries',sci:'Science',ca:'Current affairs',itd:'Today in History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',quiz:'Quiz desk',library:'Library',progress:'Progress'};
-const GROUPS=[['Knowledge',['allt','hs','gg','cty','sci','ew','gk','ca','itd'],true],['Spiritual',['sp','bk','pu','dh']],['Study tools',['quiz','progress','library']]];
+const GROUPS=[['Knowledge',['allt','hs','gg','cty','sci','ew','gk','ca','itd'],true],['Study tools',['quiz','progress','library']]];
 const GOF={};GROUPS.forEach(g=>g[1].forEach(p=>GOF[p]=g[0]));
 const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.rd,.en,.ewhi,input,.entg,.memsum,.cz').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
 
@@ -4408,8 +4359,8 @@ body:not(:has(#sdock)) #tgstreak{position:fixed;right:14px;top:96px;z-index:60}
 </style>
 <script>/*ACTIVITY*/
 (()=>{
-/* which report is this page (tech / nontech) */
-const REP=/\/nontech\//.test(location.pathname)?'nontech':'tech';
+/* which report is this page (tech / nontech / spiritual); spiritual topics count towards the non-tech daily goal */
+const REP=(location.pathname.match(/\/(nontech|spiritual)\//)||[0,'tech'])[1];
 const R=document.getElementById('report');if(!R)return;
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -4431,13 +4382,13 @@ document.addEventListener('change',e=>{const l=e.target.closest&&e.target.closes
 /* ---- 3. daily goal + streak chip ---- */
 const mine=new Set([...R.querySelectorAll('.rd[data-pdf]')].map(l=>l.dataset.pdf));
 window.tgCountDay=function(k){const rd=J('tg-read-v1',{}),dn=J(DONE,{});const c={tech:0,nontech:0};
- for(const id in rd){const at=rd[id]&&rd[id].at;if(!at)continue;const dd=dn[id]?dn[id].d:day(new Date(at));if(dd!==k)continue;const r=dn[id]?dn[id].r:(mine.has(id)?REP:null);if(r)c[r]++}return c};
+ for(const id in rd){const at=rd[id]&&rd[id].at;if(!at)continue;const dd=dn[id]?dn[id].d:day(new Date(at));if(dd!==k)continue;const r=dn[id]?dn[id].r:(mine.has(id)?REP:null);if(r)c[r==='tech'?r:'nontech']++}return c};
 function streak(){const g=J('tg-goal-v1',{tech:1,nontech:2});const met=k=>{const c=tgCountDay(k);return c.tech>=(+g.tech||0)&&c.nontech>=(+g.nontech||0)&&((+g.tech||0)+(+g.nontech||0))>0};
  let n=0;const d=new Date();const todayMet=met(day(d));if(todayMet)n=1;d.setDate(d.getDate()-1);for(let i=0;i<730;i++){if(!met(day(d)))break;n++;d.setDate(d.getDate()-1)}return {n,todayMet,g,c:tgCountDay(day())}}
 const el=document.createElement('a');el.id='tgstreak';el.href='../learn/';el.title='Daily goal and streak — open your progress home';document.body.appendChild(el);
 function chip(){const s=streak();const done=s.c.tech+s.c.nontech,goal=(+s.g.tech||0)+(+s.g.nontech||0);el.classList.toggle('met',s.todayMet);
  el.innerHTML='<span>'+(s.todayMet?'✅':'🔥')+' '+s.n+'</span><small>'+Math.min(done,goal)+'/'+goal+' today</small>';
- el.title='Streak: '+s.n+' day'+(s.n===1?'':'s')+'. Today: '+s.c.tech+' tech + '+s.c.nontech+' non-tech read (goal '+s.g.tech+' + '+s.g.nontech+'). Tap for your progress home.'}
+ el.title='Streak: '+s.n+' day'+(s.n===1?'':'s')+'. Today: '+s.c.tech+' tech + '+s.c.nontech+' non-tech + spiritual read (goal '+s.g.tech+' + '+s.g.nontech+'). Tap for your progress home.'}
 chip();setInterval(chip,20000);addEventListener('storage',chip);
 })();
 </script>
@@ -4720,8 +4671,8 @@ paint();
 (()=>{
 const box=document.getElementById('pgx');if(!box)return;
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
-const REP=/\/nontech\//.test(location.pathname)?'nontech':'tech';
-const PK=REP==='tech'?'tg-prog-v1':'tg-prog-nt-v1';const P=Object.assign({hide:[],filt:'all',sort:'course',by:'min',next:'',pace:2,open:[]},J(PK,{}));
+const REP=(location.pathname.match(/\/(nontech|spiritual)\//)||[0,'tech'])[1];
+const PK={tech:'tg-prog-v1',nontech:'tg-prog-nt-v1',spiritual:'tg-prog-sp-v1'}[REP];const P=Object.assign({hide:[],filt:'all',sort:'course',by:'min',next:'',pace:2,open:[]},J(PK,{}));
 const keep=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const day=(t=new Date())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -4748,7 +4699,9 @@ const load=()=>{R=J('tg-read-v1',{});T=J('tg-time-v1',{});Q=J('tg-qc-v1',{});D=J
 const st=t=>R[t.pdf]?'d':((T[t.id]||0)>=60||Q[t.id])?'r':'n';
 const dd=t=>{const r=R[t.pdf];if(!r)return null;if(N[t.pdf]&&N[t.pdf].d)return N[t.pdf].d;const d=new Date(r.at);return isNaN(d)?null:day(d)};
 const ONE=subs.length===1; /* the light English page holds one subject: count only its own reading time */
-const secs=k=>{const o=D[k];if(!o)return 0;if(ONE){let n=0;for(const id in (o.a||{}))if(byId[id])n+=o.a[id];return n}return o.r?(o.r[REP]||0):0};
+const secs=k=>{const o=D[k];if(!o)return 0;if(ONE){let n=0;for(const id in (o.a||{}))if(byId[id])n+=o.a[id];return n}if(!o.r)return 0;if(REP==='tech')return o.r.tech||0;
+ /* until 28 Dec 2026 the spiritual topics were part of the non-tech page: give that time back to them */
+ let a=0;for(const id in (o.a||{}))if(/^(pb\d+|sp-.+|bk\d+|mangal)$/.test(id))a+=o.a[id];const w=o.r.spiritual||0,old=Math.min(o.r.nontech||0,Math.max(0,a-w));return REP==='spiritual'?w+old:(o.r.nontech||0)-old};
 const seg=(d,r,n,c)=>'<span class="pgs '+(c||'')+'" role="img" aria-label="'+d+' done, '+r+' reading, '+n+' not started">'+[[d,'g'],[r,'a'],[n,'n']].map(x=>x[0]?'<i style="flex:'+x[0]+';background:var(--'+x[1]+')"></i>':'').join('')+'</span>';
 const cnt=ts=>{const c={d:0,r:0,n:0};ts.forEach(t=>c[st(t)]++);return c};
 const link=t=>'<a href="#'+esc(t.id)+'">'+esc(t.title)+'</a>';
@@ -4847,6 +4800,7 @@ document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.r
 #gsr .t b,#gsr .d b{background:#fff1a8;font-weight:inherit;border-radius:3px;padding:0 1px}
 #gsr .m{font-size:12.5px;color:#6b6f86;margin-top:2px}
 #gsr .m .rp{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:6px;margin-right:6px;background:#fff6cf;color:#8a5a00}
+#gsr .m .rp.s{background:#fdeee0;color:#7a2e0e}
 #gsr .m .rp.n{background:#e9f8ee;color:#16803a}
 #gsr .d{font-size:13px;color:#4a4d66;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #gsr .ok{color:#0aac23;font-weight:700;margin-left:6px}
@@ -4856,10 +4810,10 @@ mark.sqhit{background:#ffe066;color:inherit;border-radius:3px;box-shadow:0 0 0 3
 mark.sqhit.fade{background:transparent;box-shadow:none}
 @media print{#gsbtn,#gsov{display:none!important}}
 </style>
-<script>/*GSEARCH — search every topic in both reports, forgiving typos and partial words*/
+<script>/*GSEARCH — search every topic in all reports, forgiving typos and partial words*/
 (()=>{
-const P=location.pathname,HERE=/\/tech\//.test(P)?'t':/\/nontech\//.test(P)?'n':'h';
-const URLS={t:'../tech/',n:'../nontech/'},IDX='../search.json';
+const P=location.pathname,HERE=/\/tech\//.test(P)?'t':/\/nontech\//.test(P)?'n':/\/spiritual\//.test(P)?'s':'h';
+const URLS={t:'../tech/',n:'../nontech/',s:'../spiritual/'},IDX='../search.json';
 let D=null,loading=null,VOC=null,STOP=new Set(),sel=0,res=[],filt='all',lastQ='';
 const stem=w=>{if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>5&&w.endsWith('ing'))return w.slice(0,-3);if(w.length>4&&w.endsWith('ed'))return w.slice(0,-2);if(w.length>4&&/(ss|x|ch|sh)es$/.test(w))return w.slice(0,-2);if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);return w};
 const RAW=new Map(); /* stem → the word as it was typed */
@@ -4922,7 +4876,7 @@ function mark(text,ws){let h=esc(text);const parts=ws.filter(w=>w.length>1).sort
  if(!parts.length)return h;try{return h.replace(new RegExp('('+parts.join('|')+')[\\p{L}\\p{M}]*','giu'),'<b>$1</b>').replace(/<b>([^<]*)<\/b>/g,(m)=>m)}catch(e){return h}}
 const readSet=()=>{try{const r=JSON.parse(localStorage.getItem('tg-read-v1')||'{}');return new Set(Object.values(r).map(x=>x&&x.title).filter(Boolean))}catch(e){return new Set()}};
 /* ---------- UI ---------- */
-const ov=document.createElement('div');ov.id='gsov';ov.innerHTML='<div id="gsbox" role="dialog" aria-label="Search all topics"><div id="gsin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gsq" type="search" placeholder="Search — Hindi words in English letters work too" autocomplete="off" spellcheck="false"><button id="gsx" type="button">Esc</button></div><div id="gsf"><button data-f="all" class="on">All</button><button data-f="t">Tech</button><button data-f="n">Non-tech</button></div><div id="gsr"></div><div id="gsk">↑ ↓ to move · Enter to open · press / or Ctrl+K to search from anywhere</div></div>';
+const ov=document.createElement('div');ov.id='gsov';ov.innerHTML='<div id="gsbox" role="dialog" aria-label="Search all topics"><div id="gsin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gsq" type="search" placeholder="Search — Hindi words in English letters work too" autocomplete="off" spellcheck="false"><button id="gsx" type="button">Esc</button></div><div id="gsf"><button data-f="all" class="on">All</button><button data-f="t">Tech</button><button data-f="n">Non-tech</button><button data-f="s">Spiritual</button></div><div id="gsr"></div><div id="gsk">↑ ↓ to move · Enter to open · press / or Ctrl+K to search from anywhere</div></div>';
 document.body.appendChild(ov);
 const Q=ov.querySelector('#gsq'),R=ov.querySelector('#gsr');
 function render(){const q=Q.value;if(!q.trim()){R.innerHTML='<div class="empty">Type a word or two — e.g. <i>consistent hashing</i>, <i>async await</i>, <i>photosinthesis</i>. For Hindi or Sanskrit, just type how it sounds — <i>bhaktamar</i>, <i>moksh</i>, <i>gyan</i>.</div>';res=[];return}
@@ -4930,7 +4884,7 @@ function render(){const q=Q.value;if(!q.trim()){R.innerHTML='<div class="empty">
  res=search(q).filter(r=>filt==='all'||D.docs[r.d][1]===filt).slice(0,40);sel=0;const rd=readSet();
  if(!res.length){R.innerHTML='<div class="empty">Nothing found for “'+esc(q)+'”. Try fewer or different words.</div>';return}
  R.innerHTML=res.map((r,i)=>{const[id,rp,num,title,sec,dek]=D.docs[r.d];const ws=[...r.w,...toks(q)];
-  return '<a href="'+(rp===HERE?'#'+id:URLS[rp]+'#'+id)+'" data-i="'+i+'"'+(i===0?' class="cur"':'')+'><div class="t">'+(num?'<span style="color:#8a5a00">'+esc(num)+'</span> ':'')+mark(title,ws)+(rd.has(title)?'<span class="ok" title="Read">✓</span>':'')+'</div><div class="m"><span class="rp '+rp+'">'+(rp==='t'?'TECH':'NON-TECH')+'</span>'+esc(sec)+'</div>'+(dek?'<div class="d">'+mark(dek,ws)+'</div>':'')+'</a>'}).join('')}
+  return '<a href="'+(rp===HERE?'#'+id:URLS[rp]+'#'+id)+'" data-i="'+i+'"'+(i===0?' class="cur"':'')+'><div class="t">'+(num?'<span style="color:#8a5a00">'+esc(num)+'</span> ':'')+mark(title,ws)+(rd.has(title)?'<span class="ok" title="Read">✓</span>':'')+'</div><div class="m"><span class="rp '+rp+'">'+({t:'TECH',n:'NON-TECH',s:'SPIRITUAL'}[rp])+'</span>'+esc(sec)+'</div>'+(dek?'<div class="d">'+mark(dek,ws)+'</div>':'')+'</a>'}).join('')}
 let tm=0;Q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,110)});
 ov.querySelector('#gsf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;ov.querySelectorAll('#gsf button').forEach(x=>x.classList.toggle('on',x===b));render();Q.focus()});
 const open=()=>{ov.classList.add('on');load().catch(()=>{});setTimeout(()=>{Q.focus();Q.select()},20);render()};

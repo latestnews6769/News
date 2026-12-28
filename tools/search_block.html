@@ -19,6 +19,7 @@
 #gsr .t b,#gsr .d b{background:#fff1a8;font-weight:inherit;border-radius:3px;padding:0 1px}
 #gsr .m{font-size:12.5px;color:#6b6f86;margin-top:2px}
 #gsr .m .rp{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:6px;margin-right:6px;background:#eef0ff;color:#4b4fc4}
+#gsr .m .rp.s{background:#fdeee0;color:#7a2e0e}
 #gsr .m .rp.n{background:#e9f8ee;color:#16803a}
 #gsr .d{font-size:13px;color:#4a4d66;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #gsr .ok{color:#0aac23;font-weight:700;margin-left:6px}
@@ -28,10 +29,10 @@ mark.sqhit{background:#ffe066;color:inherit;border-radius:3px;box-shadow:0 0 0 3
 mark.sqhit.fade{background:transparent;box-shadow:none}
 @media print{#gsbtn,#gsov{display:none!important}}
 </style>
-<script>/*GSEARCH — search every topic in both reports, forgiving typos and partial words*/
+<script>/*GSEARCH — search every topic in all reports, forgiving typos and partial words*/
 (()=>{
-const P=location.pathname,HERE=/\/tech\//.test(P)?'t':/\/nontech\//.test(P)?'n':'h';
-const URLS={t:'../tech/',n:'../nontech/'},IDX='../search.json';
+const P=location.pathname,HERE=/\/tech\//.test(P)?'t':/\/nontech\//.test(P)?'n':/\/spiritual\//.test(P)?'s':'h';
+const URLS={t:'../tech/',n:'../nontech/',s:'../spiritual/'},IDX='../search.json';
 let D=null,loading=null,VOC=null,STOP=new Set(),sel=0,res=[],filt='all',lastQ='';
 const stem=w=>{if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';if(w.length>5&&w.endsWith('ing'))return w.slice(0,-3);if(w.length>4&&w.endsWith('ed'))return w.slice(0,-2);if(w.length>4&&/(ss|x|ch|sh)es$/.test(w))return w.slice(0,-2);if(w.length>3&&w.endsWith('s')&&!w.endsWith('ss'))return w.slice(0,-1);return w};
 const RAW=new Map(); /* stem → the word as it was typed */
@@ -94,7 +95,7 @@ function mark(text,ws){let h=esc(text);const parts=ws.filter(w=>w.length>1).sort
  if(!parts.length)return h;try{return h.replace(new RegExp('('+parts.join('|')+')[\\p{L}\\p{M}]*','giu'),'<b>$1</b>').replace(/<b>([^<]*)<\/b>/g,(m)=>m)}catch(e){return h}}
 const readSet=()=>{try{const r=JSON.parse(localStorage.getItem('tg-read-v1')||'{}');return new Set(Object.values(r).map(x=>x&&x.title).filter(Boolean))}catch(e){return new Set()}};
 /* ---------- UI ---------- */
-const ov=document.createElement('div');ov.id='gsov';ov.innerHTML='<div id="gsbox" role="dialog" aria-label="Search all topics"><div id="gsin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gsq" type="search" placeholder="Search — Hindi words in English letters work too" autocomplete="off" spellcheck="false"><button id="gsx" type="button">Esc</button></div><div id="gsf"><button data-f="all" class="on">All</button><button data-f="t">Tech</button><button data-f="n">Non-tech</button></div><div id="gsr"></div><div id="gsk">↑ ↓ to move · Enter to open · press / or Ctrl+K to search from anywhere</div></div>';
+const ov=document.createElement('div');ov.id='gsov';ov.innerHTML='<div id="gsbox" role="dialog" aria-label="Search all topics"><div id="gsin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gsq" type="search" placeholder="Search — Hindi words in English letters work too" autocomplete="off" spellcheck="false"><button id="gsx" type="button">Esc</button></div><div id="gsf"><button data-f="all" class="on">All</button><button data-f="t">Tech</button><button data-f="n">Non-tech</button><button data-f="s">Spiritual</button></div><div id="gsr"></div><div id="gsk">↑ ↓ to move · Enter to open · press / or Ctrl+K to search from anywhere</div></div>';
 document.body.appendChild(ov);
 const Q=ov.querySelector('#gsq'),R=ov.querySelector('#gsr');
 function render(){const q=Q.value;if(!q.trim()){R.innerHTML='<div class="empty">Type a word or two — e.g. <i>consistent hashing</i>, <i>async await</i>, <i>photosinthesis</i>. For Hindi or Sanskrit, just type how it sounds — <i>bhaktamar</i>, <i>moksh</i>, <i>gyan</i>.</div>';res=[];return}
@@ -102,7 +103,7 @@ function render(){const q=Q.value;if(!q.trim()){R.innerHTML='<div class="empty">
  res=search(q).filter(r=>filt==='all'||D.docs[r.d][1]===filt).slice(0,40);sel=0;const rd=readSet();
  if(!res.length){R.innerHTML='<div class="empty">Nothing found for “'+esc(q)+'”. Try fewer or different words.</div>';return}
  R.innerHTML=res.map((r,i)=>{const[id,rp,num,title,sec,dek]=D.docs[r.d];const ws=[...r.w,...toks(q)];
-  return '<a href="'+(rp===HERE?'#'+id:URLS[rp]+'#'+id)+'" data-i="'+i+'"'+(i===0?' class="cur"':'')+'><div class="t">'+(num?'<span style="color:#4b4fc4">'+esc(num)+'</span> ':'')+mark(title,ws)+(rd.has(title)?'<span class="ok" title="Read">✓</span>':'')+'</div><div class="m"><span class="rp '+rp+'">'+(rp==='t'?'TECH':'NON-TECH')+'</span>'+esc(sec)+'</div>'+(dek?'<div class="d">'+mark(dek,ws)+'</div>':'')+'</a>'}).join('')}
+  return '<a href="'+(rp===HERE?'#'+id:URLS[rp]+'#'+id)+'" data-i="'+i+'"'+(i===0?' class="cur"':'')+'><div class="t">'+(num?'<span style="color:#4b4fc4">'+esc(num)+'</span> ':'')+mark(title,ws)+(rd.has(title)?'<span class="ok" title="Read">✓</span>':'')+'</div><div class="m"><span class="rp '+rp+'">'+({t:'TECH',n:'NON-TECH',s:'SPIRITUAL'}[rp])+'</span>'+esc(sec)+'</div>'+(dek?'<div class="d">'+mark(dek,ws)+'</div>':'')+'</a>'}).join('')}
 let tm=0;Q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,110)});
 ov.querySelector('#gsf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;ov.querySelectorAll('#gsf button').forEach(x=>x.classList.toggle('on',x===b));render();Q.focus()});
 const open=()=>{ov.classList.add('on');load().catch(()=>{});setTimeout(()=>{Q.focus();Q.select()},20);render()};
