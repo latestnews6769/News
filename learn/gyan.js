@@ -6,8 +6,9 @@
   const day = (t = new Date()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') };
   const FAM = {
     sd: 'System Design', sdi: 'System Design', sda: 'System Design', sdr: 'System Design', sdeb: 'System Design', sder: 'System Design',
-    py: 'Python', csb: 'C#', cv2: 'C#', cv3: 'C#', csa: 'C#', cv5: 'C#', cv6: 'C#', csl: 'C#', csd: 'C#', cst: 'C#', csy: 'C#', csm: 'C#', csp: 'C#', csh: 'C#', dp: 'Design Patterns', dpp: 'Design Patterns', ml: 'Machine Learning', dsa: 'DSA',
+    py: 'Python', csb: 'C#', cv2: 'C#', cv3: 'C#', csa: 'C#', cv5: 'C#', cv6: 'C#', csl: 'C#', csd: 'C#', cst: 'C#', csy: 'C#', csm: 'C#', csp: 'C#', csh: 'C#', dp: 'Design Patterns', dpp: 'Design Patterns', dpg: 'Design Patterns', ml: 'Machine Learning', dsa: 'DSA',
     kf: 'Kafka', cas: 'Cassandra', dk: 'Docker', cl: 'Claude & AI', ms: 'Microsoft & Azure',
+    nw: '.NET Web', wb: 'Web', jv: 'Java', dbs: 'Databases', kb: 'Kubernetes',
     hs: 'History', gg: 'Geography', cty: 'Countries', sci: 'Science', ew: 'English words', gk: 'GK', ca: 'Current affairs',
     itd: 'Today in History', sp: 'Stotras', bk: 'Bhaktamar', pu: 'Puranas', dh: 'Dharam'
   };

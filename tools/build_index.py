@@ -14,8 +14,9 @@ SUBJ={'tech':[['Subjects',[
  ['System Design',['sd','sdi','sda','sdr','sdeb','sder']],
  ['Python',['py']],
  ['C#',['csb','cv2','cv3','csa','cv5','cv6','csl','csd','cst','csy','csm','csp','csh']],
- ['Design Patterns',['dp','dpp']],['Machine Learning',['ml']],['DSA',['dsa']],
- ['Kafka',['kf']],['Cassandra',['cas']],['Docker',['dk']],['Claude & AI',['cl']],['Microsoft & Azure',['ms']]]]],
+ ['Design Patterns',['dp','dpp','dpg']],['Machine Learning',['ml']],['DSA',['dsa']],
+ ['Kafka',['kf']],['Cassandra',['cas']],['Docker',['dk']],['Claude & AI',['cl']],['Microsoft & Azure',['ms']],
+ ['.NET Web',['nw']],['Web',['wb']],['Java',['jv']],['Databases',['dbs']],['Kubernetes',['kb']]]]],
 'nontech':[['Knowledge',[
  ['History',['hs']],['Geography',['gg']],['Countries',['cty']],['Science',['sci']],['English words',['ew']],
  ['GK',['gk']],['Current affairs',['ca']],['Today in History',['itd']]]],

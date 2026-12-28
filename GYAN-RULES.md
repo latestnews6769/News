@@ -109,3 +109,9 @@ Content rules the reader asked for:
 ## Coding report (23 Dec 2026)
 - `coding/` is the owner's own coding report, complete and unchanged (she asked for it to be public). Never edit it by hand: update it with `tools/coding_report.py <folder with coding-summary.html and sol/>`. The files come from her Drive folder `Spiritual/Other/Learning/Summary`.
 - Keep the links to it: the menu on Home and Progress, and "My coding report" at the top of the Tech report's DSA section.
+
+## Easy guides added 28 Dec 2026 (`dpg`, `nw`, `wb`, `jv`, `dbs`, `kb`, and `dkguide` in Docker)
+- 34 guides from her Drive folder Tech / Holiday Files update: 23 design patterns (`dpg01`–`dpg23`), `nwmvc`, `nwef`, `wbjs`, `wbjq`, `wbnode`, `jvguide`, `dbssql`, `dbsmongo`, `dbsredis`, `dkguide`, `kbguide`. The older Singleton guide `dp01` stays: she asked to add, never replace.
+- Each guide has its own `tech/g/<article id>.json` (`data-lazy` is the article id). Lesson anchors are `<article id>-L<n>`, sections `<article id>-s<n>`; never change them.
+- Order in the body: `<details class="gtoc">` contents, `h3` section, `h4` lesson, "In one line" box, text, code, output, "Memory hook" box, `.hindi` box. Diagrams are inline SVG with real text. Styles are in the `/*HOLG*/` block.
+- The folder `_builder kit` in Drive is not published.
