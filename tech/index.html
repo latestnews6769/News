@@ -39542,6 +39542,8 @@ if(A&&A.matches('article')){let moved=0,n=0,ok=0;['wheel','touchstart','keydown'
 #report .body .hip{margin:-4px 0 20px;padding:12px 16px;border-left:4px solid #f2c530;border-radius:0 10px 10px 0;background:#fffbe8;color:#25273a;font:400 17px/1.85 "Noto Sans Devanagari",Inter,system-ui,sans-serif;max-width:720px;box-sizing:border-box;overflow-wrap:anywhere}
 #report .body .hip[hidden]{display:none!important}
 #report .body .hip :is(ul,ol){margin:0;padding-left:22px}#report .body .hip li{margin:4px 0;line-height:1.8}
+#report .body .hip.auto::before{content:"Automatic translation · अपने आप हुआ अनुवाद";display:block;font:600 12px/1.4 Inter,system-ui,sans-serif;color:#7a5a00;margin-bottom:4px}
+#report .body .hip.auto a{color:#7a4b00;font-weight:600;text-decoration:underline}
 @media print{#report .hib{display:none!important}}
 </style>
 <script>/*HIPARA*/
@@ -39558,7 +39560,25 @@ const run=a=>{if(!a||!a.hasAttribute('data-hi')||a.dataset.hs)return;const b=a.q
   /* let saved highlights that lie in the Hindi come back */
   document.dispatchEvent(new CustomEvent('tg-lazy',{detail:a}))}).catch(()=>{delete a.dataset.hs})};
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('.hib');if(!x)return;e.preventDefault();e.stopPropagation();const d=document.getElementById(x.getAttribute('aria-controls')),o=d.hidden;d.hidden=!o;x.setAttribute('aria-expanded',o)},true);
-const now=()=>run(document.querySelector('#report .solo-on'));
+/* topics without data-hi: same arrow, translated on the reader's own device by Chrome's Translator when pressed; Google Translate link where that is missing */
+const O={sourceLanguage:'en',targetLanguage:'hi'},say=(d,t)=>{d.textContent=t};let TR=null,Q=Promise.resolve();
+const latin=t=>{const w=(t.match(/[A-Za-z]{2,}/g)||[]).length,h=(t.match(/[\u0900-\u097F]+/g)||[]).length,o=(t.match(/(?:^|\s)[A-Za-z](?=\s)/g)||[]).length;return w>=4&&h<w&&o<=w};
+const text=e=>{const c=e.cloneNode(true);c.querySelectorAll('.hib,.hip,pre,svg,button').forEach(x=>x.remove());const l=e.matches('.box')&&c.firstElementChild;if(l&&c.childNodes.length>1&&plain(l).length<40&&!/[:.?!]$/.test(plain(l))&&!c.firstChild.textContent.replace(l.textContent,'').trim())l.append(': ');return plain(c)};
+const parts=e=>e.matches('ul,ol')?[...e.children].map(text).filter(Boolean):e.matches('table')?[...e.rows].map(r=>[...r.cells].map(text).filter(Boolean).join(' | ')).filter(Boolean):[text(e)];
+const auto=a=>{if(!a||a.hasAttribute('data-hi')||a.dataset.hs)return;const b=a.querySelector(':scope>.body');if(!b||b.dataset.lazy)return;a.dataset.hs=1;let n=0;
+ [...b.querySelectorAll('p,.box,figcaption,ul,ol,table')].filter(e=>!e.closest('.gtoc,.hindi,.qchk,.hip')&&!e.parentElement.closest('.box,ul,ol,table')&&latin(text(e))).forEach(e=>{
+  const x=document.createElement('button'),d=document.createElement('div');n++;x.type='button';x.className='hib';x.setAttribute('aria-label','हिंदी');x.title='हिंदी';x.setAttribute('aria-expanded','false');
+  d.className='hip auto';d.lang='hi';d.hidden=true;d.id=a.id+'-ha'+n;x.setAttribute('aria-controls',d.id);d._src=e;
+  (e.closest('figure')||e).after(d);if(e.matches('ul,ol,table')){x.classList.add('own');e.after(x)}else e.append(x)})};
+const link=(d,why)=>{d.textContent=why+' ';const l=document.createElement('a');l.href='https://translate.google.com/?sl=en&tl=hi&op=translate&text='+encodeURIComponent(parts(d._src).join('\n').slice(0,4500));l.target='_blank';l.rel='noopener';l.textContent='Google Translate में हिंदी देखें';d.append(l);d._st=0};
+const fill=d=>{if(d._st)return;if(!('Translator' in self)){link(d,'इस browser में अपने आप अनुवाद नहीं चलता।');return}
+ d._st=1;say(d,'अनुवाद हो रहा है…');
+ /* create() must start inside the press itself: the first press also downloads the Hindi pack */
+ if(!TR){TR=Translator.create({...O,monitor(m){m.addEventListener('downloadprogress',e=>{const t='पहली बार हिंदी download हो रही है… '+Math.round(e.loaded*100)+'%';document.querySelectorAll('.hip.auto').forEach(h=>{if(h._st===1)say(h,t)})})}});TR.catch(()=>{TR=null})}
+ const P=parts(d._src),list=d._src.matches('ul,ol,table');
+ Q=Q.then(()=>TR||Promise.reject()).then(async T=>{const R=[];for(const t of P)R.push(await T.translate(t));d.textContent='';if(list){const u=document.createElement('ul');R.forEach(r=>{const i=document.createElement('li');i.textContent=r;u.append(i)});d.append(u)}else d.textContent=R[0];d._st=2}).catch(()=>link(d,'अनुवाद नहीं हो पाया। Arrow को दोबारा दबाइए, या'))};
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('.hib');if(!x)return;const d=document.getElementById(x.getAttribute('aria-controls'));if(d&&d._src&&!d.hidden)fill(d)},true);
+const now=()=>{const a=document.querySelector('#report .solo-on');run(a);auto(a)};
 addEventListener('hashchange',()=>setTimeout(now,60));document.addEventListener('tg-lazy',now);[0,400,1500].forEach(d=>setTimeout(now,d));
 })();
 </script>
