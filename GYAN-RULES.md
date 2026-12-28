@@ -146,3 +146,9 @@ Content rules the reader asked for:
 ## Bhaktamar: meanings from her PDF (`<!--BKPDF-->`, 28 Dec 2026)
 - Under each kavya, after our own अर्थ and भावार्थ (keep both), "PDF का अर्थ" and "PDF का भावार्थ" show the exact words of her book. The book (2016) is in copyright, so its text is **only** in `bhaktamar-pdf.json` in her private sync repo and shows only in browsers where sync is on. Never copy that text into this public repo, `search.json` or a commit message.
 - Keep the block byte-for-byte. It finds the kavya by `data-n` on `.kverse`, with the `.kmeanbox` straight after it.
+
+## Her own books (`spiritual/books.html`, 28 Dec 2026)
+- 17 Puranas from her Drive folder `Spiritual/Books/Puranas_1`, 644 chapters. Most editions are in copyright, so the text is **only** in `books/<book>/<nn>.json` of her private sync repo; this repo has only titles and word counts (`tools/books.json`). Never copy the text here, into `search.json` or into a commit message.
+- `spiritual/books.html` is made by `python3 tools/build_books.py` from `spiritual/index.html` and `tools/books.json`: never edit it by hand, and **run the script after every change to `spiritual/index.html`**.
+- Article ids `pv-<book>-<nnn>` and ticks `pv:<book>:<nnn>` never change; a new book goes at the end of `books.json`. Ticks count towards the non-tech daily goal; the chapters are not in the Home totals or in search.
+- Inside a chapter: `.pvv` original verses, `.pvf` footnotes, `.dw` a word that was doubtful in the scan (dotted line).

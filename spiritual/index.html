@@ -211,6 +211,7 @@ figure.pf .fsl{margin:0 auto}
 #spnav .jp,#spcont a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:99px;background:#ffe27a;color:#3a2c00;font-weight:700;font-size:15.5px;text-decoration:none}
 #spnav .jp{margin-top:14px}
 #spjp{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:16px;font-size:16px;color:#5b4a3c}#spjp[hidden]{display:none}#spjp b{font-size:22px;color:#7a2e0e;font-variant-numeric:tabular-nums}
+.pvlink{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0 4px;font-size:16px}.pvlink a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:22px;background:#ffe27a;color:#3a2c00;font-weight:700;font-size:15.5px;text-decoration:none}
 #spcont{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 4px;font-size:16px}#spcont[hidden]{display:none}#spcont a{line-height:1.4;border-radius:22px}
 #leadfig{display:none}
 </style>
@@ -221,6 +222,7 @@ figure.pf .fsl{margin:0 auto}
     <a class="jp" href="../../6769261226/c4fef9fd-8e94-4afd-89fd-cd12d3f140a1/">जाप काउंटर खोलें</a>
   </div>
   <div id="spcont" hidden><b></b><a></a></div>
+  <!--PVLINK--><div class="pvlink"><b>मेरे पुराण:</b><a href="books.html">17 पुस्तकें पढ़ें</a></div><!--/PVLINK-->
   <div class="fig" id="leadfig"><svg></svg></div>
 <script>/*SPJAAP — the count of the jaap counter, read only: this browser's copy first, then her private sync file (the same setup as the progress sync). Never writes to it.*/
 (()=>{const box=document.getElementById('spjp'),J=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},ok=k=>/^\d{4}-\d{2}-\d{2}$/.test(k),f=n=>n.toLocaleString('en-IN');
@@ -3765,7 +3767,7 @@ const g=id=>document.getElementById(id);const P=g('rdpct'),TM=g('rdtm'),TP=g('rd
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const setMin=m=>{TM.classList.toggle('min',m);MX.textContent=m?'⏱':'–';SV('tg-tmmin',m)};setMin(!!LS('tg-tmmin',false));MX.onclick=()=>setMin(!TM.classList.contains('min'));
 const arts=[...R.querySelectorAll('.pane>article[id]')].filter(a=>a.querySelector('h2'));
-const WPM=180,WC=new Map();const words=a=>{if(!WC.has(a))WC.set(a,(a.textContent||"").split(/\s+/).filter(Boolean).length);return WC.get(a)};
+const WPM=180,WC=new Map();const words=a=>{if(!WC.has(a))WC.set(a,+a.dataset.words||(a.textContent||"").split(/\s+/).filter(Boolean).length);return WC.get(a)};
 /* seconds spent per topic — same store as before, so time already counted is kept */
 const TK='tg-time-v1';const TT=LS(TK,{});const sec=id=>+TT[id]||0;let dirty=false;const save=()=>{if(dirty){SV(TK,TT);dirty=false}};
 let curA=null,last=Date.now();['scroll','mousemove','keydown','touchstart','click','wheel'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
@@ -3971,7 +3973,7 @@ const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('
 const fams=[];const fm=new Map();
 document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if(SKIP.has(k))return;const arts=[...p.querySelectorAll(':scope>article[id]')].filter(a=>a.querySelector('h2'));if(!arts.length)return;
  const pname=clean(p.querySelector('.secband h2'))||k;const f=FAM[k]||pname;if(!fm.has(f)){const o={name:f,key:k,parts:[]};fm.set(f,o);fams.push(o)}
- const mkT=a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round(a.textContent.split(/\s+/).length/180+a.querySelectorAll('img.cspage').length*1.2))}};
+ const mkT=a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+a.querySelectorAll('img.cspage').length*1.2))}};
  const pre=f+' · ',by=new Map();arts.forEach(a=>{const n=a.dataset.part||(pname.startsWith(pre)?pname.slice(pre.length):pname);by.has(n)||by.set(n,[]);by.get(n).push(a)});by.forEach((as,n)=>fm.get(f).parts.push({key:k,name:n,topics:as.map(mkT)}))});
 let filt='all',q='';const SK='tg-allt-open';const open=new Set(J(SK,[]));
 const fmt=s=>s<60?'0m':s<3600?Math.round(s/60)+'m':(s/3600).toFixed(1)+'h';
