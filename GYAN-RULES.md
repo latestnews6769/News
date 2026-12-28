@@ -142,3 +142,7 @@ Content rules the reader asked for:
 ## Non-tech front page = All topics (28 Dec 2026)
 - The reader asked for no intro text (edition line, headline, description, "Open ☰ …") on the non-tech front page. Never put it back.
 - The front pane holds the All topics view itself (`#alltopics`, `#alov`: % done, filters, search, subjects with progress bars), so there is no separate `allt` pane in `nontech/`. `build_index.py` writes only the links to the quiz and the other reports between the SUBJIDX markers there.
+
+## Bhaktamar: meanings from her PDF (`<!--BKPDF-->`, 28 Dec 2026)
+- Under each kavya, after our own अर्थ and भावार्थ (keep both), "PDF का अर्थ" and "PDF का भावार्थ" show the exact words of her book. The book (2016) is in copyright, so its text is **only** in `bhaktamar-pdf.json` in her private sync repo and shows only in browsers where sync is on. Never copy that text into this public repo, `search.json` or a commit message.
+- Keep the block byte-for-byte. It finds the kavya by `data-n` on `.kverse`, with the `.kmeanbox` straight after it.

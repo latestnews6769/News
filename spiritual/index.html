@@ -3273,6 +3273,7 @@ g('bkfile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=
  if(hdb&&o['tg-hl-v1'])Object.values(o['tg-hl-v1']).forEach(x=>x&&x.id&&hdb.collection('highlights').doc(x.id).set(x).catch(()=>{}));
  ['tg-hlcol','tg-pen'].forEach(k=>{if(k in o)localStorage.setItem(k,JSON.stringify(o[k]))});g('bkmsg').textContent='Restored — reloading…';setTimeout(()=>location.reload(),600)}).catch(()=>{g('bkmsg').textContent='That file is not a backup from this page.'})};
 Object.values(H).forEach(wrap);list();
+document.addEventListener('tg-lazy',e=>{const A=e.detail;Object.values(H).forEach(h=>{const c=h&&document.getElementById(h.c);if(c&&A&&(A===c||A.contains(c)))wrap(h)})}); /* text that loads late gets its highlights too */
 if(window.claude&&window.claude.use){window.claude.use('db').then(d=>{if(!d)return;hdb=d;
  d.doc('prefs/hl').get().then(s=>{if(s.exists){const v=s.data();if(v&&'pen' in v&&v.pen!==PEN)setPen(v.pen,true)}else if(PEN)d.doc('prefs/hl').set({pen:PEN}).catch(()=>{})}).catch(()=>{});
  d.collection('highlights').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(x=>{const v=x.data();if(v&&v.t)m[x.id]=v});
@@ -3784,6 +3785,19 @@ let q=0;addEventListener('scroll',()=>{if(!q){q=requestAnimationFrame(()=>{q=0;u
 document.addEventListener('click',()=>setTimeout(upd,120));document.addEventListener('keydown',()=>setTimeout(upd,120));document.addEventListener('change',()=>setTimeout(upd,40));setTimeout(upd,300);setInterval(upd,1500);
 })();
 </script>
+<!--BKPDF-->
+<style>/*BKPDF*/.kpdf{margin-top:18px;padding-top:14px;border-top:1.5px solid var(--krule,#e39b4c)}</style>
+<script>/*BKPDF — the meanings from her own Bhaktamar PDF, under each kavya, for her only: read from her private sync repo with the key saved in this browser. The book is in copyright: never put its text in this public repo.*/
+(()=>{const K='tg-bkpdf-v1',J=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},pane=document.querySelector('.pane[data-pane="bk"]');if(!pane)return;
+const show=d=>{if(!d||!d.k)return;const done=new Set();pane.querySelectorAll('.kverse[data-n]').forEach(v=>{const t=d.k[v.dataset.n],b=v.nextElementSibling;if(!t||!b||!b.classList.contains('kmeanbox'))return;
+  let x=b.querySelector(':scope>.kpdf');const key=t.join('|');if(x&&x._k===key)return;if(!x){x=document.createElement('div');x.className='kpdf';b.append(x)}x._k=key;x.textContent='';
+  [['PDF का अर्थ',t[0]],['PDF का भावार्थ',t[1]]].forEach(([h,m])=>{const a=document.createElement('div'),p=document.createElement('p');a.className='kml';a.textContent=h;p.className='kmean';p.textContent=m;x.append(a,p)});done.add(v.closest('article'))});
+ done.forEach(a=>document.dispatchEvent(new CustomEvent('tg-lazy',{detail:a})))}; /* saved highlights are drawn again */
+let ran=false;const go=async()=>{const c=J('gs-sync');if(!c||!c.token){try{localStorage.removeItem(K)}catch(e){}return}if(ran||!pane.classList.contains('on'))return;ran=true;show(J(K));
+ try{const r=await fetch('https://api.github.com/repos/'+(c.repo||'latestnews6769/6769261226-d')+'/contents/bhaktamar-pdf.json',{cache:'no-store',headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});if(!r.ok)throw 0;
+  const j=await r.json(),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),x=>x.charCodeAt(0))));show(d);try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}catch(e){ran=false}};
+go();addEventListener('hashchange',()=>setTimeout(go,60));addEventListener('gyan-synced',go)})();</script>
+<!--/BKPDF-->
 <!--QCHECK-->
 <style>/*QCHECK*/
 .qchk{grid-column:1/-1;margin:26px 0 8px;border:1.5px solid #fff6cf;border-radius:16px;background:linear-gradient(180deg,#fffbe8,#fff);padding:4px 18px 14px}
