@@ -163,6 +163,8 @@ for rep,groups in SUBJ.items():
 <div class="sidx" id="sidx"><div class="sxbar"><h3>Your learning index</h3>'''+(f'<button type="button" data-x="new" aria-pressed="false">New only ({nn})</button>' if nn else '')+'''<button type="button" data-x="open">Expand all</button><button type="button" data-x="shut">Collapse all</button><a href="#alltopics">Done and not done →</a><a href="#quiz">Quiz desk →</a></div>
 '''+f'''<p class="sxt"><span><b>{TOT[rep][0]}</b> subjects</span><span><b>{tot}</b> topics</span><span class="sxrd"><b data-x="read">0</b> read</span>{''.join(f'<a href="../{r}/">{NM[r]}: {TOT[r][0]} subjects, {TOT[r][1]} topics →</a>' for r in oth)}<span class="sxsum">All reports together: <b>{sum(v[0] for v in TOT.values())}</b> subjects, <b>{sum(v[1] for v in TOT.values())}</b> topics</span></p>
 '''+'\n'.join(o)+f'\n</div>\n<script>{JS}</script>\n'
+    if rep=='nontech':  # its front page is the All topics page, so only the links to the other pages are needed here
+        idx='\n<style>.sxt{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 14px;font-size:15px;line-height:1.5}.sxt a{color:#8a5a00;font-weight:600}</style>\n<p class="sxt"><a href="#quiz">Quiz desk →</a>'+''.join(f'<a href="../{r}/">{NM[r]}: {TOT[r][0]} subjects, {TOT[r][1]} topics →</a>' for r in oth)+'</p>\n'
     s=between(s,'SUBJIDX',idx)
     s=between(s,'SUBJECTS','\n<script>/*SUBJECTS*/window.TGSUBJ='+json.dumps(groups,ensure_ascii=False,separators=(',',':'))+''';
 /* the parts of one subject: [{name,arts}] — by data-part, else by section name */

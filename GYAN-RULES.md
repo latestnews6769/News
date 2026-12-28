@@ -135,6 +135,10 @@ Content rules the reader asked for:
 ## Spiritual report (28 Dec 2026)
 - The reader asked for a separate page because she uses it often. `spiritual/index.html` has the panes `sp`, `bk`, `pu`, `dh` with their summaries, quiz questions and revision cards. It uses the same marked blocks as the other two reports, so a change to a shared block goes into `tech/`, `nontech/` and `spiritual/` (HELANG, EWSTATIC, EWGO and `maps.js` are not needed there).
 - `<!--SPGO-->` in the `<head>` of `nontech/index.html` sends old spiritual links (`#pb12`, `#bk3`, `#sp-…`, `#mangal`, `#s-pb5` …) to `spiritual/`. Keep it. A new spiritual id must match its pattern only if it was ever published under `nontech/`.
-- Front page: the Navkar mantra box (`#spnav`, with the link to her jaap PDF in Drive) stays first, then "where you stopped" (`/*SPCONT*/`), then the subject index.
+- Front page: the Navkar mantra box (`#spnav`) stays first. It links to her jaap counter in the other repo (`6769261226/c4fef9fd-…/`, the synced copy, never `2f8cc595-…`) and shows its count (`/*SPJAAP*/`: read only, from `navkar-jaap-v1` in this browser and `navkar.json` in her private sync repo; never write there, never put the count in the page file). No Drive PDF link here: she did not want it. The box stays first, then "where you stopped" (`/*SPCONT*/`), then the subject index.
 - Spiritual topics count towards the **non-tech daily goal** (label "Non-tech + Spiritual"), so old streaks stay the same. Reading time from before the split was saved under `nontech`; PROGPAGE and `learn/gyan.js` give it back to Spiritual by article id.
 - Search uses the key `s` for this report. `build_index.py` and `build_search.py` read all three reports.
+
+## Non-tech front page = All topics (28 Dec 2026)
+- The reader asked for no intro text (edition line, headline, description, "Open ☰ …") on the non-tech front page. Never put it back.
+- The front pane holds the All topics view itself (`#alltopics`, `#alov`: % done, filters, search, subjects with progress bars), so there is no separate `allt` pane in `nontech/`. `build_index.py` writes only the links to the quiz and the other reports between the SUBJIDX markers there.

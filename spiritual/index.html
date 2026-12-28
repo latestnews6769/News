@@ -209,17 +209,30 @@ figure.pf .fsl{margin:0 auto}
 #spnav .mn{font-size:clamp(21px,3.2vw,30px);line-height:1.75;font-weight:600}
 #spnav p{margin:12px auto 0;max-width:62ch;font-size:16px;line-height:1.7;color:#5b4a3c}
 #spnav .jp,#spcont a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:99px;background:#ffe27a;color:#3a2c00;font-weight:700;font-size:15.5px;text-decoration:none}
-#spnav .jp{margin-top:14px}#spnav small{display:block;margin-top:8px;font-size:13px;color:#6f6257}
+#spnav .jp{margin-top:14px}
+#spjp{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:16px;font-size:16px;color:#5b4a3c}#spjp[hidden]{display:none}#spjp b{font-size:22px;color:#7a2e0e;font-variant-numeric:tabular-nums}
 #spcont{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 4px;font-size:16px}#spcont[hidden]{display:none}#spcont a{line-height:1.4;border-radius:22px}
 #leadfig{display:none}
 </style>
   <div id="spnav" lang="hi"><h2>णमोकार महामंत्र</h2>
     <div class="mn">णमो अरिहंताणं<br>णमो सिद्धाणं<br>णमो आयरियाणं<br>णमो उवज्झायाणं<br>णमो लोए सव्वसाहूणं</div>
     <p>अरिहंतों को नमस्कार, सिद्धों को नमस्कार, आचार्यों को नमस्कार, उपाध्यायों को नमस्कार, लोक के सभी साधुओं को नमस्कार।</p>
-    <a class="jp" href="https://drive.google.com/file/d/1rAZg5gIPSzPy_w33-ckVyk1y_DvGZOw2/view" target="_blank" rel="noopener">जाप की PDF खोलें</a><small lang="en">Opens only with the owner’s Google account</small>
+    <div id="spjp" hidden></div>
+    <a class="jp" href="../../6769261226/c4fef9fd-8e94-4afd-89fd-cd12d3f140a1/">जाप काउंटर खोलें</a>
   </div>
   <div id="spcont" hidden><b></b><a></a></div>
   <div class="fig" id="leadfig"><svg></svg></div>
+<script>/*SPJAAP — the count of the jaap counter, read only: this browser's copy first, then her private sync file (the same setup as the progress sync). Never writes to it.*/
+(()=>{const box=document.getElementById('spjp'),J=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},ok=k=>/^\d{4}-\d{2}-\d{2}$/.test(k),f=n=>n.toLocaleString('en-IN');
+const local=()=>{const d=(J('navkar-jaap-v1')||{}).days||{},o={};for(const k in d)if(ok(k))o[k]=Math.max(0,+d[k]||0);return o};
+const show=d=>{const n=new Date(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),t=Object.values(d).reduce((a,b)=>a+b,0);box.hidden=!t;
+ if(t)box.innerHTML='<span>कुल <b>'+f(t)+'</b> / 10,00,000</span><span>आज <b>'+f(d[k]||0)+'</b></span>'};
+let busy=false,at=0;
+const pull=async()=>{const c=J('gs-sync');if(!c||!c.token||busy||Date.now()-at<4000)return;busy=true;at=Date.now();
+ try{const r=await fetch('https://api.github.com/repos/'+(c.repo||'latestnews6769/6769261226-d')+'/contents/navkar.json',{cache:'no-store',headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});if(!r.ok)throw 0;
+  const j=await r.json(),u=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),x=>x.charCodeAt(0))))['data/users/me']||{},d=local();for(const k in u)if(ok(k))d[k]=Math.max(0,+u[k].count||0);show(d)}catch(e){}busy=false};
+const go=()=>{if(!at)show(local());pull()};go();['pageshow','focus','gyan-synced'].forEach(e=>addEventListener(e,go));
+addEventListener('storage',e=>{if(e.key==='navkar-jaap-v1')show(local())});setInterval(()=>{if(document.visibilityState==='visible')pull()},60000)})();</script>
 <script>/*SPCONT — the topic you were reading last, else the first one not ticked*/
 document.addEventListener('DOMContentLoaded',()=>{const J=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}};
 const box=document.getElementById('spcont'),as=[...document.querySelectorAll('#report .pane>article[id]')].filter(a=>a.querySelector('h2'));
