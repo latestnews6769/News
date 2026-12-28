@@ -107,5 +107,5 @@ addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slic
     sub("l.textContent=nm(t)};","l.textContent=t.querySelector('.rd[data-title]').dataset.title};")
     if G['out'].startswith('nontech'):
         sub("'जहाँ छोड़ा था:':'यहाँ से शुरू करें:'","'Where you stopped:':'Start here:'")
-        s=s.replace('<footer class="wrap">Spiritual Gyan','<footer class="wrap">Non-Tech Gyan').replace('data-g="spi">Spiritual ▾','data-g="spi">NCERT ▾')
+        s=re.sub(r'<footer class="wrap">[\s\S]*?</footer>','<footer class="wrap">NCERT History and Geography textbooks, Hindi and English paragraph by paragraph. For private study.</footer>',s,count=1).replace('data-g="spi">Spiritual ▾','data-g="spi">NCERT ▾')
     open(ROOT+'/'+G['out'],'w',encoding='utf-8').write(s);print(G['out'],'books',len(BK),'chapters',tot,'bytes',len(s.encode()))
