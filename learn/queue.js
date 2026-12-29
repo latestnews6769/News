@@ -74,8 +74,10 @@ const css=document.createElement('style');css.textContent=`
 #report .pane>article>header.gqt{position:relative}
 /* clear of the side tools at the right edge; the empty .gqsp keeps the title from running under the button */
 #report .gqsp{float:right;width:100px;height:44px}
+@media(max-width:1240px){#report .gqsp{width:122px}}
 #report .pane>article>header.gqt>.gqd{position:absolute;right:48px;top:0;width:44px;height:44px;border:1.5px solid #e3bf3d;background:#fff;z-index:2}
 #report .pane>article>header.gqt>.gqd.in{border-color:#7cc987;background:#e3f6e5}
+@media(max-width:1240px){#report .pane>article>header.gqt>.gqd{right:72px}}
 @media(max-width:640px){#report .gqsp{width:138px}#report .pane>article>header.gqt>.gqd{right:92px}}
 #gqbtn{position:relative;text-decoration:none}#gqbtn b{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;border-radius:99px;background:#0b6b19;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center}#gqbtn b:empty{display:none}
 #gqmenu,#gqpan,#gqnext,#gqtoast,.gqui{font:15px/1.45 Inter,"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;color:#25273a;text-align:left}
