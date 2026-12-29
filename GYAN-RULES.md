@@ -190,3 +190,8 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 - Speed = time / pages read; a section with 5 or more pages read uses its own speed, others her overall speed. Topics ticked with under 10 seconds a page are left out.
 - **Daily log fix:** until 29 Dec 2026 the ACTIVITY block lost about 5 of every 6 seconds in `tg-day-v1`. New days carry `v:2`; on a day begun by the old log, `f` holds the correctly counted part. `tgFixDays` (ACTIVITY block) and `fixDays` (`gyan.js`) scale only the old entries when shown, using `tg-time-v1`. Keep both the same, and never rewrite the saved days.
 - Raise `gyan.js?v=` in `learn/index.html` and `learn/progress.html` whenever `gyan.js` changes.
+
+## C# roadmap (`csrm`, 29 Dec 2026)
+- First topic of the C# section (`data-part="Roadmap"` in the pane `csb`, text in `tech/g/csrm.json`): every C# topic on its own line, with a link to its lesson and the guide's name. A topic with no guide stays as plain text (the reader asked).
+- When a guide is added for a plain topic, turn its line into a link. Links use lesson ids (`<article id>-n<number>`), so check them after changing the headings of a guide.
+- The `/*CSRM*/` style and script sit just before the article. No code practice here: it is a list, not a guide.
