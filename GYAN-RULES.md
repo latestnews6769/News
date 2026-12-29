@@ -194,6 +194,7 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 ## C# roadmap (`csrm`, 29 Dec 2026)
 - First topic of the C# section (`data-part="Roadmap"` in the pane `csb`, text in `tech/g/csrm.json`): every C# topic on its own line, with a link to its lesson and the guide's name. A topic with no guide stays as plain text (the reader asked).
 - When a guide is added for a plain topic, turn its line into a link. Links use lesson ids (`<article id>-n<number>`), so check them after changing the headings of a guide.
+- Every topic has a checkbox (`.crk`), saved in `tg-mem-v1` as `cs:<topic>/<subtopic>` in lower case; never change that form, or the ticks are lost. A new line needs one too. Boxes on the headings have no key: they follow the lines under them.
 - The `/*CSRM*/` style and script sit just before the article. No code practice here: it is a list, not a guide.
 
 ## Jain calendar 2027 (`tithi27`, 29 Dec 2026)

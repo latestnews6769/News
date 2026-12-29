@@ -2710,8 +2710,27 @@ def good_decorator(func):
 #csrm .crm a:hover{background:#fff6cf}
 #csrm .crm span{color:#6b6f86}
 #csrm .crm small{margin-left:auto;font-size:13px;color:#6b6f86;text-align:right}
-@media(max-width:760px){#csrm .crm>div{display:block}#csrm .crm small{display:block;text-align:left}}
+#csrm .crk{appearance:auto;flex:none;width:20px;height:20px;margin:0;accent-color:#16a34a;cursor:pointer;align-self:center}
+#csrm :is(h3,h4)>.crk{margin:0 10px 0 4px;vertical-align:-3px}
+#csrm .crk:focus-visible{outline:3px solid #e3bd3f;outline-offset:2px}
+#csrm .crm>.ok a,#csrm .crm>.ok span{color:#6b6f86;font-weight:400}
+@media(max-width:760px){#csrm .crm>div{display:grid;grid-template-columns:20px minmax(0,1fr)}#csrm .crm small{grid-column:2;margin:0;text-align:left}}
 </style>
+<script>/*CSRM: a checkbox before every topic, saved with the memorised ticks (tg-mem-v1, keys "cs:topic/subtopic"), so it syncs between devices*/
+(()=>{const MK='tg-mem-v1',get=()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){return {}}};
+const all=(r,q)=>[...r.querySelectorAll(q)];
+/* what a heading box covers: everything up to the next heading of the same level or above */
+const under=x=>{const A=document.getElementById('csrm'),L=all(A,'.crk'),i=L.indexOf(x),h=x.parentElement.tagName,o=[];for(let j=i+1;j<L.length;j++){const t=L[j].parentElement.tagName;if(t==='H3'||t===h)break;if(L[j].dataset.k)o.push(L[j])}return o};
+const paint=()=>{const A=document.getElementById('csrm');if(!A)return;const M=get();
+ all(A,'.crk[data-k]').forEach(x=>{x.checked=!!M[x.dataset.k];x.parentElement.classList.toggle('ok',x.checked)});
+ all(A,'.crk:not([data-k])').forEach(x=>{const u=under(x),n=u.filter(y=>y.checked).length;x.checked=n>0&&n===u.length;x.indeterminate=n>0&&n<u.length})};
+/* pressing a box must not fold its heading */
+addEventListener('click',e=>{if(e.target.matches&&e.target.matches('#csrm .crk'))e.stopPropagation()},true);
+document.addEventListener('change',e=>{const x=e.target;if(!x.matches||!x.matches('#csrm .crk'))return;const on=x.checked,M=get(),at=new Date().toISOString();
+ (x.dataset.k?[x]:under(x)).forEach(y=>{const k=y.dataset.k;if(!on)delete M[k];else if(!M[k])M[k]={at}});
+ try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}paint()});
+document.addEventListener('tg-body',e=>{if(e.detail.id==='csrm')paint()});['storage','gyan-synced'].forEach(v=>addEventListener(v,paint))})();
+</script>
 <script>/*CSRM: the first press on a lesson of a guide that is not loaded yet: open the guide, then go to the lesson when its headings are ready*/
 document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('#csrm .crm a');if(!l||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  const id=l.hash.slice(1),m=id.match(/^(.+)-[Lsxn]\d+$/);if(!m||document.getElementById(id))return;e.preventDefault();location.hash=m[1];
