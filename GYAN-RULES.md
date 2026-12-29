@@ -188,6 +188,7 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 ## Combined progress page (`learn/progress.html`, rebuilt 29 Dec 2026)
 - The reader asked for one page for all reports: today, this week, this month and so far (time, pages, topics finished), what was read on any day by section and topic, and the time left per section at her own speed. Laid out like her Navkar progress sheet. Keep it simple and in this order.
 - Nothing is typed in. Topics, sections and page counts come from the reports (`data-npg`, `FAM` in `gyan.js`) and `tools/books.json` / `tools/ncert.json`, so new topics appear by themselves. It redraws when saved progress changes.
+- Pressing a tile (Today, This week, This month, So far) or a day shows that time's details in the card at the top (`#hero`, `heroKv`) and in "What I read". Only "So far" shows the overall figures there (she asked).
 - Speed = time / pages read; a section with 5 or more pages read uses its own speed, others her overall speed. Topics ticked with under 10 seconds a page are left out.
 - **Daily log fix:** until 29 Dec 2026 the ACTIVITY block lost about 5 of every 6 seconds in `tg-day-v1`. New days carry `v:2`; on a day begun by the old log, `f` holds the correctly counted part. `tgFixDays` (ACTIVITY block) and `fixDays` (`gyan.js`) scale only the old entries when shown, using `tg-time-v1`. Keep both the same, and never rewrite the saved days.
 - Raise `gyan.js?v=` in `learn/index.html` and `learn/progress.html` whenever `gyan.js` changes.
