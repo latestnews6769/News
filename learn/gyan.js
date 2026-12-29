@@ -77,7 +77,7 @@
   function minutes(st, k, rep) { const o = st.days[k]; if (!o) return 0; if (rep === 'tech' && o.r) return (o.r.tech || 0) / 60; if (rep && o.r) { /* until 28 Dec 2026 spiritual reading was saved under nontech */ let a = 0; for (const id in (o.a || {})) if (/^(pb\d+|sp-.+|bk\d+|mangal)$/.test(id)) a += o.a[id]; const w = o.r.spiritual || 0, old = Math.min(o.r.nontech || 0, Math.max(0, a - w)); return (rep === 'spiritual' ? w + old : (o.r.nontech || 0) - old) / 60 } if (rep) { return 0 } return (o.s || 0) / 60 }
 
   /* ---- backup / move progress between devices ---- */
-  const SYNC_KEYS = ['tg-read-v1', 'tg-time-v1', 'tg-qc-v1', 'tg-day-v1', 'tg-done-v1', 'tg-goal-v1', 'tg-hl-v1', 'tg-cm-v1', 'tg-mem-v1', 'tg-pct-v1', 'tg-rev', 'tg-cz-v1', 'gs-read'];
+  const SYNC_KEYS = ['tg-read-v1', 'tg-time-v1', 'tg-qc-v1', 'tg-day-v1', 'tg-done-v1', 'tg-goal-v1', 'tg-hl-v1', 'tg-cm-v1', 'tg-mem-v1', 'tg-pct-v1', 'tg-rev', 'tg-cz-v1', 'gs-read', 'tg-queue-v1'];
   function snapshot() { const o = {}; SYNC_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v != null) o[k] = v }); return o }
   function mergeVal(a, b) {
     if (a === undefined) return b; if (b === undefined) return a;
@@ -89,7 +89,8 @@
   function applySnapshot(snap) {
     let n = 0;
     for (const k in snap) { if (!SYNC_KEYS.includes(k)) continue; let mine = null, theirs = null; try { mine = JSON.parse(localStorage.getItem(k) || 'null') } catch (e) { } try { theirs = JSON.parse(snap[k]) } catch (e) { continue }
-      const m = mine == null ? theirs : mergeVal(mine, theirs); localStorage.setItem(k, JSON.stringify(m)); n++ }
+      if (k === 'tg-queue-v1' && mine && window.tgQueue) { window.tgQueue.merge(mine, theirs); theirs = null } /* reading lists: the newer change wins */
+      const m = mine == null ? theirs : theirs == null ? mine : mergeVal(mine, theirs); localStorage.setItem(k, JSON.stringify(m)); n++ }
     return n;
   }
   async function pack(obj) {

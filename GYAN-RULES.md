@@ -212,3 +212,10 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 - The book's code stays folded ("Show the C# code"). 24 wrong programs or outputs of the book are corrected in `tools/dsa/fix.py`; the PDFs in Drive still have them.
 - Scripts are in `tools/dsa/` (order: match, dump, parse, prog, fix, maps, conv, mine, ver, build, verlab, add; they expect a work folder). `verlab.py` runs every solution, starter and program exactly as the page sends them: run it after any change. Then the usual builds, `build_pages.py` last.
 - `build_search.py` keeps only 40 words of each of these problems, so `search.json` stays small.
+
+## Reading lists (`<!--QUEUE-->`, `learn/queue.js`, `learn/list.html`, 29 Dec 2026)
+- She asked for this, like a playlist: ⋮ at the right of every topic in the lists (index, All topics, System Design list, ☰ menu, search, progress lists) and at the top right of every open topic: Read next, Add to end of queue, her own named lists. After a topic is ticked Done, "Up next" opens the next one after 10 seconds; any scroll, key or press stops the clock, and it does not start when the day's goal has just been met.
+- One file for all pages: `learn/queue.js`. After a change raise `?v=` in `tools/build_pages.py` (`QUEUE`), the six reader pages, and `learn/index.html`, `progress.html`, `list.html`. New topics get the ⋮ by themselves.
+- Saved in `tg-queue-v1` and synced to `gyan-list.json` in her private repo by its own code (newer change of each entry wins). **Never add the key to the GYANSYNC keys.** Topics are named `<page>#<article id>` (`tech/#scale`), so article ids must not change.
+- Anything put inside an article must have no text (dots are drawn with CSS): highlights count characters.
+- The goal is per list (3 a day to start with) and is separate from the daily goal on Home.

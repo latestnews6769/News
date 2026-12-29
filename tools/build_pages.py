@@ -7,6 +7,7 @@ Needs: pip playwright with chromium."""
 import json,os,re,sys
 from playwright.sync_api import sync_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));PRIV=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(ROOT),'6769261226-d')
+QUEUE='<!--QUEUE--><script src="../learn/queue.js?v=1" defer></script><!--/QUEUE-->\n' # reading lists; raise v when learn/queue.js changes (also in learn/*.html)
 PAGES=['tech/index.html','nontech/index.html','nontech/english.html','spiritual/index.html','spiritual/books.html','nontech/books.html']
 BLOCK=open(ROOT+'/tools/pages_block.html',encoding='utf-8').read();HEAD=open(ROOT+'/tools/pages_head.html',encoding='utf-8').read()
 rd=lambda p:open(ROOT+'/'+p,encoding='utf-8').read()
@@ -47,4 +48,5 @@ with sync_playwright() as p:
         s=re.sub(r'<!--PAGES-->[\s\S]*?<!--/PAGES-->\n?','',s);s=re.sub(r'<script>/\*PGCOUNT[\s\S]*?</script>\n','',s)
         s=ART.sub(one,s);s=lists(s);i=s.index('</head>');s=s[:i]+HEAD+s[i:]
         i=s.rindex('<!--PVDOC-->') if '<!--PVDOC-->' in s else s.rindex('</body>');s=s[:i]+BLOCK+s[i:]
+        s=re.sub(r'<!--QUEUE-->.*?<!--/QUEUE-->\n?','',s);i=s.rindex('</body>');s=s[:i]+QUEUE+s[i:]
         open(ROOT+'/'+path,'w',encoding='utf-8').write(s);print(path,n,'topics',tot,'pages')
