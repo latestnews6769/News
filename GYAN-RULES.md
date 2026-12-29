@@ -219,3 +219,9 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 - Saved in `tg-queue-v1` and synced to `gyan-list.json` in her private repo by its own code (newer change of each entry wins). **Never add the key to the GYANSYNC keys.** Topics are named `<page>#<article id>` (`tech/#scale`), so article ids must not change.
 - Anything put inside an article must have no text (dots are drawn with CSS): highlights count characters.
 - The goal is per list (3 a day to start with) and is separate from the daily goal on Home.
+
+## System Design: 38 easy guides (`sdg11` … `sdg77`, pane `sdg`, 30 Dec 2026)
+- She asked for guides for all 38 interview designs, with the same index as her Drive folder: 1 Fundamentals, 2 Real-time, 3 Feeds, Media, Storage, 4 Location, 5 Transactions, 6 Search, Data, ML, 7 Infrastructure. The id is `sdg` + the guide number without the dot (6.5 → `sdg65`); the tick is the Drive id of its PDF. Never change these.
+- The title keeps the guide number ("Guide 6.5 · Recommendations …"), `data-part` is its group. New guides go at the end of their group with the next number.
+- Same format as the holiday guides (`/*HOLG*/`, `gtoc`, anchors `<id>-s<n>` and `<id>-L<n>`). "guide 7.5" inside a text is a link to that guide. All programs are Python and were run; the output boxes are real. The older topics on the same designs stay.
+- The roadmap (`sdrm`) lists them in Stage 7 with keys `sd:easy guides/<number> <name>`.

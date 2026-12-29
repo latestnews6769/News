@@ -11,7 +11,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # in the order the sections have in the page. Subjects are numbered 1, 2, 3 … in this order and the topics of
 # subject 3 are numbered 3.1, 3.2 … — this script writes those numbers into the pages, so never type them by hand.
 SUBJ={'tech':[['Subjects',[
- ['System Design',['sd','sdi','sda','sdr','sdeb','sder']],
+ ['System Design',['sd','sdi','sda','sdr','sdeb','sder','sdg']],
  ['Python',['py']],
  ['C#',['csb','cv2','cv3','csa','cv5','cv6','csl','csd','cst','csy','csm','csp','csh']],
  ['Design Patterns',['dp','dpp','dpg']],['Machine Learning',['ml']],['DSA',['dsa']],
