@@ -40091,15 +40091,15 @@ addEventListener('storage',paint);addEventListener('gyan-synced',paint);addEvent
 </style>
 <script>/*LAB*/
 /* runnable code: files in tech/lab/. run.js draws the code boxes; the editor loads on the first Edit or Practice. */
-(()=>{let base=null,ready=null;const V='6';
+(()=>{let base=null,ready=null;const V='7';
 const js=u=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
 const css=u=>new Promise((ok,no)=>{const x=document.createElement('link');x.rel='stylesheet';x.href=u;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
 const run=()=>base||(base=js('lab/run.js?v='+V).catch(e=>{base=null;throw e}));
 const get=()=>ready||(ready=Promise.all([css('lab/cm.min.css'),css('lab/lab.css?v='+V),js('lab/cm.min.js'),run()]).then(()=>js('lab/lab.js?v='+V)).catch(e=>{ready=null;throw e}));
 window.LABOPEN=(id,what,at)=>get().then(()=>LAB.open(id,what,at)).catch(()=>alert('The editor could not load. Check your internet and try again.'));
-const need=()=>{const a=document.getElementById(decodeURIComponent(location.hash.slice(1))),c=a&&a.closest('article');if(c&&c.querySelector('.runbox'))run().then(()=>LABX.paint(),()=>{})};
+const need=()=>{const c=document.querySelector('#report .solo-on')||(document.getElementById(decodeURIComponent(location.hash.slice(1)))||document.body).closest('article');if(c&&c.querySelector('.runbox:not([data-on])'))run().then(()=>LABX.paint(),()=>{})};document.addEventListener('tg-lazy',()=>setTimeout(need,60));
 need();addEventListener('hashchange',()=>setTimeout(need,60));
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.labrun button');if(!b)return;b.disabled=true;LABOPEN(b.dataset.for,'P1',b).finally(()=>b.disabled=false)})})();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.labrun button');if(!b)return;b.disabled=true;LABOPEN(b.dataset.for,b.dataset.task||'P1',b).finally(()=>b.disabled=false)})})();
 </script>
 <!--/LAB-->
 <!--HLMIN-->

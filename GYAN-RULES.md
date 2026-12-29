@@ -100,13 +100,15 @@ Content rules the reader asked for:
 ## Highlighter bar folds away (`<!--HLMIN-->…<!--/HLMIN-->`, 23 Dec 2026)
 - Both reports, just before PROGPAGE. The bar starts as a small tab at the left edge with an arrow to open and close it (`tg-pen-min`). Copy it byte-for-byte; never show the full bar by default.
 
-## Code practice, sample on csa41 only (`<!--LAB-->…<!--/LAB-->`, 23 Dec 2026)
-- `tech/lab/run.js` draws a real code box with Run, Edit and Practice in place of each code picture; `lab.js` + `lab.css` are the editor panel; `cm.min.*` is CodeMirror 5 (MIT); `tech/lab/<article id>.json` holds that guide's programs, tasks, Main methods and solutions.
-- Never hide Run by screen width: the reader zooms the browser, which makes a laptop look narrow. The panel sits beside the guide from 800px and covers it below that.
-- In the guide, `<div class="runbox" data-for="csa41" data-prog="L1">` wraps the original picture (`crop` keeps its diagram part, `gone` hides it). The picture shows only if run.js cannot load. Boxes live in a shadow root, so saved highlights keep their place.
-- While writing, the code fills the panel and the output and input are hidden; Run or the Show button opens them, and typing hides them again. Full screen (all three tabs) puts the output beside the code. The reader asked for both.
-- Code runs on Compiler Explorer (godbolt.org, .NET 10). Take code from the original PDF's text, never from the picture, and compile and run every program, starter and solution before publishing.
-- Saved in `tg-code-v1` on the device only. Do not add it to other guides until the reader approves the sample.
+## Code practice in all C# topics (`<!--LAB-->…<!--/LAB-->`, 29 Dec 2026)
+- `tech/lab/run.js` draws a real code box with Run, Edit and Practice in place of each program; `lab.js` + `lab.css` are the editor panel; `cm.min.*` is CodeMirror 5 (MIT); `tech/lab/<article id>.json` holds that guide's programs and tasks.
+- Made by `tools/csharp/` (run in a work folder: `run1.py` pulls every code block out and compiles it with `chk/` (needs dotnet-sdk-10.0), `run2.py` rescues loose Main methods, `build_lab.py` writes the json files and the boxes). Start from the guide text **before** boxes were added (commit 4a237ff), kept in `base/`. Then run `tools/build_pages.py`.
+- Only programs that compile, run and print something get a Run box. Blocks that need NuGet packages or a server (EF Core, ASP.NET, DI container, xUnit) stay as plain code.
+- Two kinds of tasks: old ones with a Main and checks (csa41), and output tasks: `want` is the output of the solution, `cmp` 0 = same lines, 1 = any order, 2 = any order and numbers can differ; `need` = words the code must use when the starter already prints the right output. Every solution is run 4 times, twice with plain culture settings, and a task whose output cannot be checked is left out.
+- My own tasks are in `tools/csharp/my/*.txt`: `=== topic`, `@L5 Title`, description, `? hint`, `---`, then the solution with `⟦answer⟧starter text⟧` marks.
+- The original `pre` blocks stay in the text (hidden when the box is live), so saved highlights keep their place. Boxes live in a shadow root. In the guide, `csa41` still wraps pictures (`crop`, `gone`).
+- Never hide Run by screen width: the reader zooms the browser. The panel sits beside the guide from 800px and covers it below that. While writing, the code fills the panel; Run or the Show button opens the output, and typing hides it again. Full screen puts the output beside the code. The reader asked for both.
+- Code runs on Compiler Explorer (godbolt.org, .NET 10). Raise `V` in the LAB script whenever `run.js`, `lab.js` or `lab.css` changes. Saved in `tg-code-v1` on the device only.
 
 ## Coding report (23 Dec 2026)
 - `coding/` is the owner's own coding report, complete and unchanged (she asked for it to be public). Never edit it by hand: update it with `tools/coding_report.py <folder with coding-summary.html and sol/>`. The files come from her Drive folder `Spiritual/Other/Learning/Summary`.

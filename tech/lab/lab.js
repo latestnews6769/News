@@ -9,8 +9,11 @@ el.innerHTML='<div class="l-grip" title="Drag to resize"></div><div class="l-top
 document.body.appendChild(el);const $=s=>el.querySelector(s);
 const cm=CodeMirror($('.l-ed'),{mode:'text/x-csharp',lineNumbers:true,lineWrapping:true,indentUnit:4,tabSize:4,autoCloseBrackets:true,matchBrackets:true,styleActiveLine:true,
  extraKeys:{'Ctrl-Enter':()=>run(),'Cmd-Enter':()=>run(),'Ctrl-/':'toggleComment','Cmd-/':'toggleComment',Tab:c=>c.somethingSelected()?c.indentSelection('add'):c.replaceSelection('    ')}});
+const MY='class Program\n{\n    static void Main()\n    {\n        // Console.ReadLine() reads the Input box, one line at a time\n        string name = Console.ReadLine() ?? "friend";\n        int count = int.Parse(Console.ReadLine() ?? "2");\n\n        for (int i = 1; i <= count; i++)\n            Console.WriteLine($"{i}. Hello {name}");\n    }\n\n    // write your code here\n}';
 let A=null,D=null,mode='g',item=null,file='code',outTab='out',last={},busy=null,mark=[];
 const pick={g:'L1',p:'P1',m:'M'};
+const same=(o,t)=>{const N=x=>x.replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(Boolean),f=x=>{let a=N(x);if(t.cmp>=2)a=a.map(l=>l.replace(/\d+([.,]\d+)*/g,'#'));if(t.cmp>=1)a=a.sort();return a.join('\n')};return f(o)===f(t.want)};
+const bare=c=>c.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g,'');
 /* writing: the code fills the panel. Run (or the Show button) brings up the output and the input; typing hides them again, unless opened by hand */
 let shown=false,pinned=false;
 function panel(v,pin){shown=v;pinned=!!pin;el.classList.toggle('showout',v);const b=$('[data-a=io]');if(b){b.textContent=(v?'Hide ':'Show ')+(mode==='m'?'input and output':'output');b.setAttribute('aria-expanded',v)}cm.refresh();cm.scrollIntoView(null,40)}
@@ -20,25 +23,25 @@ function full(v){el.classList.toggle('full',v);const b=$('.l-full');b.textConten
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement!==el&&el.classList.contains('full'))full(false);cm.refresh()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('full')&&!document.fullscreenElement)full(false)},true);
 const key=f=>A+':'+item.id+(f==='main'?':main':'');
-const orig=f=>mode==='g'?item.code:mode==='m'?D.my:f==='main'?item.main:f==='sol'?item.sol:item.start;
+const orig=f=>mode==='g'?item.code:mode==='m'?(D.my||MY):f==='main'?item.main:f==='sol'?item.sol:item.start;
 const text=f=>f==='sol'?item.sol:(S.c[key(f)]??orig(f));
 const clear=()=>{mark.forEach(l=>cm.removeLineClass(l,'background','errl'));mark=[]};
 let setting=false;const load=()=>{clear();setting=true;cm.setValue(text(file));cm.clearHistory();cm.setOption('readOnly',file==='sol');setting=false;cm.refresh()};
 cm.on('change',()=>{if(setting||file==='sol')return;clear();if(shown&&!pinned)panel(false);const v=cm.getValue();if(v===orig(file))delete S.c[key(file)];else S.c[key(file)]=v;save()});
-function show(){item=mode==='g'?D.programs.find(p=>p.id===pick.g):mode==='p'?D.tasks.find(t=>t.id===pick.p):{id:'M'};file='code';outTab='out';
- el.querySelectorAll('.l-tab').forEach(b=>{b.classList.toggle('on',b.dataset.m===mode);b.setAttribute('aria-pressed',b.dataset.m===mode)});
+function show(){if(mode==='g'&&!D.programs.length||mode==='p'&&!D.tasks.length)mode='m';item=mode==='g'?D.programs.find(p=>p.id===pick.g)||D.programs[0]:mode==='p'?D.tasks.find(t=>t.id===pick.p)||D.tasks[0]:{id:'M'};file='code';outTab='out';
+ el.querySelectorAll('.l-tab').forEach(b=>{b.classList.toggle('on',b.dataset.m===mode);b.setAttribute('aria-pressed',b.dataset.m===mode);b.hidden=b.dataset.m==='g'&&!D.programs.length||b.dataset.m==='p'&&!D.tasks.length});
  $('.l-pick').style.display=mode==='m'?'none':'';
- $('select').innerHTML=mode==='g'?D.programs.map(p=>'<option value="'+p.id+'">'+p.id+' · '+esc(p.title)+'</option>').join(''):mode==='p'?D.tasks.map((t,i)=>'<option value="'+t.id+'">'+(S.done[A+':'+t.id]?'✓ ':'')+(i+1)+'. '+esc(t.title)+' ('+t.lesson+')</option>').join(''):'';
+ $('select').innerHTML=mode==='g'?D.programs.map(p=>'<option value="'+p.id+'">'+(p.id[0]==='G'?'':p.id+' · ')+esc(p.title)+'</option>').join(''):mode==='p'?D.tasks.map((t,i)=>'<option value="'+t.id+'">'+(S.done[A+':'+t.id]?'✓ ':'')+(i+1)+'. '+esc(t.title)+(t.want!=null&&!t.at?'':t.lesson?' ('+(t.at||t.lesson)+')':'')+'</option>').join(''):'';
  $('select').value=item.id;$('.l-cnt').textContent=mode==='p'?D.tasks.filter(t=>S.done[A+':'+t.id]).length+' of '+D.tasks.length+' solved':'';
  $('.l-desc').textContent=mode==='p'?item.desc:mode==='m'?'A blank program to try anything. Main is ready. It reads your input lines from Show input and output.':item.note||'';$('.l-desc').style.display=mode==='g'&&!item.note?'none':'';
- $('.l-inp').style.display=mode==='m'?'':'none';$('.l-inp textarea').value=S.in[A]??D.input;$('.l-hint').hidden=true;
+ $('.l-inp').style.display=mode==='m'?'':'none';$('.l-inp textarea').value=S.in[A]??D.input??'Asha\n3';$('.l-hint').hidden=true;
  $('.l-bar').innerHTML='<button class="l-run" title="Ctrl + Enter">▶ Run</button>'+(mode==='p'?'<button data-a="hint">Hint</button><button data-a="sol">Solution</button>':'')+'<button data-a="reset">Reset</button><button data-a="copy">Copy</button><button data-a="io"></button><small>Ctrl + Enter</small>';
  files();load();out();panel(false)}
-function files(){$('.l-files').innerHTML=(mode==='p'?[['code','Your code'],['main','Main and inputs']].concat(file==='sol'?[['sol','Solution']]:[]):[['code','Program.cs']]).map(f=>'<button data-f="'+f[0]+'" class="'+(f[0]===file?'on':'')+'">'+f[1]+'</button>').join('')}
-function out(){const r=last[A+':'+item.id];$('.l-outh').innerHTML='<button data-o="out" class="'+(outTab==='out'?'on':'')+'">Output</button>'+(mode==='g'?'<button data-o="exp" class="'+(outTab==='exp'?'on':'')+'">Output in the guide</button>':'');
- $('.l-out').innerHTML=outTab==='exp'?esc(item.out)+'\n\n<span class="l-dim">Thread numbers and line order can differ.</span>':r||'<span class="l-dim">Press Run to see the output here.</span>'}
+function files(){$('.l-files').innerHTML=(mode==='p'?(item.want!=null?[['code','Your code']]:[['code','Your code'],['main','Main and inputs']]).concat(file==='sol'?[['sol','Solution']]:[]):[['code','Program.cs']]).map(f=>'<button data-f="'+f[0]+'" class="'+(f[0]===file?'on':'')+'">'+f[1]+'</button>').join('')}
+function out(){const r=last[A+':'+item.id];$('.l-outh').innerHTML='<button data-o="out" class="'+(outTab==='out'?'on':'')+'">Output</button>'+(mode==='g'||item.want!=null?'<button data-o="exp" class="'+(outTab==='exp'?'on':'')+'">'+(mode==='g'?item.ro?'Expected output':'Output in the guide':'Expected output')+'</button>':'');
+ $('.l-out').innerHTML=outTab==='exp'?esc(item.want!=null?item.want:item.out)+(item.want!=null?item.cmp>=1?'\n\n<span class="l-dim">'+(item.cmp>=2?'The order of the lines and the numbers can differ.':'The order of the lines can differ.')+'</span>':'':item.ro&&!item.var?'':'\n\n<span class="l-dim">Thread numbers and line order can differ.</span>'):r||'<span class="l-dim">Press Run to see the output here.</span>'}
 const lines=LABX.lines;
-function source(){const code=text('code');return D.usings+'#line 1 "'+(mode==='p'?'Your code':'Program.cs')+'"\n'+code+(mode==='p'?'\n#line 1 "Main"\n'+text('main')+'\n#line hidden\n'+D.check:'')+'\n#line hidden\n// run '+Date.now()}
+function source(){const code=text('code');if(mode==='p'&&item.want!=null)return (D.usings||LABX.USE)+'#line 1 "Your code"\n'+code+'\n#line hidden\n// run '+Date.now();return (D.usings||LABX.USE)+'#line 1 "'+(mode==='p'?'Your code':'Program.cs')+'"\n'+code+(mode==='p'?'\n#line 1 "Main"\n'+text('main')+'\n#line hidden\n'+D.check:'')+'\n#line hidden\n// run '+Date.now()}
 async function run(){if(busy||!D)return;const me=item,id=A+':'+item.id,m=mode,b=$('.l-run');busy=new AbortController();b.disabled=true;b.textContent='Running…';outTab='out';last[id]='<span class="l-dim">Compiling and running…</span>';clear();out();panel(true);
  const timer=setTimeout(()=>busy.abort(),60000);let h='',errs=[];
  try{const j=await LABX.post(source(),m==='m'?$('.l-inp textarea').value+'\n':'',busy.signal),B=j.buildResult||{};
@@ -47,7 +50,8 @@ async function run(){if(busy||!D)return;const me=item,id=A+':'+item.id,m=mode,b=
    h='<span class="l-no">Your code did not compile.</span>\n'+(errs.length?errs.map((e,i)=>'<button class="l-er" data-e="'+i+'">'+(e.n==='Program.cs'?'':esc(e.n)+', ')+'line '+e.l+': '+esc(e.t)+'</button>').join(''):esc(t.trim()||'The compiler gave no details.'))}
   else{const o=lines(j.stdout),er=lines(j.stderr).trim();h=o?o.split('\n').map(l=>/^\[PASS\]/.test(l)?'<span class="l-ok">✓ '+esc(l.slice(7))+'</span>':/^\[FAIL\]/.test(l)?'<span class="l-no">✗ '+esc(l.slice(7))+'</span>':esc(l)).join('\n'):'<span class="l-dim">The program printed nothing.</span>';
    if(er)h+='\n<span class="l-no">'+esc(er)+'</span>';if(j.timedOut)h+='\n<span class="l-no">Stopped: the program ran too long. Is a thread waiting forever?</span>';
-   if(m==='p'){const bad=/^\[FAIL\]/m.test(o)||er||j.timedOut||j.code;if(!bad&&/^\[PASS\]/m.test(o)){S.done[id]=S.done[id]||Date.now();save();h+='\n\n<span class="l-ok">All checks passed. Task solved.</span>'}else h+='\n\n<span class="l-dim">Not solved yet. Change your code and run it again.</span>'}
+   if(m==='p'&&me.want!=null){const ok=!er&&!j.timedOut&&!j.code&&same(o,me),miss=(me.need||[]).filter(w=>!bare(text('code')).includes(w));if(ok&&!miss.length){S.done[id]=S.done[id]||Date.now();save();h+='\n\n<span class="l-ok">✓ The output is right. Task solved.</span>'}else h+=ok?'\n\n<span class="l-dim">The output is right. Now finish the task: your code should use '+esc(miss.join(' and '))+'.</span>':'\n\n<span class="l-no">✗ Not the expected output yet.</span>\n<span class="l-dim">Expected:\n'+esc(me.want)+'</span>'}
+   else if(m==='p'){const bad=/^\[FAIL\]/m.test(o)||er||j.timedOut||j.code;if(!bad&&/^\[PASS\]/m.test(o)){S.done[id]=S.done[id]||Date.now();save();h+='\n\n<span class="l-ok">All checks passed. Task solved.</span>'}else h+='\n\n<span class="l-dim">Not solved yet. Change your code and run it again.</span>'}
    else if(!er&&!j.timedOut)h+='\n\n<span class="l-dim">Finished'+(j.execTime?' in '+j.execTime+' ms':'')+'</span>'}
  }catch(e){h='<span class="l-no">'+(e.name==='AbortError'?'No answer after 60 seconds.':'Could not reach the online compiler.')+'</span> <span class="l-dim">Check your internet and press Run again. If it keeps failing, use Copy and run it in Visual Studio.</span>'}
  clearTimeout(timer);busy=null;last[id]=h;ERR[id]=errs;const rb=$('.l-run');if(rb){rb.disabled=false;rb.textContent='▶ Run'}
@@ -62,7 +66,7 @@ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  else if(d.a==='hint'){const h=$('.l-hint');h.textContent=item.hint;h.hidden=!h.hidden;cm.refresh()}
  else if(d.a==='sol'){file='sol';files();load()}
  else if(d.a==='reset'){if(file==='sol')file='code';if(S.c[key(file)]!==undefined){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Lose my changes?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Reset'},4000);return}delete b.dataset.sure;b.textContent='Reset';delete S.c[key(file)];save()}files();load()}
- else if(d.a==='copy'){const t=mode==='p'&&file!=='sol'?text('code')+'\n\n'+text('main')+'\n\n'+D.check:cm.getValue();navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{})}});
+ else if(d.a==='copy'){const t=mode==='p'&&item.want==null&&file!=='sol'?text('code')+'\n\n'+text('main')+'\n\n'+D.check:cm.getValue();navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)},()=>{})}});
 $('select').onchange=e=>{pick[mode]=e.target.value;show()};
 $('.l-inp textarea').oninput=e=>{S.in[A]=e.target.value;save()};
 el.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.defaultPrevented){e.preventDefault();run()}});
@@ -74,7 +78,7 @@ const fit=()=>{if(el.hidden)return;W(S.w||innerWidth*.48);cm.refresh()};addEvent
 function hold(at,f){const y=at&&at.getBoundingClientRect().top;f();if(at)requestAnimationFrame(()=>scrollBy(0,at.getBoundingClientRect().top-y))}
 function close(){if(el.classList.contains('full'))full(false);const at=[...document.querySelectorAll('.solo-on .runbox')].find(x=>x.getBoundingClientRect().top>60);hold(at,()=>{el.hidden=true;document.body.classList.remove('labon')});}
 addEventListener('hashchange',()=>setTimeout(()=>{const a=document.querySelector('.solo-on');if(!el.hidden&&(!a||a.id!==A))close()},50));
-window.LAB={open:async(id,what,at)=>{if(A!==id){D=await LABX.get(id);A=id}
+window.LAB={open:async(id,what,at)=>{if(A!==id){D=await LABX.get(id).catch(()=>({programs:[],tasks:[]}));D.programs=D.programs||[];D.tasks=D.tasks||[];A=id;pick.g=(D.programs[0]||{}).id;pick.p=(D.tasks[0]||{}).id}
  hold(at,()=>{el.hidden=false;document.body.classList.add('labon');W(S.w||innerWidth*.48)});
- if(what){mode=what[0]==='P'?'p':'g';pick[mode]=what}show();cm.focus()}};
+ if(what){mode=what==='M'?'m':what[0]==='P'?'p':'g';if(mode!=='m')pick[mode]=what}show();cm.focus()}};
 })();
