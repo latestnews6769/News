@@ -118,7 +118,8 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 - Never renumber tasks: the guide's own tasks keep P1…, new ones get the next numbers. Solved marks and saved code use the number.
 - The original `pre` blocks stay in the text (hidden when the box is live), so saved highlights keep their place. Boxes live in a shadow root. In the guide, `csa41` still wraps pictures (`crop`, `gone`).
 - Never hide Run by screen width: the reader zooms the browser. The panel sits beside the guide from 800px and covers it below that. While writing, the code fills the panel; Run or the Show button opens the output, and typing hides it again. Full screen puts the output beside the code. The reader asked for both.
-- Code runs on Compiler Explorer (godbolt.org, .NET 10). Raise `V` in the LAB script whenever `run.js`, `lab.js` or `lab.css` changes. Saved in `tg-code-v1` on the device only.
+- Code runs on Compiler Explorer (godbolt.org, .NET 10). Raise `V` in the LAB script whenever `run.js`, `lab.js` or `lab.css` changes. Saved in `tg-code-v1`.
+- **Code sync** (`CODESYNC` in `lab.js`, 29 Dec 2026, she asked): code and solved marks also go to `gyan-code.json` in her private sync repo, with the same key as the progress sync. Never add `tg-code-v1` to the GYANSYNC keys: a tab with an old page would wipe it. `S.t` holds the time of each change (`c:` code, `d:` solved, `i:` input) and the newer one wins; every change of code or solved marks must call `touch()` or `setDone()`. If two devices changed the same code, the older one stays under "Other version" (`tg-code-sync`).
 
 ## Coding report (23 Dec 2026)
 - `coding/` is the owner's own coding report, complete and unchanged (she asked for it to be public). Never edit it by hand: update it with `tools/coding_report.py <folder with coding-summary.html and sol/>`. The files come from her Drive folder `Spiritual/Other/Learning/Summary`.
