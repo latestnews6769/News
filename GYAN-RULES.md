@@ -195,3 +195,8 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 - First topic of the C# section (`data-part="Roadmap"` in the pane `csb`, text in `tech/g/csrm.json`): every C# topic on its own line, with a link to its lesson and the guide's name. A topic with no guide stays as plain text (the reader asked).
 - When a guide is added for a plain topic, turn its line into a link. Links use lesson ids (`<article id>-n<number>`), so check them after changing the headings of a guide.
 - The `/*CSRM*/` style and script sit just before the article. No code practice here: it is a list, not a guide.
+
+## Jain calendar 2027 (`tithi27`, 29 Dec 2026)
+- Topic 4.2 in Dharam: her "Tirthankar Vardhaman Jain Panchang 2027" (24 pages: 12 months, then 12 pages of vidhi, muhurat, sutak and tirth lists). It opens at the current month (`/*TITHI*/` style and script beside the article).
+- The calendar is in copyright: its pictures are **only** in `books/tithi27/i/001.webp` … `024.webp` of her private sync repo and show only where sync is on. Never copy them here.
+- For a new year, add a new topic (`tithi28`) and keep this one.

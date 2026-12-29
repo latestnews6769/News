@@ -218,7 +218,7 @@ figure.pf .fsl{margin:0 auto}
 @media(max-width:900px){.rail{position:static}}
 </style>
 <header class="wrap mast">
-  <div class="meta"><span>Edition 2 · Monday, 14 December 2026</span><span>Source: your “Test” folder → Test.txt (15 links)</span><span>42 topics in this edition · 28 new + carried over · tick “I’ve read this” on each one</span></div>
+  <div class="meta"><span>Edition 2 · Monday, 14 December 2026</span><span>Source: your “Test” folder → Test.txt (15 links)</span><span>43 topics in this edition · 29 new + carried over · tick “I’ve read this” on each one</span></div>
   <h1>NCERT <span>Hindi + English</span></h1>
 </header>
 <div class="wrap tabs" role="tablist"><a href="#front" id="t-rep" class="on">Report</a><a href="#summary" id="t-sum">Summary</a><a href="#revise" id="t-rev">Revise</a></div>
@@ -1556,7 +1556,17 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 
 
-
+<style>/*TITHI*/
+#tithi27v{border:1.5px solid #e3bf3d;border-radius:14px;background:#fff;overflow:hidden;font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif}
+#tithi27v .tb{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:#fff6cf;border-bottom:1px solid #eadfb0}
+#tithi27v button,#tithi27v select{font:600 15px/1.3 Inter,"Noto Sans Devanagari",system-ui,sans-serif;color:#3a2c00;background:#fff;border:1px solid #e3bf3d;border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+#tithi27v select{flex:1 1 220px;min-width:0;max-width:100%}#tithi27v button:disabled{opacity:.4;cursor:default}
+#tithi27v .tp{overflow:auto;max-height:88vh;min-height:300px;background:#f7f4ea;-webkit-overflow-scrolling:touch}
+#tithi27v .tp img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;cursor:zoom-in}
+#tithi27v.big .tp img{width:1600px;max-width:none;cursor:zoom-out}
+#tithi27v .tm{margin:0;padding:14px;font-size:15.5px;line-height:1.6;color:#4b4f66}
+#tithi27v:fullscreen{border:0;border-radius:0;display:flex;flex-direction:column}#tithi27v:fullscreen .tp{flex:1;max-height:none}
+</style>
 <style>/*SPNAV*/
 
 #nv{background:linear-gradient(90deg,#ffe6c4,#fff4dc)!important}
@@ -2454,9 +2464,10 @@ if(typeof document!=='undefined'&&document.querySelector)tgCodeHL();
 <script>/*TEXTLAYER*/
 (()=>{const fit=pg=>{if(pg.dataset.fit)return;const r=pg.getBoundingClientRect();if(!r.width)return;pg.dataset.fit=1;pg.querySelectorAll('.tl span').forEach(s=>{const pct=s.dataset.w||(s.dataset.w=parseFloat(s.style.width));const want=pct/100*r.width;s.style.width='auto';s.style.transform='';const got=s.getBoundingClientRect().width;if(got>0)s.style.transform='scaleX('+(want/got)+')';});};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fit(e.target);}}),{rootMargin:'400px'});
-document.querySelectorAll('.pgw').forEach(p=>io.observe(p));
+document.querySelectorAll('.pgw').forEach(p=>io.observe(p));document.addEventListener('tg-body',e=>e.detail.querySelectorAll('.pgw').forEach(p=>io.observe(p)));
 addEventListener('resize',()=>document.querySelectorAll('.pgw[data-fit]').forEach(p=>{delete p.dataset.fit;p.querySelectorAll('.tl span').forEach(s=>s.style.transform='');}),{passive:true});})();
 </script>
+<!--TGIDS--><script>window.TGIDS={"dp-10":"pb1","dp-11":"pb1","dp-12":"pb1","dp-13":"pb1","dp-14":"pb1","dp-15":"pb1","dp-16":"pb1","dp-17":"pb1","dp-18":"pb1","dp-19":"pb1","dp-20":"pb1","dp-21":"pb1","dp-22":"pb1","dp-23":"pb1","dp-24":"pb1","dp-25":"pb1","dp-26":"pb1","dp-27":"pb1","dp-28":"pb2","dp-29":"pb2","dp-30":"pb2","dp-31":"pb2","dp-32":"pb2","dp-33":"pb2","dp-34":"pb2","dp-35":"pb2","dp-36":"pb2","dp-37":"pb2","dp-38":"pb2","dp-39":"pb2","dp-40":"pb2","dp-41":"pb2","dp-42":"pb2","dp-43":"pb3","dp-44":"pb3","dp-45":"pb3","dp-46":"pb3","dp-47":"pb3","dp-48":"pb3","dp-49":"pb3","dp-50":"pb3","dp-51":"pb3","dp-52":"pb3","dp-53":"pb3","dp-54":"pb3","dp-55":"pb3","dp-56":"pb3","dp-57":"pb3","dp-58":"pb3","dp-59":"pb3","dp-60":"pb3","dp-61":"pb3","dp-62":"pb3","dp-63":"pb3","dp-64":"pb3","dp-65":"pb3","dp-66":"pb3","dp-67":"pb3","dp-68":"pb3","dp-69":"pb3","dp-70":"pb3","dp-71":"pb3","dp-72":"pb3","dp-73":"pb3","dp-74":"pb4","dp-75":"pb4","dp-76":"pb4","dp-77":"pb4","dp-78":"pb4","dp-79":"pb4","dp-80":"pb4","dp-81":"pb4","dp-82":"pb4","dp-83":"pb4","dp-84":"pb4","dp-85":"pb4","dp-86":"pb4","dp-87":"pb4","dp-88":"pb4","dp-89":"pb4","dp-90":"pb4","dp-91":"pb4","dp-92":"pb4","dp-93":"pb4","dp-94":"pb4","dp-95":"pb4","dp-96":"pb4","dp-97":"pb4","dp-98":"pb4","dp-99":"pb4","dp-100":"pb4","dp-101":"pb4","dp-102":"pb4","dp-103":"pb4","dp-104":"pb4","dp-105":"pb4","dp-106":"pb4","dp-107":"pb4","dp-108":"pb4","dp-109":"pb4","dp-110":"pb4","dp-111":"pb4","dp-112":"pb4","dp-113":"pb4","dp-114":"pb5","dp-115":"pb5","dp-116":"pb5","dp-117":"pb5","dp-118":"pb5","dp-119":"pb5","dp-120":"pb5","dp-121":"pb5","dp-122":"pb5","dp-123":"pb5","dp-124":"pb5","dp-125":"pb5","dp-126":"pb5","dp-127":"pb5","dp-128":"pb5","dp-129":"pb5","dp-130":"pb5","dp-131":"pb5","dp-132":"pb5","dp-133":"pb5","dp-134":"pb5","dp-135":"pb5","dp-136":"pb5","dp-137":"pb5","dp-138":"pb5","dp-139":"pb5","dp-140":"pb5","dp-141":"pb5","dp-142":"pb5","dp-143":"pb5","dp-144":"pb6","dp-145":"pb6","dp-146":"pb6","dp-147":"pb6","dp-148":"pb6","dp-149":"pb6","dp-150":"pb6","dp-151":"pb6","dp-152":"pb6","dp-153":"pb6","dp-154":"pb6","dp-155":"pb6","dp-156":"pb6","dp-157":"pb6","dp-158":"pb6","dp-159":"pb6","dp-160":"pb6","dp-161":"pb6","dp-162":"pb6","dp-163":"pb6","dp-164":"pb6","dp-165":"pb6","dp-166":"pb6","dp-167":"pb6","dp-168":"pb6","dp-169":"pb6","dp-170":"pb6","dp-171":"pb6","dp-172":"pb6","dp-173":"pb7","dp-174":"pb7","dp-175":"pb7","dp-176":"pb7","dp-177":"pb7","dp-178":"pb7","dp-179":"pb7","dp-180":"pb7","dp-181":"pb7","dp-182":"pb7","dp-183":"pb7","dp-184":"pb7","dp-185":"pb7","dp-186":"pb7","dp-187":"pb7","dp-188":"pb7","dp-189":"pb7","dp-190":"pb7","dp-191":"pb7","dp-192":"pb7","dp-193":"pb7","dp-194":"pb7","dp-195":"pb7","dp-196":"pb7","dp-197":"pb7","dp-198":"pb7","dp-199":"pb8","dp-200":"pb8","dp-201":"pb8","dp-202":"pb8","dp-203":"pb8","dp-204":"pb8","dp-205":"pb8","dp-206":"pb8","dp-207":"pb8","dp-208":"pb8","dp-209":"pb8","dp-210":"pb8","dp-211":"pb8","dp-212":"pb8","dp-213":"pb8","dp-214":"pb8"}</script><!--/TGIDS-->
 <style>/*LAZYBODY*/
 #report .body[data-lazy]{min-height:70vh}
 #report .body .lzmsg{color:#6b6f86;font-style:italic}
@@ -2471,12 +2482,13 @@ addEventListener('resize',()=>document.querySelectorAll('.pgw[data-fit]').forEac
 <script>/*LAZYBODY*/
 /* Long guides (Python, C#) keep their text in g/<section>.json and load it when you get near them. */
 (()=>{
-const LZ={};
+const LZ={},RDY=document.readyState==='loading'?new Promise(f=>document.addEventListener('DOMContentLoaded',f)):0; /* text goes in only when every script is ready for it */
 const load=b=>{if(!b||!b.dataset.lazy||b.dataset.state)return;b.dataset.state='1';const art=b.closest('article'),k=b.dataset.lazy;
  b.innerHTML='<p class="lzmsg">Loading this guide…</p>';
- (LZ[k]=LZ[k]||window.pvGet(k)).then(m=>{
-  b.innerHTML=m[art.id]||'<p>This guide is empty here — tap 📄 above.</p>';b.removeAttribute('data-lazy');delete b.dataset.state;
+ Promise.all([LZ[k]=LZ[k]||window.pvGet(k),RDY]).then(([m])=>{
+  const h=m[art.id]||'<p>This guide is empty here — tap 📄 above.</p>',full='full' in b.dataset;if('outer' in b.dataset&&m[art.id])b.outerHTML=h;else{b.innerHTML=h;b.removeAttribute('data-lazy');b.removeAttribute('data-full');delete b.dataset.state}
   try{window.tgCodeHL&&window.tgCodeHL(art)}catch(e){}
+  if(full){art.dataset.fresh=1;document.dispatchEvent(new CustomEvent('tg-body',{detail:art}))} /* tg-body: once per topic, for the scripts that prepare its text; tg-lazy: text is there */
   document.dispatchEvent(new CustomEvent('tg-lazy',{detail:art}));
  }).catch(x=>{delete LZ[k];if(x==='key'){b.innerHTML='<p class="lzmsg">This book is private. To read it, sync must be on in this browser. <a href="../learn/#backup">Turn on sync</a></p>';delete b.dataset.state;return}delete b.dataset.state;b.innerHTML='<p class="lzmsg">Could not load this guide. <button type="button" class="lzretry">Try again</button> or tap 📄 above.</p>'});};
 document.addEventListener('click',e=>{const r=e.target.closest('.lzretry');if(r)load(r.closest('.body'))});
@@ -2486,6 +2498,13 @@ else bodies.forEach(load);
 const now=()=>{const id=decodeURIComponent(location.hash.slice(1));const a=id&&document.getElementById(id);if(a&&a.tagName==='ARTICLE')load(a.querySelector(':scope>.body[data-lazy]'))};
 addEventListener('hashchange',now);now();
 window.tgLazyLoad=load;
+/* a link to a place inside a topic whose text is not here yet: open the topic, then go to the place */
+const inner=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||document.getElementById(id))return;
+ let x=(window.TGIDS||{})[id]||id,a=null;while(x&&!(a=document.getElementById(x)))x=x.slice(0,Math.max(0,x.lastIndexOf('-')));
+ const b=a&&a.tagName==='ARTICLE'&&a.querySelector(':scope>.body[data-lazy]');if(!b)return;
+ const f=e=>{if(e.detail!==a)return;document.removeEventListener('tg-lazy',f);if(location.hash.slice(1)!==a.id||!document.getElementById(id))return;history.replaceState(null,'','#'+id);dispatchEvent(new HashChangeEvent('hashchange'))};
+ document.addEventListener('tg-lazy',f);history.replaceState(null,'','#'+a.id);dispatchEvent(new HashChangeEvent('hashchange'))};
+addEventListener('hashchange',()=>setTimeout(inner,0));if(!(/-[Lsxn]\d+$/.test(location.hash)&&document.querySelector('.gtoc,[data-words]')&&window.tgGuideIdx))inner();
 })();
 </script>
 <script>/*ENGTOGGLE*/
@@ -2532,11 +2551,12 @@ article.cz{padding-bottom:18px!important}
 <script>/*ENGPARA*/
 (()=>{const vis=x=>getComputedStyle(x).display!=='none';
 const set=(b,on)=>{b.textContent=on?'▲':'▼';b.setAttribute('aria-expanded',on)};
-document.querySelectorAll('#report article.hs .body .en,#report article.gg .body .en').forEach(x=>{
+const prep=R=>R.querySelectorAll('.body .en').forEach(x=>{
  if(x.parentElement.closest('.en')||x.closest('h2,h3,h4'))return;
  const b=document.createElement('button');b.type='button';b.className='enp';b.setAttribute('aria-label','Show or hide the English of this paragraph');set(b,false);b._en=x;
  const p=x.previousElementSibling;
  if(p&&p.matches('p,.box'))p.append(b);else x.before(b);});
+document.querySelectorAll('#report article.hs,#report article.gg').forEach(prep);document.addEventListener('tg-body',e=>{if(e.detail.matches('.hs,.gg'))prep(e.detail)});
 document.addEventListener('click',e=>{const b=e.target.closest('.enp');
  if(b){e.preventDefault();e.stopPropagation();const x=b._en,on=!vis(x);x.classList.toggle('en-open',on);x.classList.toggle('en-shut',!on);set(b,on);return}
  const g=e.target.closest('.entg');if(g){const a=g.closest('article');a.querySelectorAll('.en-open,.en-shut').forEach(x=>x.classList.remove('en-open','en-shut'));
@@ -2557,9 +2577,11 @@ function sections(root,tag,lvl,aid){
   const w=document.createElement('div');w.className='czs l'+lvl;w.dataset.cz=aid+':'+lvl+':'+(n++);p.insertBefore(w,h);h.classList.add('czh');w.appendChild(h);
   let s=w.nextSibling;while(s){const nx=s.nextSibling;if(s.nodeType===1&&(s.tagName===tag.toUpperCase()||(lvl===4&&s.tagName==='H3')||s.matches('aside,.czs.l3')||(s.querySelector&&s.querySelector(tag))&&s.tagName!=='DIV'))break;if(s.nodeType===1&&s.tagName==='ASIDE')break;w.appendChild(s);s=nx;}
   const st=S[w.dataset.cz];w.classList.toggle('cz',st===undefined?true:!!st);});});}
+const inside=a=>{if(!a.classList.contains('dr')){n=0;sections(a,'h3',3,a.id);[...a.querySelectorAll('.czs.l3')].forEach(s=>{n=100;sections(s,'h4',4,s.dataset.cz)});}};
+document.addEventListener('tg-body',e=>{const a=e.detail;inside(a);if(a.classList.contains('solo-on'))a.querySelectorAll('.czs.cz').forEach(x=>x.classList.remove('cz'))});
 arts.forEach(a=>{const h=a.querySelector(':scope>header h1, :scope>header h2');if(!h)return;h.classList.add('czh');a.dataset.cz=a.id;
  const st=S[a.id];a.classList.toggle('cz',st===undefined?true:!!st);
- if(!a.classList.contains('dr')){n=0;sections(a,'h3',3,a.id);[...a.querySelectorAll('.czs.l3')].forEach(s=>{n=100;sections(s,'h4',4,s.dataset.cz)});}});
+ inside(a)});
 document.addEventListener('click',e=>{const h=e.target.closest('.czh');if(!h||h.closest('#quiz')||e.target.closest('a,input,label,abbr,mark')||!getSelection().isCollapsed)return;
  const box=h.closest('.czs')&&h.parentElement.classList.contains('czs')?h.parentElement:h.closest('article');set(box,!box.classList.contains('cz'));save();});
 function reveal(el){let x=el;while(x&&x!==document.body){if(x.classList&&x.classList.contains('cz')&&(x.matches('article')||x.classList.contains('czs'))){x.classList.remove('cz');S[x.dataset.cz]=0;}x=x.parentElement;}save();}
@@ -2613,7 +2635,7 @@ const keys=Object.keys(F).sort((a,b)=>b.length-a.length);
 const RX=new RegExp('(^|[^A-Za-z0-9])('+keys.join('|')+')(?![A-Za-z0-9])','g');
 const SKIP='script,style,abbr,a,h1,h2,h3,button,label,summary,.kicker,.dek,.src,.rd,.mem b,.kpage,.sjump,mark.hl,.tl';
 const scopes=[...document.querySelectorAll('#report article:not(.dr), #summary .scard .lv, #summary .sintro .lv, #quiz, #mcq')];
-scopes.forEach(sc=>{const seen=new Set();const w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+const forms=sc=>{const seen=new Set();const w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  const nodes=[];let n;while(n=w.nextNode())if(RX.test(n.data)){nodes.push(n);}RX.lastIndex=0;
  nodes.forEach(n=>{const s=n.data;let last=0,m;const frag=document.createDocumentFragment();RX.lastIndex=0;
   while(m=RX.exec(s)){const st=m.index+m[1].length,k=m[2];frag.appendChild(document.createTextNode(s.slice(last,st)));
@@ -2622,7 +2644,8 @@ scopes.forEach(sc=>{const seen=new Set();const w=document.createTreeWalker(sc,No
    const inPre=n.parentElement.closest('pre,code');
    if(!seen.has(k)&&!already&&!inPre)a.classList.add('fx');seen.add(k);
    frag.appendChild(a);last=st+k.length;}
-  frag.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(frag,n);});});
+  frag.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(frag,n);});};
+scopes.forEach(sc=>{if(!sc.querySelector(':scope>.body[data-full]'))forms(sc)});document.addEventListener('tg-body',e=>{if(!e.detail.matches('.dr'))forms(e.detail)});
 const tip=document.getElementById('abtip');
 document.addEventListener('click',e=>{const a=e.target.closest('abbr.ab');if(!a||!getSelection().isCollapsed){tip.classList.remove('on');return;}
  tip.innerHTML='';const b=document.createElement('b');b.textContent=a.textContent;tip.append(b,' = '+a.dataset.f);tip.classList.add('on');
@@ -2885,11 +2908,12 @@ if(window.claude&&window.claude.use){window.claude.use('db').then(d=>{if(!d)retu
 const LK='tg-mem-v1';let M={};try{M=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){M={}}
 let mdb=null;const saveL=()=>{try{localStorage.setItem(LK,JSON.stringify(M))}catch(e){}};
 const boxes=[...document.querySelectorAll('[data-pane="sp"] .kverse[data-n],[data-pane="bk"] .kverse[data-n]')];
-const cnt={};boxes.forEach(v=>{const art=v.closest('article');if(!art)return;cnt[art.id]=(cnt[art.id]||0)+1;v.dataset.mem=art.id+':v'+cnt[art.id];
- const l=document.createElement('label');l.className='memck';l.title='Tick when you have memorized this verse';const i=document.createElement('input');i.type='checkbox';i.setAttribute('aria-label',l.title);l.appendChild(i);v.appendChild(l);});
+const cnt={};const verse=v=>{const art=v.closest('article');if(!art)return;cnt[art.id]=(cnt[art.id]||0)+1;v.dataset.mem=art.id+':v'+cnt[art.id];
+ const l=document.createElement('label');l.className='memck';l.title='Tick when you have memorized this verse';const i=document.createElement('input');i.type='checkbox';i.setAttribute('aria-label',l.title);l.appendChild(i);v.appendChild(l);};boxes.forEach(verse);
+document.addEventListener('tg-body',e=>{if(!e.detail.closest('[data-pane="sp"],[data-pane="bk"]'))return;const vs=[...e.detail.querySelectorAll('.kverse[data-n]')];vs.forEach(verse);boxes.push(...vs);paint()});
 const arts=[...document.querySelectorAll('[data-pane="sp"] article,[data-pane="bk"] article')];
 function paint(){boxes.forEach(v=>{const on=!!M[v.dataset.mem];v.classList.toggle('memok',on);const i=v.querySelector('.memck input');if(i)i.checked=on;});
- arts.forEach(a=>{const s=a.querySelector('.memsum');if(!s)return;const vs=[...a.querySelectorAll('.kverse[data-mem]')];const d=vs.filter(v=>M[v.dataset.mem]).length;s.textContent='याद किए: '+d+' / '+vs.length+(d===vs.length&&d?' · सब याद! 🎉':'');});}
+ arts.forEach(a=>{const s=a.querySelector('.memsum');if(!s)return;const vs=[...a.querySelectorAll('.kverse[data-mem]')];const lz=a.querySelector(':scope>.body[data-lazy]'),N=lz?+a.dataset.kv||0:vs.length,d=lz?Object.keys(M).filter(k=>k.startsWith(a.id+':v')).length:vs.filter(v=>M[v.dataset.mem]).length;s.textContent='याद किए: '+d+' / '+N+(d===N&&d?' · सब याद! 🎉':'');});}
 document.addEventListener('change',e=>{const i=e.target.closest('.memck input');if(!i)return;try{M=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){};const v=i.closest('.kverse');const k=v.dataset.mem;
  if(i.checked)M[k]={at:new Date().toISOString()};else delete M[k];saveL();paint();
  if(mdb){const r=mdb.collection('memlog').doc(k);(i.checked?r.set({mem:true,at:M[k].at}):r.delete()).catch(()=>{});}});
@@ -3380,7 +3404,7 @@ const show=d=>{if(!d||!d.k)return;const done=new Set();pane.querySelectorAll('.k
 let ran=false;const go=async()=>{const c=J('gs-sync');if(!c||!c.token){try{localStorage.removeItem(K)}catch(e){}return}if(ran||!pane.classList.contains('on'))return;ran=true;show(J(K));
  try{const r=await fetch('https://api.github.com/repos/'+(c.repo||'latestnews6769/6769261226-d')+'/contents/bhaktamar-pdf.json',{cache:'no-store',headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});if(!r.ok)throw 0;
   const j=await r.json(),d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),x=>x.charCodeAt(0))));show(d);try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}catch(e){ran=false}};
-go();addEventListener('hashchange',()=>setTimeout(go,60));addEventListener('gyan-synced',go)})();</script>
+go();document.addEventListener('tg-body',e=>{if(ran&&pane.contains(e.detail))show(J(K))});addEventListener('hashchange',()=>setTimeout(go,60));addEventListener('gyan-synced',go)})();</script>
 <!--/BKPDF-->
 <!--QCHECK-->
 <style>/*QCHECK*/
@@ -3448,7 +3472,9 @@ function clozes(a){if(EN(a))return eclozes(a);const out=[];
 const paneOf=a=>a.closest('.pane');
 const pool=new Map();
 document.addEventListener('tg-helang',()=>{pool.clear();document.querySelectorAll('.qchk[data-built]').forEach(b=>{const a=b.closest('article');if(a.matches('.hs,.gg'))render(b,a)})});
-function paneTerms(p){if(!pool.has(p)){const T=[],D=[];[...p.querySelectorAll(':scope>article[id]')].forEach(x=>{if(x.matches(SKIP))return;pairs(x).forEach(([t,d])=>{T.push(t);D.push(d)});clozes(x).forEach(([t])=>T.push(t))});pool.set(p,{T,D})}return pool.get(p)}
+window.tgQTerms=x=>{const T=[],D=[];if(!x.matches(SKIP)){pairs(x).forEach(([t,d])=>{T.push(t);D.push(d)});clozes(x).forEach(([t])=>T.push(t))}return {T,D}};
+const QF=new Map(),QW=new Map();const need=a=>{const p=paneOf(a),k=p.dataset.pane;if(!QF.has(k))QF.set(k,fetch('g/q-'+k+'.json').then(r=>r.ok?r.json():0).catch(()=>0).then(j=>{if(j)QW.set(p,j);pool.clear()}));return QF.get(k)};
+function paneTerms(p){if(!pool.has(p)){const T=[],D=[],w=QW.get(p),en=p.querySelector(':scope>article.only-en');[...p.querySelectorAll(':scope>article[id]')].forEach(x=>{if(x.querySelector(':scope>.body[data-lazy]'))return;const q=tgQTerms(x);T.push(...q.T);D.push(...q.D)});if(w){T.push(...(en?w.ET:w.T));D.push(...(en?w.ED:w.D))}pool.set(p,{T,D})}return pool.get(p)}
 function build(a,round){const r=rnd(hash(a.id+'#'+round));const P=shuf(pairs(a),r),C=shuf(clozes(a),r);
  const PT=P.map(x=>x[0]),PD=P.map(x=>x[1]),CT=C.map(x=>x[0]);const pp=paneTerms(paneOf(a));
  const opts=(right,local,more)=>{let o=[...new Set(local.filter(x=>x!==right))];o=shuf(o,r).slice(0,3);if(o.length<3)o=o.concat(shuf([...new Set(more.filter(x=>x!==right&&!o.includes(x)))],r).slice(0,3-o.length));return o.length>=2?shuf([right,...o],r):null};
@@ -3482,9 +3508,9 @@ for(const a of arts){const box=document.createElement('details');box.className='
  badge(box.querySelector('.qsc'),J()[a.id]);
  const end=a.querySelector(':scope>div>label.rd.big2');const host=end?end.parentElement:null;
  if(host)a.insertBefore(box,host);else a.appendChild(box);
- box.addEventListener('toggle',()=>{if(box.open&&!box.dataset.built){box.dataset.built=1;render(box,a)}})}
+ box.addEventListener('toggle',()=>{if(box.open&&!box.dataset.built){box.dataset.built=1;need(a).then(()=>render(box,a))}})}
 /* drop the box on topics where no questions can be made (checked lazily, the first time the box comes near the screen) */
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target.closest('article');if(a.querySelector(':scope>.body[data-lazy]'))return;io.unobserve(e.target);if(!build(a,0).length)e.target.remove()}),{rootMargin:'600px'});document.querySelectorAll('.qchk').forEach(b=>io.observe(b));document.addEventListener('tg-lazy',e=>{const b=e.detail&&e.detail.querySelector(':scope>.qchk');if(b){io.unobserve(b);io.observe(b)}})}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target.closest('article');if(a.querySelector(':scope>.body[data-lazy]'))return;io.unobserve(e.target);need(a).then(()=>{if(!build(a,0).length)e.target.remove()})}),{rootMargin:'600px'});document.querySelectorAll('.qchk').forEach(b=>io.observe(b));document.addEventListener('tg-lazy',e=>{const b=e.detail&&e.detail.querySelector(':scope>.qchk');if(b){io.unobserve(b);io.observe(b)}})}
 })();
 </script>
 <!--HOMEBTN-->
@@ -3555,7 +3581,7 @@ const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('
 const fams=[];const fm=new Map();
 document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if(SKIP.has(k))return;const arts=[...p.querySelectorAll(':scope>article[id]')].filter(a=>a.querySelector('h2'));if(!arts.length)return;
  const pname=clean(p.querySelector('.secband h2'))||k;const f=FAM[k]||pname;if(!fm.has(f)){const o={name:f,key:k,parts:[]};fm.set(f,o);fams.push(o)}
- const mkT=a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+a.querySelectorAll('img.cspage').length*1.2))}};
+ const mkT=a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+(+a.dataset.pics||a.querySelectorAll('img.cspage').length)*1.2))}};
  const pre=f+' · ',by=new Map();arts.forEach(a=>{const n=a.dataset.part||(pname.startsWith(pre)?pname.slice(pre.length):pname);by.has(n)||by.set(n,[]);by.get(n).push(a)});by.forEach((as,n)=>fm.get(f).parts.push({key:k,name:n,topics:as.map(mkT)}))});
 let filt='all',q='';const SK='tg-allt-nb';const open=new Set(J(SK,[]));
 const fmt=s=>s<60?'0m':s<3600?Math.round(s/60)+'m':(s/3600).toFixed(1)+'h';
@@ -3934,7 +3960,7 @@ document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if
  const pn=clean(p.querySelector('.secband h2'))||k,f=FAM[k]||pn;if(!sm.has(f)){const o={name:f,topics:[]};sm.set(f,o);subs.push(o)}
  as.forEach(a=>{const l=a.querySelector('.rd[data-pdf]'),n=a.querySelector('h2 .sdn');
   const t={id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),sub:f,part:a.dataset.part||(pn.startsWith(f+' · ')?pn.slice(f.length+3):pn),
-   min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+a.querySelectorAll('img.cspage').length*1.2))};
+   min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+(+a.dataset.pics||a.querySelectorAll('img.cspage').length)*1.2))};
   byId[t.id]=t;sm.get(f).topics.push(t);all.push(t)})});
 const uniq=[...new Map(all.map(t=>[t.pdf,t])).values()];
 if(P.next&&!sm.has(P.next))P.next='';P.open=P.open.filter(x=>sm.has(x));
