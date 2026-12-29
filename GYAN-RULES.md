@@ -206,7 +206,7 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 ## DSA: 930 problems with practice (`dsa-<book>-<number>`, 29 Dec 2026)
 - She asked for all 930 problems of her "DSA Practice Library" (18 books, Claude's own text) with practice, like the C# guides. Ids `dsa-01-06` … `dsa-18-15` and ticks `dsa:01-06` never change; Greedy 01 to 05 keep their old ids `dsa-g01` … `dsa-g05` and their old text. `data-part` is the topic (Greedy Algorithms … Trie).
 - Text is in `tech/g/<id>.json`, programs and tasks in `tech/lab/<id>.json`. Tasks are of the older kind: `start` (problem as comments + empty method), `main` (tests), `sol`, and `check` (the test helper) once per file. A big-input test fails after 4 seconds as "too slow".
-- 885 problems reuse the starters, tests and solutions of her AlgoPractice app (private repo `Codes`, only `_Blank` and `Solutions`, **never** `Problems`: that is her own code). The rest are in `tools/dsa/mine.txt`.
-- The book's code stays folded ("Show the C# code"). 27 wrong programs or outputs of the book are corrected in `tools/dsa/fix.py`; the PDFs in Drive still have them.
+- 923 problems reuse the starters, tests and solutions of her AlgoPractice app (private repo `Codes`, only `_Blank` and `Solutions`, **never** `Problems`: that is her own code). The other 7 are in `tools/dsa/mine.txt`.
+- The book's code stays folded ("Show the C# code"). 24 wrong programs or outputs of the book are corrected in `tools/dsa/fix.py`; the PDFs in Drive still have them.
 - Scripts are in `tools/dsa/` (order: match, dump, parse, prog, fix, maps, conv, mine, ver, build, verlab, add; they expect a work folder). `verlab.py` runs every solution, starter and program exactly as the page sends them: run it after any change. Then the usual builds, `build_pages.py` last.
 - `build_search.py` keeps only 40 words of each of these problems, so `search.json` stays small.
