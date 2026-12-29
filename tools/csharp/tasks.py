@@ -11,6 +11,8 @@ def auto(a,b,o,meta,skipped=None):
         e=ex[q+1].start() if q+1<len(ex) else len(b)
         ib=[i for i,x in enumerate(bl) if m.start()<x['s']<e];st=[i for i in ib if re.search('(?i)starter',names[i])];so=[i for i in ib if re.search('(?i)solution',names[i])]
         if not st or not so: continue
+        N=lambda i:(re.search(r'\d+',names[i]) or [m[3]])[0]
+        if N(st[0])!=m[3] or N(so[0])!=m[3]: continue  # belongs to another exercise
         s0,s1=st[0],so[0];r=R.get(s1);t=re.sub(r'\s+',' ',txt(m[4])).strip()
         if not r: 
             if skipped is not None: skipped.append((a,t));

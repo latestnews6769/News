@@ -1043,3 +1043,25 @@ Action<object> any = o => Console.WriteLine($"got {o}");
 Action<string> show = ⟦any⟧s => { }⟧;
 show("tea");
 Console.WriteLine("ok");
+=== cp01
+@S1 Quick check: Where
+Keep only the marks of 40 or more.
+? marks.Where(m => m >= 40)
+---
+int[] marks = { 35, 80, 40, 12, 95 };
+var pass = ⟦marks.Where(m => m >= 40)⟧marks⟧;
+Console.WriteLine(string.Join(", ", pass));
+@S2 Quick check: Select
+Turn the names into capital letters.
+? names.Select(n => n.ToUpper())
+---
+string[] names = { "asha", "ravi" };
+Console.WriteLine(string.Join(" ", ⟦names.Select(n => n.ToUpper())⟧names⟧));
+@S3 Quick check: ToList stops later changes
+Take a fixed copy of the result, so that the number 9 does not get in.
+? Add .ToList() at the end of the query.
+---
+var list = new List<int> { 1, 6, 8 };
+var big = list.Where(n => n > 5)⟦.ToList()⟧⟧;
+list.Add(9);
+Console.WriteLine(string.Join(" ", big));

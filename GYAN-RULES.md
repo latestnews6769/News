@@ -107,6 +107,7 @@ Content rules the reader asked for:
 - Two kinds of tasks: old ones with a Main and checks (csa41), and output tasks: `want` is the output of the solution, `cmp` 0 = same lines, 1 = any order, 2 = any order and numbers can differ; `need` = words the code must use when the starter already prints the right output. Every solution is run 4 times, twice with plain culture settings, and a task whose output cannot be checked is left out.
 - My own tasks are in `tools/csharp/my/*.txt`: `=== topic`, `@L5 Title`, description, `? hint`, `---`, then the solution with `⟦answer⟧starter text⟧` marks.
 - Every C# guide (179) has the green button and at least one task. The question banks `cp21`–`cp28` become `free` tasks (`qbank.py`): `want` is the guide's expected output, there is no solution, and the panel shows Mark as solved. `stdin` = typed input for tasks that read from the user.
+- `tasks.py` skips an exercise when the file numbers of starter, solution and heading do not agree (five in cp01, cp09, cp10).
 - Never renumber tasks: the guide's own tasks keep P1…, new ones get the next numbers. Solved marks and saved code use the number.
 - `csa03`, `csb01`–`csb03` and `csa02` have their text in `tech/index.html` itself; `build_lab.py` writes them there.
 - The original `pre` blocks stay in the text (hidden when the box is live), so saved highlights keep their place. Boxes live in a shadow root. In the guide, `csa41` still wraps pictures (`crop`, `gone`).
