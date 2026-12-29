@@ -167,4 +167,4 @@ Content rules the reader asked for:
 
 ## Pages read (`<!--PAGES-->`, trial since 29 Dec 2026)
 - Only on the tech topic `csa41` (Multithreading) until the reader says yes to all topics: then widen `TOPICS` and add the totals to All topics, Home and Progress.
-- One page = about 250 words; a code picture counts by its height. Total, read and not read show in a strip above the text, at each page start, in the contents list and in the side panel. Saved in `tg-pct-v1` (`{article id: {n, p: {page: 1}}}`), which the sync already carries. Page words come from attributes (`data-l`, `data-p`), never as text in the body, so highlights keep their place.
+- One page = about 250 words; a code picture counts by its height. Total, read and not read show at each page start, in the contents list and in the side panel. No box of page numbers above the text (she removed it, 29 Dec 2026). Saved in `tg-pct-v1` (`{article id: {n, p: {page: 1}}}`), which the sync already carries. Page words come from attributes (`data-l`, `data-p`), never as text in the body, so highlights keep their place.
