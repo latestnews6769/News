@@ -191,12 +191,12 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 - **Daily log fix:** until 29 Dec 2026 the ACTIVITY block lost about 5 of every 6 seconds in `tg-day-v1`. New days carry `v:2`; on a day begun by the old log, `f` holds the correctly counted part. `tgFixDays` (ACTIVITY block) and `fixDays` (`gyan.js`) scale only the old entries when shown, using `tg-time-v1`. Keep both the same, and never rewrite the saved days.
 - Raise `gyan.js?v=` in `learn/index.html` and `learn/progress.html` whenever `gyan.js` changes.
 
-## C# and Python roadmaps (`csrm`, `pyrm`, 29 Dec 2026)
-- The Python one works the same way: first topic of the pane `py`, text in `tech/g/pyrm.json`, tick keys `py:<topic>/<subtopic>`.
+## C#, Python and System Design roadmaps (`csrm`, `pyrm`, `sdrm`, 29 Dec 2026)
+- The Python one works the same way: first topic of the pane `py`, text in `tech/g/pyrm.json`, tick keys `py:<topic>/<subtopic>`. So does System Design: pane `sd`, `tech/g/sdrm.json`, keys `sd:<topic>/<subtopic>`.
 - First topic of the C# section (`data-part="Roadmap"` in the pane `csb`, text in `tech/g/csrm.json`): every C# topic on its own line, with a link to its lesson and the guide's name. A topic with no guide stays as plain text (the reader asked).
 - When a guide is added for a plain topic, turn its line into a link. Links use lesson ids (`<article id>-n<number>`), so check them after changing the headings of a guide.
 - Every topic has a checkbox (`.crk`), saved in `tg-mem-v1` as `cs:<topic>/<subtopic>` in lower case; never change that form, or the ticks are lost. A new line needs one too. Boxes on the headings have no key: they follow the lines under them.
-- The `/*CSRM*/` style and script serve both and sit just before the `pyrm` article. No code practice here: it is a list, not a guide.
+- The `/*CSRM*/` style and script serve all three and sit just before the `pyrm` article. No code practice here: it is a list, not a guide.
 
 ## Jain calendar 2027 (`tithi27`, 29 Dec 2026)
 - Topic 4.2 in Dharam: her "Tirthankar Vardhaman Jain Panchang 2027" (24 pages: 12 months, then 12 pages of vidhi, muhurat, sutak and tirth lists). It opens at the current month (`/*TITHI*/` style and script beside the article).
