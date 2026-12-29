@@ -165,12 +165,12 @@ details.tbl summary{cursor:pointer;font-size:13px;color:var(--acc);margin-top:8p
 <body class="viz-root">
 <header class="top"><div class="wrap"><h1>📊 Your progress</h1><nav><a href="./">Home</a><a href="progress.html" class="on">Progress</a><a href="../tech/">Tech</a><a href="../nontech/">Non-tech</a><a href="../spiritual/">Spiritual</a><a href="../coding/">Coding</a></nav></div></header>
 <main class="wrap" id="app"><div class="loading">Loading your progress…</div></main>
-<script src="gyan.js?v=6"></script>
+<script src="gyan.js?v=7"></script>
 <script>
 (async()=>{
 const G=window.Gyan;const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let cat=await G.catalog(c=>{cat=c;draw()});
+let cat=await G.catalog(c=>{cat=c;draw()});let books=[];
 let rep='all',range=7,openFam=null,filt='all',openP=null;
 const C={d:'#0aac23',r:'#fbb315',n:'#e8dcb2'};const LBL={d:'✓ Done',r:'▸ Reading',n:'○ Not started'};
 const pc=(a,b)=>b?a*100/b:0;const f1=x=>(Math.round(x*10)/10).toString();
@@ -188,6 +188,7 @@ function draw(){
  let h='<div class="tabs" role="tablist">'+[['all','Everything'],['tech','Tech'],['nontech','Non-tech'],['spiritual','Spiritual']].map(([k,l])=>'<button type="button" data-r="'+k+'" class="'+(rep===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
  /* hero: donut + period tiles */
  h+='<div class="hero"><div class="card donutc"><b style="align-self:flex-start">Overall</b>'+donut([[d,C.d,'Done'],[r,C.r,'Reading'],[n,C.n,'Not started']],Math.round(pc(d,tot))+'%',d+' of '+tot+' done')+
+  '<div style="color:#0b6b19;font-weight:700">📄 '+G.pages(uniq,st).text+'</div>'+
   '<div class="lg"><span><i style="background:'+C.d+'"></i>✓ Done '+d+'</span><span><i style="background:'+C.r+'"></i>▸ Reading '+r+'</span><span><i style="background:'+C.n+'"></i>○ Not started '+n+'</span></div></div>'+
   '<div><div class="tiles">'+P.map((p,pi)=>'<div class="tile'+(openP===pi?' on':'')+'" data-p="'+pi+'" role="button" tabindex="0" title="Show the topics finished in this period"><span class="tl">'+p.label+' ›</span><span class="tv">+'+f1(p.pct)+'%<small>of all topics</small></span><span class="tm"><b>'+p.topics+'</b> topic'+(p.topics===1?'':'s')+' finished · <b>'+G.fmtMin(p.mins)+'</b> reading</span>'+
    (p.days>1?'<span class="tm">Daily goal met on <b>'+p.met+' of '+p.days+'</b> days</span><span class="dots" aria-hidden="true">'+p.keys.slice(0,31).reverse().map(k=>'<i class="'+(G.goalMet(cat,st,k)?'y':'')+'" title="'+k+'"></i>').join('')+'</span>':'<span class="tm">'+(G.goalMet(cat,st,p.keys[0])?'✅ Daily goal met':'Goal: '+st.goal.tech+' tech + '+st.goal.nontech+' non-tech or spiritual topics')+'</span>')+'</div>').join('')+'</div>'+
@@ -197,13 +198,13 @@ function draw(){
  const M=[];for(let mo=5;mo>=0;mo--){const first=new Date(now.getFullYear(),now.getMonth()-mo,1);const last=new Date(now.getFullYear(),now.getMonth()-mo+1,0);let tp=0,mn=0;for(let dd=new Date(first);dd<=last&&dd<=now;dd.setDate(dd.getDate()+1)){const k=G.day(dd);tp+=doneOn(k);mn+=minOn(k)}M.push({label:first.toLocaleString('en',{month:'short'}),v:tp,m:mn})}
  h+='<div class="two" style="margin-top:16px"><div class="card"><div class="chartbar"><b>Topics finished per week</b><span class="sub" style="margin:0">last 8 weeks, week starting Monday</span></div><div class="chart" id="c2"></div></div><div class="card"><div class="chartbar"><b>Topics finished per month</b><span class="sub" style="margin:0">last 6 months</span></div><div class="chart" id="c3"></div></div></div><div class="two" style="margin-top:16px"><div class="card reps"><b>By report</b>'+
   G.REPORTS.map(R=>{const ts=[];const s2=new Set();cat.topics.filter(t=>t.rep===R.key).forEach(t=>{if(!s2.has(t.pdf)){s2.add(t.pdf);ts.push(t)}});let dd=0,rr=0;ts.forEach(t=>{const s=G.status(t,st);if(s==='d')dd++;else if(s==='r')rr++});const left=ts.filter(t=>G.status(t,st)!=='d').reduce((a,t)=>a+t.min,0);
-   return '<div class="rep"><h3><a href="'+R.url+'">'+R.name+'</a></h3><div class="pc">'+Math.round(pc(dd,ts.length))+'%</div>'+meter(dd,rr,ts.length-dd-rr)+'<div class="meta">'+dd+' of '+ts.length+' done · '+rr+' reading · about '+G.fmtMin(left)+' left</div></div>'}).join('')+'</div>'+overallCard(uniq,st)+'</div>';
+   return '<div class="rep"><h3><a href="'+R.url+'">'+R.name+'</a></h3><div class="pc">'+Math.round(pc(dd,ts.length))+'%</div>'+meter(dd,rr,ts.length-dd-rr)+'<div class="meta">'+dd+' of '+ts.length+' done · '+rr+' reading · about '+G.fmtMin(left)+' left</div><div class="meta" style="color:#0b6b19;font-weight:600">📄 '+G.pages(ts,st).text+'</div></div>'}).join('')+books.map(b=>{const g=G.pages(b.topics,st);return '<div class="rep"><h3><a href="'+b.url+'">'+b.name+'</a></h3><div class="pc">'+Math.round(pc(g.r,g.n))+'%</div>'+meter(g.r,0,Math.max(0,g.n-g.r))+'<div class="meta" style="color:#0b6b19;font-weight:600">📄 '+g.text+'</div></div>'}).join('')+'</div>'+overallCard(uniq,st)+'</div>';
  /* families */
  const fams=[];const fm=new Map();T.forEach(t=>{const k=t.rep+'|'+t.fam;if(!fm.has(k)){const o={k,rep:t.rep,fam:t.fam,topics:[]};fm.set(k,o);fams.push(o)}fm.get(k).topics.push(t)});
  h+='<h2 class="sec">By section</h2><p class="sub">Tap a section to see every topic in it, done and not done.</p><div class="card fams" style="padding:0">'+fams.map(f=>{let dd=0,rr=0;f.topics.forEach(t=>{const s=G.status(t,st);if(s==='d')dd++;else if(s==='r')rr++});const nn=f.topics.length-dd-rr;
-  return '<div class="fam" data-f="'+esc(f.k)+'" role="button" tabindex="0"><div><span class="rp">'+({tech:'Tech',nontech:'Non-tech',spiritual:'Spiritual'}[f.rep])+'</span><b>'+esc(f.fam)+'</b></div>'+meter(dd,rr,nn)+'<div class="num">'+Math.round(pc(dd,f.topics.length))+'%<small>'+dd+' / '+f.topics.length+' done</small></div><span class="go">›</span></div>'}).join('')+'</div>';
+  return '<div class="fam" data-f="'+esc(f.k)+'" role="button" tabindex="0"><div><span class="rp">'+({tech:'Tech',nontech:'Non-tech',spiritual:'Spiritual'}[f.rep])+'</span><b>'+esc(f.fam)+'</b></div>'+meter(dd,rr,nn)+'<div class="num">'+Math.round(pc(dd,f.topics.length))+'%<small>'+dd+' / '+f.topics.length+' done</small><small style="color:#0b6b19">'+G.pages(f.topics,st).text+'</small></div><span class="go">›</span></div>'}).join('')+'</div>';
  h+='<div id="detail"></div>';
- h+='<p class="note">How this works: a topic is <b>Done</b> when you tick it as read, <b>Reading</b> once you have spent a minute on it or tried its quick check, otherwise <b>Not started</b>. Reading time is counted while a report is open in front of you and you were active in the last 2 minutes. With sync on (see <a href="./#backup">Sync across your devices</a> on the home page) the same progress shows on every phone, laptop and browser.</p>';
+ h+='<p class="note">How this works: a topic is <b>Done</b> when you tick it as read, <b>Reading</b> once you have spent a minute on it or tried its quick check, otherwise <b>Not started</b>. A page counts as read after about 10 seconds on your screen with its end reached. Reading time is counted while a report is open in front of you and you were active in the last 2 minutes. With sync on (see <a href="./#backup">Sync across your devices</a> on the home page) the same progress shows on every phone, laptop and browser.</p>';
  app.innerHTML=h;
  bars(document.getElementById('c1'),[...Array(range)].map((_,i)=>{const dd=dayOffset(range-1-i);const k=G.day(dd);return {label:range>7?String(dd.getDate()):dd.toLocaleString('en',{weekday:'short'}),v:Math.round(minOn(k)),tip:dd.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+' · '+G.fmtMin(minOn(k))+' · '+doneOn(k)+' topic'+(doneOn(k)===1?'':'s')+' finished'}}),'min');
  bars(document.getElementById('c2'),W.map(w=>({label:w.label,v:w.v,tip:'Week of '+w.label+' · '+w.v+' topic'+(w.v===1?'':'s')+' · '+G.fmtMin(w.m)})),'topics');
@@ -222,7 +223,7 @@ function detail(f,st){const box=document.getElementById('detail');if(!f){box.inn
   '<div class="flt">'+[['all','All'],['todo','Not done'],['r','Reading'],['d','Done']].map(([k,l])=>'<button type="button" data-ft="'+k+'" class="'+(filt===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
  panes.forEach(p=>{const rows=p.topics.map(t=>({t,s:G.status(t,st)}));const d=rows.filter(x=>x.s==='d').length,r=rows.filter(x=>x.s==='r').length;const vis=rows.filter(x=>filt==='all'||(filt==='todo'?x.s!=='d':x.s===filt));
   h+='<section class="psec"><header><b>'+esc(p.name)+'</b>'+meter(d,r,rows.length-d-r)+'<span class="num" style="font-weight:700;font-size:14px">'+d+' / '+rows.length+' done</span></header><ul>'+
-   (vis.length?vis.map(({t,s})=>{const q=st.qc[t.id];const sp=st.time[t.id]||0;return '<li class="'+(s==='d'?'dn':'')+'"><span class="st '+s+'">'+LBL[s]+'</span><a href="'+esc(t.url)+'">'+(t.num?'<span class="sdn">'+esc(t.num)+'</span>':'')+esc(t.title)+'</a><span class="mm">~'+t.min+' min'+(sp>=60?' · spent '+G.fmtMin(sp/60):'')+(q&&q.t?' · check '+q.s+'/'+q.t:'')+(G.doneDay(t,st)?' · done '+G.doneDay(t,st):'')+'</span></li>'}).join(''):'<li><span></span><span class="mm" style="text-align:left">Nothing here for this filter.</span></li>')+'</ul></section>'});
+   (vis.length?vis.map(({t,s})=>{const q=st.qc[t.id];const sp=st.time[t.id]||0;return '<li class="'+(s==='d'?'dn':'')+'"><span class="st '+s+'">'+LBL[s]+'</span><a href="'+esc(t.url)+'">'+(t.num?'<span class="sdn">'+esc(t.num)+'</span>':'')+esc(t.title)+'</a><span class="mm">'+(t.pg?'<b style="color:#0b6b19;font-weight:600">'+G.pgRead(t,st)+' of '+t.pg+' pages</b> · ':'')+'~'+t.min+' min'+(sp>=60?' · spent '+G.fmtMin(sp/60):'')+(q&&q.t?' · check '+q.s+'/'+q.t:'')+(G.doneDay(t,st)?' · done '+G.doneDay(t,st):'')+'</span></li>'}).join(''):'<li><span></span><span class="mm" style="text-align:left">Nothing here for this filter.</span></li>')+'</ul></section>'});
  box.innerHTML=h+'</div>';
  box.querySelector('#dclose').onclick=()=>{openFam=null;box.innerHTML=''};
  box.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{filt=b.dataset.ft;detail(f,st)})}
@@ -252,7 +253,7 @@ function bars(el,data,unit){const W=640,H=220,L=34,B=26,T=12;const mx=Math.max(1
   r.addEventListener('mouseenter',show);r.addEventListener('touchstart',show,{passive:true});r.addEventListener('mouseleave',()=>{tip.style.opacity=0;r.setAttribute('fill','transparent')})})}
 function daytable(range,doneOn,minOn){let rows='';for(let i=0;i<range;i++){const dd=dayOffset(i);const k=G.day(dd);rows+='<tr><td>'+dd.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+'</td><td>'+Math.round(minOn(k))+'</td><td>'+doneOn(k)+'</td></tr>'}
  return '<details class="tbl"><summary>Show as a table</summary><table class="tv"><thead><tr><th>Day</th><th>Minutes</th><th>Topics finished</th></tr></thead><tbody>'+rows+'</tbody></table></details>'}
-draw();
+draw();G.books().then(b=>{books=b;draw()});
 addEventListener('storage',draw);addEventListener('gyan-synced',()=>draw());
 })();
 </script>

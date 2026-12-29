@@ -1,0 +1,7 @@
+<script>/*PGCOUNT — pages read for the topic lists: tgPgT(topic) = "3 of 12 pages", tgPgS([topics]) = totals*/
+(()=>{let raw=null,P={};const load=()=>{const v=localStorage.getItem('tg-pct-v1')||'{}';if(v!==raw){raw=v;try{P=JSON.parse(v)||{}}catch(e){P={}}}return P};
+const n=t=>{if(t.pg===undefined){const a=document.getElementById(t.id);t.pg=a?+a.dataset.npg||0:0}return t.pg};
+const r=(t,R)=>R[t.pdf]?n(t):Math.min(n(t),Object.keys((load()[t.id]||{}).p||{}).length);const f=x=>x.toLocaleString('en-IN');
+window.tgPgT=(t,R)=>n(t)?'<span class="pgc">'+r(t,R)+' of '+n(t)+(n(t)===1?' page':' pages')+'</span> · ':'';
+window.tgPgS=(ts,R)=>{const s=new Set();let a=0,b=0;ts.forEach(t=>{if(s.has(t.id))return;s.add(t.id);a+=r(t,R);b+=n(t)});return b?f(a)+' of '+f(b)+' pages read':''}})();
+</script>

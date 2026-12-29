@@ -165,6 +165,9 @@ Content rules the reader asked for:
 - The names and Drive ids of the course files are only in `tech-docs.json` in her private sync repo (`{article id: {folder, g: [[group, [[drive id, title], …]], …]}}`). Add new files there.
 - Ticks of these files are `pv:doc:<drive id>`; `learn/gyan.js` counts them in the tech goal. Keep the block byte-for-byte, just before `</body>`.
 
-## Pages read (`<!--PAGES-->`, trial since 29 Dec 2026)
-- Only on the tech topic `csa41` (Multithreading) until the reader says yes to all topics: then widen `TOPICS` and add the totals to All topics, Home and Progress.
-- One page = about 250 words; a code picture counts by its height. Total, read and not read show at each page start, in the contents list and in the side panel. No box of page numbers above the text (she removed it, 29 Dec 2026). Saved in `tg-pct-v1` (`{article id: {n, p: {page: 1}}}`), which the sync already carries. Page words come from attributes (`data-l`, `data-p`), never as text in the body, so highlights keep their place.
+## Pages read (`<!--PAGES-->`, all reports and private books, 29 Dec 2026)
+- **Run `python3 tools/build_pages.py` last**, after index, english, search and books. It puts `tools/pages_block.html` and `tools/pages_head.html` into all six reader pages, writes `data-npg` (number of pages) on every article and adds page counts to the topic lists. Edit those two source files, never the copies in the pages.
+- One page = about 250 words; a picture counts by its height. Books that already have short printed pages (Stotras, Bhaktamar, Padma Purana) keep those. Counts of the private books are in `tools/books.json` and `tools/ncert.json` as `n`.
+- Shown at each page start, in the contents list, in the side panel, in All topics, and on Home and Progress (`G.pages` in `learn/gyan.js`). **No box of page numbers above the text**: she removed it.
+- Saved in `tg-pct-v1` (`{article id: {n, p: {page: 1}}}`), already synced. Page words come from attributes (`data-l`, `data-p`), never as text in the body, so highlights keep their place.
+- Changing a guide's text moves its pages. Avoid it for guides she has started.

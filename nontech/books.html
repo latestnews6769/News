@@ -156,6 +156,13 @@ const pic=async p=>{const c=pvKey();if(!c)throw 0;const r=await fetch('https://a
 const go=(i,again)=>{const p=i.dataset.pv;(U[p]=U[p]||pic(p)).then(u=>{i.src=u}).catch(()=>{delete U[p];if(!again)setTimeout(()=>go(i,1),4000);else i.alt='Picture did not load. Reload the page to try again.'})};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);go(e.target)}}),{rootMargin:'1200px 0px'});
 document.addEventListener('tg-lazy',e=>e.detail.querySelectorAll('img[data-pv]').forEach(i=>io.observe(i)))})(); /* listens from the start: a chapter opened by link can load before the page is complete */</script>
+<script>/*PGCOUNT — pages read for the topic lists: tgPgT(topic) = "3 of 12 pages", tgPgS([topics]) = totals*/
+(()=>{let raw=null,P={};const load=()=>{const v=localStorage.getItem('tg-pct-v1')||'{}';if(v!==raw){raw=v;try{P=JSON.parse(v)||{}}catch(e){P={}}}return P};
+const n=t=>{if(t.pg===undefined){const a=document.getElementById(t.id);t.pg=a?+a.dataset.npg||0:0}return t.pg};
+const r=(t,R)=>R[t.pdf]?n(t):Math.min(n(t),Object.keys((load()[t.id]||{}).p||{}).length);const f=x=>x.toLocaleString('en-IN');
+window.tgPgT=(t,R)=>n(t)?'<span class="pgc">'+r(t,R)+' of '+n(t)+(n(t)===1?' page':' pages')+'</span> · ':'';
+window.tgPgS=(ts,R)=>{const s=new Set();let a=0,b=0;ts.forEach(t=>{if(s.has(t.id))return;s.add(t.id);a+=r(t,R);b+=n(t)});return b?f(a)+' of '+f(b)+' pages read':''}})();
+</script>
 </head><body>
 <!DOCTYPE html>
 <html lang="en">
@@ -506,140 +513,140 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </style>
 <div class="pane pvb" data-pane="n6">
 <div class="wrap secband ksb" id="pv-n6"><h2><span class="sdn sdns">1</span> Class 6 · History + Geography</h2><span>NCERT · हिंदी + English</span></div>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-001" data-words="4884" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-001" data-words="4884" data-part="History – Our Pasts-I" data-npg="27">
   <header><h2><span class="sdn">1.1</span> क्या, कब, कहाँ और कैसे? · What, Where, How and When?</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:001" data-title="Class 6 · History + Geography · क्या, कब, कहाँ और कैसे? · What, Where, How and When?"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/001" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:001" data-title="Class 6 · History + Geography · क्या, कब, कहाँ और कैसे? · What, Where, How and When?"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-002" data-words="8027" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-002" data-words="8027" data-part="History – Our Pasts-I" data-npg="44">
   <header><h2><span class="sdn">1.2</span> आखेट-खाद्य संग्रह से भोजन उत्पादन तक · On the Trail of the Earliest People · From Gathering to Growing Food</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:002" data-title="Class 6 · History + Geography · आखेट-खाद्य संग्रह से भोजन उत्पादन तक · On the Trail of the Earliest People · From Gathering to Growing Food"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/002" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:002" data-title="Class 6 · History + Geography · आखेट-खाद्य संग्रह से भोजन उत्पादन तक · On the Trail of the Earliest People · From Gathering to Growing Food"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-003" data-words="5614" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-003" data-words="5614" data-part="History – Our Pasts-I" data-npg="32">
   <header><h2><span class="sdn">1.3</span> आरंभिक नगर · In the Earliest Cities</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:003" data-title="Class 6 · History + Geography · आरंभिक नगर · In the Earliest Cities"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/003" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:003" data-title="Class 6 · History + Geography · आरंभिक नगर · In the Earliest Cities"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-004" data-words="5478" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-004" data-words="5478" data-part="History – Our Pasts-I" data-npg="29">
   <header><h2><span class="sdn">1.4</span> क्या बताती हैं हमें किताबें और कब्रें · What Books and Burials Tell Us</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:004" data-title="Class 6 · History + Geography · क्या बताती हैं हमें किताबें और कब्रें · What Books and Burials Tell Us"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/004" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:004" data-title="Class 6 · History + Geography · क्या बताती हैं हमें किताबें और कब्रें · What Books and Burials Tell Us"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-005" data-words="5382" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-005" data-words="5382" data-part="History – Our Pasts-I" data-npg="27">
   <header><h2><span class="sdn">1.5</span> राज्य, राजा और एक प्राचीन गणराज्य · Kingdoms, Kings and an Early Republic</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:005" data-title="Class 6 · History + Geography · राज्य, राजा और एक प्राचीन गणराज्य · Kingdoms, Kings and an Early Republic"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/005" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:005" data-title="Class 6 · History + Geography · राज्य, राजा और एक प्राचीन गणराज्य · Kingdoms, Kings and an Early Republic"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-006" data-words="5549" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-006" data-words="5549" data-part="History – Our Pasts-I" data-npg="28">
   <header><h2><span class="sdn">1.6</span> नए प्रश्न नए विचार · New Questions and Ideas</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:006" data-title="Class 6 · History + Geography · नए प्रश्न नए विचार · New Questions and Ideas"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/006" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:006" data-title="Class 6 · History + Geography · नए प्रश्न नए विचार · New Questions and Ideas"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-007" data-words="5430" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-007" data-words="5430" data-part="History – Our Pasts-I" data-npg="26">
   <header><h2><span class="sdn">1.7</span> अशोक: एक अनोखा सम्राट जिसने युद्ध का त्याग किया · Ashoka, the Emperor Who Gave Up War</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:007" data-title="Class 6 · History + Geography · अशोक: एक अनोखा सम्राट जिसने युद्ध का त्याग किया · Ashoka, the Emperor Who Gave Up War"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/007" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:007" data-title="Class 6 · History + Geography · अशोक: एक अनोखा सम्राट जिसने युद्ध का त्याग किया · Ashoka, the Emperor Who Gave Up War"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-008" data-words="6136" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-008" data-words="6136" data-part="History – Our Pasts-I" data-npg="29">
   <header><h2><span class="sdn">1.8</span> खुशहाल गाँव और समृद्ध शहर · Vital Villages, Thriving Towns</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:008" data-title="Class 6 · History + Geography · खुशहाल गाँव और समृद्ध शहर · Vital Villages, Thriving Towns"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/008" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:008" data-title="Class 6 · History + Geography · खुशहाल गाँव और समृद्ध शहर · Vital Villages, Thriving Towns"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-009" data-words="6435" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-009" data-words="6435" data-part="History – Our Pasts-I" data-npg="35">
   <header><h2><span class="sdn">1.9</span> व्यापारी, राजा और तीर्थयात्री · Traders, Kings and Pilgrims</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:009" data-title="Class 6 · History + Geography · व्यापारी, राजा और तीर्थयात्री · Traders, Kings and Pilgrims"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/009" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:009" data-title="Class 6 · History + Geography · व्यापारी, राजा और तीर्थयात्री · Traders, Kings and Pilgrims"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-010" data-words="5481" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-010" data-words="5481" data-part="History – Our Pasts-I" data-npg="27">
   <header><h2><span class="sdn">1.10</span> नए साम्राज्य और राज्य · New Empires and Kingdoms</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:010" data-title="Class 6 · History + Geography · नए साम्राज्य और राज्य · New Empires and Kingdoms"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/010" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:010" data-title="Class 6 · History + Geography · नए साम्राज्य और राज्य · New Empires and Kingdoms"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-011" data-words="5809" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-011" data-words="5809" data-part="History – Our Pasts-I" data-npg="30">
   <header><h2><span class="sdn">1.11</span> इमारतें, चित्र तथा किताबें · Buildings, Paintings and Books</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:011" data-title="Class 6 · History + Geography · इमारतें, चित्र तथा किताबें · Buildings, Paintings and Books"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/011" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:011" data-title="Class 6 · History + Geography · इमारतें, चित्र तथा किताबें · Buildings, Paintings and Books"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-012" data-words="723" data-part="History – Our Pasts-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-012" data-words="723" data-part="History – Our Pasts-I" data-npg="4">
   <header><h2><span class="sdn">1.12</span> तिथियों पर एक नज़र · A Quick Look at Dates</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:012" data-title="Class 6 · History + Geography · तिथियों पर एक नज़र · A Quick Look at Dates"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/012" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:012" data-title="Class 6 · History + Geography · तिथियों पर एक नज़र · A Quick Look at Dates"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-013" data-words="5248" data-part="Geography – The Earth: Our Habitat">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-013" data-words="5248" data-part="Geography – The Earth: Our Habitat" data-npg="27">
   <header><h2><span class="sdn">1.13</span> सौरमंडल में पृथ्वी · The Earth in the Solar System</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:013" data-title="Class 6 · History + Geography · सौरमंडल में पृथ्वी · The Earth in the Solar System"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/013" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:013" data-title="Class 6 · History + Geography · सौरमंडल में पृथ्वी · The Earth in the Solar System"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-014" data-words="4676" data-part="Geography – The Earth: Our Habitat">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-014" data-words="4676" data-part="Geography – The Earth: Our Habitat" data-npg="23">
   <header><h2><span class="sdn">1.14</span> ग्लोब: अक्षांश एवं देशांतर · Globe: Latitudes and Longitudes</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:014" data-title="Class 6 · History + Geography · ग्लोब: अक्षांश एवं देशांतर · Globe: Latitudes and Longitudes"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/014" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:014" data-title="Class 6 · History + Geography · ग्लोब: अक्षांश एवं देशांतर · Globe: Latitudes and Longitudes"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-015" data-words="3155" data-part="Geography – The Earth: Our Habitat">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-015" data-words="3155" data-part="Geography – The Earth: Our Habitat" data-npg="14">
   <header><h2><span class="sdn">1.15</span> पृथ्वी की गतियाँ · Motions of the Earth</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:015" data-title="Class 6 · History + Geography · पृथ्वी की गतियाँ · Motions of the Earth"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/015" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:015" data-title="Class 6 · History + Geography · पृथ्वी की गतियाँ · Motions of the Earth"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-016" data-words="3079" data-part="Geography – The Earth: Our Habitat">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-016" data-words="3079" data-part="Geography – The Earth: Our Habitat" data-npg="16">
   <header><h2><span class="sdn">1.16</span> मानचित्र · Maps</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:016" data-title="Class 6 · History + Geography · मानचित्र · Maps"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/016" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:016" data-title="Class 6 · History + Geography · मानचित्र · Maps"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-017" data-words="4512" data-part="Geography – The Earth: Our Habitat">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-017" data-words="4512" data-part="Geography – The Earth: Our Habitat" data-npg="23">
   <header><h2><span class="sdn">1.17</span> पृथ्वी के प्रमुख परिमंडल · Major Domains of the Earth</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:017" data-title="Class 6 · History + Geography · पृथ्वी के प्रमुख परिमंडल · Major Domains of the Earth"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/017" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:017" data-title="Class 6 · History + Geography · पृथ्वी के प्रमुख परिमंडल · Major Domains of the Earth"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-018" data-words="3676" data-part="Geography – The Earth: Our Habitat">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-018" data-words="3676" data-part="Geography – The Earth: Our Habitat" data-npg="22">
   <header><h2><span class="sdn">1.18</span> पृथ्वी के प्रमुख स्थलरूप · Major Landforms of the Earth</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:018" data-title="Class 6 · History + Geography · पृथ्वी के प्रमुख स्थलरूप · Major Landforms of the Earth"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/018" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:018" data-title="Class 6 · History + Geography · पृथ्वी के प्रमुख स्थलरूप · Major Landforms of the Earth"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-019" data-words="3132" data-part="Geography – The Earth: Our Habitat">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-019" data-words="3132" data-part="Geography – The Earth: Our Habitat" data-npg="18">
   <header><h2><span class="sdn">1.19</span> हमारा देश: भारत · Our Country – India</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:019" data-title="Class 6 · History + Geography · हमारा देश: भारत · Our Country – India"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n6/019" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n6:019" data-title="Class 6 · History + Geography · हमारा देश: भारत · Our Country – India"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n6-020" data-words="3909" data-part="Geography – The Earth: Our Habitat">
+<article class="wrap story pu dr pvs ncb" id="pv-n6-020" data-words="3909" data-part="Geography – The Earth: Our Habitat" data-npg="21">
   <header><h2><span class="sdn">1.20</span> भारत: जलवायु, वनस्पति तथा वन्य प्राणी · India: Climate, Vegetation and Wildlife</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1OGF8jMh_jUdFXzroDdzRKcPsjh6JLDkG/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n6:020" data-title="Class 6 · History + Geography · भारत: जलवायु, वनस्पति तथा वन्य प्राणी · India: Climate, Vegetation and Wildlife"><input type="checkbox"> <span>I’ve read this</span></label></header>
@@ -650,133 +657,133 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div class="pane pvb" data-pane="n7">
 <div class="wrap secband ksb" id="pv-n7"><h2><span class="sdn sdns">2</span> Class 7 · History + Geography</h2><span>NCERT · हिंदी + English</span></div>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-001" data-words="7536" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-001" data-words="7536" data-part="History – Our Pasts-II" data-npg="41">
   <header><h2><span class="sdn">2.1</span> हज़ार वर्षों के दौरान हुए परिवर्तनों की पड़ताल · Tracing Changes Through a Thousand Years</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:001" data-title="Class 7 · History + Geography · हज़ार वर्षों के दौरान हुए परिवर्तनों की पड़ताल · Tracing Changes Through a Thousand Years"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/001" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:001" data-title="Class 7 · History + Geography · हज़ार वर्षों के दौरान हुए परिवर्तनों की पड़ताल · Tracing Changes Through a Thousand Years"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-002" data-words="6336" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-002" data-words="6336" data-part="History – Our Pasts-II" data-npg="34">
   <header><h2><span class="sdn">2.2</span> नए राजा और उनके राज्य · New Kings and Kingdoms</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:002" data-title="Class 7 · History + Geography · नए राजा और उनके राज्य · New Kings and Kingdoms"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/002" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:002" data-title="Class 7 · History + Geography · नए राजा और उनके राज्य · New Kings and Kingdoms"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-003" data-words="6587" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-003" data-words="6587" data-part="History – Our Pasts-II" data-npg="39">
   <header><h2><span class="sdn">2.3</span> दिल्ली के सुलतान · The Delhi Sultans</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:003" data-title="Class 7 · History + Geography · दिल्ली के सुलतान · The Delhi Sultans"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/003" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:003" data-title="Class 7 · History + Geography · दिल्ली के सुलतान · The Delhi Sultans"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-004" data-words="7674" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-004" data-words="7674" data-part="History – Our Pasts-II" data-npg="42">
   <header><h2><span class="sdn">2.4</span> मुग़ल साम्राज्य · The Mughal Empire</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:004" data-title="Class 7 · History + Geography · मुग़ल साम्राज्य · The Mughal Empire"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/004" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:004" data-title="Class 7 · History + Geography · मुग़ल साम्राज्य · The Mughal Empire"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-005" data-words="6936" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-005" data-words="6936" data-part="History – Our Pasts-II" data-npg="41">
   <header><h2><span class="sdn">2.5</span> शासक और इमारतें · Rulers and Buildings</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:005" data-title="Class 7 · History + Geography · शासक और इमारतें · Rulers and Buildings"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/005" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:005" data-title="Class 7 · History + Geography · शासक और इमारतें · Rulers and Buildings"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-006" data-words="7650" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-006" data-words="7650" data-part="History – Our Pasts-II" data-npg="42">
   <header><h2><span class="sdn">2.6</span> नगर, व्यापारी और शिल्पीजन · Towns, Traders and Craftspersons</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:006" data-title="Class 7 · History + Geography · नगर, व्यापारी और शिल्पीजन · Towns, Traders and Craftspersons"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/006" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:006" data-title="Class 7 · History + Geography · नगर, व्यापारी और शिल्पीजन · Towns, Traders and Craftspersons"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-007" data-words="6356" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-007" data-words="6356" data-part="History – Our Pasts-II" data-npg="35">
   <header><h2><span class="sdn">2.7</span> जनजातियाँ, खानाबदोश और एक जगह बसे हुए समुदाय · Tribes, Nomads and Settled Communities</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:007" data-title="Class 7 · History + Geography · जनजातियाँ, खानाबदोश और एक जगह बसे हुए समुदाय · Tribes, Nomads and Settled Communities"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/007" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:007" data-title="Class 7 · History + Geography · जनजातियाँ, खानाबदोश और एक जगह बसे हुए समुदाय · Tribes, Nomads and Settled Communities"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-008" data-words="8657" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-008" data-words="8657" data-part="History – Our Pasts-II" data-npg="50">
   <header><h2><span class="sdn">2.8</span> ईश्वर से अनुराग · Devotional Paths to the Divine</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:008" data-title="Class 7 · History + Geography · ईश्वर से अनुराग · Devotional Paths to the Divine"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/008" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:008" data-title="Class 7 · History + Geography · ईश्वर से अनुराग · Devotional Paths to the Divine"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-009" data-words="7277" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-009" data-words="7277" data-part="History – Our Pasts-II" data-npg="40">
   <header><h2><span class="sdn">2.9</span> क्षेत्रीय संस्कृतियों का निर्माण · The Making of Regional Cultures</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:009" data-title="Class 7 · History + Geography · क्षेत्रीय संस्कृतियों का निर्माण · The Making of Regional Cultures"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/009" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:009" data-title="Class 7 · History + Geography · क्षेत्रीय संस्कृतियों का निर्माण · The Making of Regional Cultures"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-010" data-words="8968" data-part="History – Our Pasts-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-010" data-words="8968" data-part="History – Our Pasts-II" data-npg="48">
   <header><h2><span class="sdn">2.10</span> अठारहवीं शताब्दी में नए राजनीतिक गठन · Eighteenth-Century Political Formations</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:010" data-title="Class 7 · History + Geography · अठारहवीं शताब्दी में नए राजनीतिक गठन · Eighteenth-Century Political Formations"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/010" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:010" data-title="Class 7 · History + Geography · अठारहवीं शताब्दी में नए राजनीतिक गठन · Eighteenth-Century Political Formations"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-011" data-words="3076" data-part="Geography – Our Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-011" data-words="3076" data-part="Geography – Our Environment" data-npg="17">
   <header><h2><span class="sdn">2.11</span> पर्यावरण · Environment</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:011" data-title="Class 7 · History + Geography · पर्यावरण · Environment"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/011" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:011" data-title="Class 7 · History + Geography · पर्यावरण · Environment"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-012" data-words="2489" data-part="Geography – Our Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-012" data-words="2489" data-part="Geography – Our Environment" data-npg="15">
   <header><h2><span class="sdn">2.12</span> हमारी पृथ्वी के अंदर · Inside Our Earth</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:012" data-title="Class 7 · History + Geography · हमारी पृथ्वी के अंदर · Inside Our Earth"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/012" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:012" data-title="Class 7 · History + Geography · हमारी पृथ्वी के अंदर · Inside Our Earth"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-013" data-words="4054" data-part="Geography – Our Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-013" data-words="4054" data-part="Geography – Our Environment" data-npg="25">
   <header><h2><span class="sdn">2.13</span> हमारी बदलती पृथ्वी · Our Changing Earth</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:013" data-title="Class 7 · History + Geography · हमारी बदलती पृथ्वी · Our Changing Earth"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/013" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:013" data-title="Class 7 · History + Geography · हमारी बदलती पृथ्वी · Our Changing Earth"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-014" data-words="5738" data-part="Geography – Our Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-014" data-words="5738" data-part="Geography – Our Environment" data-npg="30">
   <header><h2><span class="sdn">2.14</span> वायु · Air</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:014" data-title="Class 7 · History + Geography · वायु · Air"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/014" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:014" data-title="Class 7 · History + Geography · वायु · Air"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-015" data-words="4686" data-part="Geography – Our Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-015" data-words="4686" data-part="Geography – Our Environment" data-npg="25">
   <header><h2><span class="sdn">2.15</span> जल · Water</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:015" data-title="Class 7 · History + Geography · जल · Water"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/015" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:015" data-title="Class 7 · History + Geography · जल · Water"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-016" data-words="4152" data-part="Geography – Our Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-016" data-words="4152" data-part="Geography – Our Environment" data-npg="26">
   <header><h2><span class="sdn">2.16</span> प्राकृतिक वनस्पति एवं वन्य जीवन · Natural Vegetation and Wild Life</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:016" data-title="Class 7 · History + Geography · प्राकृतिक वनस्पति एवं वन्य जीवन · Natural Vegetation and Wild Life"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/016" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:016" data-title="Class 7 · History + Geography · प्राकृतिक वनस्पति एवं वन्य जीवन · Natural Vegetation and Wild Life"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-017" data-words="4001" data-part="Geography – Our Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-017" data-words="4001" data-part="Geography – Our Environment" data-npg="20">
   <header><h2><span class="sdn">2.17</span> मानवीय पर्यावरण: बस्तियाँ, परिवहन एवं संचार · Human Environment – Settlement, Transport and Communication</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:017" data-title="Class 7 · History + Geography · मानवीय पर्यावरण: बस्तियाँ, परिवहन एवं संचार · Human Environment – Settlement, Transport and Communication"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/017" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:017" data-title="Class 7 · History + Geography · मानवीय पर्यावरण: बस्तियाँ, परिवहन एवं संचार · Human Environment – Settlement, Transport and Communication"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-018" data-words="5510" data-part="Geography – Our Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-018" data-words="5510" data-part="Geography – Our Environment" data-npg="30">
   <header><h2><span class="sdn">2.18</span> मानव-पर्यावरण अन्योन्यक्रिया: उष्णकटिबंधीय एवं उपोष्ण प्रदेश · Human-Environment Interactions: The Tropical and the Subtropical Region</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:018" data-title="Class 7 · History + Geography · मानव-पर्यावरण अन्योन्यक्रिया: उष्णकटिबंधीय एवं उपोष्ण प्रदेश · Human-Environment Interactions: The Tropical and the Subtropical Region"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n7/018" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n7:018" data-title="Class 7 · History + Geography · मानव-पर्यावरण अन्योन्यक्रिया: उष्णकटिबंधीय एवं उपोष्ण प्रदेश · Human-Environment Interactions: The Tropical and the Subtropical Region"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n7-019" data-words="4248" data-part="Geography – Our Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n7-019" data-words="4248" data-part="Geography – Our Environment" data-npg="22">
   <header><h2><span class="sdn">2.19</span> रेगिस्तान में जीवन · Life in the Deserts</h2>
     <div class="src"><a href="https://drive.google.com/file/d/16kYDOfQwJBek8WvVzVe4sIqad1-88TUU/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n7:019" data-title="Class 7 · History + Geography · रेगिस्तान में जीवन · Life in the Deserts"><input type="checkbox"> <span>I’ve read this</span></label></header>
@@ -787,77 +794,77 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div class="pane pvb" data-pane="n8">
 <div class="wrap secband ksb" id="pv-n8"><h2><span class="sdn sdns">3</span> Class 8 · History Part 2 + Geography</h2><span>NCERT · हिंदी + English</span></div>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-001" data-words="9486" data-part="History – Our Pasts-III (Part 2)">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-001" data-words="9486" data-part="History – Our Pasts-III (Part 2)" data-npg="59">
   <header><h2><span class="sdn">3.1</span> बुनकर, लोहा बनाने वाले और फ़ैक्ट्री मालिक · Weavers, Iron Smelters and Factory Owners</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:001" data-title="Class 8 · History Part 2 + Geography · बुनकर, लोहा बनाने वाले और फ़ैक्ट्री मालिक · Weavers, Iron Smelters and Factory Owners"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/001" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:001" data-title="Class 8 · History Part 2 + Geography · बुनकर, लोहा बनाने वाले और फ़ैक्ट्री मालिक · Weavers, Iron Smelters and Factory Owners"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-002" data-words="9190" data-part="History – Our Pasts-III (Part 2)">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-002" data-words="9190" data-part="History – Our Pasts-III (Part 2)" data-npg="47">
   <header><h2><span class="sdn">3.2</span> “देशी जनता” को सभ्य बनाना, राष्ट्र को शिक्षित करना · Civilising the “Native”, Educating the Nation</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:002" data-title="Class 8 · History Part 2 + Geography · “देशी जनता” को सभ्य बनाना, राष्ट्र को शिक्षित करना · Civilising the “Native”, Educating the Nation"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/002" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:002" data-title="Class 8 · History Part 2 + Geography · “देशी जनता” को सभ्य बनाना, राष्ट्र को शिक्षित करना · Civilising the “Native”, Educating the Nation"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-003" data-words="11301" data-part="History – Our Pasts-III (Part 2)">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-003" data-words="11301" data-part="History – Our Pasts-III (Part 2)" data-npg="64">
   <header><h2><span class="sdn">3.3</span> महिलाएँ, जाति एवं सुधार · Women, Caste and Reform</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:003" data-title="Class 8 · History Part 2 + Geography · महिलाएँ, जाति एवं सुधार · Women, Caste and Reform"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/003" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:003" data-title="Class 8 · History Part 2 + Geography · महिलाएँ, जाति एवं सुधार · Women, Caste and Reform"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-004" data-words="13642" data-part="History – Our Pasts-III (Part 2)">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-004" data-words="13642" data-part="History – Our Pasts-III (Part 2)" data-npg="72">
   <header><h2><span class="sdn">3.4</span> राष्ट्रीय आंदोलन का संघटन: 1870 के दशक से 1947 तक · The Making of the National Movement: 1870s-1947</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:004" data-title="Class 8 · History Part 2 + Geography · राष्ट्रीय आंदोलन का संघटन: 1870 के दशक से 1947 तक · The Making of the National Movement: 1870s-1947"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/004" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:004" data-title="Class 8 · History Part 2 + Geography · राष्ट्रीय आंदोलन का संघटन: 1870 के दशक से 1947 तक · The Making of the National Movement: 1870s-1947"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-005" data-words="8281" data-part="History – Our Pasts-III (Part 2)">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-005" data-words="8281" data-part="History – Our Pasts-III (Part 2)" data-npg="45">
   <header><h2><span class="sdn">3.5</span> स्वतंत्रता के बाद · India After Independence</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:005" data-title="Class 8 · History Part 2 + Geography · स्वतंत्रता के बाद · India After Independence"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/005" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:005" data-title="Class 8 · History Part 2 + Geography · स्वतंत्रता के बाद · India After Independence"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-006" data-words="3790" data-part="Geography – Resources and Development">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-006" data-words="3790" data-part="Geography – Resources and Development" data-npg="28">
   <header><h2><span class="sdn">3.6</span> संसाधन · Resources</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:006" data-title="Class 8 · History Part 2 + Geography · संसाधन · Resources"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/006" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:006" data-title="Class 8 · History Part 2 + Geography · संसाधन · Resources"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-007" data-words="7785" data-part="Geography – Resources and Development">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-007" data-words="7785" data-part="Geography – Resources and Development" data-npg="54">
   <header><h2><span class="sdn">3.7</span> भूमि, मृदा, जल, प्राकृतिक वनस्पति और वन्य जीवन संसाधन · Land, Soil, Water, Natural Vegetation and Wildlife Resources</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:007" data-title="Class 8 · History Part 2 + Geography · भूमि, मृदा, जल, प्राकृतिक वनस्पति और वन्य जीवन संसाधन · Land, Soil, Water, Natural Vegetation and Wildlife Resources"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/007" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:007" data-title="Class 8 · History Part 2 + Geography · भूमि, मृदा, जल, प्राकृतिक वनस्पति और वन्य जीवन संसाधन · Land, Soil, Water, Natural Vegetation and Wildlife Resources"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-008" data-words="7149" data-part="Geography – Resources and Development">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-008" data-words="7149" data-part="Geography – Resources and Development" data-npg="53">
   <header><h2><span class="sdn">3.8</span> खनिज और शक्ति संसाधन · Mineral and Power Resources</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:008" data-title="Class 8 · History Part 2 + Geography · खनिज और शक्ति संसाधन · Mineral and Power Resources"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/008" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:008" data-title="Class 8 · History Part 2 + Geography · खनिज और शक्ति संसाधन · Mineral and Power Resources"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-009" data-words="5306" data-part="Geography – Resources and Development">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-009" data-words="5306" data-part="Geography – Resources and Development" data-npg="34">
   <header><h2><span class="sdn">3.9</span> कृषि · Agriculture</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:009" data-title="Class 8 · History Part 2 + Geography · कृषि · Agriculture"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/009" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:009" data-title="Class 8 · History Part 2 + Geography · कृषि · Agriculture"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-010" data-words="7745" data-part="Geography – Resources and Development">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-010" data-words="7745" data-part="Geography – Resources and Development" data-npg="61">
   <header><h2><span class="sdn">3.10</span> उद्योग · Industries</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:010" data-title="Class 8 · History Part 2 + Geography · उद्योग · Industries"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n8/010" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n8:010" data-title="Class 8 · History Part 2 + Geography · उद्योग · Industries"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n8-011" data-words="4617" data-part="Geography – Resources and Development">
+<article class="wrap story pu dr pvs ncb" id="pv-n8-011" data-words="4617" data-part="Geography – Resources and Development" data-npg="49">
   <header><h2><span class="sdn">3.11</span> मानव संसाधन · Human Resources</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1SPRky8_wF5RXjvU2Sghr8xJOBMw9jaS3/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n8:011" data-title="Class 8 · History Part 2 + Geography · मानव संसाधन · Human Resources"><input type="checkbox"> <span>I’ve read this</span></label></header>
@@ -868,49 +875,49 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div class="pane pvb" data-pane="n9">
 <div class="wrap secband ksb" id="pv-n9"><h2><span class="sdn sdns">4</span> Class 9 · History</h2><span>NCERT · हिंदी + English</span></div>
-<article class="wrap story pu dr pvs ncb" id="pv-n9-001" data-words="1064" data-part="History – India and the Contemporary World-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n9-001" data-words="1064" data-part="History – India and the Contemporary World-I" data-npg="4">
   <header><h2><span class="sdn">4.1</span> खण्ड I: घटनाएँ और प्रक्रियाएँ · Section I: Events and Processes</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1KwL7Yz3hjxehholgOddUMQftizxe6I_n/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n9:001" data-title="Class 9 · History · खण्ड I: घटनाएँ और प्रक्रियाएँ · Section I: Events and Processes"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n9/001" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n9:001" data-title="Class 9 · History · खण्ड I: घटनाएँ और प्रक्रियाएँ · Section I: Events and Processes"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n9-002" data-words="15380" data-part="History – India and the Contemporary World-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n9-002" data-words="15380" data-part="History – India and the Contemporary World-I" data-npg="73">
   <header><h2><span class="sdn">4.2</span> फ़्रांसीसी क्रांति · The French Revolution</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1KwL7Yz3hjxehholgOddUMQftizxe6I_n/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n9:002" data-title="Class 9 · History · फ़्रांसीसी क्रांति · The French Revolution"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n9/002" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n9:002" data-title="Class 9 · History · फ़्रांसीसी क्रांति · The French Revolution"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n9-003" data-words="19276" data-part="History – India and the Contemporary World-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n9-003" data-words="19276" data-part="History – India and the Contemporary World-I" data-npg="87">
   <header><h2><span class="sdn">4.3</span> यूरोप में समाजवाद एवं रूसी क्रांति · Socialism in Europe and the Russian Revolution</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1KwL7Yz3hjxehholgOddUMQftizxe6I_n/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n9:003" data-title="Class 9 · History · यूरोप में समाजवाद एवं रूसी क्रांति · Socialism in Europe and the Russian Revolution"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n9/003" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n9:003" data-title="Class 9 · History · यूरोप में समाजवाद एवं रूसी क्रांति · Socialism in Europe and the Russian Revolution"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n9-004" data-words="18606" data-part="History – India and the Contemporary World-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n9-004" data-words="18606" data-part="History – India and the Contemporary World-I" data-npg="82">
   <header><h2><span class="sdn">4.4</span> नात्सीवाद और हिटलर का उदय · Nazism and the Rise of Hitler</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1KwL7Yz3hjxehholgOddUMQftizxe6I_n/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n9:004" data-title="Class 9 · History · नात्सीवाद और हिटलर का उदय · Nazism and the Rise of Hitler"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n9/004" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n9:004" data-title="Class 9 · History · नात्सीवाद और हिटलर का उदय · Nazism and the Rise of Hitler"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n9-005" data-words="1189" data-part="History – India and the Contemporary World-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n9-005" data-words="1189" data-part="History – India and the Contemporary World-I" data-npg="4">
   <header><h2><span class="sdn">4.5</span> खण्ड II: जीविका, अर्थव्यवस्था एवं समाज · Section II: Livelihoods, Economies and Societies</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1KwL7Yz3hjxehholgOddUMQftizxe6I_n/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n9:005" data-title="Class 9 · History · खण्ड II: जीविका, अर्थव्यवस्था एवं समाज · Section II: Livelihoods, Economies and Societies"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n9/005" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n9:005" data-title="Class 9 · History · खण्ड II: जीविका, अर्थव्यवस्था एवं समाज · Section II: Livelihoods, Economies and Societies"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n9-006" data-words="13422" data-part="History – India and the Contemporary World-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n9-006" data-words="13422" data-part="History – India and the Contemporary World-I" data-npg="65">
   <header><h2><span class="sdn">4.6</span> वन्य-समाज और उपनिवेशवाद · Forest Society and Colonialism</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1KwL7Yz3hjxehholgOddUMQftizxe6I_n/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n9:006" data-title="Class 9 · History · वन्य-समाज और उपनिवेशवाद · Forest Society and Colonialism"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n9/006" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n9:006" data-title="Class 9 · History · वन्य-समाज और उपनिवेशवाद · Forest Society and Colonialism"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n9-007" data-words="13860" data-part="History – India and the Contemporary World-I">
+<article class="wrap story pu dr pvs ncb" id="pv-n9-007" data-words="13860" data-part="History – India and the Contemporary World-I" data-npg="61">
   <header><h2><span class="sdn">4.7</span> आधुनिक विश्व में चरवाहे · Pastoralists in the Modern World</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1KwL7Yz3hjxehholgOddUMQftizxe6I_n/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n9:007" data-title="Class 9 · History · आधुनिक विश्व में चरवाहे · Pastoralists in the Modern World"><input type="checkbox"> <span>I’ve read this</span></label></header>
@@ -921,84 +928,84 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div class="pane pvb" data-pane="n10">
 <div class="wrap secband ksb" id="pv-n10"><h2><span class="sdn sdns">5</span> Class 10 · History + Geography</h2><span>NCERT · हिंदी + English</span></div>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-001" data-words="18279" data-part="History – India and the Contemporary World-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-001" data-words="18279" data-part="History – India and the Contemporary World-II" data-npg="76">
   <header><h2><span class="sdn">5.1</span> यूरोप में राष्ट्रवाद का उदय · The Rise of Nationalism in Europe</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:001" data-title="Class 10 · History + Geography · यूरोप में राष्ट्रवाद का उदय · The Rise of Nationalism in Europe"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/001" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:001" data-title="Class 10 · History + Geography · यूरोप में राष्ट्रवाद का उदय · The Rise of Nationalism in Europe"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-002" data-words="17672" data-part="History – India and the Contemporary World-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-002" data-words="17672" data-part="History – India and the Contemporary World-II" data-npg="65">
   <header><h2><span class="sdn">5.2</span> भारत में राष्ट्रवाद · Nationalism in India</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:002" data-title="Class 10 · History + Geography · भारत में राष्ट्रवाद · Nationalism in India"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/002" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:002" data-title="Class 10 · History + Geography · भारत में राष्ट्रवाद · Nationalism in India"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-003" data-words="21059" data-part="History – India and the Contemporary World-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-003" data-words="21059" data-part="History – India and the Contemporary World-II" data-npg="96">
   <header><h2><span class="sdn">5.3</span> भूमंडलीकृत विश्व का बनना · The Making of a Global World</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:003" data-title="Class 10 · History + Geography · भूमंडलीकृत विश्व का बनना · The Making of a Global World"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/003" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:003" data-title="Class 10 · History + Geography · भूमंडलीकृत विश्व का बनना · The Making of a Global World"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-004" data-words="17823" data-part="History – India and the Contemporary World-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-004" data-words="17823" data-part="History – India and the Contemporary World-II" data-npg="84">
   <header><h2><span class="sdn">5.4</span> औद्योगीकरण का युग · The Age of Industrialisation</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:004" data-title="Class 10 · History + Geography · औद्योगीकरण का युग · The Age of Industrialisation"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/004" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:004" data-title="Class 10 · History + Geography · औद्योगीकरण का युग · The Age of Industrialisation"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-005" data-words="18354" data-part="History – India and the Contemporary World-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-005" data-words="18354" data-part="History – India and the Contemporary World-II" data-npg="83">
   <header><h2><span class="sdn">5.5</span> मुद्रण संस्कृति और आधुनिक दुनिया · Print Culture and the Modern World</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:005" data-title="Class 10 · History + Geography · मुद्रण संस्कृति और आधुनिक दुनिया · Print Culture and the Modern World"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/005" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:005" data-title="Class 10 · History + Geography · मुद्रण संस्कृति और आधुनिक दुनिया · Print Culture and the Modern World"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-006" data-words="10536" data-part="Geography – Contemporary India-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-006" data-words="10536" data-part="Geography – Contemporary India-II" data-npg="55">
   <header><h2><span class="sdn">5.6</span> संसाधन एवं विकास · Resources and Development</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:006" data-title="Class 10 · History + Geography · संसाधन एवं विकास · Resources and Development"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/006" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:006" data-title="Class 10 · History + Geography · संसाधन एवं विकास · Resources and Development"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-007" data-words="7761" data-part="Geography – Contemporary India-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-007" data-words="7761" data-part="Geography – Contemporary India-II" data-npg="34">
   <header><h2><span class="sdn">5.7</span> वन एवं वन्य जीव संसाधन · Forest and Wildlife Resources</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:007" data-title="Class 10 · History + Geography · वन एवं वन्य जीव संसाधन · Forest and Wildlife Resources"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/007" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:007" data-title="Class 10 · History + Geography · वन एवं वन्य जीव संसाधन · Forest and Wildlife Resources"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-008" data-words="7667" data-part="Geography – Contemporary India-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-008" data-words="7667" data-part="Geography – Contemporary India-II" data-npg="43">
   <header><h2><span class="sdn">5.8</span> जल संसाधन · Water Resources</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:008" data-title="Class 10 · History + Geography · जल संसाधन · Water Resources"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/008" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:008" data-title="Class 10 · History + Geography · जल संसाधन · Water Resources"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-009" data-words="10429" data-part="Geography – Contemporary India-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-009" data-words="10429" data-part="Geography – Contemporary India-II" data-npg="58">
   <header><h2><span class="sdn">5.9</span> कृषि · Agriculture</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:009" data-title="Class 10 · History + Geography · कृषि · Agriculture"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/009" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:009" data-title="Class 10 · History + Geography · कृषि · Agriculture"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-010" data-words="10923" data-part="Geography – Contemporary India-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-010" data-words="10923" data-part="Geography – Contemporary India-II" data-npg="59">
   <header><h2><span class="sdn">5.10</span> खनिज तथा ऊर्जा संसाधन · Minerals and Energy Resources</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:010" data-title="Class 10 · History + Geography · खनिज तथा ऊर्जा संसाधन · Minerals and Energy Resources"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/010" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:010" data-title="Class 10 · History + Geography · खनिज तथा ऊर्जा संसाधन · Minerals and Energy Resources"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-011" data-words="10895" data-part="Geography – Contemporary India-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-011" data-words="10895" data-part="Geography – Contemporary India-II" data-npg="56">
   <header><h2><span class="sdn">5.11</span> विनिर्माण उद्योग · Manufacturing Industries</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:011" data-title="Class 10 · History + Geography · विनिर्माण उद्योग · Manufacturing Industries"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n10/011" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n10:011" data-title="Class 10 · History + Geography · विनिर्माण उद्योग · Manufacturing Industries"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n10-012" data-words="7922" data-part="Geography – Contemporary India-II">
+<article class="wrap story pu dr pvs ncb" id="pv-n10-012" data-words="7922" data-part="Geography – Contemporary India-II" data-npg="42">
   <header><h2><span class="sdn">5.12</span> राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ · Lifelines of National Economy</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1uQJanYNFETRIDGCh52-VAw8JgwdJjuxP/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n10:012" data-title="Class 10 · History + Geography · राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ · Lifelines of National Economy"><input type="checkbox"> <span>I’ve read this</span></label></header>
@@ -1009,273 +1016,273 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div class="pane pvb" data-pane="n11">
 <div class="wrap secband ksb" id="pv-n11"><h2><span class="sdn sdns">6</span> Class 11 · History + Geography</h2><span>NCERT · हिंदी + English</span></div>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-001" data-words="1894" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-001" data-words="1894" data-part="History – Themes in World History" data-npg="15">
   <header><h2><span class="sdn">6.1</span> अनुभाग एक: प्रारंभिक समाज · Section I: Early Societies</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:001" data-title="Class 11 · History + Geography · अनुभाग एक: प्रारंभिक समाज · Section I: Early Societies"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/001" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:001" data-title="Class 11 · History + Geography · अनुभाग एक: प्रारंभिक समाज · Section I: Early Societies"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-002" data-words="15568" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-002" data-words="15568" data-part="History – Themes in World History" data-npg="76">
   <header><h2><span class="sdn">6.2</span> समय की शुरुआत से · From the Beginning of Time</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:002" data-title="Class 11 · History + Geography · समय की शुरुआत से · From the Beginning of Time"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/002" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:002" data-title="Class 11 · History + Geography · समय की शुरुआत से · From the Beginning of Time"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-003" data-words="16057" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-003" data-words="16057" data-part="History – Themes in World History" data-npg="72">
   <header><h2><span class="sdn">6.3</span> लेखन कला और शहरी जीवन · Writing and City Life</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:003" data-title="Class 11 · History + Geography · लेखन कला और शहरी जीवन · Writing and City Life"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/003" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:003" data-title="Class 11 · History + Geography · लेखन कला और शहरी जीवन · Writing and City Life"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-004" data-words="2128" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-004" data-words="2128" data-part="History – Themes in World History" data-npg="18">
   <header><h2><span class="sdn">6.4</span> अनुभाग दो: साम्राज्य · Section II: Empires</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:004" data-title="Class 11 · History + Geography · अनुभाग दो: साम्राज्य · Section II: Empires"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/004" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:004" data-title="Class 11 · History + Geography · अनुभाग दो: साम्राज्य · Section II: Empires"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-005" data-words="17741" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-005" data-words="17741" data-part="History – Themes in World History" data-npg="63">
   <header><h2><span class="sdn">6.5</span> तीन महाद्वीपों में फैला हुआ साम्राज्य · An Empire Across Three Continents</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:005" data-title="Class 11 · History + Geography · तीन महाद्वीपों में फैला हुआ साम्राज्य · An Empire Across Three Continents"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/005" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:005" data-title="Class 11 · History + Geography · तीन महाद्वीपों में फैला हुआ साम्राज्य · An Empire Across Three Continents"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-006" data-words="24354" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-006" data-words="24354" data-part="History – Themes in World History" data-npg="87">
   <header><h2><span class="sdn">6.6</span> इस्लाम का उदय और विस्तार — लगभग 570-1200 ई. · The Central Islamic Lands</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:006" data-title="Class 11 · History + Geography · इस्लाम का उदय और विस्तार — लगभग 570-1200 ई. · The Central Islamic Lands"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/006" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:006" data-title="Class 11 · History + Geography · इस्लाम का उदय और विस्तार — लगभग 570-1200 ई. · The Central Islamic Lands"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-007" data-words="15935" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-007" data-words="15935" data-part="History – Themes in World History" data-npg="60">
   <header><h2><span class="sdn">6.7</span> यायावर साम्राज्य · Nomadic Empires</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:007" data-title="Class 11 · History + Geography · यायावर साम्राज्य · Nomadic Empires"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/007" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:007" data-title="Class 11 · History + Geography · यायावर साम्राज्य · Nomadic Empires"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-008" data-words="2649" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-008" data-words="2649" data-part="History – Themes in World History" data-npg="20">
   <header><h2><span class="sdn">6.8</span> अनुभाग तीन: बदलती परंपराएँ · Section III: Changing Traditions</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:008" data-title="Class 11 · History + Geography · अनुभाग तीन: बदलती परंपराएँ · Section III: Changing Traditions"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/008" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:008" data-title="Class 11 · History + Geography · अनुभाग तीन: बदलती परंपराएँ · Section III: Changing Traditions"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-009" data-words="14753" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-009" data-words="14753" data-part="History – Themes in World History" data-npg="78">
   <header><h2><span class="sdn">6.9</span> तीन वर्ग · The Three Orders</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:009" data-title="Class 11 · History + Geography · तीन वर्ग · The Three Orders"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/009" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:009" data-title="Class 11 · History + Geography · तीन वर्ग · The Three Orders"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-010" data-words="13340" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-010" data-words="13340" data-part="History – Themes in World History" data-npg="59">
   <header><h2><span class="sdn">6.10</span> बदलती हुई सांस्कृतिक परंपराएँ · Changing Cultural Traditions</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:010" data-title="Class 11 · History + Geography · बदलती हुई सांस्कृतिक परंपराएँ · Changing Cultural Traditions"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/010" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:010" data-title="Class 11 · History + Geography · बदलती हुई सांस्कृतिक परंपराएँ · Changing Cultural Traditions"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-011" data-words="15400" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-011" data-words="15400" data-part="History – Themes in World History" data-npg="74">
   <header><h2><span class="sdn">6.11</span> संस्कृतियों का टकराव · Confrontation of Cultures</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:011" data-title="Class 11 · History + Geography · संस्कृतियों का टकराव · Confrontation of Cultures"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/011" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:011" data-title="Class 11 · History + Geography · संस्कृतियों का टकराव · Confrontation of Cultures"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-012" data-words="2755" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-012" data-words="2755" data-part="History – Themes in World History" data-npg="20">
   <header><h2><span class="sdn">6.12</span> अनुभाग चार: आधुनिकीकरण की ओर · Section IV: Towards Modernisation</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:012" data-title="Class 11 · History + Geography · अनुभाग चार: आधुनिकीकरण की ओर · Section IV: Towards Modernisation"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/012" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:012" data-title="Class 11 · History + Geography · अनुभाग चार: आधुनिकीकरण की ओर · Section IV: Towards Modernisation"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-013" data-words="15883" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-013" data-words="15883" data-part="History – Themes in World History" data-npg="72">
   <header><h2><span class="sdn">6.13</span> औद्योगिक क्रांति · The Industrial Revolution</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:013" data-title="Class 11 · History + Geography · औद्योगिक क्रांति · The Industrial Revolution"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/013" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:013" data-title="Class 11 · History + Geography · औद्योगिक क्रांति · The Industrial Revolution"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-014" data-words="14542" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-014" data-words="14542" data-part="History – Themes in World History" data-npg="56">
   <header><h2><span class="sdn">6.14</span> मूल निवासियों का विस्थापन · Displacing Indigenous Peoples</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:014" data-title="Class 11 · History + Geography · मूल निवासियों का विस्थापन · Displacing Indigenous Peoples"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/014" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:014" data-title="Class 11 · History + Geography · मूल निवासियों का विस्थापन · Displacing Indigenous Peoples"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-015" data-words="21225" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-015" data-words="21225" data-part="History – Themes in World History" data-npg="101">
   <header><h2><span class="sdn">6.15</span> आधुनिकीकरण के रास्ते · Paths to Modernisation</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:015" data-title="Class 11 · History + Geography · आधुनिकीकरण के रास्ते · Paths to Modernisation"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/015" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:015" data-title="Class 11 · History + Geography · आधुनिकीकरण के रास्ते · Paths to Modernisation"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-016" data-words="1756" data-part="History – Themes in World History">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-016" data-words="1756" data-part="History – Themes in World History" data-npg="9">
   <header><h2><span class="sdn">6.16</span> निष्कर्ष · Conclusion</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:016" data-title="Class 11 · History + Geography · निष्कर्ष · Conclusion"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/016" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:016" data-title="Class 11 · History + Geography · निष्कर्ष · Conclusion"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-017" data-words="8812" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-017" data-words="8812" data-part="Geography – Fundamentals of Physical Geography" data-npg="30">
   <header><h2><span class="sdn">6.17</span> भूगोल एक विषय के रूप में · Geography as a Discipline</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:017" data-title="Class 11 · History + Geography · भूगोल एक विषय के रूप में · Geography as a Discipline"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/017" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:017" data-title="Class 11 · History + Geography · भूगोल एक विषय के रूप में · Geography as a Discipline"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-018" data-words="6503" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-018" data-words="6503" data-part="Geography – Fundamentals of Physical Geography" data-npg="27">
   <header><h2><span class="sdn">6.18</span> पृथ्वी की उत्पत्ति एवं विकास · The Origin and Evolution of the Earth</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:018" data-title="Class 11 · History + Geography · पृथ्वी की उत्पत्ति एवं विकास · The Origin and Evolution of the Earth"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/018" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:018" data-title="Class 11 · History + Geography · पृथ्वी की उत्पत्ति एवं विकास · The Origin and Evolution of the Earth"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-019" data-words="8531" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-019" data-words="8531" data-part="Geography – Fundamentals of Physical Geography" data-npg="36">
   <header><h2><span class="sdn">6.19</span> पृथ्वी की आंतरिक संरचना · Interior of the Earth</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:019" data-title="Class 11 · History + Geography · पृथ्वी की आंतरिक संरचना · Interior of the Earth"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/019" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:019" data-title="Class 11 · History + Geography · पृथ्वी की आंतरिक संरचना · Interior of the Earth"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-020" data-words="7612" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-020" data-words="7612" data-part="Geography – Fundamentals of Physical Geography" data-npg="33">
   <header><h2><span class="sdn">6.20</span> महासागरों और महाद्वीपों का वितरण · Distribution of Oceans and Continents</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:020" data-title="Class 11 · History + Geography · महासागरों और महाद्वीपों का वितरण · Distribution of Oceans and Continents"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/020" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:020" data-title="Class 11 · History + Geography · महासागरों और महाद्वीपों का वितरण · Distribution of Oceans and Continents"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-021" data-words="4627" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-021" data-words="4627" data-part="Geography – Fundamentals of Physical Geography" data-npg="20">
   <header><h2><span class="sdn">6.21</span> खनिज एवं शैल · Minerals and Rocks</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:021" data-title="Class 11 · History + Geography · खनिज एवं शैल · Minerals and Rocks"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/021" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:021" data-title="Class 11 · History + Geography · खनिज एवं शैल · Minerals and Rocks"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-022" data-words="14655" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-022" data-words="14655" data-part="Geography – Fundamentals of Physical Geography" data-npg="58">
   <header><h2><span class="sdn">6.22</span> भू-आकृतिक प्रक्रियाएँ · Geomorphic Processes</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:022" data-title="Class 11 · History + Geography · भू-आकृतिक प्रक्रियाएँ · Geomorphic Processes"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/022" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:022" data-title="Class 11 · History + Geography · भू-आकृतिक प्रक्रियाएँ · Geomorphic Processes"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-023" data-words="16241" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-023" data-words="16241" data-part="Geography – Fundamentals of Physical Geography" data-npg="68">
   <header><h2><span class="sdn">6.23</span> भू-आकृतियाँ तथा उनका विकास · Landforms and their Evolution</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:023" data-title="Class 11 · History + Geography · भू-आकृतियाँ तथा उनका विकास · Landforms and their Evolution"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/023" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:023" data-title="Class 11 · History + Geography · भू-आकृतियाँ तथा उनका विकास · Landforms and their Evolution"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-024" data-words="2795" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-024" data-words="2795" data-part="Geography – Fundamentals of Physical Geography" data-npg="12">
   <header><h2><span class="sdn">6.24</span> वायुमंडल का संघटन तथा संरचना · Composition and Structure of Atmosphere</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:024" data-title="Class 11 · History + Geography · वायुमंडल का संघटन तथा संरचना · Composition and Structure of Atmosphere"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/024" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:024" data-title="Class 11 · History + Geography · वायुमंडल का संघटन तथा संरचना · Composition and Structure of Atmosphere"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-025" data-words="5994" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-025" data-words="5994" data-part="Geography – Fundamentals of Physical Geography" data-npg="30">
   <header><h2><span class="sdn">6.25</span> सौर विकिरण, ऊष्मा संतुलन एवं तापमान · Solar Radiation, Heat Balance and Temperature</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:025" data-title="Class 11 · History + Geography · सौर विकिरण, ऊष्मा संतुलन एवं तापमान · Solar Radiation, Heat Balance and Temperature"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/025" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:025" data-title="Class 11 · History + Geography · सौर विकिरण, ऊष्मा संतुलन एवं तापमान · Solar Radiation, Heat Balance and Temperature"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-026" data-words="8141" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-026" data-words="8141" data-part="Geography – Fundamentals of Physical Geography" data-npg="35">
   <header><h2><span class="sdn">6.26</span> वायुमंडलीय परिसंचरण तथा मौसम प्रणालियाँ · Atmospheric Circulation and Weather Systems</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:026" data-title="Class 11 · History + Geography · वायुमंडलीय परिसंचरण तथा मौसम प्रणालियाँ · Atmospheric Circulation and Weather Systems"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/026" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:026" data-title="Class 11 · History + Geography · वायुमंडलीय परिसंचरण तथा मौसम प्रणालियाँ · Atmospheric Circulation and Weather Systems"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-027" data-words="4847" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-027" data-words="4847" data-part="Geography – Fundamentals of Physical Geography" data-npg="19">
   <header><h2><span class="sdn">6.27</span> वायुमंडल में जल · Water in the Atmosphere</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:027" data-title="Class 11 · History + Geography · वायुमंडल में जल · Water in the Atmosphere"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/027" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:027" data-title="Class 11 · History + Geography · वायुमंडल में जल · Water in the Atmosphere"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-028" data-words="7648" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-028" data-words="7648" data-part="Geography – Fundamentals of Physical Geography" data-npg="31">
   <header><h2><span class="sdn">6.28</span> विश्व की जलवायु एवं जलवायु परिवर्तन · World Climate and Climate Change</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:028" data-title="Class 11 · History + Geography · विश्व की जलवायु एवं जलवायु परिवर्तन · World Climate and Climate Change"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/028" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:028" data-title="Class 11 · History + Geography · विश्व की जलवायु एवं जलवायु परिवर्तन · World Climate and Climate Change"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-029" data-words="6303" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-029" data-words="6303" data-part="Geography – Fundamentals of Physical Geography" data-npg="32">
   <header><h2><span class="sdn">6.29</span> महासागरीय जल · Water (Oceans)</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:029" data-title="Class 11 · History + Geography · महासागरीय जल · Water (Oceans)"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/029" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:029" data-title="Class 11 · History + Geography · महासागरीय जल · Water (Oceans)"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-030" data-words="5688" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-030" data-words="5688" data-part="Geography – Fundamentals of Physical Geography" data-npg="27">
   <header><h2><span class="sdn">6.30</span> महासागरीय जल संचलन · Movements of Ocean Water</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:030" data-title="Class 11 · History + Geography · महासागरीय जल संचलन · Movements of Ocean Water"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/030" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:030" data-title="Class 11 · History + Geography · महासागरीय जल संचलन · Movements of Ocean Water"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-031" data-words="6312" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-031" data-words="6312" data-part="Geography – Fundamentals of Physical Geography" data-npg="24">
   <header><h2><span class="sdn">6.31</span> पृथ्वी पर जीवन · Life on the Earth</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:031" data-title="Class 11 · History + Geography · पृथ्वी पर जीवन · Life on the Earth"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/031" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:031" data-title="Class 11 · History + Geography · पृथ्वी पर जीवन · Life on the Earth"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-032" data-words="4525" data-part="Geography – Fundamentals of Physical Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-032" data-words="4525" data-part="Geography – Fundamentals of Physical Geography" data-npg="22">
   <header><h2><span class="sdn">6.32</span> जैव-विविधता एवं संरक्षण · Biodiversity and Conservation</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:032" data-title="Class 11 · History + Geography · जैव-विविधता एवं संरक्षण · Biodiversity and Conservation"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/032" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:032" data-title="Class 11 · History + Geography · जैव-विविधता एवं संरक्षण · Biodiversity and Conservation"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-033" data-words="2754" data-part="Geography – India: Physical Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-033" data-words="2754" data-part="Geography – India: Physical Environment" data-npg="15">
   <header><h2><span class="sdn">6.33</span> भारत - स्थिति · India – Location</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:033" data-title="Class 11 · History + Geography · भारत - स्थिति · India – Location"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/033" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:033" data-title="Class 11 · History + Geography · भारत - स्थिति · India – Location"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-034" data-words="10068" data-part="Geography – India: Physical Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-034" data-words="10068" data-part="Geography – India: Physical Environment" data-npg="44">
   <header><h2><span class="sdn">6.34</span> संरचना तथा भूआकृति विज्ञान · Structure and Physiography</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:034" data-title="Class 11 · History + Geography · संरचना तथा भूआकृति विज्ञान · Structure and Physiography"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/034" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:034" data-title="Class 11 · History + Geography · संरचना तथा भूआकृति विज्ञान · Structure and Physiography"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-035" data-words="11263" data-part="Geography – India: Physical Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-035" data-words="11263" data-part="Geography – India: Physical Environment" data-npg="50">
   <header><h2><span class="sdn">6.35</span> अपवाह तंत्र · Drainage System</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:035" data-title="Class 11 · History + Geography · अपवाह तंत्र · Drainage System"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/035" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:035" data-title="Class 11 · History + Geography · अपवाह तंत्र · Drainage System"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-036" data-words="16411" data-part="Geography – India: Physical Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-036" data-words="16411" data-part="Geography – India: Physical Environment" data-npg="78">
   <header><h2><span class="sdn">6.36</span> जलवायु · Climate</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:036" data-title="Class 11 · History + Geography · जलवायु · Climate"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/036" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:036" data-title="Class 11 · History + Geography · जलवायु · Climate"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-037" data-words="8583" data-part="Geography – India: Physical Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-037" data-words="8583" data-part="Geography – India: Physical Environment" data-npg="40">
   <header><h2><span class="sdn">6.37</span> प्राकृतिक वनस्पति · Natural Vegetation</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:037" data-title="Class 11 · History + Geography · प्राकृतिक वनस्पति · Natural Vegetation"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/037" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:037" data-title="Class 11 · History + Geography · प्राकृतिक वनस्पति · Natural Vegetation"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-038" data-words="7169" data-part="Geography – India: Physical Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-038" data-words="7169" data-part="Geography – India: Physical Environment" data-npg="31">
   <header><h2><span class="sdn">6.38</span> मृदा · Soils</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:038" data-title="Class 11 · History + Geography · मृदा · Soils"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n11/038" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n11:038" data-title="Class 11 · History + Geography · मृदा · Soils"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n11-039" data-words="13429" data-part="Geography – India: Physical Environment">
+<article class="wrap story pu dr pvs ncb" id="pv-n11-039" data-words="13429" data-part="Geography – India: Physical Environment" data-npg="64">
   <header><h2><span class="sdn">6.39</span> प्राकृतिक संकट तथा आपदाएँ · Natural Hazards and Disasters</h2>
     <div class="src"><a href="https://drive.google.com/file/d/11HVt9An2PwWcAtGQuJx8xReioRFfNcBN/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n11:039" data-title="Class 11 · History + Geography · प्राकृतिक संकट तथा आपदाएँ · Natural Hazards and Disasters"><input type="checkbox"> <span>I’ve read this</span></label></header>
@@ -1286,259 +1293,259 @@ pre{border-radius:12px}.trio div{border-top-color:var(--acc)!important}
 </div>
 <div class="pane pvb" data-pane="n12">
 <div class="wrap secband ksb" id="pv-n12"><h2><span class="sdn sdns">7</span> Class 12 · History + Geography</h2><span>NCERT · हिंदी + English</span></div>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-001" data-words="17015" data-part="History – Themes in Indian History, Part I">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-001" data-words="17015" data-part="History – Themes in Indian History, Part I" data-npg="99">
   <header><h2><span class="sdn">7.1</span> ईंटें, मनके तथा अस्थियाँ — हड़प्पा सभ्यता · Bricks, Beads and Bones — The Harappan Civilisation</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:001" data-title="Class 12 · History + Geography · ईंटें, मनके तथा अस्थियाँ — हड़प्पा सभ्यता · Bricks, Beads and Bones — The Harappan Civilisation"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/001" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:001" data-title="Class 12 · History + Geography · ईंटें, मनके तथा अस्थियाँ — हड़प्पा सभ्यता · Bricks, Beads and Bones — The Harappan Civilisation"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-002" data-words="17234" data-part="History – Themes in Indian History, Part I">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-002" data-words="17234" data-part="History – Themes in Indian History, Part I" data-npg="85">
   <header><h2><span class="sdn">7.2</span> राजा, किसान और नगर — आरंभिक राज्य और अर्थव्यवस्थाएँ · Kings, Farmers and Towns — Early States and Economies</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:002" data-title="Class 12 · History + Geography · राजा, किसान और नगर — आरंभिक राज्य और अर्थव्यवस्थाएँ · Kings, Farmers and Towns — Early States and Economies"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/002" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:002" data-title="Class 12 · History + Geography · राजा, किसान और नगर — आरंभिक राज्य और अर्थव्यवस्थाएँ · Kings, Farmers and Towns — Early States and Economies"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-003" data-words="20360" data-part="History – Themes in Indian History, Part I">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-003" data-words="20360" data-part="History – Themes in Indian History, Part I" data-npg="96">
   <header><h2><span class="sdn">7.3</span> बंधुत्व, जाति तथा वर्ग — आरंभिक समाज · Kinship, Caste and Class — Early Societies</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:003" data-title="Class 12 · History + Geography · बंधुत्व, जाति तथा वर्ग — आरंभिक समाज · Kinship, Caste and Class — Early Societies"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/003" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:003" data-title="Class 12 · History + Geography · बंधुत्व, जाति तथा वर्ग — आरंभिक समाज · Kinship, Caste and Class — Early Societies"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-004" data-words="17873" data-part="History – Themes in Indian History, Part I">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-004" data-words="17873" data-part="History – Themes in Indian History, Part I" data-npg="100">
   <header><h2><span class="sdn">7.4</span> विचारक, विश्वास और इमारतें — सांस्कृतिक विकास · Thinkers, Beliefs and Buildings — Cultural Developments</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:004" data-title="Class 12 · History + Geography · विचारक, विश्वास और इमारतें — सांस्कृतिक विकास · Thinkers, Beliefs and Buildings — Cultural Developments"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/004" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:004" data-title="Class 12 · History + Geography · विचारक, विश्वास और इमारतें — सांस्कृतिक विकास · Thinkers, Beliefs and Buildings — Cultural Developments"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-005" data-words="19333" data-part="History – Themes in Indian History, Part II">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-005" data-words="19333" data-part="History – Themes in Indian History, Part II" data-npg="87">
   <header><h2><span class="sdn">7.5</span> यात्रियों के नज़रिए — समाज के बारे में उनकी समझ · Through the Eyes of Travellers — Perceptions of Society</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:005" data-title="Class 12 · History + Geography · यात्रियों के नज़रिए — समाज के बारे में उनकी समझ · Through the Eyes of Travellers — Perceptions of Society"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/005" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:005" data-title="Class 12 · History + Geography · यात्रियों के नज़रिए — समाज के बारे में उनकी समझ · Through the Eyes of Travellers — Perceptions of Society"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-006" data-words="21111" data-part="History – Themes in Indian History, Part II">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-006" data-words="21111" data-part="History – Themes in Indian History, Part II" data-npg="107">
   <header><h2><span class="sdn">7.6</span> भक्ति-सूफ़ी परंपराएँ — धार्मिक विश्वासों में बदलाव और श्रद्धा ग्रंथ · Bhakti-Sufi Traditions — Changes in Religious Beliefs and Devotional Texts</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:006" data-title="Class 12 · History + Geography · भक्ति-सूफ़ी परंपराएँ — धार्मिक विश्वासों में बदलाव और श्रद्धा ग्रंथ · Bhakti-Sufi Traditions — Changes in Religious Beliefs and Devotional Texts"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/006" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:006" data-title="Class 12 · History + Geography · भक्ति-सूफ़ी परंपराएँ — धार्मिक विश्वासों में बदलाव और श्रद्धा ग्रंथ · Bhakti-Sufi Traditions — Changes in Religious Beliefs and Devotional Texts"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-007" data-words="14620" data-part="History – Themes in Indian History, Part II">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-007" data-words="14620" data-part="History – Themes in Indian History, Part II" data-npg="73">
   <header><h2><span class="sdn">7.7</span> एक साम्राज्य की राजधानी: विजयनगर · An Imperial Capital: Vijayanagara</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:007" data-title="Class 12 · History + Geography · एक साम्राज्य की राजधानी: विजयनगर · An Imperial Capital: Vijayanagara"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/007" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:007" data-title="Class 12 · History + Geography · एक साम्राज्य की राजधानी: विजयनगर · An Imperial Capital: Vijayanagara"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-008" data-words="20455" data-part="History – Themes in Indian History, Part II">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-008" data-words="20455" data-part="History – Themes in Indian History, Part II" data-npg="98">
   <header><h2><span class="sdn">7.8</span> किसान, ज़मींदार और राज्य — कृषि समाज और मुग़ल साम्राज्य · Peasants, Zamindars and the State — Agrarian Society and the Mughal Empire</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:008" data-title="Class 12 · History + Geography · किसान, ज़मींदार और राज्य — कृषि समाज और मुग़ल साम्राज्य · Peasants, Zamindars and the State — Agrarian Society and the Mughal Empire"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/008" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:008" data-title="Class 12 · History + Geography · किसान, ज़मींदार और राज्य — कृषि समाज और मुग़ल साम्राज्य · Peasants, Zamindars and the State — Agrarian Society and the Mughal Empire"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-009" data-words="21410" data-part="History – Themes in Indian History, Part II">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-009" data-words="21410" data-part="History – Themes in Indian History, Part II" data-npg="109">
   <header><h2><span class="sdn">7.9</span> शासक और इतिवृत्त: मुग़ल दरबार · Kings and Chronicles: The Mughal Courts</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:009" data-title="Class 12 · History + Geography · शासक और इतिवृत्त: मुग़ल दरबार · Kings and Chronicles: The Mughal Courts"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/009" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:009" data-title="Class 12 · History + Geography · शासक और इतिवृत्त: मुग़ल दरबार · Kings and Chronicles: The Mughal Courts"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-010" data-words="24172" data-part="History – Themes in Indian History, Part III">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-010" data-words="24172" data-part="History – Themes in Indian History, Part III" data-npg="107">
   <header><h2><span class="sdn">7.10</span> उपनिवेशवाद और देहात — सरकारी अभिलेखों का अध्ययन · Colonialism and the Countryside — Exploring Official Archives</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:010" data-title="Class 12 · History + Geography · उपनिवेशवाद और देहात — सरकारी अभिलेखों का अध्ययन · Colonialism and the Countryside — Exploring Official Archives"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/010" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:010" data-title="Class 12 · History + Geography · उपनिवेशवाद और देहात — सरकारी अभिलेखों का अध्ययन · Colonialism and the Countryside — Exploring Official Archives"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-011" data-words="21386" data-part="History – Themes in Indian History, Part III">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-011" data-words="21386" data-part="History – Themes in Indian History, Part III" data-npg="94">
   <header><h2><span class="sdn">7.11</span> विद्रोही और राज — 1857 का आंदोलन और उसके व्याख्यान · Rebels and the Raj — The Revolt of 1857 and its Representations</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:011" data-title="Class 12 · History + Geography · विद्रोही और राज — 1857 का आंदोलन और उसके व्याख्यान · Rebels and the Raj — The Revolt of 1857 and its Representations"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/011" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:011" data-title="Class 12 · History + Geography · विद्रोही और राज — 1857 का आंदोलन और उसके व्याख्यान · Rebels and the Raj — The Revolt of 1857 and its Representations"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-012" data-words="21701" data-part="History – Themes in Indian History, Part III">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-012" data-words="21701" data-part="History – Themes in Indian History, Part III" data-npg="105">
   <header><h2><span class="sdn">7.12</span> औपनिवेशिक शहर — नगरीकरण, नगर-योजना, स्थापत्य · Colonial Cities — Urbanisation, Planning and Architecture</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:012" data-title="Class 12 · History + Geography · औपनिवेशिक शहर — नगरीकरण, नगर-योजना, स्थापत्य · Colonial Cities — Urbanisation, Planning and Architecture"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/012" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:012" data-title="Class 12 · History + Geography · औपनिवेशिक शहर — नगरीकरण, नगर-योजना, स्थापत्य · Colonial Cities — Urbanisation, Planning and Architecture"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-013" data-words="24749" data-part="History – Themes in Indian History, Part III">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-013" data-words="24749" data-part="History – Themes in Indian History, Part III" data-npg="102">
   <header><h2><span class="sdn">7.13</span> महात्मा गाँधी और राष्ट्रीय आंदोलन — सविनय अवज्ञा और उससे आगे · Mahatma Gandhi and the Nationalist Movement — Civil Disobedience and Beyond</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:013" data-title="Class 12 · History + Geography · महात्मा गाँधी और राष्ट्रीय आंदोलन — सविनय अवज्ञा और उससे आगे · Mahatma Gandhi and the Nationalist Movement — Civil Disobedience and Beyond"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/013" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:013" data-title="Class 12 · History + Geography · महात्मा गाँधी और राष्ट्रीय आंदोलन — सविनय अवज्ञा और उससे आगे · Mahatma Gandhi and the Nationalist Movement — Civil Disobedience and Beyond"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-014" data-words="21167" data-part="History – Themes in Indian History, Part III">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-014" data-words="21167" data-part="History – Themes in Indian History, Part III" data-npg="85">
   <header><h2><span class="sdn">7.14</span> विभाजन को समझना — राजनीति, स्मृति, अनुभव · Understanding Partition — Politics, Memories, Experiences</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:014" data-title="Class 12 · History + Geography · विभाजन को समझना — राजनीति, स्मृति, अनुभव · Understanding Partition — Politics, Memories, Experiences"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/014" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:014" data-title="Class 12 · History + Geography · विभाजन को समझना — राजनीति, स्मृति, अनुभव · Understanding Partition — Politics, Memories, Experiences"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-015" data-words="20661" data-part="History – Themes in Indian History, Part III">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-015" data-words="20661" data-part="History – Themes in Indian History, Part III" data-npg="82">
   <header><h2><span class="sdn">7.15</span> संविधान का निर्माण — एक नए युग की शुरुआत · Framing the Constitution — The Beginning of a New Era</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:015" data-title="Class 12 · History + Geography · संविधान का निर्माण — एक नए युग की शुरुआत · Framing the Constitution — The Beginning of a New Era"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/015" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:015" data-title="Class 12 · History + Geography · संविधान का निर्माण — एक नए युग की शुरुआत · Framing the Constitution — The Beginning of a New Era"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-016" data-words="5178" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-016" data-words="5178" data-part="Geography – Fundamentals of Human Geography" data-npg="20">
   <header><h2><span class="sdn">7.16</span> मानव भूगोल: प्रकृति एवं विषय क्षेत्र · Human Geography: Nature and Scope</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:016" data-title="Class 12 · History + Geography · मानव भूगोल: प्रकृति एवं विषय क्षेत्र · Human Geography: Nature and Scope"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/016" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:016" data-title="Class 12 · History + Geography · मानव भूगोल: प्रकृति एवं विषय क्षेत्र · Human Geography: Nature and Scope"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-017" data-words="6337" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-017" data-words="6337" data-part="Geography – Fundamentals of Human Geography" data-npg="34">
   <header><h2><span class="sdn">7.17</span> विश्व जनसंख्या: वितरण, घनत्व और वृद्धि · The World Population: Distribution, Density and Growth</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:017" data-title="Class 12 · History + Geography · विश्व जनसंख्या: वितरण, घनत्व और वृद्धि · The World Population: Distribution, Density and Growth"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/017" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:017" data-title="Class 12 · History + Geography · विश्व जनसंख्या: वितरण, घनत्व और वृद्धि · The World Population: Distribution, Density and Growth"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-018" data-words="3171" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-018" data-words="3171" data-part="Geography – Fundamentals of Human Geography" data-npg="15">
   <header><h2><span class="sdn">7.18</span> जनसंख्या संघटन · Population Composition</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:018" data-title="Class 12 · History + Geography · जनसंख्या संघटन · Population Composition"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/018" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:018" data-title="Class 12 · History + Geography · जनसंख्या संघटन · Population Composition"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-019" data-words="6344" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-019" data-words="6344" data-part="Geography – Fundamentals of Human Geography" data-npg="34">
   <header><h2><span class="sdn">7.19</span> मानव विकास · Human Development</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:019" data-title="Class 12 · History + Geography · मानव विकास · Human Development"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/019" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:019" data-title="Class 12 · History + Geography · मानव विकास · Human Development"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-020" data-words="7808" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-020" data-words="7808" data-part="Geography – Fundamentals of Human Geography" data-npg="46">
   <header><h2><span class="sdn">7.20</span> प्राथमिक क्रियाएँ · Primary Activities</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:020" data-title="Class 12 · History + Geography · प्राथमिक क्रियाएँ · Primary Activities"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/020" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:020" data-title="Class 12 · History + Geography · प्राथमिक क्रियाएँ · Primary Activities"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-021" data-words="7654" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-021" data-words="7654" data-part="Geography – Fundamentals of Human Geography" data-npg="38">
   <header><h2><span class="sdn">7.21</span> द्वितीयक क्रियाएँ · Secondary Activities</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:021" data-title="Class 12 · History + Geography · द्वितीयक क्रियाएँ · Secondary Activities"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/021" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:021" data-title="Class 12 · History + Geography · द्वितीयक क्रियाएँ · Secondary Activities"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-022" data-words="7248" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-022" data-words="7248" data-part="Geography – Fundamentals of Human Geography" data-npg="37">
   <header><h2><span class="sdn">7.22</span> तृतीयक और चतुर्थ क्रियाकलाप · Tertiary and Quaternary Activities</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:022" data-title="Class 12 · History + Geography · तृतीयक और चतुर्थ क्रियाकलाप · Tertiary and Quaternary Activities"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/022" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:022" data-title="Class 12 · History + Geography · तृतीयक और चतुर्थ क्रियाकलाप · Tertiary and Quaternary Activities"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-023" data-words="12446" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-023" data-words="12446" data-part="Geography – Fundamentals of Human Geography" data-npg="61">
   <header><h2><span class="sdn">7.23</span> परिवहन एवं संचार · Transport and Communication</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:023" data-title="Class 12 · History + Geography · परिवहन एवं संचार · Transport and Communication"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/023" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:023" data-title="Class 12 · History + Geography · परिवहन एवं संचार · Transport and Communication"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-024" data-words="7427" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-024" data-words="7427" data-part="Geography – Fundamentals of Human Geography" data-npg="38">
   <header><h2><span class="sdn">7.24</span> अंतर्राष्ट्रीय व्यापार · International Trade</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:024" data-title="Class 12 · History + Geography · अंतर्राष्ट्रीय व्यापार · International Trade"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/024" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:024" data-title="Class 12 · History + Geography · अंतर्राष्ट्रीय व्यापार · International Trade"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-025" data-words="8918" data-part="Geography – Fundamentals of Human Geography">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-025" data-words="8918" data-part="Geography – Fundamentals of Human Geography" data-npg="50">
   <header><h2><span class="sdn">7.25</span> मानव बस्ती · Human Settlements</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:025" data-title="Class 12 · History + Geography · मानव बस्ती · Human Settlements"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/025" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:025" data-title="Class 12 · History + Geography · मानव बस्ती · Human Settlements"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-026" data-words="8715" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-026" data-words="8715" data-part="Geography – India: People and Economy" data-npg="42">
   <header><h2><span class="sdn">7.26</span> जनसंख्या: वितरण, घनत्व, वृद्धि और संघटन · Population: Distribution, Density, Growth and Composition</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:026" data-title="Class 12 · History + Geography · जनसंख्या: वितरण, घनत्व, वृद्धि और संघटन · Population: Distribution, Density, Growth and Composition"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/026" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:026" data-title="Class 12 · History + Geography · जनसंख्या: वितरण, घनत्व, वृद्धि और संघटन · Population: Distribution, Density, Growth and Composition"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-027" data-words="5800" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-027" data-words="5800" data-part="Geography – India: People and Economy" data-npg="30">
   <header><h2><span class="sdn">7.27</span> प्रवास: प्रकार, कारण और परिणाम · Migration: Types, Causes and Consequences</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:027" data-title="Class 12 · History + Geography · प्रवास: प्रकार, कारण और परिणाम · Migration: Types, Causes and Consequences"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/027" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:027" data-title="Class 12 · History + Geography · प्रवास: प्रकार, कारण और परिणाम · Migration: Types, Causes and Consequences"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-028" data-words="7473" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-028" data-words="7473" data-part="Geography – India: People and Economy" data-npg="36">
   <header><h2><span class="sdn">7.28</span> मानव विकास · Human Development</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:028" data-title="Class 12 · History + Geography · मानव विकास · Human Development"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/028" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:028" data-title="Class 12 · History + Geography · मानव विकास · Human Development"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-029" data-words="4729" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-029" data-words="4729" data-part="Geography – India: People and Economy" data-npg="29">
   <header><h2><span class="sdn">7.29</span> मानव बस्तियाँ · Human Settlements</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:029" data-title="Class 12 · History + Geography · मानव बस्तियाँ · Human Settlements"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/029" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:029" data-title="Class 12 · History + Geography · मानव बस्तियाँ · Human Settlements"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-030" data-words="13512" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-030" data-words="13512" data-part="Geography – India: People and Economy" data-npg="64">
   <header><h2><span class="sdn">7.30</span> भूसंसाधन तथा कृषि · Land Resources and Agriculture</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:030" data-title="Class 12 · History + Geography · भूसंसाधन तथा कृषि · Land Resources and Agriculture"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/030" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:030" data-title="Class 12 · History + Geography · भूसंसाधन तथा कृषि · Land Resources and Agriculture"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-031" data-words="7840" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-031" data-words="7840" data-part="Geography – India: People and Economy" data-npg="36">
   <header><h2><span class="sdn">7.31</span> जल-संसाधन · Water Resources</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:031" data-title="Class 12 · History + Geography · जल-संसाधन · Water Resources"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/031" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:031" data-title="Class 12 · History + Geography · जल-संसाधन · Water Resources"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-032" data-words="7623" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-032" data-words="7623" data-part="Geography – India: People and Economy" data-npg="38">
   <header><h2><span class="sdn">7.32</span> खनिज तथा ऊर्जा संसाधन · Mineral and Energy Resources</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:032" data-title="Class 12 · History + Geography · खनिज तथा ऊर्जा संसाधन · Mineral and Energy Resources"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/032" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:032" data-title="Class 12 · History + Geography · खनिज तथा ऊर्जा संसाधन · Mineral and Energy Resources"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-033" data-words="13655" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-033" data-words="13655" data-part="Geography – India: People and Economy" data-npg="65">
   <header><h2><span class="sdn">7.33</span> निर्माण उद्योग · Manufacturing Industries</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:033" data-title="Class 12 · History + Geography · निर्माण उद्योग · Manufacturing Industries"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/033" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:033" data-title="Class 12 · History + Geography · निर्माण उद्योग · Manufacturing Industries"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-034" data-words="6668" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-034" data-words="6668" data-part="Geography – India: People and Economy" data-npg="31">
   <header><h2><span class="sdn">7.34</span> भारत के संदर्भ में नियोजन और सततपोषणीय विकास · Planning and Sustainable Development in Indian Context</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:034" data-title="Class 12 · History + Geography · भारत के संदर्भ में नियोजन और सततपोषणीय विकास · Planning and Sustainable Development in Indian Context"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/034" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:034" data-title="Class 12 · History + Geography · भारत के संदर्भ में नियोजन और सततपोषणीय विकास · Planning and Sustainable Development in Indian Context"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-035" data-words="7120" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-035" data-words="7120" data-part="Geography – India: People and Economy" data-npg="39">
   <header><h2><span class="sdn">7.35</span> परिवहन तथा संचार · Transport and Communication</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:035" data-title="Class 12 · History + Geography · परिवहन तथा संचार · Transport and Communication"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/035" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:035" data-title="Class 12 · History + Geography · परिवहन तथा संचार · Transport and Communication"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-036" data-words="5364" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-036" data-words="5364" data-part="Geography – India: People and Economy" data-npg="31">
   <header><h2><span class="sdn">7.36</span> अंतर्राष्ट्रीय व्यापार · International Trade</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:036" data-title="Class 12 · History + Geography · अंतर्राष्ट्रीय व्यापार · International Trade"><input type="checkbox"> <span>I’ve read this</span></label></header>
   <div class="body" data-lazy="n12/036" style="grid-column:1/-1"></div>
   <div style="grid-column:1/-1"><label class="rd big2" data-pdf="pv:n12:036" data-title="Class 12 · History + Geography · अंतर्राष्ट्रीय व्यापार · International Trade"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story pu dr pvs ncb" id="pv-n12-037" data-words="8549" data-part="Geography – India: People and Economy">
+<article class="wrap story pu dr pvs ncb" id="pv-n12-037" data-words="8549" data-part="Geography – India: People and Economy" data-npg="39">
   <header><h2><span class="sdn">7.37</span> भौगोलिक परिप्रेक्ष्य में चयनित कुछ मुद्दे एवं समस्याएँ · Geographical Perspective on Selected Issues and Problems</h2>
     <div class="src"><a href="https://drive.google.com/file/d/1meFtvLihoQ1n2u9NvlMiajuKmtlKlX-W/view" class="ico" title="PDF" aria-label="PDF" target="_blank" rel="noopener">📄</a></div>
     <label class="rd" data-pdf="pv:n12:037" data-title="Class 12 · History + Geography · भौगोलिक परिप्रेक्ष्य में चयनित कुछ मुद्दे एवं समस्याएँ · Geographical Perspective on Selected Issues and Problems"><input type="checkbox"> <span>I’ve read this</span></label></header>
@@ -3549,7 +3556,7 @@ function render(){const R=J('tg-read-v1',{}),T=J('tg-time-v1',{}),Q=J('tg-qc-v1'
  const cn=tot-cd-cr,pc=tot?Math.round(cd*100/tot):0;
  let h='<div class="ovhero"><div class="ovbig">'+pc+'%<small>'+cd+' of '+tot+' topics done</small></div><div>'+seg(cd,cr,cn,'seg')+
   '<div class="lg"><span><i style="background:#0aac23"></i>✓ Done '+cd+'</span><span><i style="background:#fbb315"></i>▸ Reading '+cr+'</span><span><i style="background:#e8dcb2"></i>○ Not started '+cn+'</span></div>'+
-  '<div class="ovmeta">Time spent in this report: <b>'+fmt(spent)+'</b> · About <b>'+(left>=60?(left/60).toFixed(1)+' h':left+' min')+'</b> of reading left · <a href="../learn/progress.html">Full progress →</a></div></div></div>';
+  '<div class="ovmeta">'+(window.tgPgS?'<b class="pgc">'+tgPgS(fams.flatMap(f=>f.parts.flatMap(p=>p.topics)),R)+'</b> · ':'')+'Time spent in this report: <b>'+fmt(spent)+'</b> · About <b>'+(left>=60?(left/60).toFixed(1)+' h':left+' min')+'</b> of reading left · <a href="../learn/progress.html">Full progress →</a></div></div></div>';
  h+='<div class="ovbar">'+[['all','All'],['todo','Not done'],['r','Reading'],['d','Done']].map(([k,l])=>'<button type="button" data-f="'+k+'" class="'+(filt===k?'on':'')+'">'+l+'</button>').join('')+'<button type="button" data-x="open">Open all</button><button type="button" data-x="close">Close all</button><input type="search" placeholder="Search all topics" value="'+q.replace(/"/g,'&quot;')+'"></div>';
  fams.forEach(f=>{let d=0,r=0,n=0;const rows=[];f.parts.forEach(p=>p.topics.forEach(t=>{const st=status(t,R,T,Q);if(st==='d')d++;else if(st==='r')r++;else n++;rows.push({t,st,p})}));
   const vis=rows.filter(x=>(filt==='all'||(filt==='todo'?x.st!=='d':x.st===filt))&&(!q||x.t.title.toLowerCase().includes(q)||(window.tgPhon&&tgPhon(q,x.t.title))));
@@ -3557,8 +3564,8 @@ function render(){const R=J('tg-read-v1',{}),T=J('tg-time-v1',{}),Q=J('tg-qc-v1'
   const isOpen=q?true:open.has(f.name);const multi=f.parts.length>1;
   let ul='';let lastPart=null;
   vis.forEach(({t,st,p})=>{if(multi&&p!==lastPart){lastPart=p;const pd=p.topics.filter(x=>status(x,R,T,Q)==='d').length;ul+='<li class="sub"><b>'+p.name+'</b><span class="mm">'+pd+' / '+p.topics.length+' done</span></li>'}
-   const qc=Q[t.id];ul+='<li class="'+(st==='d'?'dn':'')+'"><span class="st '+st+'">'+LBL[st]+'</span><a href="#'+t.id+'"><span class="sdn">'+t.num+'</span>'+t.title+'</a><span class="mm">~'+t.min+' min'+(T[t.id]?' · spent '+fmt(T[t.id]):'')+(qc&&qc.t?' · check '+qc.s+'/'+qc.t:'')+'</span></li>'});
-  h+='<section class="ovsec'+(isOpen?'':' shut')+'" data-k="'+f.name.replace(/"/g,'&quot;')+'"><header title="Open or close"><b><span class="sdn">'+f.parts[0].topics[0].num.split('.')[0]+'</span>'+f.name+'</b>'+seg(d,r,n,'mt')+'<span class="pc">'+d+' / '+rows.length+' done</span></header><ul>'+(ul||'<li class="none">Nothing here for this filter.</li>')+'</ul></section>'});
+   const qc=Q[t.id];ul+='<li class="'+(st==='d'?'dn':'')+'"><span class="st '+st+'">'+LBL[st]+'</span><a href="#'+t.id+'"><span class="sdn">'+t.num+'</span>'+t.title+'</a><span class="mm">'+(window.tgPgT?tgPgT(t,R):'')+'~'+t.min+' min'+(T[t.id]?' · spent '+fmt(T[t.id]):'')+(qc&&qc.t?' · check '+qc.s+'/'+qc.t:'')+'</span></li>'});
+  h+='<section class="ovsec'+(isOpen?'':' shut')+'" data-k="'+f.name.replace(/"/g,'&quot;')+'"><header title="Open or close"><b><span class="sdn">'+f.parts[0].topics[0].num.split('.')[0]+'</span>'+f.name+'</b>'+seg(d,r,n,'mt')+'<span class="pc">'+d+' / '+rows.length+' done'+(window.tgPgS?'<small style="display:block;font-weight:500">'+tgPgS(rows.map(x=>x.t),R)+'</small>':'')+'</span></header><ul>'+(ul||'<li class="none">Nothing here for this filter.</li>')+'</ul></section>'});
  box.innerHTML=h;
  box.querySelectorAll('.ovbar button[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;if(filt!=='all')fams.forEach(f=>open.add(f.name));render()});
  box.querySelectorAll('.ovbar button[data-x]').forEach(b=>b.onclick=()=>{if(b.dataset.x==='open')fams.forEach(f=>open.add(f.name));else open.clear();try{localStorage.setItem(SK,JSON.stringify([...open]))}catch(e){};render()});
@@ -4150,4 +4157,72 @@ addEventListener('hashchange',()=>setTimeout(locate,700));setTimeout(locate,1200
 @media(max-width:760px){.pnav,body.solo .pane.on .solobar{justify-content:flex-start;gap:18px}}
 @media print{.pnav,.solobar{display:none!important}}
 </style>
+<!--PAGES-->
+<style>/*PAGES*/
+#report .pgm{display:flex;align-items:center;gap:12px;width:100%;grid-column:1/-1;flex:0 0 100%;margin:26px 0 14px;padding:0;min-height:36px;border:0;background:none;box-shadow:none;color:#7a6420;font:600 13px/1.2 system-ui,sans-serif;text-align:left;cursor:pointer;scroll-margin-top:96px}
+#report .pgm::before{content:attr(data-l);flex:none;padding:7px 12px;border-radius:99px;background:#fff6cf;border:1px solid #e3bf3d}
+#report .pgm::after{content:"";flex:1;border-top:1.5px dashed #e3bf3d}
+#report .pgm.r{color:#0b6b19}#report .pgm.r::before{background:#e3f6e5;border-color:#7cc987}#report .pgm.r::after{border-color:#7cc987}
+#report article[data-gx] .gtoc a[data-p]::after{content:attr(data-p);display:block;font:600 11.5px/1.3 system-ui,sans-serif;color:#7a6420}
+#report article[data-gx] .gtoc a.pgr[data-p]::after{color:#0b6b19}
+#rdpg{font:600 11.5px/1.35 system-ui,sans-serif;color:#3c3f58;text-align:center;background:#fff;border:1px solid #e8dcb2;border-radius:10px;padding:5px 6px}#rdpg b{display:block;color:#0b6b19}
+.pgc{color:#0b6b19;font-weight:600}
+@media print{.pgm{display:none!important}}
+</style>
+<script>/*PAGES — pages of every topic: total, read, not read. One page = about 250 words (a picture counts by its height), the same on every device. Texts that already come in short book pages keep those pages.
+Saved in tg-pct-v1 (synced): {article id:{n:total pages,p:{page:1}}}. A page is read after 10 active seconds on screen with its end seen; tapping its label changes it by hand. A ticked topic counts as fully read.
+All new words are drawn from attributes, so saved highlights keep their place. data-npg on each article = its number of pages, written by tools/build_pages.py. Source of this block: tools/pages_block.html */
+(()=>{
+const R0=document.getElementById('report');if(!R0)return;
+const K='tg-pct-v1',WORDS=250,SECS=10,J=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}};
+const M={};let last=Date.now();['scroll','mousemove','keydown','touchstart','click','wheel'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const ticked=a=>[...a.querySelectorAll(':scope>header .rd input,.rd.big2 input')].some(i=>i.checked);
+const SKIP='.gtoc,.labrun,.hip,.pgm,.gone,.qc,.qcheck,.pvd,button,input,label,script,style,.khead,.kfoot',BL='P,DIV,H1,H2,H3,H4,H5,H6,UL,OL,DL,TABLE,FIGURE,PRE,SECTION,DETAILS,BLOCKQUOTE,ASIDE';
+const words=x=>{let n=0;(function w(p){for(const c of p.childNodes){if(c.nodeType===3)n+=c.data.split(/\s+/).filter(Boolean).length;else if(c.nodeType===1&&!c.matches('.en,.hip,button,script,style,svg'))w(c)}})(x);return n};
+const pic=x=>{const im=x.matches('img')?x:x.querySelector('img,svg,[style*="aspect-ratio"]');if(!im)return 0;let w=+im.getAttribute('width'),h=+im.getAttribute('height');const s=(im.getAttribute('style')||'').match(/aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/),v=(im.getAttribute('viewBox')||'').split(/[\s,]+/);if(!(w&&h)){if(s){w=+s[1];h=+s[2]}else if(v.length===4){w=+v[2];h=+v[3]}else{w=600;h=300}}return Math.min(220,Math.max(30,130*h/w))};
+const weight=x=>{const p=pic(x);if(p&&(x.matches('figure,img,.runbox,.bfg')))return p;return words(x)+p};
+/* blocks a page can start with: go inside plain containers, never inside boxes, lists or tables */
+const blocks=b=>{const o=[];(function w(p){for(const x of p.children){if(x.matches(SKIP))continue;const k=[...x.children].filter(c=>c.matches(BL));
+  if(x.matches('.czs,.kbook,.kpage')||(x.matches('div,section')&&!x.matches('.box,.tw,.runbox,.kverse,.bpr,.hindi,.cyflow,.cytl,.cyblk,.cybar,.cycomp,.cygov,.cybal,[role=img]')&&k.length>1&&words(x)>220))w(x);else o.push(x)}})(b);return o};
+const root=a=>{const b=[...a.querySelectorAll(':scope>.body')];return b.length?b:[...a.querySelectorAll(':scope>.kbook')].slice(0,1)};
+function starts(b,want){const bl=blocks(b);if(!bl.length)return [];
+ const kp=[...b.querySelectorAll('.kpage')];if(!want&&kp.length>1&&words(b)/kp.length<=600)return kp.map(k=>bl.find(x=>k.contains(x))).filter(Boolean);
+ if(want){const W=bl.map(weight),T=W.reduce((x,y)=>x+y,0);let acc=0,st=[];bl.forEach((x,i)=>{if(st.length<want&&acc>=T*st.length/want)st.push(x);acc+=W[i]});return st}
+ const st=[bl[0]];let acc=0;bl.forEach((x,i)=>{const w=weight(x);if(i&&acc>=WORDS*.5&&acc+w>WORDS*1.1){let j=i;while(j>1&&/^H[1-6]$/.test(bl[j-1].tagName))j--;if(bl[j]!==st[st.length-1]){st.push(bl[j]);acc=0;for(let k=j;k<i;k++)acc+=weight(bl[k])}}acc+=w});return st}
+function setup(a){
+ if(M[a.id])return;const rs=root(a);if(!rs.length||rs.some(b=>b.dataset.lazy||b.dataset.state||b.querySelector(':scope>.lzmsg')))return;
+ let first=starts(rs[0]);if(!first.length)return;const fix=+a.dataset.npg;if(fix&&first.length!==fix)first=starts(rs[0],fix);/* formulas drawn later change the text: keep the listed count */const N=first.length,b=rs[0],sets=[first,...rs.slice(1).map(r=>starts(r,N))];
+ const mk=sets.map(s=>s.map((x,i)=>{const m=el('button','pgm');m.type='button';m.dataset.n=i+1;x.before(m);m.onclick=e=>{e.stopPropagation();set(i+1,!read(i+1))};return m}));
+ const dw={},end={},o={a,rs,N,cur:1};M[a.id]=o;
+ const got=()=>(J()[a.id]||{}).p||{},read=n=>ticked(a)||!!got()[n];
+ function set(n,v){if(ticked(a))return;const all=J(),e=all[a.id]=all[a.id]||{};e.n=N;e.p=e.p||{};if(v)e.p[n]=1;else{delete e.p[n];dw[n]=-30}localStorage.setItem(K,JSON.stringify(all));paint()}
+ const hs=[...b.querySelectorAll('.czh[id]')],m0=mk[0],pg=x=>{let n=1;m0.forEach((m,i)=>{if(m.compareDocumentPosition(x)&4)n=i+1});return n};
+ const toc=[...b.querySelectorAll('.gtoc a[href^="#"]')].map(l=>({l,i:hs.findIndex(z=>'#'+z.id===l.getAttribute('href')),top:l.parentElement.matches('.a1')})).filter(x=>x.i>=0);
+ toc.forEach((x,k)=>{x.f=pg(hs[x.i]);let e=toc.slice(k+1).find(y=>!x.top||y.top);const c=e&&hs[e.i];if(!e)x.t=N;else{const q=pg(c);const m=m0[q-1];/* the next heading opens a new page: this one ends on the page before */let z=m.nextElementSibling;while(z&&/^H[1-6]$/.test(z.tagName)&&z!==c)z=z.nextElementSibling;const f1=z===c||(m.nextElementSibling&&m.nextElementSibling.contains(c)&&!c.previousElementSibling);x.t=Math.max(x.f,f1?q-1:q)}});
+ function paint(){let r=0;const cnt=Array.from({length:N},(_,i)=>{const v=read(i+1);if(v)r++;return v});
+  mk.forEach(g=>g.forEach((m,i)=>{const v=cnt[i],L='Page '+(i+1)+' of '+N+(v?'  ✓ read':'  · not read');if(m.dataset.l!==L){m.dataset.l=L;m.setAttribute('aria-label',L+'. Tap to change');m.classList.toggle('r',v)}}));
+  toc.forEach(x=>{let k=0;for(let i=x.f;i<=x.t;i++)if(cnt[i-1])k++;const n=x.t-x.f+1,all=k===n;x.l.dataset.p=(n>1?'pages '+x.f+'–'+x.t:'page '+x.f)+(all?' · ✓ read':k?' · '+k+' of '+n+' read':'');x.l.classList.toggle('pgr',all)});
+  o.r=r;chip()}
+ o.paint=paint;
+ o.tick=()=>{const s=rs.findIndex(x=>x.offsetParent);if(!a.offsetParent||s<0)return;const g=mk[s],bb=rs[s].getBoundingClientRect();if(bb.bottom<0||bb.top>innerHeight)return;
+  const v=g.map(m=>m.offsetParent?m.getBoundingClientRect().top:null);let best=0,bo=0;const on=[];
+  v.forEach((y,i)=>{if(y==null)return;let e=bb.bottom;for(let k=i+1;k<g.length;k++)if(v[k]!=null){e=v[k];break}if(e<=innerHeight&&e>0)end[i+1]=1;const ov=Math.min(e,innerHeight)-Math.max(y,70);if(ov>bo){bo=ov;best=i+1}if(ov>0&&(ov>(e-y)*.5||ov>innerHeight*.5))on.push(i+1)});
+  if(best){if(o.cur!==best){o.cur=best;chip()}
+   if(document.visibilityState==='visible'&&document.hasFocus()&&Date.now()-last<120000)on.forEach(n=>{if(read(n))return;dw[n]=(dw[n]||0)+1;if(dw[n]>=SECS&&end[n])set(n,true)})}};
+ paint()}
+/* small counter in the side panel */
+let C=null;const chip=()=>{const p=document.getElementById('rdpct');if(!p)return;if(!C){C=el('div','dki');C.id='rdpg'}if(C.nextSibling!==p)p.before(C);
+ let o=null;for(const k in M){const x=M[k];if(!x.a.offsetParent)continue;const r=x.a.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>90){o=x}}
+ C.style.display=o?'':'none';if(!o)return;const h='Page '+o.cur+'/'+o.N;if(C.dataset.k!==h+o.r){C.dataset.k=h+o.r;C.replaceChildren(h,el('b','',o.r+' read'))}};
+/* a topic gets its pages when it is on screen and its text (and headings) are ready */
+const arts=[...R0.querySelectorAll(':scope>.pane>article[id][data-npg]')],seen={};
+const look=()=>{for(const a of arts){if(M[a.id]||!a.offsetParent||a.classList.contains('cz'))continue;const r=a.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)continue;const b=root(a)[0];if(!b||b.dataset.lazy||b.dataset.state)continue;seen[a.id]=seen[a.id]||Date.now();if(Date.now()-seen[a.id]>700)setup(a)}};
+setInterval(()=>{look();for(const k in M)M[k].tick();chip()},1000);
+const re=()=>setTimeout(()=>{for(const k in M)M[k].paint()},80);document.addEventListener('change',re);addEventListener('gyan-synced',re);addEventListener('hashchange',()=>setTimeout(look,900));addEventListener('storage',e=>{if(e.key===K||e.key==='tg-read-v1')re()});
+/* used by tools/build_pages.py */
+window.tgPageCount=(html,cls)=>{const a=el('article');a.innerHTML=cls?'<div class="'+cls+'">'+html+'</div>':html;const r=root(a);return r.length?starts(r[0]).length:0};
+})();
+</script>
+<!--/PAGES-->
 </body></html>

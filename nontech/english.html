@@ -120,6 +120,13 @@ td.grp{background:#fffbe8;font-weight:800;color:var(--acc);font-size:13px;letter
 <style>/*YELLOW*/
 #hs.secband{background:linear-gradient(90deg,#fff0b3,#fff9e0)!important}#gtprog i,#progress .bar i,.bar i{background:#f2c530!important}
 </style>
+<script>/*PGCOUNT — pages read for the topic lists: tgPgT(topic) = "3 of 12 pages", tgPgS([topics]) = totals*/
+(()=>{let raw=null,P={};const load=()=>{const v=localStorage.getItem('tg-pct-v1')||'{}';if(v!==raw){raw=v;try{P=JSON.parse(v)||{}}catch(e){P={}}}return P};
+const n=t=>{if(t.pg===undefined){const a=document.getElementById(t.id);t.pg=a?+a.dataset.npg||0:0}return t.pg};
+const r=(t,R)=>R[t.pdf]?n(t):Math.min(n(t),Object.keys((load()[t.id]||{}).p||{}).length);const f=x=>x.toLocaleString('en-IN');
+window.tgPgT=(t,R)=>n(t)?'<span class="pgc">'+r(t,R)+' of '+n(t)+(n(t)===1?' page':' pages')+'</span> · ':'';
+window.tgPgS=(ts,R)=>{const s=new Set();let a=0,b=0;ts.forEach(t=>{if(s.has(t.id))return;s.add(t.id);a+=r(t,R);b+=n(t)});return b?f(a)+' of '+f(b)+' pages read':''}})();
+</script>
 </head><body>
 <!DOCTYPE html>
 <html lang="en">
@@ -525,7 +532,7 @@ document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.
 document.addEventListener('change',e=>{const i=e.target;if(!i.classList||!i.classList.contains('ewk'))return;const m=get(),k='ew:'+i.dataset.w;if(i.checked)m[k]={at:new Date().toISOString()};else delete m[k];try{localStorage.setItem(MK,JSON.stringify(m))}catch(x){}paint()});
 ['tg-lazy','DOMContentLoaded'].forEach(n=>document.addEventListener(n,()=>setTimeout(paint,0)));['storage','gyan-synced','pageshow'].forEach(n=>addEventListener(n,paint));paint();
 d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{b.innerHTML=j.html;paint()}).catch(()=>{on=0;b.textContent='Could not load the list. Close it and open it again.'})})})()</script>
-<article class="wrap story ew" id="ew-001" data-words="418" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-001" data-words="418" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 1 of 200 · Words 1–5</div>
     <h2><span class="sdn">5.1</span> In vs On vs At, Time, Get, People, Since vs For<span class="ewhi">शब्द 1–5 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -534,7 +541,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew001"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-001" data-title="English 1–5"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-002" data-words="413" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-002" data-words="413" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 2 of 200 · Words 6–10</div>
     <h2><span class="sdn">5.2</span> There vs Their, On time vs In time, Only, Can vs Could, Know<span class="ewhi">शब्द 6–10 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -543,7 +550,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew002"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-002" data-title="English 6–10"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-003" data-words="422" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-003" data-words="422" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 3 of 200 · Words 11–15</div>
     <h2><span class="sdn">5.3</span> Its vs It's, Think, Make vs Do, Your vs You're, Must vs Have to<span class="ewhi">शब्द 11–15 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -552,7 +559,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew003"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-003" data-title="English 11–15"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-004" data-words="382" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-004" data-words="382" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 4 of 200 · Words 16–20</div>
     <h2><span class="sdn">5.4</span> Want, So vs Such, Need, Really, Then vs Than<span class="ewhi">शब्द 16–20 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -561,7 +568,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew004"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-004" data-title="English 16–20"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-005" data-words="447" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-005" data-words="447" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 5 of 200 · Words 21–25</div>
     <h2><span class="sdn">5.5</span> Good vs Well, While, Too vs Very, Use, Much vs Many<span class="ewhi">शब्द 21–25 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -570,7 +577,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew005"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-005" data-title="English 21–25"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-006" data-words="390" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-006" data-words="390" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 6 of 200 · Words 26–30</div>
     <h2><span class="sdn">5.6</span> Same, Always, Find, Help, During<span class="ewhi">शब्द 26–30 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -579,7 +586,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew006"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-006" data-title="English 26–30"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-007" data-words="340" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-007" data-words="340" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 7 of 200 · Words 31–35</div>
     <h2><span class="sdn">5.7</span> Give, Again, Feel, Sure, Family<span class="ewhi">शब्द 31–35 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -588,7 +595,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew007"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-007" data-title="English 31–35"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-008" data-words="392" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-008" data-words="392" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 8 of 200 · Words 36–40</div>
     <h2><span class="sdn">5.8</span> Keep, Free, Company, Let, Look at vs See vs Watch<span class="ewhi">शब्द 36–40 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -597,7 +604,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew008"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-008" data-title="English 36–40"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-009" data-words="383" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-009" data-words="383" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 9 of 200 · Words 41–45</div>
     <h2><span class="sdn">5.9</span> Different, However, Still vs Yet, Government, Business<span class="ewhi">शब्द 41–45 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -606,7 +613,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew009"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-009" data-title="English 41–45"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-010" data-words="383" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-010" data-words="383" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 10 of 200 · Words 46–50</div>
     <h2><span class="sdn">5.10</span> Maybe vs May be, Say vs Tell, Start, Already, Change<span class="ewhi">शब्द 46–50 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -615,7 +622,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew010"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-010" data-title="English 46–50"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-011" data-words="391" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-011" data-words="391" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 11 of 200 · Words 51–55</div>
     <h2><span class="sdn">5.11</span> Enough, Mean, Support, Ago vs Before, Stop<span class="ewhi">शब्द 51–55 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -624,7 +631,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew011"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-011" data-title="English 51–55"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-012" data-words="378" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-012" data-words="378" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 12 of 200 · Words 56–60</div>
     <h2><span class="sdn">5.12</span> Come vs Go, Try, Actually, Order, Children<span class="ewhi">शब्द 56–60 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -633,7 +640,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew012"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-012" data-title="English 56–60"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-013" data-words="370" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-013" data-words="370" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 13 of 200 · Words 61–65</div>
     <h2><span class="sdn">5.13</span> Together, Few vs A few, Bring vs Take, Health, Important<span class="ewhi">शब्द 61–65 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -642,7 +649,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew013"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-013" data-title="English 61–65"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-014" data-words="349" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-014" data-words="349" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 14 of 200 · Words 66–70</div>
     <h2><span class="sdn">5.14</span> News, Information, Become, Food, Problem<span class="ewhi">शब्द 66–70 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -651,7 +658,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew014"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-014" data-title="English 66–70"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-015" data-words="386" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-015" data-words="386" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 15 of 200 · Words 71–75</div>
     <h2><span class="sdn">5.15</span> Almost, Between vs Among, Several, Probably, Wake up vs Get up<span class="ewhi">शब्द 71–75 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -660,7 +667,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew015"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-015" data-title="English 71–75"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-016" data-words="328" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-016" data-words="328" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 16 of 200 · Words 76–80</div>
     <h2><span class="sdn">5.16</span> Idea, Possible, Happy, Question, Ask<span class="ewhi">शब्द 76–80 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -669,7 +676,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew016"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-016" data-title="English 76–80"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-017" data-words="395" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-017" data-words="395" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 17 of 200 · Words 81–85</div>
     <h2><span class="sdn">5.17</span> Leave, Because of, Even if, Make sure, Right away<span class="ewhi">शब्द 81–85 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -678,7 +685,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew017"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-017" data-title="English 81–85"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-018" data-words="418" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-018" data-words="418" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 18 of 200 · Words 86–90</div>
     <h2><span class="sdn">5.18</span> Should have, So that, Such a, Such as, Used to<span class="ewhi">शब्द 86–90 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -687,7 +694,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew018"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-018" data-title="English 86–90"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-019" data-words="369" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-019" data-words="369" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 19 of 200 · Words 91–95</div>
     <h2><span class="sdn">5.19</span> What about, Reason, Report, Whether, Check<span class="ewhi">शब्द 91–95 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -696,7 +703,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew019"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-019" data-title="English 91–95"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-020" data-words="389" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-020" data-words="389" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 20 of 200 · Words 96–100</div>
     <h2><span class="sdn">5.20</span> Although, Easy, Available, Education, In case<span class="ewhi">शब्द 96–100 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -705,7 +712,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew020"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-020" data-title="English 96–100"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-021" data-words="349" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-021" data-words="349" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 21 of 200 · Words 101–105</div>
     <h2><span class="sdn">5.21</span> Ready, Current, Example, Experience, Chance<span class="ewhi">शब्द 101–105 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -714,7 +721,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew021"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-021" data-title="English 101–105"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-022" data-words="391" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-022" data-words="391" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 22 of 200 · Words 106–110</div>
     <h2><span class="sdn">5.22</span> Process, Based on, Even though, Force, Issue<span class="ewhi">शब्द 106–110 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -723,7 +730,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew022"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-022" data-title="English 106–110"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-023" data-words="377" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-023" data-words="377" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 23 of 200 · Words 111–115</div>
     <h2><span class="sdn">5.23</span> So far, Miss, Project, Especially, Find vs Search<span class="ewhi">शब्द 111–115 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -732,7 +739,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew023"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-023" data-title="English 111–115"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-024" data-words="345" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-024" data-words="345" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 24 of 200 · Words 116–120</div>
     <h2><span class="sdn">5.24</span> Include, Similar, Common, Share, Happen<span class="ewhi">शब्द 116–120 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -741,7 +748,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew024"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-024" data-title="English 116–120"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-025" data-words="374" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-025" data-words="374" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 25 of 200 · Words 121–125</div>
     <h2><span class="sdn">5.25</span> Return, As per, Kind of, Result, Answer<span class="ewhi">शब्द 121–125 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -750,7 +757,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew025"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-025" data-title="English 121–125"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-026" data-words="344" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-026" data-words="344" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 26 of 200 · Words 126–130</div>
     <h2><span class="sdn">5.26</span> At least, Guess, Learn, Of course, Policy<span class="ewhi">शब्द 126–130 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -759,7 +766,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew026"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-026" data-title="English 126–130"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-027" data-words="377" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-027" data-words="377" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 27 of 200 · Words 131–135</div>
     <h2><span class="sdn">5.27</span> Certain, Hope vs Wish, Worth, Exactly, Meeting<span class="ewhi">शब्द 131–135 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -768,7 +775,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew027"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-027" data-title="English 131–135"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-028" data-words="353" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-028" data-words="353" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 28 of 200 · Words 136–140</div>
     <h2><span class="sdn">5.28</span> Provide, Relationship, Usually, Evidence, Follow<span class="ewhi">शब्द 136–140 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -777,7 +784,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew028"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-028" data-title="English 136–140"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-029" data-words="367" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-029" data-words="367" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 29 of 200 · Words 141–145</div>
     <h2><span class="sdn">5.29</span> In fact, Never mind, Trust, Forward, Review<span class="ewhi">शब्द 141–145 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -786,7 +793,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew029"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-029" data-title="English 141–145"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-030" data-words="340" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-030" data-words="340" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 30 of 200 · Words 146–150</div>
     <h2><span class="sdn">5.30</span> Various, Attention, Quality, Complete, Serious<span class="ewhi">शब्द 146–150 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -795,7 +802,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew030"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-030" data-title="English 146–150"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-031" data-words="343" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-031" data-words="343" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 31 of 200 · Words 151–155</div>
     <h2><span class="sdn">5.31</span> Decision, Enjoy, Entire, Situation, Choice<span class="ewhi">शब्द 151–155 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -804,7 +811,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew031"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-031" data-title="English 151–155"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-032" data-words="361" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-032" data-words="361" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 32 of 200 · Words 156–160</div>
     <h2><span class="sdn">5.32</span> Continue, Currently, Due to, Increase, Seem<span class="ewhi">शब्द 156–160 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -813,7 +820,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew032"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-032" data-title="English 156–160"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-033" data-words="350" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-033" data-words="350" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 33 of 200 · Words 161–165</div>
     <h2><span class="sdn">5.33</span> Career, Difficult, Speak vs Talk, Goal, Success<span class="ewhi">शब्द 161–165 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -822,7 +829,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew033"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-033" data-title="English 161–165"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-034" data-words="390" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-034" data-words="390" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 34 of 200 · Words 166–170</div>
     <h2><span class="sdn">5.34</span> Offer, Rather than, Win vs Beat, Would rather, Growth<span class="ewhi">शब्द 166–170 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -831,7 +838,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew034"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-034" data-title="English 166–170"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-035" data-words="358" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-035" data-words="358" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 35 of 200 · Words 171–175</div>
     <h2><span class="sdn">5.35</span> Respect, Specific, Create, Recently, According to<span class="ewhi">शब्द 171–175 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -840,7 +847,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew035"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-035" data-title="English 171–175"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-036" data-words="361" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-036" data-words="361" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 36 of 200 · Words 176–180</div>
     <h2><span class="sdn">5.36</span> Allow, Difference, Expect, Fun vs Funny, Potential<span class="ewhi">शब्द 176–180 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -849,7 +856,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew036"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-036" data-title="English 176–180"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-037" data-words="367" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-037" data-words="367" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 37 of 200 · Words 181–185</div>
     <h2><span class="sdn">5.37</span> Despite, Join, Previous, Quickly, Consider<span class="ewhi">शब्द 181–185 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -858,7 +865,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew037"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-037" data-title="English 181–185"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-038" data-words="381" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-038" data-words="381" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 38 of 200 · Words 186–190</div>
     <h2><span class="sdn">5.38</span> Listen vs Hear, Absolutely, Come back, Come in, End up<span class="ewhi">शब्द 186–190 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -867,7 +874,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew038"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-038" data-title="English 186–190"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-039" data-words="394" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-039" data-words="394" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 39 of 200 · Words 191–195</div>
     <h2><span class="sdn">5.39</span> Everyday vs Every day, Find out, Get into, Give up, Go back<span class="ewhi">शब्द 191–195 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -876,7 +883,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew039"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-039" data-title="English 191–195"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-040" data-words="385" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले">
+<article class="wrap story ew" id="ew-040" data-words="385" data-part="Level 1 · सबसे ज़्यादा इस्तेमाल होने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 40 of 200 · Words 196–200</div>
     <h2><span class="sdn">5.40</span> Go on, Go through, Good at, Immediately, Keep up<span class="ewhi">शब्द 196–200 · Level 1: सबसे ज़्यादा इस्तेमाल होने वाले</span></h2>
@@ -885,7 +892,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew040"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-040" data-title="English 196–200"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-041" data-words="378" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-041" data-words="378" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 41 of 200 · Words 201–205</div>
     <h2><span class="sdn">5.41</span> Look for, Look into, Look like, Look out, Look up<span class="ewhi">शब्द 201–205 · Level 2: रोज़मर्रा के</span></h2>
@@ -894,7 +901,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew041"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-041" data-title="English 201–205"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-042" data-words="390" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-042" data-words="390" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 42 of 200 · Words 206–210</div>
     <h2><span class="sdn">5.42</span> Show up, Significant, Take off, Take over, Take place<span class="ewhi">शब्द 206–210 · Level 2: रोज़मर्रा के</span></h2>
@@ -903,7 +910,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew042"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-042" data-title="English 206–210"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-043" data-words="403" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-043" data-words="403" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 43 of 200 · Words 211–215</div>
     <h2><span class="sdn">5.43</span> Unless, Work on, Work out, Agree, Instead of<span class="ewhi">शब्द 211–215 · Level 2: रोज़मर्रा के</span></h2>
@@ -912,7 +919,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew043"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-043" data-title="English 211–215"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-044" data-words="367" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-044" data-words="367" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 44 of 200 · Words 216–220</div>
     <h2><span class="sdn">5.44</span> Manager, Set up, Spend, Definitely, Knowledge<span class="ewhi">शब्द 216–220 · Level 2: रोज़मर्रा के</span></h2>
@@ -921,7 +928,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew044"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-044" data-title="English 216–220"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-045" data-words="353" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-045" data-words="353" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 45 of 200 · Words 221–225</div>
     <h2><span class="sdn">5.45</span> Opportunity, Care about, Contract, Reach, Approach<span class="ewhi">शब्द 221–225 · Level 2: रोज़मर्रा के</span></h2>
@@ -930,7 +937,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew045"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-045" data-title="English 221–225"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-046" data-words="346" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-046" data-words="346" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 46 of 200 · Words 226–230</div>
     <h2><span class="sdn">5.46</span> Weekend, Wonder, Effort, Imagine, Impact<span class="ewhi">शब्द 226–230 · Level 2: रोज़मर्रा के</span></h2>
@@ -939,7 +946,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew046"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-046" data-title="English 226–230"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-047" data-words="343" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-047" data-words="343" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 47 of 200 · Words 231–235</div>
     <h2><span class="sdn">5.47</span> Make sense, Protect, Choose, Literally, Necessary<span class="ewhi">शब्द 231–235 · Level 2: रोज़मर्रा के</span></h2>
@@ -948,7 +955,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew047"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-047" data-title="English 231–235"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-048" data-words="375" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-048" data-words="375" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 48 of 200 · Words 236–240</div>
     <h2><span class="sdn">5.48</span> Thus, Directly, Doubt, Notice, Call back<span class="ewhi">शब्द 236–240 · Level 2: रोज़मर्रा के</span></h2>
@@ -957,7 +964,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew048"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-048" data-title="English 236–240"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-049" data-words="333" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-049" data-words="333" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 49 of 200 · Words 241–245</div>
     <h2><span class="sdn">5.49</span> Effective, Explain, Agreement, Challenge, Equipment<span class="ewhi">शब्द 241–245 · Level 2: रोज़मर्रा के</span></h2>
@@ -966,7 +973,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew049"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-049" data-title="English 241–245"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-050" data-words="355" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-050" data-words="355" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 50 of 200 · Words 246–250</div>
     <h2><span class="sdn">5.50</span> Eventually, Otherwise, Purpose, Responsible, Avoid<span class="ewhi">शब्द 246–250 · Level 2: रोज़मर्रा के</span></h2>
@@ -975,7 +982,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew050"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-050" data-title="English 246–250"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-051" data-words="349" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-051" data-words="349" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 51 of 200 · Words 251–255</div>
     <h2><span class="sdn">5.51</span> Environment, Therefore, Weather, Condition, Interview<span class="ewhi">शब्द 251–255 · Level 2: रोज़मर्रा के</span></h2>
@@ -984,7 +991,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew051"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-051" data-title="English 251–255"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-052" data-words="392" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-052" data-words="392" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 52 of 200 · Words 256–260</div>
     <h2><span class="sdn">5.52</span> Accept, Attempt, Holiday vs Leave, Traffic, Demand<span class="ewhi">शब्द 256–260 · Level 2: रोज़मर्रा के</span></h2>
@@ -993,7 +1000,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew052"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-052" data-title="English 256–260"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-053" data-words="350" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-053" data-words="350" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 53 of 200 · Words 261–265</div>
     <h2><span class="sdn">5.53</span> Pay attention, Solution, Structure, Worry, Belief vs Believe<span class="ewhi">शब्द 261–265 · Level 2: रोज़मर्रा के</span></h2>
@@ -1002,7 +1009,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew053"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-053" data-title="English 261–265"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-054" data-words="355" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-054" data-words="355" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 54 of 200 · Words 266–270</div>
     <h2><span class="sdn">5.54</span> Previously, Realise, Separate, Benefit, Budget<span class="ewhi">शब्द 266–270 · Level 2: रोज़मर्रा के</span></h2>
@@ -1011,7 +1018,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew054"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-054" data-title="English 266–270"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-055" data-words="376" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-055" data-words="376" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 55 of 200 · Words 271–275</div>
     <h2><span class="sdn">5.55</span> Quiet vs Quite, Target, Waste, Whose vs Who's, Apparently<span class="ewhi">शब्द 271–275 · Level 2: रोज़मर्रा के</span></h2>
@@ -1020,7 +1027,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew055"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-055" data-title="English 271–275"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-056" data-words="411" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-056" data-words="411" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 56 of 200 · Words 276–280</div>
     <h2><span class="sdn">5.56</span> By vs Until, Healthy, Obviously, Option, Dangerous<span class="ewhi">शब्द 276–280 · Level 2: रोज़मर्रा के</span></h2>
@@ -1029,7 +1036,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew056"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-056" data-title="English 276–280"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-057" data-words="358" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-057" data-words="358" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 57 of 200 · Words 281–285</div>
     <h2><span class="sdn">5.57</span> Handle, Improve, Prevent, Trouble, Accept vs Except<span class="ewhi">शब्द 281–285 · Level 2: रोज़मर्रा के</span></h2>
@@ -1038,7 +1045,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew057"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-057" data-title="English 281–285"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-058" data-words="354" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-058" data-words="354" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 58 of 200 · Words 286–290</div>
     <h2><span class="sdn">5.58</span> Advantage, Aware, Decide, Function, Influence<span class="ewhi">शब्द 286–290 · Level 2: रोज़मर्रा के</span></h2>
@@ -1047,7 +1054,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew058"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-058" data-title="English 286–290"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-059" data-words="361" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-059" data-words="361" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 59 of 200 · Words 291–295</div>
     <h2><span class="sdn">5.59</span> Pay for, Progress, Require, Neither, Patient<span class="ewhi">शब्द 291–295 · Level 2: रोज़मर्रा के</span></h2>
@@ -1056,7 +1063,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew059"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-059" data-title="English 291–295"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-060" data-words="356" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-060" data-words="356" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 60 of 200 · Words 296–300</div>
     <h2><span class="sdn">5.60</span> Prove, Request, Busy, Conversation, Develop<span class="ewhi">शब्द 296–300 · Level 2: रोज़मर्रा के</span></h2>
@@ -1065,7 +1072,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew060"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-060" data-title="English 296–300"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-061" data-words="412" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-061" data-words="412" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 61 of 200 · Words 301–305</div>
     <h2><span class="sdn">5.61</span> Fewer vs Less, Responsibility, Slightly, Suggest, Appreciate<span class="ewhi">शब्द 301–305 · Level 2: रोज़मर्रा के</span></h2>
@@ -1074,7 +1081,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew061"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-061" data-title="English 301–305"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-062" data-words="364" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-062" data-words="364" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 62 of 200 · Words 306–310</div>
     <h2><span class="sdn">5.62</span> Go ahead, In addition, Injury, Strategy, Honest<span class="ewhi">शब्द 306–310 · Level 2: रोज़मर्रा के</span></h2>
@@ -1083,7 +1090,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew062"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-062" data-title="English 306–310"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-063" data-words="395" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-063" data-words="395" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 63 of 200 · Words 311–315</div>
     <h2><span class="sdn">5.63</span> Medicine, Mention, Move on, Personal vs Personnel, Reduce<span class="ewhi">शब्द 311–315 · Level 2: रोज़मर्रा के</span></h2>
@@ -1092,7 +1099,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew063"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-063" data-title="English 311–315"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-064" data-words="357" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-064" data-words="357" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 64 of 200 · Words 316–320</div>
     <h2><span class="sdn">5.64</span> Wait for, Clothes, Emergency, Failure, Fair enough<span class="ewhi">शब्द 316–320 · Level 2: रोज़मर्रा के</span></h2>
@@ -1101,7 +1108,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew064"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-064" data-title="English 316–320"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-065" data-words="383" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-065" data-words="383" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 65 of 200 · Words 321–325</div>
     <h2><span class="sdn">5.65</span> Late vs Lately, Quarter, Remember vs Remind, Useful, Watch out<span class="ewhi">शब्द 321–325 · Level 2: रोज़मर्रा के</span></h2>
@@ -1110,7 +1117,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew065"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-065" data-title="English 321–325"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-066" data-words="413" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-066" data-words="413" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 66 of 200 · Words 326–330</div>
     <h2><span class="sdn">5.66</span> Accident, As long as, As well as, By the way, Capacity<span class="ewhi">शब्द 326–330 · Level 2: रोज़मर्रा के</span></h2>
@@ -1119,7 +1126,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew066"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-066" data-title="English 326–330"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-067" data-words="374" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-067" data-words="374" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 67 of 200 · Words 331–335</div>
     <h2><span class="sdn">5.67</span> Could you please, First of all, From now on, Let me know, Remove<span class="ewhi">शब्द 331–335 · Level 2: रोज़मर्रा के</span></h2>
@@ -1128,7 +1135,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew067"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-067" data-title="English 331–335"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-068" data-words="384" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-068" data-words="384" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 68 of 200 · Words 336–340</div>
     <h2><span class="sdn">5.68</span> Take your time, Tired, Why don't we, As if, Deal with<span class="ewhi">शब्द 336–340 · Level 2: रोज़मर्रा के</span></h2>
@@ -1137,7 +1144,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew068"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-068" data-title="English 336–340"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-069" data-words="394" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-069" data-words="394" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 69 of 200 · Words 341–345</div>
     <h2><span class="sdn">5.69</span> Depend on, Ensure, Profit, Turn down, Turn on<span class="ewhi">शब्द 341–345 · Level 2: रोज़मर्रा के</span></h2>
@@ -1146,7 +1153,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew069"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-069" data-title="English 341–345"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-070" data-words="391" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-070" data-words="391" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 70 of 200 · Words 346–350</div>
     <h2><span class="sdn">5.70</span> Turn out, Turn up, Behaviour, Check in, Check out<span class="ewhi">शब्द 346–350 · Level 2: रोज़मर्रा के</span></h2>
@@ -1155,7 +1162,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew070"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-070" data-title="English 346–350"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-071" data-words="360" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-071" data-words="360" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 71 of 200 · Words 351–355</div>
     <h2><span class="sdn">5.71</span> Expensive, Suddenly, Update, Kindly vs Please, Loan<span class="ewhi">शब्द 351–355 · Level 2: रोज़मर्रा के</span></h2>
@@ -1164,7 +1171,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew071"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-071" data-title="English 351–355"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-072" data-words="369" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-072" data-words="369" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 72 of 200 · Words 356–360</div>
     <h2><span class="sdn">5.72</span> Appropriate, Factor, Mistake, Regarding, Schedule<span class="ewhi">शब्द 356–360 · Level 2: रोज़मर्रा के</span></h2>
@@ -1173,7 +1180,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew072"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-072" data-title="English 356–360"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-073" data-words="414" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-073" data-words="414" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 73 of 200 · Words 361–365</div>
     <h2><span class="sdn">5.73</span> Angry, Comfortable, Hotel vs Restaurant, Affect vs Effect, Bring up<span class="ewhi">शब्द 361–365 · Level 2: रोज़मर्रा के</span></h2>
@@ -1182,7 +1189,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew073"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-073" data-title="English 361–365"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-074" data-words="353" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-074" data-words="353" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 74 of 200 · Words 366–370</div>
     <h2><span class="sdn">5.74</span> Journey, Maintain, Properly, Revenue, Basically<span class="ewhi">शब्द 366–370 · Level 2: रोज़मर्रा के</span></h2>
@@ -1191,7 +1198,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew074"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-074" data-title="English 366–370"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-075" data-words="423" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-075" data-words="423" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 75 of 200 · Words 371–375</div>
     <h2><span class="sdn">5.75</span> Blame, Come across, Obvious, Raise vs Rise, Lose vs Loose<span class="ewhi">शब्द 371–375 · Level 2: रोज़मर्रा के</span></h2>
@@ -1200,7 +1207,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew075"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-075" data-title="English 371–375"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-076" data-words="335" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-076" data-words="335" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 76 of 200 · Words 376–380</div>
     <h2><span class="sdn">5.76</span> Struggle, Unfortunately, Customer, Essential, Familiar<span class="ewhi">शब्द 376–380 · Level 2: रोज़मर्रा के</span></h2>
@@ -1209,7 +1216,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew076"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-076" data-title="English 376–380"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-077" data-words="404" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-077" data-words="404" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 77 of 200 · Words 381–385</div>
     <h2><span class="sdn">5.77</span> Recommend, Relevant, As a result, As for, Back up<span class="ewhi">शब्द 381–385 · Level 2: रोज़मर्रा के</span></h2>
@@ -1218,7 +1225,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew077"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-077" data-title="English 381–385"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-078" data-words="365" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-078" data-words="365" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 78 of 200 · Words 386–390</div>
     <h2><span class="sdn">5.78</span> Creative, In order to, More or less, Put on, Deserve<span class="ewhi">शब्द 386–390 · Level 2: रोज़मर्रा के</span></h2>
@@ -1227,7 +1234,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew078"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-078" data-title="English 386–390"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-079" data-words="395" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-079" data-words="395" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 79 of 200 · Words 391–395</div>
     <h2><span class="sdn">5.79</span> Lie vs Lay, Thank you for, Admit, Attitude, Dedicated<span class="ewhi">शब्द 391–395 · Level 2: रोज़मर्रा के</span></h2>
@@ -1236,7 +1243,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew079"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-079" data-title="English 391–395"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-080" data-words="369" data-part="Level 2 · रोज़मर्रा के">
+<article class="wrap story ew" id="ew-080" data-words="369" data-part="Level 2 · रोज़मर्रा के" data-npg="2">
   <header>
     <div class="kicker">English · Set 80 of 200 · Words 396–400</div>
     <h2><span class="sdn">5.80</span> Replace, Accurate, Achieve, Afford, Assume<span class="ewhi">शब्द 396–400 · Level 2: रोज़मर्रा के</span></h2>
@@ -1245,7 +1252,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew080"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-080" data-title="English 396–400"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-081" data-words="365" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-081" data-words="365" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 81 of 200 · Words 401–405</div>
     <h2><span class="sdn">5.81</span> Competitive, Detail, Hold on, Personally, Prefer<span class="ewhi">शब्द 401–405 · Level 3: काम और बातचीत के</span></h2>
@@ -1254,7 +1261,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew081"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-081" data-title="English 401–405"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-082" data-words="369" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-082" data-words="369" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 82 of 200 · Words 406–410</div>
     <h2><span class="sdn">5.82</span> Sometime vs Sometimes, Break down, Break up, Describe, Frequently<span class="ewhi">शब्द 406–410 · Level 3: काम और बातचीत के</span></h2>
@@ -1263,7 +1270,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew082"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-082" data-title="English 406–410"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-083" data-words="364" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-083" data-words="364" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 83 of 200 · Words 411–415</div>
     <h2><span class="sdn">5.83</span> Hopefully, Perspective, Suppose, You'd better, Attend<span class="ewhi">शब्द 411–415 · Level 3: काम और बातचीत के</span></h2>
@@ -1272,7 +1279,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew083"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-083" data-title="English 411–415"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-084" data-words="391" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-084" data-words="391" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 84 of 200 · Words 416–420</div>
     <h2><span class="sdn">5.84</span> Lonely vs Alone, Client, Manage, Constantly, Hardly<span class="ewhi">शब्द 416–420 · Level 3: काम और बातचीत के</span></h2>
@@ -1281,7 +1288,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew084"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-084" data-title="English 416–420"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-085" data-words="427" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-085" data-words="427" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 85 of 200 · Words 421–425</div>
     <h2><span class="sdn">5.85</span> Respond, Brief, Follow up, Recognise, Stand out<span class="ewhi">शब्द 421–425 · Level 3: काम और बातचीत के</span></h2>
@@ -1290,7 +1297,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew085"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-085" data-title="English 421–425"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-086" data-words="377" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-086" data-words="377" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 86 of 200 · Words 426–430</div>
     <h2><span class="sdn">5.86</span> Survive, Would you mind, Apart from, Trend, Approval<span class="ewhi">शब्द 426–430 · Level 3: काम और बातचीत के</span></h2>
@@ -1299,7 +1306,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew086"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-086" data-title="English 426–430"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-087" data-words="418" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-087" data-words="418" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 87 of 200 · Words 431–435</div>
     <h2><span class="sdn">5.87</span> As soon as possible, Come up with, Itself, Look after, On the other hand<span class="ewhi">शब्द 431–435 · Level 3: काम और बातचीत के</span></h2>
@@ -1308,7 +1315,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew087"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-087" data-title="English 431–435"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-088" data-words="343" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-088" data-words="343" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 88 of 200 · Words 436–440</div>
     <h2><span class="sdn">5.88</span> Permission, Appointment, Celebrate, It doesn't matter, Repeat<span class="ewhi">शब्द 436–440 · Level 3: काम और बातचीत के</span></h2>
@@ -1317,7 +1324,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew088"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-088" data-title="English 436–440"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-089" data-words="368" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-089" data-words="368" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 89 of 200 · Words 441–445</div>
     <h2><span class="sdn">5.89</span> Consistent, Relative, Temporary, Add up, Complicated<span class="ewhi">शब्द 441–445 · Level 3: काम और बातचीत के</span></h2>
@@ -1326,7 +1333,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew089"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-089" data-title="English 441–445"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-090" data-words="361" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-090" data-words="361" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 90 of 200 · Words 446–450</div>
     <h2><span class="sdn">5.90</span> I'd like to, Argue, Carefully, Establish, Pick up<span class="ewhi">शब्द 446–450 · Level 3: काम और बातचीत के</span></h2>
@@ -1335,7 +1342,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew090"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-090" data-title="English 446–450"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-091" data-words="429" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-091" data-words="429" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 91 of 200 · Words 451–455</div>
     <h2><span class="sdn">5.91</span> Transition, Compare, Curious, Encourage, Figure out<span class="ewhi">शब्द 451–455 · Level 3: काम और बातचीत के</span></h2>
@@ -1344,7 +1351,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew091"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-091" data-title="English 451–455"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-092" data-words="367" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-092" data-words="367" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 92 of 200 · Words 456–460</div>
     <h2><span class="sdn">5.92</span> Unusual, Historic vs Historical, Commitment, Confident, I'm afraid<span class="ewhi">शब्द 456–460 · Level 3: काम और बातचीत के</span></h2>
@@ -1353,7 +1360,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew092"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-092" data-title="English 456–460"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-093" data-words="346" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-093" data-words="346" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 93 of 200 · Words 461–465</div>
     <h2><span class="sdn">5.93</span> Assist, Disappointed, Efficient, Nervous, Participate<span class="ewhi">शब्द 461–465 · Level 3: काम और बातचीत के</span></h2>
@@ -1362,7 +1369,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew093"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-093" data-title="English 461–465"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-094" data-words="344" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-094" data-words="344" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 94 of 200 · Words 466–470</div>
     <h2><span class="sdn">5.94</span> Rarely, Skill, Cousin, Married to, Priority<span class="ewhi">शब्द 466–470 · Level 3: काम और बातचीत के</span></h2>
@@ -1371,7 +1378,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew094"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-094" data-title="English 466–470"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-095" data-words="401" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-095" data-words="401" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 95 of 200 · Words 471–475</div>
     <h2><span class="sdn">5.95</span> Promotion, Whereas, Write down, At the end vs In the end, Confirm<span class="ewhi">शब्द 471–475 · Level 3: काम और बातचीत के</span></h2>
@@ -1380,7 +1387,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew095"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-095" data-title="English 471–475"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-096" data-words="379" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-096" data-words="379" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 96 of 200 · Words 476–480</div>
     <h2><span class="sdn">5.96</span> Congratulations, Delay, Discuss vs Talk about, Either or, Get over<span class="ewhi">शब्द 476–480 · Level 3: काम और बातचीत के</span></h2>
@@ -1389,7 +1396,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew096"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-096" data-title="English 476–480"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-097" data-words="407" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-097" data-words="407" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 97 of 200 · Words 481–485</div>
     <h2><span class="sdn">5.97</span> Hire, Look forward to, Obtain, Track record, Wednesday<span class="ewhi">शब्द 481–485 · Level 3: काम और बातचीत के</span></h2>
@@ -1398,7 +1405,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew097"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-097" data-title="English 481–485"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-098" data-words="362" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-098" data-words="362" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 98 of 200 · Words 486–490</div>
     <h2><span class="sdn">5.98</span> What do you do, Occasionally, Refuse, Resource, In advance<span class="ewhi">शब्द 486–490 · Level 3: काम और बातचीत के</span></h2>
@@ -1407,7 +1414,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew098"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-098" data-title="English 486–490"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-099" data-words="357" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-099" data-words="357" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 99 of 200 · Words 491–495</div>
     <h2><span class="sdn">5.99</span> Sort out, Suitable, Introduce, Monitor, Summary<span class="ewhi">शब्द 491–495 · Level 3: काम और बातचीत के</span></h2>
@@ -1416,7 +1423,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew099"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-099" data-title="English 491–495"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-100" data-words="476" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-100" data-words="476" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 100 of 200 · Words 496–500</div>
     <h2><span class="sdn">5.100</span> A lot of, Get back to, Get used to, Initiative, Make up for<span class="ewhi">शब्द 496–500 · Level 3: काम और बातचीत के</span></h2>
@@ -1425,7 +1432,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew100"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-100" data-title="English 496–500"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-101" data-words="337" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-101" data-words="337" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 101 of 200 · Words 501–505</div>
     <h2><span class="sdn">5.101</span> Objective, Salary, Take part in, Discount, Grateful<span class="ewhi">शब्द 501–505 · Level 3: काम और बातचीत के</span></h2>
@@ -1434,7 +1441,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew101"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-101" data-title="English 501–505"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-102" data-words="336" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-102" data-words="336" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 102 of 200 · Words 506–510</div>
     <h2><span class="sdn">5.102</span> Indicate, Just a moment, Outcome, Contribute, Deny<span class="ewhi">शब्द 506–510 · Level 3: काम और बातचीत के</span></h2>
@@ -1443,7 +1450,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew102"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-102" data-title="English 506–510"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-103" data-words="421" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-103" data-words="421" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 103 of 200 · Words 511–515</div>
     <h2><span class="sdn">5.103</span> Depressed vs Sad, Extend, Strength vs Weakness, Advice vs Advise, Interested in<span class="ewhi">शब्द 511–515 · Level 3: काम और बातचीत के</span></h2>
@@ -1452,7 +1459,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew103"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-103" data-title="English 511–515"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-104" data-words="421" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-104" data-words="421" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 104 of 200 · Words 516–520</div>
     <h2><span class="sdn">5.104</span> Feedback, For instance, Take care of, Agenda, Belong to<span class="ewhi">शब्द 516–520 · Level 3: काम और बातचीत के</span></h2>
@@ -1461,7 +1468,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew104"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-104" data-title="English 516–520"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-105" data-words="455" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-105" data-words="455" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 105 of 200 · Words 521–525</div>
     <h2><span class="sdn">5.105</span> Discuss (no “about”), Get rid of, Give away, Go over, Good luck<span class="ewhi">शब्द 521–525 · Level 3: काम और बातचीत के</span></h2>
@@ -1470,7 +1477,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew105"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-105" data-title="English 521–525"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-106" data-words="401" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-106" data-words="401" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 106 of 200 · Words 526–530</div>
     <h2><span class="sdn">5.106</span> Invite, Myself vs I am, Run into, Sounds good, To be honest<span class="ewhi">शब्द 526–530 · Level 3: काम और बातचीत के</span></h2>
@@ -1479,7 +1486,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew106"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-106" data-title="English 526–530"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-107" data-words="388" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-107" data-words="388" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 107 of 200 · Words 531–535</div>
     <h2><span class="sdn">5.107</span> Turn into, Used for, Years old, Eligible, Estimate<span class="ewhi">शब्द 531–535 · Level 3: काम और बातचीत के</span></h2>
@@ -1488,7 +1495,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew107"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-107" data-title="English 531–535"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-108" data-words="383" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-108" data-words="383" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 108 of 200 · Words 536–540</div>
     <h2><span class="sdn">5.108</span> Excuse me, Furniture, Relax, Reliable, Touch base<span class="ewhi">शब्द 536–540 · Level 3: काम और बातचीत के</span></h2>
@@ -1497,7 +1504,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew108"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-108" data-title="English 536–540"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-109" data-words="351" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-109" data-words="351" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 109 of 200 · Words 541–545</div>
     <h2><span class="sdn">5.109</span> Crucial, Grow up, Principal vs Principle, Sit down, Submit<span class="ewhi">शब्द 541–545 · Level 3: काम और बातचीत के</span></h2>
@@ -1506,7 +1513,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew109"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-109" data-title="English 541–545"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-110" data-words="418" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-110" data-words="418" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 110 of 200 · Words 546–550</div>
     <h2><span class="sdn">5.110</span> Carry on, Carry out, Cost-effective, Overcome, Besides vs Beside<span class="ewhi">शब्द 546–550 · Level 3: काम और बातचीत के</span></h2>
@@ -1515,7 +1522,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew110"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-110" data-title="English 546–550"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-111" data-words="371" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-111" data-words="371" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 111 of 200 · Words 551–555</div>
     <h2><span class="sdn">5.111</span> Convince, Exam, Requirement, Catch up, Forgive<span class="ewhi">शब्द 551–555 · Level 3: काम और बातचीत के</span></h2>
@@ -1524,7 +1531,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew111"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-111" data-title="English 551–555"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-112" data-words="362" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-112" data-words="362" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 112 of 200 · Words 556–560</div>
     <h2><span class="sdn">5.112</span> Nevertheless, Run out of, Habit, Jealous, Lazy<span class="ewhi">शब्द 556–560 · Level 3: काम और बातचीत के</span></h2>
@@ -1533,7 +1540,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew112"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-112" data-title="English 556–560"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-113" data-words="352" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-113" data-words="352" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 113 of 200 · Words 561–565</div>
     <h2><span class="sdn">5.113</span> Step by step, Complain, Expense, Slow down, Strict<span class="ewhi">शब्द 561–565 · Level 3: काम और बातचीत के</span></h2>
@@ -1542,7 +1549,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew113"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-113" data-title="English 561–565"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-114" data-words="354" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-114" data-words="354" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 114 of 200 · Words 566–570</div>
     <h2><span class="sdn">5.114</span> Productive, Clever, Gradually, Highlight, In terms of<span class="ewhi">शब्द 566–570 · Level 3: काम और बातचीत के</span></h2>
@@ -1551,7 +1558,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew114"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-114" data-title="English 566–570"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-115" data-words="396" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-115" data-words="396" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 115 of 200 · Words 571–575</div>
     <h2><span class="sdn">5.115</span> Regardless of, Throw away, Vulnerable, Demonstrate, Generous<span class="ewhi">शब्द 571–575 · Level 3: काम और बातचीत के</span></h2>
@@ -1560,7 +1567,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew115"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-115" data-title="English 571–575"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-116" data-words="444" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-116" data-words="444" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 116 of 200 · Words 576–580</div>
     <h2><span class="sdn">5.116</span> Implement, In spite of, Not only but also, One of my friends, Apply for<span class="ewhi">शब्द 576–580 · Level 3: काम और बातचीत के</span></h2>
@@ -1569,7 +1576,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew116"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-116" data-title="English 576–580"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-117" data-words="413" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-117" data-words="413" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 117 of 200 · Words 581–585</div>
     <h2><span class="sdn">5.117</span> Economic vs Economical, Insight, Sustainable, Acknowledge, Cancel<span class="ewhi">शब्द 581–585 · Level 3: काम और बातचीत के</span></h2>
@@ -1578,7 +1585,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew117"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-117" data-title="English 581–585"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-118" data-words="362" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-118" data-words="362" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 118 of 200 · Words 586–590</div>
     <h2><span class="sdn">5.118</span> Compliance, Resolve, Apologise, Bored vs Boring, Moreover<span class="ewhi">शब्द 586–590 · Level 3: काम और बातचीत के</span></h2>
@@ -1587,7 +1594,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew118"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-118" data-title="English 586–590"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-119" data-words="368" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-119" data-words="368" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 119 of 200 · Words 591–595</div>
     <h2><span class="sdn">5.119</span> Shut down, Convenient, Eliminate, Inform, Timeline<span class="ewhi">शब्द 591–595 · Level 3: काम और बातचीत के</span></h2>
@@ -1596,7 +1603,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew119"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-119" data-title="English 591–595"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-120" data-words="396" data-part="Level 3 · काम और बातचीत के">
+<article class="wrap story ew" id="ew-120" data-words="396" data-part="Level 3 · काम और बातचीत के" data-npg="2">
   <header>
     <div class="kicker">English · Set 120 of 200 · Words 596–600</div>
     <h2><span class="sdn">5.120</span> Urgent, Get along with, Instruction, Stick to, Combine<span class="ewhi">शब्द 596–600 · Level 3: काम और बातचीत के</span></h2>
@@ -1605,7 +1612,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew120"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-120" data-title="English 596–600"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-121" data-words="357" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-121" data-words="357" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 121 of 200 · Words 601–605</div>
     <h2><span class="sdn">5.121</span> Flexible, Homework, Mandatory, Precise, Roll out<span class="ewhi">शब्द 601–605 · Level 4: निखार लाने वाले</span></h2>
@@ -1614,7 +1621,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew121"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-121" data-title="English 601–605"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-122" data-words="388" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-122" data-words="388" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 122 of 200 · Words 606–610</div>
     <h2><span class="sdn">5.122</span> Deadline, Divide, Diplomatic, Neighbour, Selfish<span class="ewhi">शब्द 606–610 · Level 4: निखार लाने वाले</span></h2>
@@ -1623,7 +1630,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew122"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-122" data-title="English 606–610"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-123" data-words="402" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-123" data-words="402" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 123 of 200 · Words 611–615</div>
     <h2><span class="sdn">5.123</span> Hurry up, Keep in mind, Meanwhile, No worries, Point out<span class="ewhi">शब्द 611–615 · Level 4: निखार लाने वाले</span></h2>
@@ -1632,7 +1639,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew123"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-123" data-title="English 611–615"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-124" data-words="394" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-124" data-words="394" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 124 of 200 · Words 616–620</div>
     <h2><span class="sdn">5.124</span> Shall we, Try on, At the same time, For the time being, I'm on my way<span class="ewhi">शब्द 616–620 · Level 4: निखार लाने वाले</span></h2>
@@ -1641,7 +1648,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew124"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-124" data-title="English 616–620"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-125" data-words="417" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-125" data-words="417" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 125 of 200 · Words 621–625</div>
     <h2><span class="sdn">5.125</span> If I were you, It's up to you, Long time no see, Exhausted, Momentum<span class="ewhi">शब्द 621–625 · Level 4: निखार लाने वाले</span></h2>
@@ -1650,7 +1657,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew125"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-125" data-title="English 621–625"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-126" data-words="376" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-126" data-words="376" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 126 of 200 · Words 626–630</div>
     <h2><span class="sdn">5.126</span> Accomplish, Embarrassed, In my opinion, Enhance, I see your point<span class="ewhi">शब्द 626–630 · Level 4: निखार लाने वाले</span></h2>
@@ -1659,7 +1666,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew126"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-126" data-title="English 626–630"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-127" data-words="402" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-127" data-words="402" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 127 of 200 · Words 631–635</div>
     <h2><span class="sdn">5.127</span> Fill in, Once in a while, Evaluate, Arrange, Cut out<span class="ewhi">शब्द 631–635 · Level 4: निखार लाने वाले</span></h2>
@@ -1668,7 +1675,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew127"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-127" data-title="English 631–635"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-128" data-words="394" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-128" data-words="394" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 128 of 200 · Words 636–640</div>
     <h2><span class="sdn">5.128</span> Give in, Hand in, In the meantime, Inspire, Leave out<span class="ewhi">शब्द 636–640 · Level 4: निखार लाने वाले</span></h2>
@@ -1677,7 +1684,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew128"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-128" data-title="English 636–640"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-129" data-words="415" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-129" data-words="415" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 129 of 200 · Words 641–645</div>
     <h2><span class="sdn">5.129</span> Provided that, Put off, Today morning, Negotiate, Colleague<span class="ewhi">शब्द 641–645 · Level 4: निखार लाने वाले</span></h2>
@@ -1686,7 +1693,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew129"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-129" data-title="English 641–645"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-130" data-words="432" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-130" data-words="432" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 130 of 200 · Words 646–650</div>
     <h2><span class="sdn">5.130</span> Compelling, Hang out, Switch off, Admire, Headache<span class="ewhi">शब्द 646–650 · Level 4: निखार लाने वाले</span></h2>
@@ -1695,7 +1702,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew130"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-130" data-title="English 646–650"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-131" data-words="388" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-131" data-words="388" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 131 of 200 · Words 651–655</div>
     <h2><span class="sdn">5.131</span> Resign, Thorough, Action item, Ambitious, Annoyed<span class="ewhi">शब्द 651–655 · Level 4: निखार लाने वाले</span></h2>
@@ -1704,7 +1711,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew131"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-131" data-title="English 651–655"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-132" data-words="419" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-132" data-words="419" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 132 of 200 · Words 656–660</div>
     <h2><span class="sdn">5.132</span> Execute, Polite vs Rude, Vegetable, Best regards, Circle back<span class="ewhi">शब्द 656–660 · Level 4: निखार लाने वाले</span></h2>
@@ -1713,7 +1720,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew132"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-132" data-title="English 656–660"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-133" data-words="368" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-133" data-words="368" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 133 of 200 · Words 661–665</div>
     <h2><span class="sdn">5.133</span> Affection, Calm down, Competent, Receipt, Big deal<span class="ewhi">शब्द 661–665 · Level 4: निखार लाने वाले</span></h2>
@@ -1722,7 +1729,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew133"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-133" data-title="English 661–665"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-134" data-words="389" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-134" data-words="389" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 134 of 200 · Words 666–670</div>
     <h2><span class="sdn">5.134</span> Change your mind, Confidential, Count on, Drop off, Face to face<span class="ewhi">शब्द 666–670 · Level 4: निखार लाने वाले</span></h2>
@@ -1731,7 +1738,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew134"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-134" data-title="English 666–670"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-135" data-words="529" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-135" data-words="529" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 135 of 200 · Words 671–675</div>
     <h2><span class="sdn">5.135</span> Speak up, Step up, Leverage, Overwhelmed, Correlation<span class="ewhi">शब्द 671–675 · Level 4: निखार लाने वाले</span></h2>
@@ -1740,7 +1747,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew135"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-135" data-title="English 671–675"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-136" data-words="419" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-136" data-words="419" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 136 of 200 · Words 676–680</div>
     <h2><span class="sdn">5.136</span> Clarify, Analyse, As discussed, Oversight, Coordinate<span class="ewhi">शब्द 676–680 · Level 4: निखार लाने वाले</span></h2>
@@ -1749,7 +1756,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew136"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-136" data-title="English 676–680"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-137" data-words="469" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-137" data-words="469" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 137 of 200 · Words 681–685</div>
     <h2><span class="sdn">5.137</span> Persuade, Borrow vs Lend, Reluctant, Call off, Decisive<span class="ewhi">शब्द 681–685 · Level 4: निखार लाने वाले</span></h2>
@@ -1758,7 +1765,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew137"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-137" data-title="English 681–685"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-138" data-words="479" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-138" data-words="479" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 138 of 200 · Words 686–690</div>
     <h2><span class="sdn">5.138</span> Do me a favour, Luggage, Pass away, Rule out, Root cause<span class="ewhi">शब्द 686–690 · Level 4: निखार लाने वाले</span></h2>
@@ -1767,7 +1774,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew138"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-138" data-title="English 686–690"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-139" data-words="382" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-139" data-words="382" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 139 of 200 · Words 691–695</div>
     <h2><span class="sdn">5.139</span> Vendor, Collaborative, Nice to meet you, Stubborn, Attach<span class="ewhi">शब्द 691–695 · Level 4: निखार लाने वाले</span></h2>
@@ -1776,7 +1783,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew139"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-139" data-title="English 691–695"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-140" data-words="464" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-140" data-words="464" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 140 of 200 · Words 696–700</div>
     <h2><span class="sdn">5.140</span> Hanged vs Hung, Can you hear me, Feasible, Illustrate, Milestone<span class="ewhi">शब्द 696–700 · Level 4: निखार लाने वाले</span></h2>
@@ -1785,7 +1792,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew140"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-140" data-title="English 696–700"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-141" data-words="476" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-141" data-words="476" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 141 of 200 · Words 701–705</div>
     <h2><span class="sdn">5.141</span> Delegate, In the long run, Make a living, My bad, Red flag<span class="ewhi">शब्द 701–705 · Level 4: निखार लाने वाले</span></h2>
@@ -1794,7 +1801,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew141"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-141" data-title="English 701–705"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-142" data-words="457" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-142" data-words="457" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 142 of 200 · Words 706–710</div>
     <h2><span class="sdn">5.142</span> Responsive, Save up, Compliment vs Complement, Emphasise, Hidden agenda<span class="ewhi">शब्द 706–710 · Level 4: निखार लाने वाले</span></h2>
@@ -1803,7 +1810,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew142"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-142" data-title="English 706–710"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-143" data-words="505" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-143" data-words="505" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 143 of 200 · Words 711–715</div>
     <h2><span class="sdn">5.143</span> Rigorous, Keep in touch, Loop in, Versatile, Coherent<span class="ewhi">शब्द 711–715 · Level 4: निखार लाने वाले</span></h2>
@@ -1812,7 +1819,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew143"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-143" data-title="English 711–715"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-144" data-words="487" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-144" data-words="487" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 144 of 200 · Words 716–720</div>
     <h2><span class="sdn">5.144</span> Please find attached, Bandwidth, Comprise, Cross-functional, Back out<span class="ewhi">शब्द 716–720 · Level 4: निखार लाने वाले</span></h2>
@@ -1821,7 +1828,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew144"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-144" data-title="English 716–720"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-145" data-words="456" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-145" data-words="456" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 145 of 200 · Words 721–725</div>
     <h2><span class="sdn">5.145</span> Benchmark, Best practice, Black and white, Comfort zone, Fed up<span class="ewhi">शब्द 721–725 · Level 4: निखार लाने वाले</span></h2>
@@ -1830,7 +1837,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew145"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-145" data-title="English 721–725"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-146" data-words="492" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-146" data-words="492" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 146 of 200 · Words 726–730</div>
     <h2><span class="sdn">5.146</span> Live up to, Motivate, On the same page, Pass out vs Graduate, Speaking<span class="ewhi">शब्द 726–730 · Level 4: निखार लाने वाले</span></h2>
@@ -1839,7 +1846,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew146"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-146" data-title="English 726–730"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-147" data-words="472" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-147" data-words="472" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 147 of 200 · Words 731–735</div>
     <h2><span class="sdn">5.147</span> Support team, Take for granted, Trade-off, Wrap up, Ambiguous<span class="ewhi">शब्द 731–735 · Level 4: निखार लाने वाले</span></h2>
@@ -1848,7 +1855,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew147"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-147" data-title="English 731–735"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-148" data-words="515" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-148" data-words="515" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 148 of 200 · Words 736–740</div>
     <h2><span class="sdn">5.148</span> Concession, Lucrative, Articulate, Mitigate, Work-life balance<span class="ewhi">शब्द 736–740 · Level 4: निखार लाने वाले</span></h2>
@@ -1857,7 +1864,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew148"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-148" data-title="English 736–740"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-149" data-words="512" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-149" data-words="512" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 149 of 200 · Words 741–745</div>
     <h2><span class="sdn">5.149</span> Empower, Come around, Cut back on, Deep dive, Drop by<span class="ewhi">शब्द 741–745 · Level 4: निखार लाने वाले</span></h2>
@@ -1866,7 +1873,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew149"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-149" data-title="English 741–745"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-150" data-words="451" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-150" data-words="451" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 150 of 200 · Words 746–750</div>
     <h2><span class="sdn">5.150</span> Fall behind, Resilient, Running late, Pragmatic, Postpone<span class="ewhi">शब्द 746–750 · Level 4: निखार लाने वाले</span></h2>
@@ -1875,7 +1882,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew150"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-150" data-title="English 746–750"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-151" data-words="436" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-151" data-words="436" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 151 of 200 · Words 751–755</div>
     <h2><span class="sdn">5.151</span> Drill down, Concise, Simplify, Candid, Tentative<span class="ewhi">शब्द 751–755 · Level 4: निखार लाने वाले</span></h2>
@@ -1884,7 +1891,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew151"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-151" data-title="English 751–755"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-152" data-words="464" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-152" data-words="464" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 152 of 200 · Words 756–760</div>
     <h2><span class="sdn">5.152</span> Shout-out, Discreet, Cope with, Ubiquitous, Proactive<span class="ewhi">शब्द 756–760 · Level 4: निखार लाने वाले</span></h2>
@@ -1893,7 +1900,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew152"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-152" data-title="English 756–760"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-153" data-words="534" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-153" data-words="534" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 153 of 200 · Words 761–765</div>
     <h2><span class="sdn">5.153</span> Prudent, Go live, Heads-up, Locked in, Notice period<span class="ewhi">शब्द 761–765 · Level 4: निखार लाने वाले</span></h2>
@@ -1902,7 +1909,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew153"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-153" data-title="English 761–765"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-154" data-words="517" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-154" data-words="517" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 154 of 200 · Words 766–770</div>
     <h2><span class="sdn">5.154</span> Phase out, Revert, Think over, Win over, ROI<span class="ewhi">शब्द 766–770 · Level 4: निखार लाने वाले</span></h2>
@@ -1911,7 +1918,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew154"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-154" data-title="English 766–770"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-155" data-words="505" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-155" data-words="505" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 155 of 200 · Words 771–775</div>
     <h2><span class="sdn">5.155</span> Exemplary, As far as I know, ETA, Weigh up, Sooner or later<span class="ewhi">शब्द 771–775 · Level 4: निखार लाने वाले</span></h2>
@@ -1920,7 +1927,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew155"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-155" data-title="English 771–775"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-156" data-words="514" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-156" data-words="514" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 156 of 200 · Words 776–780</div>
     <h2><span class="sdn">5.156</span> Escalate, Reimbursement, Elevator pitch, Exponential, Consist of<span class="ewhi">शब्द 776–780 · Level 4: निखार लाने वाले</span></h2>
@@ -1929,7 +1936,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew156"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-156" data-title="English 776–780"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-157" data-words="462" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-157" data-words="462" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 157 of 200 · Words 781–785</div>
     <h2><span class="sdn">5.157</span> Receptive, Prioritise, Seamless, Stationary vs Stationery, Beside the point<span class="ewhi">शब्द 781–785 · Level 4: निखार लाने वाले</span></h2>
@@ -1938,7 +1945,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew157"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-157" data-title="English 781–785"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-158" data-words="477" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-158" data-words="477" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 158 of 200 · Words 786–790</div>
     <h2><span class="sdn">5.158</span> Game plan, Good name, Kudos, Sign-off, Valid<span class="ewhi">शब्द 786–790 · Level 4: निखार लाने वाले</span></h2>
@@ -1947,7 +1954,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew158"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-158" data-title="English 786–790"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-159" data-words="478" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-159" data-words="478" data-part="Level 4 · निखार लाने वाले" data-npg="2">
   <header>
     <div class="kicker">English · Set 159 of 200 · Words 791–795</div>
     <h2><span class="sdn">5.159</span> Wind down, Proficient, Invoice, Low-hanging fruit, Break the bank<span class="ewhi">शब्द 791–795 · Level 4: निखार लाने वाले</span></h2>
@@ -1956,7 +1963,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew159"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-159" data-title="English 791–795"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-160" data-words="516" data-part="Level 4 · निखार लाने वाले">
+<article class="wrap story ew" id="ew-160" data-words="516" data-part="Level 4 · निखार लाने वाले" data-npg="3">
   <header>
     <div class="kicker">English · Set 160 of 200 · Words 796–800</div>
     <h2><span class="sdn">5.160</span> Break the ice, Call it a day, Down to earth, Drop the ball, Fingers crossed<span class="ewhi">शब्द 796–800 · Level 4: निखार लाने वाले</span></h2>
@@ -1965,7 +1972,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew160"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-160" data-title="English 796–800"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-161" data-words="400" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-161" data-words="400" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 161 of 200 · Words 801–805</div>
     <h2><span class="sdn">5.161</span> Food for thought, Get cold feet, Get to the point, Heart to heart, In good hands<span class="ewhi">शब्द 801–805 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1974,7 +1981,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew161"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-161" data-title="English 801–805"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-162" data-words="413" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-162" data-words="413" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 162 of 200 · Words 806–810</div>
     <h2><span class="sdn">5.162</span> In hot water, Keep it up, Lead by example, Mixed feelings, Now and then<span class="ewhi">शब्द 806–810 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1983,7 +1990,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew162"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-162" data-title="English 806–810"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-163" data-words="458" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-163" data-words="458" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 163 of 200 · Words 811–815</div>
     <h2><span class="sdn">5.163</span> Off the record, Play it safe, Practice makes perfect, So far so good, Take it easy<span class="ewhi">शब्द 811–815 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -1992,7 +1999,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew163"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-163" data-title="English 811–815"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-164" data-words="490" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-164" data-words="490" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 164 of 200 · Words 816–820</div>
     <h2><span class="sdn">5.164</span> Under the weather, Meticulous, Sync up, Word of mouth, Diligent<span class="ewhi">शब्द 816–820 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2001,7 +2008,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew164"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-164" data-title="English 816–820"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-165" data-words="497" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-165" data-words="497" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 165 of 200 · Words 821–825</div>
     <h2><span class="sdn">5.165</span> Last but not least, Pull your weight, Synergy, Eloquent, Bet<span class="ewhi">शब्द 821–825 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2010,7 +2017,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew165"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-165" data-title="English 821–825"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-166" data-words="494" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-166" data-words="494" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 166 of 200 · Words 826–830</div>
     <h2><span class="sdn">5.166</span> Blocker, Courteous, Fall out with, KPI, Make up your mind<span class="ewhi">शब्द 826–830 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2019,7 +2026,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew166"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-166" data-title="English 826–830"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-167" data-words="482" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-167" data-words="482" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 167 of 200 · Words 831–835</div>
     <h2><span class="sdn">5.167</span> Map out, Win-win, Assertive, From scratch, Streamline<span class="ewhi">शब्द 831–835 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2028,7 +2035,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew167"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-167" data-title="English 831–835"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-168" data-words="518" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-168" data-words="518" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 168 of 200 · Words 836–840</div>
     <h2><span class="sdn">5.168</span> Rapport, With all due respect, Constructive feedback, Make ends meet, Burnout<span class="ewhi">शब्द 836–840 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2037,7 +2044,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew168"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-168" data-title="English 836–840"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-169" data-words="466" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-169" data-words="466" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 169 of 200 · Words 841–845</div>
     <h2><span class="sdn">5.169</span> Half-hearted, Better late than never, Burn bridges, Adaptable, Bear with me<span class="ewhi">शब्द 841–845 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2046,7 +2053,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew169"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-169" data-title="English 841–845"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-170" data-words="482" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-170" data-words="482" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 170 of 200 · Words 846–850</div>
     <h2><span class="sdn">5.170</span> Miss the boat, No hard feelings, Frugal, Flex, Lit<span class="ewhi">शब्द 846–850 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2055,7 +2062,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew170"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-170" data-title="English 846–850"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-171" data-words="474" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-171" data-words="474" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 171 of 200 · Words 851–855</div>
     <h2><span class="sdn">5.171</span> Pitch in, Pivot, You're on mute, Cut corners, Meet halfway<span class="ewhi">शब्द 851–855 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2064,7 +2071,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew171"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-171" data-title="English 851–855"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-172" data-words="457" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-172" data-words="457" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 172 of 200 · Words 856–860</div>
     <h2><span class="sdn">5.172</span> Nuance, Easy come easy go, Commendable, How's it going, Sus<span class="ewhi">शब्द 856–860 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2073,7 +2080,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew172"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-172" data-title="English 856–860"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-173" data-words="498" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-173" data-words="498" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 173 of 200 · Words 861–865</div>
     <h2><span class="sdn">5.173</span> Tenacious, Out of scope, Give it a shot, Stakeholder, At your earliest convenience<span class="ewhi">शब्द 861–865 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2082,7 +2089,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew173"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-173" data-title="English 861–865"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-174" data-words="456" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-174" data-words="456" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 174 of 200 · Words 866–870</div>
     <h2><span class="sdn">5.174</span> Between jobs, GOAT, Hold the line, I hope this email finds you well, Mid<span class="ewhi">शब्द 866–870 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2091,7 +2098,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew174"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-174" data-title="English 866–870"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-175" data-words="530" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-175" data-words="530" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 175 of 200 · Words 871–875</div>
     <h2><span class="sdn">5.175</span> On second thought, Own up to, Ping, Point person, Run it by<span class="ewhi">शब्द 871–875 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2100,7 +2107,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew175"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-175" data-title="English 871–875"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-176" data-words="471" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-176" data-words="471" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 176 of 200 · Words 876–880</div>
     <h2><span class="sdn">5.176</span> Salty, Time flies, Behind the scenes, Brush up on, Deal-breaker<span class="ewhi">शब्द 876–880 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2109,7 +2116,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew176"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-176" data-title="English 876–880"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-177" data-words="510" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-177" data-words="510" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 177 of 200 · Words 881–885</div>
     <h2><span class="sdn">5.177</span> Bottleneck, Handover, Worst-case scenario, Hit the ground running, Piece of cake<span class="ewhi">शब्द 881–885 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2118,7 +2125,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew177"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-177" data-title="English 881–885"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-178" data-words="466" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-178" data-words="466" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 178 of 200 · Words 886–890</div>
     <h2><span class="sdn">5.178</span> Scalable, Out of the blue, Approachable, Eye-opener, Ate<span class="ewhi">शब्द 886–890 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2127,7 +2134,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew178"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-178" data-title="English 886–890"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-179" data-words="471" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-179" data-words="471" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 179 of 200 · Words 891–895</div>
     <h2><span class="sdn">5.179</span> Early bird, Hard stop, Iron out, Issue a refund, Learn by heart<span class="ewhi">शब्द 891–895 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2136,7 +2143,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew179"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-179" data-title="English 891–895"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-180" data-words="460" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-180" data-words="460" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 180 of 200 · Words 896–900</div>
     <h2><span class="sdn">5.180</span> Out of station, Slay, Zone out, All of a sudden, Asynchronous<span class="ewhi">शब्द 896–900 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2145,7 +2152,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew180"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-180" data-title="English 896–900"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-181" data-words="456" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-181" data-words="456" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 181 of 200 · Words 901–905</div>
     <h2><span class="sdn">5.181</span> Sorry to bother you, On cloud nine, Better safe than sorry, Punctual, Think outside the box<span class="ewhi">शब्द 901–905 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2154,7 +2161,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew181"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-181" data-title="English 901–905"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-182" data-words="488" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-182" data-words="488" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 182 of 200 · Words 906–910</div>
     <h2><span class="sdn">5.182</span> Contingency plan, Keep an eye on, See eye to eye, Get out of hand, Have a lot on my plate<span class="ewhi">शब्द 906–910 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2163,7 +2170,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew182"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-182" data-title="English 906–910"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-183" data-words="561" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-183" data-words="561" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 183 of 200 · Words 911–915</div>
     <h2><span class="sdn">5.183</span> It's giving, Value-add, W and L, Think on your feet, Pushback<span class="ewhi">शब्द 911–915 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2172,7 +2179,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew183"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-183" data-title="English 911–915"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-184" data-words="517" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-184" data-words="517" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 184 of 200 · Words 916–920</div>
     <h2><span class="sdn">5.184</span> Steep learning curve, Lowkey, Move the needle, Read between the lines, Pull someone's leg<span class="ewhi">शब्द 916–920 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2181,7 +2188,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew184"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-184" data-title="English 916–920"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-185" data-words="502" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-185" data-words="502" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 185 of 200 · Words 921–925</div>
     <h2><span class="sdn">5.185</span> Workaround, Better half, Do the needful, Key takeaway, Ballpark figure<span class="ewhi">शब्द 921–925 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2190,7 +2197,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew185"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-185" data-title="English 921–925"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-186" data-words="569" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-186" data-words="569" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 186 of 200 · Words 926–930</div>
     <h2><span class="sdn">5.186</span> Correct me if I'm wrong, Back to square one, Crash out, Hits different, Let him cook<span class="ewhi">शब्द 926–930 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2199,7 +2206,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew186"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-186" data-title="English 926–930"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-187" data-words="559" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-187" data-words="559" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 187 of 200 · Words 931–935</div>
     <h2><span class="sdn">5.187</span> No cap, Prepone, Rent-free, Vibe check, Tactful<span class="ewhi">शब्द 931–935 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2208,7 +2215,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew187"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-187" data-title="English 931–935"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-188" data-words="535" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-188" data-words="535" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 188 of 200 · Words 936–940</div>
     <h2><span class="sdn">5.188</span> Easier said than done, FOMO, Hop on a call, Chime in, Gaslighting<span class="ewhi">शब्द 936–940 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2217,7 +2224,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew188"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-188" data-title="English 936–940"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-189" data-words="512" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-189" data-words="512" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 189 of 200 · Words 941–945</div>
     <h2><span class="sdn">5.189</span> Ghosting, EOD, Agree to disagree, Hit the books, Go with the flow<span class="ewhi">शब्द 941–945 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2226,7 +2233,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew189"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-189" data-title="English 941–945"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-190" data-words="541" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-190" data-words="541" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 190 of 200 · Words 946–950</div>
     <h2><span class="sdn">5.190</span> Deliverable, Rule of thumb, Glow-up, IYKYK, Spill the tea<span class="ewhi">शब्द 946–950 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2235,7 +2242,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew190"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-190" data-title="English 946–950"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-191" data-words="510" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-191" data-words="510" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 191 of 200 · Words 951–955</div>
     <h2><span class="sdn">5.191</span> Take it offline, Touch grass, Touch wood, Go the extra mile, Hit the sack<span class="ewhi">शब्द 951–955 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2244,7 +2251,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew191"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-191" data-title="English 951–955"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-192" data-words="489" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-192" data-words="489" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 192 of 200 · Words 956–960</div>
     <h2><span class="sdn">5.192</span> I beg your pardon, Beat around the bush, Micromanage, Onboarding, JOMO<span class="ewhi">शब्द 956–960 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2253,7 +2260,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew192"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-192" data-title="English 956–960"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-193" data-words="491" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-193" data-words="491" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 193 of 200 · Words 961–965</div>
     <h2><span class="sdn">5.193</span> Cut to the chase, Lose your temper, Understood the assignment, Speak of the devil, Quiet quitting<span class="ewhi">शब्द 961–965 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2262,7 +2269,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew193"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-193" data-title="English 961–965"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-194" data-words="512" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-194" data-words="512" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 194 of 200 · Words 966–970</div>
     <h2><span class="sdn">5.194</span> Side hustle, Learn the ropes, Needless to say, Caught in 4K, Main character energy<span class="ewhi">शब्द 966–970 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2271,7 +2278,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew194"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-194" data-title="English 966–970"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-195" data-words="557" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-195" data-words="557" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 195 of 200 · Words 971–975</div>
     <h2><span class="sdn">5.195</span> Sit on the fence, Throw someone under the bus, Add fuel to the fire, Once in a blue moon, The sky is the limit<span class="ewhi">शब्द 971–975 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2280,7 +2287,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew195"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-195" data-title="English 971–975"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-196" data-words="528" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-196" data-words="528" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="2">
   <header>
     <div class="kicker">English · Set 196 of 200 · Words 976–980</div>
     <h2><span class="sdn">5.196</span> In a nutshell, Rizz, Periodt, Slip through the cracks, The ball is in your court<span class="ewhi">शब्द 976–980 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2289,7 +2296,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew196"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-196" data-title="English 976–980"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-197" data-words="530" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-197" data-words="530" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 197 of 200 · Words 981–985</div>
     <h2><span class="sdn">5.197</span> Keep your eye on the ball, Upskill, A blessing in disguise, Turn over a new leaf, At the eleventh hour<span class="ewhi">शब्द 981–985 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2298,7 +2305,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew197"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-197" data-title="English 981–985"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-198" data-words="540" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-198" data-words="540" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 198 of 200 · Words 986–990</div>
     <h2><span class="sdn">5.198</span> Overcommit, Cost an arm and a leg, Kill two birds with one stone, Out of sight, out of mind, Actions speak louder than words<span class="ewhi">शब्द 986–990 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2307,7 +2314,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew198"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-198" data-title="English 986–990"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-199" data-words="554" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-199" data-words="554" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 199 of 200 · Words 991–995</div>
     <h2><span class="sdn">5.199</span> A feather in your cap, Hit the nail on the head, Let the cat out of the bag, The tip of the iceberg, Every cloud has a silver lining<span class="ewhi">शब्द 991–995 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -2316,7 +2323,7 @@ d.addEventListener('toggle',()=>{if(!d.open||on)return;on=1;fetch('g/ewaz.json')
   <div class="body" data-lazy="ew199"></div>
 <div style="grid-column:1/-1"><label class="rd big2" data-pdf="ew-1000:ew-199" data-title="English 991–995"><input type="checkbox"> <span>Done</span></label></div>
 </article>
-<article class="wrap story ew" id="ew-200" data-words="557" data-part="Level 5 · मुहावरे और ख़ास शब्द">
+<article class="wrap story ew" id="ew-200" data-words="557" data-part="Level 5 · मुहावरे और ख़ास शब्द" data-npg="3">
   <header>
     <div class="kicker">English · Set 200 of 200 · Words 996–1000</div>
     <h2><span class="sdn">5.200</span> The more the merrier, Delulu, Doomscrolling, Take it with a pinch of salt, Bite off more than you can chew<span class="ewhi">शब्द 996–1000 · Level 5: मुहावरे और ख़ास शब्द</span></h2>
@@ -4293,7 +4300,7 @@ function render(){const R=J('tg-read-v1',{}),T=J('tg-time-v1',{}),Q=J('tg-qc-v1'
  const cn=tot-cd-cr,pc=tot?Math.round(cd*100/tot):0;
  let h='<div class="ovhero"><div class="ovbig">'+pc+'%<small>'+cd+' of '+tot+' topics done</small></div><div>'+seg(cd,cr,cn,'seg')+
   '<div class="lg"><span><i style="background:#0aac23"></i>✓ Done '+cd+'</span><span><i style="background:#fbb315"></i>▸ Reading '+cr+'</span><span><i style="background:#e8dcb2"></i>○ Not started '+cn+'</span></div>'+
-  '<div class="ovmeta">Time spent in this report: <b>'+fmt(spent)+'</b> · About <b>'+(left>=60?(left/60).toFixed(1)+' h':left+' min')+'</b> of reading left · <a href="../learn/progress.html">Full progress →</a></div></div></div>';
+  '<div class="ovmeta">'+(window.tgPgS?'<b class="pgc">'+tgPgS(fams.flatMap(f=>f.parts.flatMap(p=>p.topics)),R)+'</b> · ':'')+'Time spent in this report: <b>'+fmt(spent)+'</b> · About <b>'+(left>=60?(left/60).toFixed(1)+' h':left+' min')+'</b> of reading left · <a href="../learn/progress.html">Full progress →</a></div></div></div>';
  h+='<div class="ovbar">'+[['all','All'],['todo','Not done'],['r','Reading'],['d','Done']].map(([k,l])=>'<button type="button" data-f="'+k+'" class="'+(filt===k?'on':'')+'">'+l+'</button>').join('')+'<button type="button" data-x="open">Open all</button><button type="button" data-x="close">Close all</button><input type="search" placeholder="Search all topics" value="'+q.replace(/"/g,'&quot;')+'"></div>';
  fams.forEach(f=>{let d=0,r=0,n=0;const rows=[];f.parts.forEach(p=>p.topics.forEach(t=>{const st=status(t,R,T,Q);if(st==='d')d++;else if(st==='r')r++;else n++;rows.push({t,st,p})}));
   const vis=rows.filter(x=>(filt==='all'||(filt==='todo'?x.st!=='d':x.st===filt))&&(!q||x.t.title.toLowerCase().includes(q)||(window.tgPhon&&tgPhon(q,x.t.title))));
@@ -4301,8 +4308,8 @@ function render(){const R=J('tg-read-v1',{}),T=J('tg-time-v1',{}),Q=J('tg-qc-v1'
   const isOpen=q?true:open.has(f.name);const multi=f.parts.length>1;
   let ul='';let lastPart=null;
   vis.forEach(({t,st,p})=>{if(multi&&p!==lastPart){lastPart=p;const pd=p.topics.filter(x=>status(x,R,T,Q)==='d').length;ul+='<li class="sub"><b>'+p.name+'</b><span class="mm">'+pd+' / '+p.topics.length+' done</span></li>'}
-   const qc=Q[t.id];ul+='<li class="'+(st==='d'?'dn':'')+'"><span class="st '+st+'">'+LBL[st]+'</span><a href="#'+t.id+'"><span class="sdn">'+t.num+'</span>'+t.title+'</a><span class="mm">~'+t.min+' min'+(T[t.id]?' · spent '+fmt(T[t.id]):'')+(qc&&qc.t?' · check '+qc.s+'/'+qc.t:'')+'</span></li>'});
-  h+='<section class="ovsec'+(isOpen?'':' shut')+'" data-k="'+f.name.replace(/"/g,'&quot;')+'"><header title="Open or close"><b><span class="sdn">'+f.parts[0].topics[0].num.split('.')[0]+'</span>'+f.name+'</b>'+seg(d,r,n,'mt')+'<span class="pc">'+d+' / '+rows.length+' done</span></header><ul>'+(ul||'<li class="none">Nothing here for this filter.</li>')+'</ul></section>'});
+   const qc=Q[t.id];ul+='<li class="'+(st==='d'?'dn':'')+'"><span class="st '+st+'">'+LBL[st]+'</span><a href="#'+t.id+'"><span class="sdn">'+t.num+'</span>'+t.title+'</a><span class="mm">'+(window.tgPgT?tgPgT(t,R):'')+'~'+t.min+' min'+(T[t.id]?' · spent '+fmt(T[t.id]):'')+(qc&&qc.t?' · check '+qc.s+'/'+qc.t:'')+'</span></li>'});
+  h+='<section class="ovsec'+(isOpen?'':' shut')+'" data-k="'+f.name.replace(/"/g,'&quot;')+'"><header title="Open or close"><b><span class="sdn">'+f.parts[0].topics[0].num.split('.')[0]+'</span>'+f.name+'</b>'+seg(d,r,n,'mt')+'<span class="pc">'+d+' / '+rows.length+' done'+(window.tgPgS?'<small style="display:block;font-weight:500">'+tgPgS(rows.map(x=>x.t),R)+'</small>':'')+'</span></header><ul>'+(ul||'<li class="none">Nothing here for this filter.</li>')+'</ul></section>'});
  box.innerHTML=h;
  box.querySelectorAll('.ovbar button[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;if(filt!=='all')fams.forEach(f=>open.add(f.name));render()});
  box.querySelectorAll('.ovbar button[data-x]').forEach(b=>b.onclick=()=>{if(b.dataset.x==='open')fams.forEach(f=>open.add(f.name));else open.clear();try{localStorage.setItem(SK,JSON.stringify([...open]))}catch(e){};render()});
@@ -4894,4 +4901,72 @@ addEventListener('hashchange',()=>setTimeout(locate,700));setTimeout(locate,1200
 @media(max-width:760px){.pnav,body.solo .pane.on .solobar{justify-content:flex-start;gap:18px}}
 @media print{.pnav,.solobar{display:none!important}}
 </style>
+<!--PAGES-->
+<style>/*PAGES*/
+#report .pgm{display:flex;align-items:center;gap:12px;width:100%;grid-column:1/-1;flex:0 0 100%;margin:26px 0 14px;padding:0;min-height:36px;border:0;background:none;box-shadow:none;color:#7a6420;font:600 13px/1.2 system-ui,sans-serif;text-align:left;cursor:pointer;scroll-margin-top:96px}
+#report .pgm::before{content:attr(data-l);flex:none;padding:7px 12px;border-radius:99px;background:#fff6cf;border:1px solid #e3bf3d}
+#report .pgm::after{content:"";flex:1;border-top:1.5px dashed #e3bf3d}
+#report .pgm.r{color:#0b6b19}#report .pgm.r::before{background:#e3f6e5;border-color:#7cc987}#report .pgm.r::after{border-color:#7cc987}
+#report article[data-gx] .gtoc a[data-p]::after{content:attr(data-p);display:block;font:600 11.5px/1.3 system-ui,sans-serif;color:#7a6420}
+#report article[data-gx] .gtoc a.pgr[data-p]::after{color:#0b6b19}
+#rdpg{font:600 11.5px/1.35 system-ui,sans-serif;color:#3c3f58;text-align:center;background:#fff;border:1px solid #e8dcb2;border-radius:10px;padding:5px 6px}#rdpg b{display:block;color:#0b6b19}
+.pgc{color:#0b6b19;font-weight:600}
+@media print{.pgm{display:none!important}}
+</style>
+<script>/*PAGES — pages of every topic: total, read, not read. One page = about 250 words (a picture counts by its height), the same on every device. Texts that already come in short book pages keep those pages.
+Saved in tg-pct-v1 (synced): {article id:{n:total pages,p:{page:1}}}. A page is read after 10 active seconds on screen with its end seen; tapping its label changes it by hand. A ticked topic counts as fully read.
+All new words are drawn from attributes, so saved highlights keep their place. data-npg on each article = its number of pages, written by tools/build_pages.py. Source of this block: tools/pages_block.html */
+(()=>{
+const R0=document.getElementById('report');if(!R0)return;
+const K='tg-pct-v1',WORDS=250,SECS=10,J=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}};
+const M={};let last=Date.now();['scroll','mousemove','keydown','touchstart','click','wheel'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const ticked=a=>[...a.querySelectorAll(':scope>header .rd input,.rd.big2 input')].some(i=>i.checked);
+const SKIP='.gtoc,.labrun,.hip,.pgm,.gone,.qc,.qcheck,.pvd,button,input,label,script,style,.khead,.kfoot',BL='P,DIV,H1,H2,H3,H4,H5,H6,UL,OL,DL,TABLE,FIGURE,PRE,SECTION,DETAILS,BLOCKQUOTE,ASIDE';
+const words=x=>{let n=0;(function w(p){for(const c of p.childNodes){if(c.nodeType===3)n+=c.data.split(/\s+/).filter(Boolean).length;else if(c.nodeType===1&&!c.matches('.en,.hip,button,script,style,svg'))w(c)}})(x);return n};
+const pic=x=>{const im=x.matches('img')?x:x.querySelector('img,svg,[style*="aspect-ratio"]');if(!im)return 0;let w=+im.getAttribute('width'),h=+im.getAttribute('height');const s=(im.getAttribute('style')||'').match(/aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/),v=(im.getAttribute('viewBox')||'').split(/[\s,]+/);if(!(w&&h)){if(s){w=+s[1];h=+s[2]}else if(v.length===4){w=+v[2];h=+v[3]}else{w=600;h=300}}return Math.min(220,Math.max(30,130*h/w))};
+const weight=x=>{const p=pic(x);if(p&&(x.matches('figure,img,.runbox,.bfg')))return p;return words(x)+p};
+/* blocks a page can start with: go inside plain containers, never inside boxes, lists or tables */
+const blocks=b=>{const o=[];(function w(p){for(const x of p.children){if(x.matches(SKIP))continue;const k=[...x.children].filter(c=>c.matches(BL));
+  if(x.matches('.czs,.kbook,.kpage')||(x.matches('div,section')&&!x.matches('.box,.tw,.runbox,.kverse,.bpr,.hindi,.cyflow,.cytl,.cyblk,.cybar,.cycomp,.cygov,.cybal,[role=img]')&&k.length>1&&words(x)>220))w(x);else o.push(x)}})(b);return o};
+const root=a=>{const b=[...a.querySelectorAll(':scope>.body')];return b.length?b:[...a.querySelectorAll(':scope>.kbook')].slice(0,1)};
+function starts(b,want){const bl=blocks(b);if(!bl.length)return [];
+ const kp=[...b.querySelectorAll('.kpage')];if(!want&&kp.length>1&&words(b)/kp.length<=600)return kp.map(k=>bl.find(x=>k.contains(x))).filter(Boolean);
+ if(want){const W=bl.map(weight),T=W.reduce((x,y)=>x+y,0);let acc=0,st=[];bl.forEach((x,i)=>{if(st.length<want&&acc>=T*st.length/want)st.push(x);acc+=W[i]});return st}
+ const st=[bl[0]];let acc=0;bl.forEach((x,i)=>{const w=weight(x);if(i&&acc>=WORDS*.5&&acc+w>WORDS*1.1){let j=i;while(j>1&&/^H[1-6]$/.test(bl[j-1].tagName))j--;if(bl[j]!==st[st.length-1]){st.push(bl[j]);acc=0;for(let k=j;k<i;k++)acc+=weight(bl[k])}}acc+=w});return st}
+function setup(a){
+ if(M[a.id])return;const rs=root(a);if(!rs.length||rs.some(b=>b.dataset.lazy||b.dataset.state||b.querySelector(':scope>.lzmsg')))return;
+ let first=starts(rs[0]);if(!first.length)return;const fix=+a.dataset.npg;if(fix&&first.length!==fix)first=starts(rs[0],fix);/* formulas drawn later change the text: keep the listed count */const N=first.length,b=rs[0],sets=[first,...rs.slice(1).map(r=>starts(r,N))];
+ const mk=sets.map(s=>s.map((x,i)=>{const m=el('button','pgm');m.type='button';m.dataset.n=i+1;x.before(m);m.onclick=e=>{e.stopPropagation();set(i+1,!read(i+1))};return m}));
+ const dw={},end={},o={a,rs,N,cur:1};M[a.id]=o;
+ const got=()=>(J()[a.id]||{}).p||{},read=n=>ticked(a)||!!got()[n];
+ function set(n,v){if(ticked(a))return;const all=J(),e=all[a.id]=all[a.id]||{};e.n=N;e.p=e.p||{};if(v)e.p[n]=1;else{delete e.p[n];dw[n]=-30}localStorage.setItem(K,JSON.stringify(all));paint()}
+ const hs=[...b.querySelectorAll('.czh[id]')],m0=mk[0],pg=x=>{let n=1;m0.forEach((m,i)=>{if(m.compareDocumentPosition(x)&4)n=i+1});return n};
+ const toc=[...b.querySelectorAll('.gtoc a[href^="#"]')].map(l=>({l,i:hs.findIndex(z=>'#'+z.id===l.getAttribute('href')),top:l.parentElement.matches('.a1')})).filter(x=>x.i>=0);
+ toc.forEach((x,k)=>{x.f=pg(hs[x.i]);let e=toc.slice(k+1).find(y=>!x.top||y.top);const c=e&&hs[e.i];if(!e)x.t=N;else{const q=pg(c);const m=m0[q-1];/* the next heading opens a new page: this one ends on the page before */let z=m.nextElementSibling;while(z&&/^H[1-6]$/.test(z.tagName)&&z!==c)z=z.nextElementSibling;const f1=z===c||(m.nextElementSibling&&m.nextElementSibling.contains(c)&&!c.previousElementSibling);x.t=Math.max(x.f,f1?q-1:q)}});
+ function paint(){let r=0;const cnt=Array.from({length:N},(_,i)=>{const v=read(i+1);if(v)r++;return v});
+  mk.forEach(g=>g.forEach((m,i)=>{const v=cnt[i],L='Page '+(i+1)+' of '+N+(v?'  ✓ read':'  · not read');if(m.dataset.l!==L){m.dataset.l=L;m.setAttribute('aria-label',L+'. Tap to change');m.classList.toggle('r',v)}}));
+  toc.forEach(x=>{let k=0;for(let i=x.f;i<=x.t;i++)if(cnt[i-1])k++;const n=x.t-x.f+1,all=k===n;x.l.dataset.p=(n>1?'pages '+x.f+'–'+x.t:'page '+x.f)+(all?' · ✓ read':k?' · '+k+' of '+n+' read':'');x.l.classList.toggle('pgr',all)});
+  o.r=r;chip()}
+ o.paint=paint;
+ o.tick=()=>{const s=rs.findIndex(x=>x.offsetParent);if(!a.offsetParent||s<0)return;const g=mk[s],bb=rs[s].getBoundingClientRect();if(bb.bottom<0||bb.top>innerHeight)return;
+  const v=g.map(m=>m.offsetParent?m.getBoundingClientRect().top:null);let best=0,bo=0;const on=[];
+  v.forEach((y,i)=>{if(y==null)return;let e=bb.bottom;for(let k=i+1;k<g.length;k++)if(v[k]!=null){e=v[k];break}if(e<=innerHeight&&e>0)end[i+1]=1;const ov=Math.min(e,innerHeight)-Math.max(y,70);if(ov>bo){bo=ov;best=i+1}if(ov>0&&(ov>(e-y)*.5||ov>innerHeight*.5))on.push(i+1)});
+  if(best){if(o.cur!==best){o.cur=best;chip()}
+   if(document.visibilityState==='visible'&&document.hasFocus()&&Date.now()-last<120000)on.forEach(n=>{if(read(n))return;dw[n]=(dw[n]||0)+1;if(dw[n]>=SECS&&end[n])set(n,true)})}};
+ paint()}
+/* small counter in the side panel */
+let C=null;const chip=()=>{const p=document.getElementById('rdpct');if(!p)return;if(!C){C=el('div','dki');C.id='rdpg'}if(C.nextSibling!==p)p.before(C);
+ let o=null;for(const k in M){const x=M[k];if(!x.a.offsetParent)continue;const r=x.a.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>90){o=x}}
+ C.style.display=o?'':'none';if(!o)return;const h='Page '+o.cur+'/'+o.N;if(C.dataset.k!==h+o.r){C.dataset.k=h+o.r;C.replaceChildren(h,el('b','',o.r+' read'))}};
+/* a topic gets its pages when it is on screen and its text (and headings) are ready */
+const arts=[...R0.querySelectorAll(':scope>.pane>article[id][data-npg]')],seen={};
+const look=()=>{for(const a of arts){if(M[a.id]||!a.offsetParent||a.classList.contains('cz'))continue;const r=a.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)continue;const b=root(a)[0];if(!b||b.dataset.lazy||b.dataset.state)continue;seen[a.id]=seen[a.id]||Date.now();if(Date.now()-seen[a.id]>700)setup(a)}};
+setInterval(()=>{look();for(const k in M)M[k].tick();chip()},1000);
+const re=()=>setTimeout(()=>{for(const k in M)M[k].paint()},80);document.addEventListener('change',re);addEventListener('gyan-synced',re);addEventListener('hashchange',()=>setTimeout(look,900));addEventListener('storage',e=>{if(e.key===K||e.key==='tg-read-v1')re()});
+/* used by tools/build_pages.py */
+window.tgPageCount=(html,cls)=>{const a=el('article');a.innerHTML=cls?'<div class="'+cls+'">'+html+'</div>':html;const r=root(a);return r.length?starts(r[0]).length:0};
+})();
+</script>
+<!--/PAGES-->
 </body></html>

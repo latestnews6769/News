@@ -29,7 +29,7 @@
       arts.forEach(a => {
         const l = a.querySelector('.rd[data-pdf]'); const n = a.querySelector('h2 .sdn');
         const words = +a.dataset.words || (a.textContent || '').split(/\s+/).length;
-        const t = { id: a.id, pdf: l ? l.dataset.pdf : a.id, num: n ? n.textContent.trim() : '', title: clean(a.querySelector('h2')), min: Math.max(1, Math.round(words / 180 + a.querySelectorAll('img.cspage').length * 1.2)), rep: rep.key, pane: key, fam: pn.fam, url: rep.url + (key === 'ew' ? 'english.html' : '') + '#' + a.id, isNew: isNew.has(a.id) };
+        const t = { id: a.id, pdf: l ? l.dataset.pdf : a.id, num: n ? n.textContent.trim() : '', title: clean(a.querySelector('h2')), pg: +a.dataset.npg || 0, min: Math.max(1, Math.round(words / 180 + a.querySelectorAll('img.cspage').length * 1.2)), rep: rep.key, pane: key, fam: pn.fam, url: rep.url + (key === 'ew' ? 'english.html' : '') + '#' + a.id, isNew: isNew.has(a.id) };
         topics.push(t); pn.ids.push(a.id);
       });
       panes.push(pn);
@@ -38,20 +38,20 @@
   }
 
   async function catalog(onUpdate) {
-    const cached = J('tg-cat-v4', null);
+    const cached = J('tg-cat-v5', null);
     const fresh = async () => {
       const out = { at: Date.now(), panes: [], topics: [] };
       for (const r of REPORTS) {
         try { const res = await fetch(r.url, { cache: 'no-cache' }); if (!res.ok) throw 0; const p = parse(await res.text(), r); out.panes.push(...p.panes); out.topics.push(...p.topics) } catch (e) { if (cached) { out.panes.push(...cached.panes.filter(x => x.rep === r.key)); out.topics.push(...cached.topics.filter(x => x.rep === r.key)) } }
       }
-      S('tg-cat-v4', out); return out;
+      S('tg-cat-v5', out); return out;
     };
     if (cached && cached.topics && cached.topics.length) { fresh().then(c => { if (onUpdate) onUpdate(c) }); return cached }
     return fresh();
   }
 
   function state() {
-    return { read: J('tg-read-v1', {}), time: J('tg-time-v1', {}), qc: J('tg-qc-v1', {}), days: J('tg-day-v1', {}), done: J('tg-done-v1', {}), goal: Object.assign({ tech: 1, nontech: 2 }, J('tg-goal-v1', {})) };
+    return { read: J('tg-read-v1', {}), time: J('tg-time-v1', {}), qc: J('tg-qc-v1', {}), days: J('tg-day-v1', {}), done: J('tg-done-v1', {}), goal: Object.assign({ tech: 1, nontech: 2 }, J('tg-goal-v1', {})), pct: J('tg-pct-v1', {}) };
   }
   function status(t, st) {
     if (st.read[t.pdf]) return 'd';
@@ -59,6 +59,12 @@
     if (s >= 60 || st.qc[t.id]) return 'r';
     return 'n';
   }
+  /* pages: total and read. A ticked topic counts as fully read */
+  const pgRead = (t, st) => st.read[t.pdf] ? t.pg || 0 : Math.min(t.pg || 0, Object.keys((st.pct[t.id] || {}).p || {}).length);
+  function pages(ts, st) { const s = new Set(); let r = 0, n = 0; ts.forEach(t => { const k = t.rep + '|' + t.id; if (s.has(k)) return; s.add(k); r += pgRead(t, st); n += t.pg || 0 }); return { r, n, text: r.toLocaleString('en-IN') + ' of ' + n.toLocaleString('en-IN') + ' pages read' } }
+  /* her private books: only titles and page counts are public */
+  const BOOKS = [{ f: '../tools/books.json', name: 'Puranas (private books)', url: '../spiritual/books.html', rep: 'spiritual' }, { f: '../tools/ncert.json', name: 'NCERT Hindi + English (private books)', url: '../nontech/books.html', rep: 'nontech' }];
+  async function books() { const o = []; for (const b of BOOKS) { try { const L = await (await fetch(b.f, { cache: 'no-cache' })).json(); o.push({ name: b.name, url: b.url, rep: b.rep, topics: L.flatMap(k => k.ch.map(c => ({ id: c.id, pdf: c.id.replace(/^pv-(.+)-(\d+)$/, 'pv:$1:$2'), pg: c.n || 0, rep: 'books' }))) }) } catch (e) { } } return o }
   /* date a topic was finished (local day) */
   function doneDay(t, st) { const r = st.read[t.pdf]; if (!r) return null; if (st.done[t.pdf] && st.done[t.pdf].d) return st.done[t.pdf].d; const d = r.at ? new Date(r.at) : null; return d && !isNaN(d) ? day(d) : null }
 
@@ -95,5 +101,5 @@
     throw new Error('not a Gyan backup code');
   }
   const fmtMin = m => m < 1 ? '0 min' : m < 60 ? Math.round(m) + ' min' : (m / 60).toFixed(1) + ' h';
-  window.Gyan = { J, S, day, FAM, REPORTS, catalog, state, status, doneDay, counts, goalMet, streak, minutes, snapshot, applySnapshot, pack, unpack, fmtMin };
+  window.Gyan = { J, S, day, FAM, REPORTS, catalog, state, status, doneDay, counts, goalMet, streak, minutes, snapshot, applySnapshot, pack, unpack, fmtMin, pages, pgRead, books };
 })();

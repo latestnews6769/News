@@ -131,12 +131,12 @@ header.top nav a.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 <header class="top"><div class="wrap"><h1>📚 <span>Gyan</span> home</h1><nav><a href="#" data-gsearch title="Search (/)">🔍 Search</a><a href="./" class="on">Home</a><a href="progress.html">Progress</a><a href="../tech/">Tech</a><a href="../nontech/">Non-tech</a><a href="../spiritual/">Spiritual</a><a href="../coding/">Coding</a></nav></div></header>
 <div class="wrap" style="margin-top:14px"><button type="button" data-gsearch style="all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:text;background:#fff;border:1px solid #e8dcb2;border-radius:12px;padding:12px 16px;color:#6b6f86;font:15px system-ui,sans-serif;box-shadow:0 1px 4px rgba(20,22,40,.05)">🔍 Search all topics — tech, non-tech and spiritual, typos are fine</button></div>
 <main class="wrap" id="app"><div class="loading">Loading…</div></main>
-<script src="gyan.js?v=6"></script>
+<script src="gyan.js?v=7"></script>
 <script>
 (async()=>{
 const G=window.Gyan;const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let cat=await G.catalog(c=>{cat=c;draw()});
+let cat=await G.catalog(c=>{cat=c;draw()});let books=[];
 const C={d:'#0aac23',r:'#fbb315',n:'#e8dcb2'};
 const meter=(d,r,n)=>'<span class="meter" role="img" aria-label="'+d+' done, '+r+' reading, '+n+' not started">'+(d?'<i style="flex:'+d+';background:'+C.d+'"></i>':'')+(r?'<i style="flex:'+r+';background:'+C.r+'"></i>':'')+(n?'<i style="flex:'+n+';background:'+C.n+'"></i>':'')+'</span>';
 function lastOpened(st,rep){const ks=Object.keys(st.days).sort().reverse();for(const k of ks){const a=st.days[k].a||{};let best=null,bv=0;for(const id in a){const t=cat.topics.find(x=>x.id===id&&x.rep===rep);if(t&&a[id]>bv&&G.status(t,st)!=='d'){best=t;bv=a[id]}}if(best)return best}return null}
@@ -155,7 +155,7 @@ function draw(){
   let d=0,r=0;ts.forEach(t=>{const s=G.status(t,st);if(s==='d')d++;else if(s==='r')r++});const n=ts.length-d-r;
   const cont=lastOpened(st,R.key);const next=cat.topics.find(t=>t.rep===R.key&&G.status(t,st)==='n'&&(!cont||t.id!==cont.id));
   const left=ts.filter(t=>G.status(t,st)!=='d').reduce((a,t)=>a+t.min,0);
-  h+='<section class="card rep"><h2><a href="'+R.url+'">'+({tech:'💻 ',nontech:'🌏 ',spiritual:'🪔 '}[R.key])+R.name+' report</a></h2><div class="pc">'+Math.round(ts.length?d*100/ts.length:0)+'%</div>'+meter(d,r,n)+'<div class="meta">'+d+' done · '+r+' reading · '+n+' not started · about '+G.fmtMin(left)+' left</div><div class="act">'+
+  h+='<section class="card rep"><h2><a href="'+R.url+'">'+({tech:'💻 ',nontech:'🌏 ',spiritual:'🪔 '}[R.key])+R.name+' report</a></h2><div class="pc">'+Math.round(ts.length?d*100/ts.length:0)+'%</div>'+meter(d,r,n)+'<div class="meta">'+d+' done · '+r+' reading · '+n+' not started · about '+G.fmtMin(left)+' left</div><div class="meta" style="color:#0b6b19;font-weight:600">📄 '+G.pages(ts,st).text+'</div>'+books.filter(b=>b.rep===R.key).map(b=>'<div class="meta"><a href="'+b.url+'">'+b.name+'</a>: '+G.pages(b.topics,st).text+'</div>').join('')+'<div class="act">'+
    (cont?'<a href="'+esc(cont.url)+'"><span class="ic">▸</span><span>Continue: '+esc(cont.title)+'<small>'+esc(cont.fam)+' · you were reading this</small></span></a>':'')+
    (next?'<a href="'+esc(next.url)+'"><span class="ic">○</span><span>Next new topic: '+esc(next.title)+'<small>'+esc(next.fam)+' · not started yet · ~'+next.min+' min</small></span></a>':'<a href="'+R.url+'"><span class="ic">🎉</span><span>Everything here is started or done</span></a>')+
    '</div><div class="links"><a href="'+R.url+'">Open the report →</a><a href="'+R.url+'#alltopics">All topics →</a>'+(R.key==='tech'?'<a href="../tech/#sdall">System Design · all topics →</a>':'')+'<a href="progress.html">Detailed progress →</a></div></section>'});
@@ -182,7 +182,7 @@ function draw(){
  document.getElementById('imp').onclick=async()=>{const v=document.getElementById('code').value;if(!v.trim()){msg('Paste a code first.','err');return}
   try{const o=await G.unpack(v);const n=G.applySnapshot(o.data||{});draw();msg('Done — combined '+n+' kinds of progress from the code (made '+(o.at?new Date(o.at).toLocaleString():'earlier')+'). Reload any open report to see it.','ok')}catch(e){msg('That does not look like a Gyan progress code.','err')}};
 }
-draw();addEventListener('storage',draw);addEventListener('gyan-synced',()=>{const a=document.activeElement;if(a&&(a.id==='code'||a.id==='tok'))return;draw()});addEventListener('gyan-sync',()=>{const el=document.getElementById('sstat');if(el&&window.gyanSync){const x=gyanSync.status();el.textContent=x.status||'';el.className='msg '+(x.ok?'ok':'')}});
+draw();G.books().then(b=>{books=b;draw()});addEventListener('storage',draw);addEventListener('gyan-synced',()=>{const a=document.activeElement;if(a&&(a.id==='code'||a.id==='tok'))return;draw()});addEventListener('gyan-sync',()=>{const el=document.getElementById('sstat');if(el&&window.gyanSync){const x=gyanSync.status();el.textContent=x.status||'';el.className='msg '+(x.ok?'ok':'')}});
 })();
 </script>
 <!--GSEARCH-->
