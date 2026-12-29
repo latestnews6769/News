@@ -67,7 +67,7 @@ for i,(t,sc,hd,dk,bc) in enumerate(raw):
     for x,c in Counter(hd).items(): w[x]+=4*min(c,3)
     for x in dk: w[x]+=8
     tot=sum(bc.values()) or 1
-    body=sorted(((c/tot*1000)*math.log(1+N/df[x]),x) for x,c in bc.items())[-(160 if rep_key[i]=='t' else 700):]
+    body=sorted(((c/tot*1000)*math.log(1+N/df[x]),x) for x,c in bc.items())[-(40 if re.match(r'dsa-\d\d-',docs[i][0]) else 160 if rep_key[i]=='t' else 700):]
     mx=body[-1][0] if body else 1
     for sc_,x in body: w[x]+=max(1,round(25*sc_/mx))
     for x,v in w.items():

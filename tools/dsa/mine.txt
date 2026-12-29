@@ -1,0 +1,864 @@
+=== 02-03 | Return two lists: the BFS order and the DFS order from node 0. Visit neighbours in the order given.
+static int[][] BfsAndDfs(int[][] adj)
+---
+    var bfs = new List<int>();
+    var seen = new bool[adj.Length];
+    var q = new Queue<int>();
+    q.Enqueue(0);
+    seen[0] = true;
+    while (q.Count > 0)
+    {
+        int u = q.Dequeue();
+        bfs.Add(u);
+        foreach (int v in adj[u])
+            if (!seen[v])
+            {
+                seen[v] = true;      // mark when it enters the queue
+                q.Enqueue(v);
+            }
+    }
+
+    var dfs = new List<int>();
+    var been = new bool[adj.Length];
+    void Go(int u)
+    {
+        been[u] = true;
+        dfs.Add(u);
+        foreach (int v in adj[u])
+            if (!been[v]) Go(v);     // go deep first
+    }
+    Go(0);
+    return [bfs.ToArray(), dfs.ToArray()];
+---
+the book's graph :: BfsAndDfs([[1, 2], [0, 3], [0, 4], [1], [2]]) => [[0, 1, 2, 3, 4], [0, 1, 3, 2, 4]]
+one node :: BfsAndDfs([[]]) => [[0], [0]]
+two nodes :: BfsAndDfs([[1], [0]]) => [[0, 1], [0, 1]]
+a straight line :: BfsAndDfs([[1], [0, 2], [1, 3], [2]]) => [[0, 1, 2, 3], [0, 1, 2, 3]]
+a triangle :: BfsAndDfs([[1, 2], [0, 2], [0, 1]]) => [[0, 1, 2], [0, 1, 2]]
+a square :: BfsAndDfs([[1, 3], [0, 2], [1, 3], [0, 2]]) => [[0, 1, 3, 2], [0, 1, 2, 3]]
+a star :: BfsAndDfs([[1, 2, 3], [0], [0], [0]]) => [[0, 1, 2, 3], [0, 1, 2, 3]]
+a node that cannot be reached :: BfsAndDfs([[1], [0], []]) => [[0, 1], [0, 1]]
+neighbours in another order :: BfsAndDfs([[2, 1], [0, 3], [0], [1]]) => [[0, 2, 1, 3], [0, 2, 1, 3]]
+=== 02-36 | Return the total weight of the minimum spanning tree. V nodes are 0 to V - 1 and each edge is [u, v, weight]. Use Prim or Kruskal. The graph is connected.
+static int MstWeight(int V, int[][] edges)
+---
+    // Kruskal: cheapest edges first, skip an edge that makes a cycle
+    int[] parent = Enumerable.Range(0, V).ToArray();
+    int Find(int x) => parent[x] == x ? x : parent[x] = Find(parent[x]);
+    int total = 0;
+    foreach (int[] e in edges.OrderBy(e => e[2]))
+    {
+        int a = Find(e[0]), b = Find(e[1]);
+        if (a == b) continue;
+        parent[a] = b;
+        total += e[2];
+    }
+    return total;
+---
+the book's graph :: MstWeight(9, [[0,1,4],[0,7,8],[1,2,8],[1,7,11],[2,3,7],[2,8,2],[2,5,4],[3,4,9],[3,5,14],[4,5,10],[5,6,2],[6,7,1],[6,8,6],[7,8,7]]) => 37
+one node, no edges :: MstWeight(1, []) => 0
+one edge :: MstWeight(2, [[0,1,5]]) => 5
+triangle drops the dearest edge :: MstWeight(3, [[0,1,1],[1,2,2],[0,2,3]]) => 3
+two edges between the same nodes :: MstWeight(2, [[0,1,9],[0,1,4]]) => 4
+all weights equal :: MstWeight(4, [[0,1,1],[1,2,1],[2,3,1],[3,0,1],[0,2,1]]) => 3
+zero weight :: MstWeight(3, [[0,1,0],[1,2,5],[0,2,7]]) => 5
+negative weight :: MstWeight(3, [[0,1,-2],[1,2,3],[0,2,4]]) => 1
+already a tree :: MstWeight(4, [[0,1,10],[1,2,20],[1,3,30]]) => 60
+=== 02-37 | Use the MST idea to make k groups: join the closest nodes first and stop when k groups are left. Return the groups, each sorted, in order of their smallest node. All weights are different.
+static List<List<int>> Clusters(int V, int[][] edges, int k)
+---
+    int[] parent = Enumerable.Range(0, V).ToArray();
+    int Find(int x) => parent[x] == x ? x : parent[x] = Find(parent[x]);
+    int groups = V;
+    foreach (int[] e in edges.OrderBy(e => e[2]))
+    {
+        if (groups == k) break;          // enough joining
+        int a = Find(e[0]), b = Find(e[1]);
+        if (a == b) continue;
+        parent[a] = b;
+        groups--;
+    }
+    // node numbers go up, so groups come out in order of their smallest node
+    return Enumerable.Range(0, V).GroupBy(Find).Select(g => g.ToList()).ToList();
+---
+4 nodes, 2 groups :: Clusters(4, [[0,1,1],[2,3,2],[1,2,9]], 2) => [[0, 1], [2, 3]]
+everything in one group :: Clusters(3, [[0,1,1],[1,2,2],[0,2,3]], 1) => [[0, 1, 2]]
+every node alone :: Clusters(3, [[0,1,1],[1,2,2]], 3) => [[0], [1], [2]]
+three groups :: Clusters(5, [[0,1,1],[1,2,8],[2,3,2],[3,4,7]], 3) => [[0, 1], [2, 3], [4]]
+edge inside a group is skipped :: Clusters(4, [[0,1,1],[1,2,2],[0,2,3],[2,3,4]], 2) => [[0, 1, 2], [3]]
+one node :: Clusters(1, [], 1) => [[0]]
+far nodes join last :: Clusters(4, [[0,3,1],[1,2,2],[0,1,50]], 2) => [[0, 3], [1, 2]]
+edges not sorted :: Clusters(4, [[1,2,9],[2,3,2],[0,1,1]], 2) => [[0, 1], [2, 3]]
+=== 02-61 | Return true if you can walk over every bridge exactly once. areas is the number of land areas and each bridge joins two of them. All areas are connected.
+static bool CanWalk(int areas, int[][] bridges)
+---
+    int[] degree = new int[areas];
+    foreach (int[] b in bridges)
+    {
+        degree[b[0]]++;
+        degree[b[1]]++;
+    }
+    int odd = degree.Count(d => d % 2 == 1);
+    return odd == 0 || odd == 2;         // Euler's rule
+---
+the 7 bridges :: CanWalk(4, [[0,1],[0,1],[0,2],[0,2],[0,3],[1,3],[2,3]]) => false
+one bridge :: CanWalk(2, [[0,1]]) => true
+two bridges between two areas :: CanWalk(2, [[0,1],[0,1]]) => true
+three bridges between two areas :: CanWalk(2, [[0,1],[0,1],[0,1]]) => true
+a triangle :: CanWalk(3, [[0,1],[1,2],[2,0]]) => true
+a star with 3 arms :: CanWalk(4, [[0,1],[0,2],[0,3]]) => false
+a straight line :: CanWalk(4, [[0,1],[1,2],[2,3]]) => true
+one of the 7 bridges removed :: CanWalk(4, [[0,1],[0,1],[0,2],[0,2],[1,3],[2,3]]) => true
+no bridges :: CanWalk(1, []) => true
+=== 02-78 | Make a random graph from fixed random numbers. Look at the pairs (0,1), (0,2) ... (1,2) ... in this order. Take the next number r for each pair, and keep the edge if r < p. Return the edges as "i-j".
+static List<string> RandomGraph(int n, double p, double[] r)
+---
+    var edges = new List<string>();
+    int next = 0;
+    for (int i = 0; i < n; i++)
+        for (int j = i + 1; j < n; j++)   // each pair once
+            if (r[next++] < p)
+                edges.Add(i + "-" + j);
+    return edges;
+---
+half of the pairs :: RandomGraph(3, 0.5, [0.1, 0.9, 0.4]) => [0-1, 1-2]
+p = 0 gives no edges :: RandomGraph(3, 0, [0.0, 0.5, 0.9]) => []
+p = 1 gives all edges :: RandomGraph(3, 1, [0.0, 0.5, 0.99]) => [0-1, 0-2, 1-2]
+one node :: RandomGraph(1, 0.5, []) => []
+r equal to p is not kept :: RandomGraph(2, 0.5, [0.5]) => []
+two nodes :: RandomGraph(2, 0.5, [0.2]) => [0-1]
+four nodes :: RandomGraph(4, 0.3, [0.1, 0.5, 0.2, 0.9, 0.29, 0.3]) => [0-1, 0-3, 1-3]
+no nodes :: RandomGraph(0, 0.5, []) => []
+=== 04-30 | Return two lists: the values found in both arrays, and all values together. No value twice in a list. Both arrays are sorted.
+static List<List<int>> InterAndUnion(int[] a, int[] b)
+---
+    var inter = new List<int>();
+    var union = new List<int>();
+    void Add(List<int> list, int x)
+    {
+        if (list.Count == 0 || list[^1] != x) list.Add(x);   // skip repeats
+    }
+    int i = 0, j = 0;
+    while (i < a.Length || j < b.Length)
+    {
+        if (j == b.Length || i < a.Length && a[i] < b[j]) Add(union, a[i++]);
+        else if (i == a.Length || b[j] < a[i]) Add(union, b[j++]);
+        else
+        {
+            Add(inter, a[i]);
+            Add(union, a[i]);
+            i++;
+            j++;
+        }
+    }
+    return [inter, union];
+---
+the book's example :: InterAndUnion([1, 1, 2, 2, 2, 4], [2, 2, 4, 4]) => [[2, 4], [1, 2, 4]]
+nothing in common :: InterAndUnion([1, 3], [2, 4]) => [[], [1, 2, 3, 4]]
+same arrays :: InterAndUnion([1, 2, 3], [1, 2, 3]) => [[1, 2, 3], [1, 2, 3]]
+first is empty :: InterAndUnion([], [5, 5, 6]) => [[], [5, 6]]
+second is empty :: InterAndUnion([7], []) => [[], [7]]
+both empty :: InterAndUnion([], []) => [[], []]
+all equal values :: InterAndUnion([3, 3, 3], [3, 3]) => [[3], [3]]
+negative numbers :: InterAndUnion([-5, -1, 0], [-1, 0, 2]) => [[-1, 0], [-5, -1, 0, 2]]
+one inside the other :: InterAndUnion([1, 2, 3, 4], [2, 3]) => [[2, 3], [1, 2, 3, 4]]
+=== 08-01 | Count the characters without using Length or Count.
+static int StringLength(string s)
+---
+    int n = 0;
+    foreach (char c in s) n++;
+    return n;
+---
+geeks :: StringLength("geeks") => 5
+empty :: StringLength("") => 0
+one letter :: StringLength("a") => 1
+spaces count too :: StringLength("a b c") => 5
+only spaces :: StringLength("   ") => 3
+digits and signs :: StringLength("12-34!") => 6
+long text :: StringLength(new string('x', 1000)) => 1000
+Hindi letters :: StringLength("नमन") => 3
+=== 08-02 | Compare the characters yourself, without == on the whole strings or Equals.
+static bool Same(string a, string b)
+---
+    if (a.Length != b.Length) return false;
+    for (int i = 0; i < a.Length; i++)
+        if (a[i] != b[i]) return false;
+    return true;
+---
+same :: Same("abc", "abc") => true
+last letter differs :: Same("abc", "abd") => false
+first letter differs :: Same("xbc", "abc") => false
+one is longer :: Same("abc", "abcd") => false
+capital letters matter :: Same("Abc", "abc") => false
+both empty :: Same("", "") => true
+one empty :: Same("", "a") => false
+same letters, other order :: Same("abc", "cba") => false
+extra space :: Same("abc", "abc ") => false
+=== 08-03 | Return the first index of c in s, or -1. Don't use IndexOf.
+static int FindChar(string s, char c)
+---
+    for (int i = 0; i < s.Length; i++)
+        if (s[i] == c) return i;
+    return -1;
+---
+first of two :: FindChar("geeksforgeeks", 'k') => 3
+not there :: FindChar("geeksforgeeks", 'z') => -1
+at the start :: FindChar("geeks", 'g') => 0
+at the end :: FindChar("geeks", 's') => 4
+empty string :: FindChar("", 'a') => -1
+capital letter :: FindChar("geeks", 'G') => -1
+a space :: FindChar("a b", ' ') => 1
+all the same :: FindChar("aaaa", 'a') => 0
+=== 08-04 | Put c at index pos and return the new string.
+static string InsertChar(string s, char c, int pos)
+---
+    return s[..pos] + c + s[pos..];
+---
+in the middle :: InsertChar("geeks", 'X', 2) => geXeks
+at the start :: InsertChar("geeks", 'X', 0) => Xgeeks
+at the end :: InsertChar("geeks", 'X', 5) => geeksX
+into an empty string :: InsertChar("", 'a', 0) => a
+one letter, before :: InsertChar("b", 'a', 0) => ab
+one letter, after :: InsertChar("a", 'b', 1) => ab
+a space :: InsertChar("ab", ' ', 1) => a b
+same letter :: InsertChar("aa", 'a', 1) => aaa
+=== 08-05 | Remove the character at index pos and return the new string.
+static string RemoveAt(string s, int pos)
+---
+    return s[..pos] + s[(pos + 1)..];
+---
+in the middle :: RemoveAt("geeks", 2) => geks
+the first :: RemoveAt("geeks", 0) => eeks
+the last :: RemoveAt("geeks", 4) => geek
+only one letter :: RemoveAt("a", 0) => 
+two letters :: RemoveAt("ab", 1) => a
+a space :: RemoveAt("a b", 1) => ab
+repeated letters :: RemoveAt("aaaa", 2) => aaa
+a digit :: RemoveAt("a1b2", 1) => ab2
+=== 08-06 | Remove every c from s. Don't use Replace.
+static string RemoveAll(string s, char c)
+---
+    var sb = new System.Text.StringBuilder();
+    foreach (char x in s)
+        if (x != c) sb.Append(x);
+    return sb.ToString();
+---
+geeksforgeeks :: RemoveAll("geeksforgeeks", 'e') => gksforgks
+not there :: RemoveAll("abc", 'z') => abc
+all of them :: RemoveAll("aaaa", 'a') => 
+empty :: RemoveAll("", 'a') => 
+only capital letters :: RemoveAll("AaAa", 'A') => aa
+spaces :: RemoveAll("a b c", ' ') => abc
+at both ends :: RemoveAll("xabx", 'x') => ab
+one letter stays :: RemoveAll("b", 'a') => b
+=== 08-07 | Join all the parts into one string. Use a StringBuilder.
+static string JoinAll(string[] parts)
+---
+    var sb = new System.Text.StringBuilder();
+    foreach (string p in parts) sb.Append(p);
+    return sb.ToString();
+---
+two words :: JoinAll(["Hello", "World"]) => HelloWorld
+with an empty part :: JoinAll(["a", "", "b"]) => ab
+one part :: JoinAll(["only"]) => only
+no parts :: JoinAll([]) => 
+many parts :: JoinAll(["a", "b", "c", "d"]) => abcd
+spaces are kept :: JoinAll(["a ", "b"]) => a b
+numbers as text :: JoinAll(["12", "34"]) => 1234
+all empty :: JoinAll(["", ""]) => 
+=== 08-08 | Reverse the string with two pointers.
+static string Reverse(string s)
+---
+    char[] a = s.ToCharArray();
+    for (int i = 0, j = a.Length - 1; i < j; i++, j--)
+        (a[i], a[j]) = (a[j], a[i]);
+    return new string(a);
+---
+geeks :: Reverse("geeks") => skeeg
+even length :: Reverse("abcd") => dcba
+empty :: Reverse("") => 
+one letter :: Reverse("a") => a
+palindrome stays the same :: Reverse("level") => level
+two letters :: Reverse("ab") => ba
+with a space :: Reverse("ab c") => c ba
+digits :: Reverse("12345") => 54321
+=== 08-09 | Return every substring, by start index and then by length.
+static List<string> Substrings(string s)
+---
+    var all = new List<string>();
+    for (int i = 0; i < s.Length; i++)
+        for (int j = i; j < s.Length; j++)
+            all.Add(s[i..(j + 1)]);
+    return all;
+---
+abc :: Substrings("abc") => [a, ab, abc, b, bc, c]
+one letter :: Substrings("a") => [a]
+empty :: Substrings("") => []
+two letters :: Substrings("ab") => [a, ab, b]
+same letters are listed again :: Substrings("aa") => [a, aa, a]
+four letters give 10 :: Substrings("abcd").Count => 10
+n letters give n(n+1)/2 :: Substrings(new string('x', 20)).Count => 210
+last one is the last letter :: Substrings("hello")[^1] => o
+=== 08-10 | Return true if s has only the characters 0 and 1. An empty string gives false.
+static bool IsBinary(string s)
+---
+    if (s == "") return false;
+    foreach (char c in s)
+        if (c != '0' && c != '1') return false;
+    return true;
+---
+binary :: IsBinary("01010101") => true
+has letters :: IsBinary("geeks101") => false
+has a 2 :: IsBinary("0121") => false
+one zero :: IsBinary("0") => true
+one one :: IsBinary("1") => true
+empty :: IsBinary("") => false
+a space inside :: IsBinary("10 01") => false
+bad character at the end :: IsBinary("1110x") => false
+minus sign :: IsBinary("-101") => false
+=== 08-11 | Remove the spaces and make the first letter of each word a capital.
+static string CamelCase(string s)
+---
+    var sb = new System.Text.StringBuilder();
+    bool upper = true;                   // the next letter starts a word
+    foreach (char c in s)
+    {
+        if (c == ' ') { upper = true; continue; }
+        sb.Append(upper ? char.ToUpper(c) : c);
+        upper = false;
+    }
+    return sb.ToString();
+---
+sentence :: CamelCase("I got intern at geeksforgeeks") => IGotInternAtGeeksforgeeks
+one word :: CamelCase("hello") => Hello
+two spaces :: CamelCase("a  b") => AB
+empty :: CamelCase("") => 
+space at the start :: CamelCase(" hi there") => HiThere
+space at the end :: CamelCase("hi ") => Hi
+already capital :: CamelCase("Good Day") => GoodDay
+other capitals stay :: CamelCase("my iPhone") => MyIPhone
+only spaces :: CamelCase("   ") => 
+=== 08-12 | Count the substrings of length 2 or more that start and end with 1.
+static long CountOnes(string s)
+---
+    long m = 0;
+    foreach (char c in s) if (c == '1') m++;
+    return m * (m - 1) / 2;              // choose 2 of the m ones
+---
+three ones :: CountOnes("00100101") => 3
+no ones :: CountOnes("0000") => 0
+one one :: CountOnes("0100") => 0
+two ones :: CountOnes("11") => 1
+four ones :: CountOnes("1111") => 6
+empty :: CountOnes("") => 0
+ones at the ends :: CountOnes("10001") => 1
+100,000 ones need long :: CountOnes(new string('1', 100000)) => 4999950000
+=== 08-14 | Return true if s reads the same from both sides.
+static bool IsPalindrome(string s)
+---
+    for (int i = 0, j = s.Length - 1; i < j; i++, j--)
+        if (s[i] != s[j]) return false;
+    return true;
+---
+even length :: IsPalindrome("abba") => true
+not one :: IsPalindrome("geeks") => false
+odd length :: IsPalindrome("level") => true
+one letter :: IsPalindrome("a") => true
+empty :: IsPalindrome("") => true
+two different letters :: IsPalindrome("ab") => false
+only the middle differs :: IsPalindrome("abxyba") => false
+capital letters matter :: IsPalindrome("Aa") => false
+digits :: IsPalindrome("12321") => true
+=== 08-15 | Return the first index where p starts inside t, or -1. Don't use IndexOf. p is not empty.
+static int FindText(string t, string p)
+---
+    // KMP: lps[i] = length of the longest start of p that also ends at i
+    int[] lps = new int[p.Length];
+    for (int i = 1, len = 0; i < p.Length;)
+    {
+        if (p[i] == p[len]) lps[i++] = ++len;
+        else if (len > 0) len = lps[len - 1];
+        else lps[i++] = 0;
+    }
+    for (int i = 0, j = 0; i < t.Length;)
+    {
+        if (t[i] == p[j])
+        {
+            i++;
+            j++;
+            if (j == p.Length) return i - j;
+        }
+        else if (j > 0) j = lps[j - 1];
+        else i++;
+    }
+    return -1;
+---
+in the middle :: FindText("geeksforgeeks", "for") => 5
+not there :: FindText("geeksforgeeks", "of") => -1
+first of two :: FindText("geeksforgeeks", "geeks") => 0
+at the end :: FindText("hello", "lo") => 3
+longer than the text :: FindText("ab", "abc") => -1
+same text :: FindText("abc", "abc") => 0
+empty text :: FindText("", "a") => -1
+almost matches first :: FindText("aaaaab", "aab") => 3
+one letter :: FindText("xyz", "z") => 2
+=== 08-16 | Return true if the letters of a appear in b in the same order (gaps are fine).
+static bool IsSubsequence(string a, string b)
+---
+    int i = 0;
+    foreach (char c in b)
+        if (i < a.Length && a[i] == c) i++;
+    return i == a.Length;
+---
+in order :: IsSubsequence("AXY", "ADXCPY") => true
+wrong order :: IsSubsequence("AXY", "YADXCP") => false
+empty is always inside :: IsSubsequence("", "abc") => true
+b is empty :: IsSubsequence("a", "") => false
+same strings :: IsSubsequence("abc", "abc") => true
+a is longer :: IsSubsequence("abcd", "abc") => false
+needs two of a letter :: IsSubsequence("aa", "ab") => false
+first and last :: IsSubsequence("ac", "abc") => true
+both empty :: IsSubsequence("", "") => true
+=== 08-18 | Return true if the strings have equal length and changing at most k letters of one makes them anagrams. Only small letters.
+static bool KAnagrams(string a, string b, int k)
+---
+    if (a.Length != b.Length) return false;
+    int[] count = new int[26];
+    foreach (char c in a) count[c - 'a']++;
+    foreach (char c in b) count[c - 'a']--;
+    int change = 0;
+    foreach (int x in count) if (x > 0) change += x;   // extra letters of a
+    return change <= k;
+---
+three changes :: KAnagrams("anagram", "grammar", 3) => true
+one is not enough :: KAnagrams("geeks", "eggkf", 1) => false
+already anagrams, k = 0 :: KAnagrams("abc", "cab", 0) => true
+different lengths :: KAnagrams("abc", "ab", 5) => false
+exactly k :: KAnagrams("abcd", "abxy", 2) => true
+one too many :: KAnagrams("abcd", "wxyz", 3) => false
+everything can change :: KAnagrams("abcd", "wxyz", 4) => true
+both empty :: KAnagrams("", "", 0) => true
+repeated letters :: KAnagrams("aabb", "abbb", 0) => false
+=== 08-19 | Replace every space with %20. Don't use Replace.
+static string Urlify(string s)
+---
+    var sb = new System.Text.StringBuilder();
+    foreach (char c in s)
+        if (c == ' ') sb.Append("%20");
+        else sb.Append(c);
+    return sb.ToString();
+---
+two spaces :: Urlify("Mr John Smith") => Mr%20John%20Smith
+no spaces :: Urlify("hello") => hello
+only a space :: Urlify(" ") => %20
+empty :: Urlify("") => 
+two spaces together :: Urlify("a  b") => a%20%20b
+space at the start :: Urlify(" a") => %20a
+space at the end :: Urlify("a ") => a%20
+one letter words :: Urlify("a b c") => a%20b%20c
+=== 08-20 | Reading from the left, return the first character that you have already seen, or '#' if there is none.
+static char FirstRepeating(string s)
+---
+    var seen = new HashSet<char>();
+    foreach (char c in s)
+        if (!seen.Add(c)) return c;      // Add gives false for a repeat
+    return '#';
+---
+geeksforgeeks :: FirstRepeating("geeksforgeeks") => e
+hello geeks :: FirstRepeating("hello geeks") => l
+no repeat :: FirstRepeating("abc") => #
+empty :: FirstRepeating("") => #
+earliest second time wins :: FirstRepeating("abba") => b
+first and last letter :: FirstRepeating("abca") => a
+all the same :: FirstRepeating("zzz") => z
+one letter :: FirstRepeating("a") => #
+digits :: FirstRepeating("12341") => 1
+=== 08-23 | Return the k-th character (from the left) that appears exactly once, or '#' if there are fewer than k.
+static char KthUnique(string s, int k)
+---
+    var count = new Dictionary<char, int>();
+    foreach (char c in s) count[c] = count.GetValueOrDefault(c) + 1;
+    foreach (char c in s)
+        if (count[c] == 1 && --k == 0) return c;
+    return '#';
+---
+third in geeksforgeeks :: KthUnique("geeksforgeeks", 3) => r
+first :: KthUnique("geeksforgeeks", 1) => f
+second :: KthUnique("geeksforgeeks", 2) => o
+fewer than k :: KthUnique("geeksforgeeks", 4) => #
+all unique :: KthUnique("abcd", 4) => d
+all repeated :: KthUnique("aabb", 1) => #
+empty :: KthUnique("", 1) => #
+one letter :: KthUnique("x", 1) => x
+=== 08-26 | Add all the binary numbers and return the sum in binary, without extra zeros at the front.
+static string AddBinary(string[] a)
+---
+    var sb = new System.Text.StringBuilder();
+    int longest = a.Max(s => s.Length), carry = 0;
+    for (int p = 0; p < longest || carry > 0; p++)
+    {
+        int sum = carry;
+        foreach (string s in a)
+            if (p < s.Length) sum += s[s.Length - 1 - p] - '0';
+        sb.Insert(0, sum % 2);
+        carry = sum / 2;                 // can be more than 1
+    }
+    string r = sb.ToString().TrimStart('0');
+    return r == "" ? "0" : r;
+---
+three numbers :: AddBinary(["1", "10", "11"]) => 110
+small ones :: AddBinary(["1", "1", "0"]) => 10
+one number :: AddBinary(["101"]) => 101
+all zero :: AddBinary(["0", "0"]) => 0
+zeros at the front :: AddBinary(["0011", "01"]) => 100
+big carry :: AddBinary(["1", "1", "1", "1", "1", "1", "1", "1"]) => 1000
+different lengths :: AddBinary(["1111", "1"]) => 10000
+too long for a number type :: AddBinary([new string('1', 70), "1"]) => 10000000000000000000000000000000000000000000000000000000000000000000000
+=== 08-30 | Change a Roman number to an int.
+static int RomanToInt(string s)
+---
+    var value = new Dictionary<char, int>
+    { ['I'] = 1, ['V'] = 5, ['X'] = 10, ['L'] = 50, ['C'] = 100, ['D'] = 500, ['M'] = 1000 };
+    int total = 0, before = 0;
+    for (int i = s.Length - 1; i >= 0; i--)      // from the right
+    {
+        int x = value[s[i]];
+        total += x < before ? -x : x;            // small before big: subtract
+        before = x;
+    }
+    return total;
+---
+IX :: RomanToInt("IX") => 9
+XL :: RomanToInt("XL") => 40
+MCMIV :: RomanToInt("MCMIV") => 1904
+III :: RomanToInt("III") => 3
+one letter :: RomanToInt("V") => 5
+LVIII :: RomanToInt("LVIII") => 58
+biggest :: RomanToInt("MMMCMXCIX") => 3999
+XIV :: RomanToInt("XIV") => 14
+this year :: RomanToInt("MMXXVI") => 2026
+=== 08-34 | Return every index where a window of t is an anagram of p.
+static List<int> AnagramStarts(string t, string p)
+---
+    var result = new List<int>();
+    if (p.Length > t.Length) return result;
+    int[] diff = new int[256];           // window count minus pattern count
+    foreach (char c in p) diff[c]--;
+    for (int i = 0; i < t.Length; i++)
+    {
+        diff[t[i]]++;                                    // letter enters
+        if (i >= p.Length) diff[t[i - p.Length]]--;      // letter leaves
+        if (i >= p.Length - 1 && diff.All(x => x == 0))
+            result.Add(i - p.Length + 1);
+    }
+    return result;
+---
+the book's example :: AnagramStarts("BACDGABCDA", "ABCD") => [0, 5, 6]
+overlapping windows :: AnagramStarts("abab", "ab") => [0, 1, 2]
+none :: AnagramStarts("aaaa", "ab") => []
+pattern longer than text :: AnagramStarts("ab", "abc") => []
+same strings :: AnagramStarts("abc", "abc") => [0]
+one letter pattern :: AnagramStarts("abca", "a") => [0, 3]
+repeated letters matter :: AnagramStarts("aabaa", "aab") => [0, 1, 2]
+at the end :: AnagramStarts("xyzab", "ba") => [3]
+=== 08-35 | Return all binary strings of length n with no two 1s side by side, in sorted order.
+static List<string> NoTwoOnes(int n)
+---
+    var result = new List<string>();
+    void Go(string s)
+    {
+        if (s.Length == n) { result.Add(s); return; }
+        Go(s + "0");
+        if (!s.EndsWith('1')) Go(s + "1");       // never make "11"
+    }
+    Go("");
+    return result;
+---
+n = 3 :: NoTwoOnes(3) => [000, 001, 010, 100, 101]
+n = 1 :: NoTwoOnes(1) => [0, 1]
+n = 2 :: NoTwoOnes(2) => [00, 01, 10]
+n = 4 has 8 :: NoTwoOnes(4).Count => 8
+n = 5 has 13 :: NoTwoOnes(5).Count => 13
+n = 10 has 144 :: NoTwoOnes(10).Count => 144
+last one for n = 5 :: NoTwoOnes(5)[^1] => 10101
+first one for n = 6 :: NoTwoOnes(6)[0] => 000000
+=== 08-36 | Return the next string: raise the last letter that is not z. If all letters are z, add an a at the end.
+static string NextString(string s)
+---
+    char[] a = s.ToCharArray();
+    int i = a.Length - 1;
+    while (i >= 0 && a[i] == 'z') i--;           // skip z at the end
+    if (i < 0) return s + "a";
+    a[i]++;
+    return new string(a);
+---
+geeks :: NextString("geeks") => geekt
+z at the end :: NextString("raavz") => raawz
+all z :: NextString("zzz") => zzza
+empty :: NextString("") => a
+one letter :: NextString("a") => b
+only one z :: NextString("z") => za
+z at the start :: NextString("za") => zb
+many z after a letter :: NextString("azzz") => bzzz
+=== 08-37 | Return true if s can be cut into 4 parts that are not empty and all different.
+static bool FourDistinct(string s)
+---
+    if (s.Length >= 10) return true;     // lengths 1, 2, 3 and 4 or more always differ
+    int n = s.Length;
+    for (int i = 1; i < n; i++)
+        for (int j = i + 1; j < n; j++)
+            for (int k = j + 1; k < n; k++)
+                if (new HashSet<string> { s[..i], s[i..j], s[j..k], s[k..] }.Count == 4)
+                    return true;
+    return false;
+---
+long text :: FourDistinct("geeksforgeeks") => true
+aaabb :: FourDistinct("aaabb") => false
+four different letters :: FourDistinct("abcd") => true
+too short :: FourDistinct("abc") => false
+empty :: FourDistinct("") => false
+nine equal letters :: FourDistinct("aaaaaaaaa") => false
+ten equal letters :: FourDistinct("aaaaaaaaaa") => true
+four equal letters :: FourDistinct("aaaa") => false
+aabc :: FourDistinct("aabc") => false
+aabbc :: FourDistinct("aabbc") => true
+=== 08-39 | s has equal numbers of [ and ]. Return the fewest swaps of neighbours that make it balanced.
+static long MinSwaps(string s)
+---
+    long swaps = 0;
+    int extra = 0;                       // closing brackets without a partner
+    foreach (char c in s)
+    {
+        if (c == ']') extra++;
+        else
+        {
+            if (extra > 0) swaps += extra;       // this [ jumps over them
+            extra--;
+        }
+    }
+    return swaps;
+---
+the book's example :: MinSwaps("[]][][") => 2
+already balanced :: MinSwaps("[[][]]") => 0
+one swap :: MinSwaps("][") => 1
+all wrong :: MinSwaps("]][[") => 3
+empty :: MinSwaps("") => 0
+simple pair :: MinSwaps("[]") => 0
+twice wrong :: MinSwaps("][][") => 2
+three pairs, all wrong :: MinSwaps("]]][[[") => 6
+wrong only at the end :: MinSwaps("[]][") => 1
+=== 08-40 | Return the keys to press on an old phone: A = 2, B = 22, C = 222, D = 3 ... S = 7777, Z = 9999, space = 0. Capital letters only.
+static string Keypad(string s)
+---
+    string[] keys = ["", "", "ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"];
+    var sb = new System.Text.StringBuilder();
+    foreach (char c in s)
+    {
+        if (c == ' ') { sb.Append('0'); continue; }
+        for (int k = 2; k <= 9; k++)
+        {
+            int at = keys[k].IndexOf(c);
+            if (at >= 0) sb.Append((char)('0' + k), at + 1);     // press at + 1 times
+        }
+    }
+    return sb.ToString();
+---
+GEEKSFORGEEKS :: Keypad("GEEKSFORGEEKS") => 4333355777733366677743333557777
+two words :: Keypad("HI YOU") => 44444099966688
+A :: Keypad("A") => 2
+Z :: Keypad("Z") => 9999
+S :: Keypad("S") => 7777
+empty :: Keypad("") => 
+only a space :: Keypad(" ") => 0
+ABC :: Keypad("ABC") => 222222
+HELLO WORLD :: Keypad("HELLO WORLD") => 4433555555666096667775553
+=== 08-41 | Letters stand in rows of 5 (A to E, F to J ... Z alone). Start at A. Return the moves for each letter, in the order Up, Left, Down, Right, then OK.
+static string Moves(string s)
+---
+    var moves = new List<string>();
+    int row = 0, col = 0;
+    foreach (char c in s)
+    {
+        int r = (c - 'A') / 5, k = (c - 'A') % 5;
+        for (; row > r; row--) moves.Add("Up");          // Up and Left first, so Z is safe
+        for (; col > k; col--) moves.Add("Left");
+        for (; row < r; row++) moves.Add("Down");
+        for (; col < k; col++) moves.Add("Right");
+        moves.Add("OK");
+    }
+    return string.Join(" ", moves);
+---
+A needs no move :: Moves("A") => OK
+B :: Moves("B") => Right OK
+F :: Moves("F") => Down OK
+same letter twice :: Moves("AA") => OK OK
+there and back :: Moves("BA") => Right OK Left OK
+GEEK :: Moves("GEEK") => Down Right OK Up Right Right Right OK OK Left Left Left Left Down Down OK
+from Z up :: Moves("ZA") => Down Down Down Down Down OK Up Up Up Up Up OK
+to Z go left first :: Moves("BZ") => Right OK Left Down Down Down Down Down OK
+empty :: Moves("") => 
+=== 08-44 | Count the ways to insert one small letter into a (place + letter) so that the longest common subsequence of a and b grows by 1.
+static int WaysToGrow(string a, string b)
+---
+    int n = a.Length, m = b.Length;
+    int[,] pre = new int[n + 2, m + 2], suf = new int[n + 2, m + 2];
+    for (int i = 1; i <= n; i++)
+        for (int j = 1; j <= m; j++)
+            pre[i, j] = a[i - 1] == b[j - 1] ? pre[i - 1, j - 1] + 1 : Math.Max(pre[i - 1, j], pre[i, j - 1]);
+    for (int i = n - 1; i >= 0; i--)
+        for (int j = m - 1; j >= 0; j--)
+            suf[i, j] = a[i] == b[j] ? suf[i + 1, j + 1] + 1 : Math.Max(suf[i + 1, j], suf[i, j + 1]);
+    int ways = 0;
+    for (int i = 0; i <= n; i++)                 // place
+    {
+        var used = new HashSet<char>();
+        for (int j = 0; j < m; j++)              // new letter matches b[j]
+            if (pre[i, j] + suf[i, j + 1] == pre[n, m] && used.Add(b[j])) ways++;
+    }
+    return ways;
+---
+the book's example :: WaysToGrow("abab", "abc") => 3
+a is empty :: WaysToGrow("", "ab") => 2
+b is empty :: WaysToGrow("ab", "") => 0
+same strings cannot grow :: WaysToGrow("abc", "abc") => 0
+one letter missing :: WaysToGrow("ac", "abc") => 1
+nothing in common :: WaysToGrow("x", "y") => 2
+missing at the end :: WaysToGrow("ab", "abc") => 1
+more of the same letter :: WaysToGrow("a", "aa") => 2
+=== 08-46 | Return the fewest letters to delete (from both strings together) to make them anagrams. Small letters only.
+static int MinDeletions(string a, string b)
+---
+    int[] count = new int[26];
+    foreach (char c in a) count[c - 'a']++;
+    foreach (char c in b) count[c - 'a']--;
+    return count.Sum(Math.Abs);          // extra letters on either side
+---
+three :: MinDeletions("bcadeh", "hea") => 3
+two :: MinDeletions("cddgk", "gcd") => 2
+already anagrams :: MinDeletions("abc", "cba") => 0
+nothing in common :: MinDeletions("abc", "xyz") => 6
+one is empty :: MinDeletions("abc", "") => 3
+both empty :: MinDeletions("", "") => 0
+repeated letters :: MinDeletions("aaa", "a") => 2
+extra on both sides :: MinDeletions("aab", "abb") => 2
+=== 08-47 | The strings have equal length. In one step you change one letter. Return the fewest steps to make them anagrams.
+static int MinChanges(string a, string b)
+---
+    int[] count = new int[26];
+    foreach (char c in a) count[c - 'a']++;
+    foreach (char c in b) count[c - 'a']--;
+    return count.Where(x => x > 0).Sum();        // letters that a has too many of
+---
+two steps :: MinChanges("ddcf", "cedk") => 2
+already anagrams :: MinChanges("aba", "baa") => 0
+all different :: MinChanges("abc", "xyz") => 3
+both empty :: MinChanges("", "") => 0
+one letter :: MinChanges("a", "b") => 1
+same letter :: MinChanges("a", "a") => 0
+repeated letters :: MinChanges("aaaa", "aabb") => 2
+other order, one change :: MinChanges("abcd", "dcbz") => 1
+=== 08-48 | For each query [l, r] return true if s[l..r] (both ends included) is a palindrome.
+static bool[] Queries(string s, int[][] queries)
+---
+    int n = s.Length;
+    bool[,] pal = new bool[n, n];
+    for (int len = 1; len <= n; len++)           // short pieces first
+        for (int i = 0; i + len <= n; i++)
+        {
+            int j = i + len - 1;
+            pal[i, j] = s[i] == s[j] && (len < 3 || pal[i + 1, j - 1]);
+        }
+    return queries.Select(q => pal[q[0], q[1]]).ToArray();
+---
+the book's example :: Queries("abaaabaaaba", [[0, 10], [5, 8], [2, 5], [5, 9]]) => [true, false, false, true]
+single letters :: Queries("abc", [[0, 0], [2, 2]]) => [true, true]
+two letters :: Queries("aab", [[0, 1], [1, 2]]) => [true, false]
+whole string :: Queries("level", [[0, 4]]) => [true]
+no queries :: Queries("abc", []) => []
+same query twice :: Queries("abab", [[0, 2], [0, 2]]) => [true, true]
+all equal letters :: Queries("aaaa", [[0, 3], [1, 3]]) => [true, true]
+not a palindrome :: Queries("abcd", [[0, 3]]) => [false]
+=== 08-50 | Return true if the word can be traced by moving up, down, left or right. No cell twice.
+static bool WordExists(string[] grid, string word)
+---
+    int rows = grid.Length, cols = grid[0].Length;
+    var used = new bool[rows, cols];
+    bool Go(int r, int c, int k)
+    {
+        if (r < 0 || c < 0 || r >= rows || c >= cols || used[r, c] || grid[r][c] != word[k]) return false;
+        if (k == word.Length - 1) return true;
+        used[r, c] = true;
+        bool ok = Go(r + 1, c, k + 1) || Go(r - 1, c, k + 1) || Go(r, c + 1, k + 1) || Go(r, c - 1, k + 1);
+        used[r, c] = false;              // free the cell again
+        return ok;
+    }
+    for (int r = 0; r < rows; r++)
+        for (int c = 0; c < cols; c++)
+            if (Go(r, c, 0)) return true;
+    return false;
+---
+the book's grid :: WordExists(["axmy", "bgdf", "xeet", "raks"], "geeks") => true
+not there :: WordExists(["axmy", "bgdf", "xeet", "raks"], "zebra") => false
+one letter :: WordExists(["a"], "a") => true
+cell used twice :: WordExists(["ab"], "aba") => false
+straight down :: WordExists(["c", "a", "t"], "cat") => true
+from right to left :: WordExists(["tac"], "cat") => true
+diagonal is not allowed :: WordExists(["ax", "xb"], "ab") => false
+around a corner :: WordExists(["ab", "dc"], "abcd") => true
+longer than the grid :: WordExists(["aa"], "aaa") => false
+=== 09-44 | For each query [l, r] return true if s[l..r] (both ends included) is a palindrome.
+@08-48
+=== 11-05 | Put the values into a BST that keeps a count for equal keys, so no key is stored twice. Return key(count) in sorted order.
+static List<string> CountsInOrder(int[] values)
+---
+    Node root = null;
+    foreach (int v in values) root = Insert(root, v);
+    var result = new List<string>();
+    void Walk(Node n)
+    {
+        if (n == null) return;
+        Walk(n.Left);
+        result.Add($"{n.Key}({n.Count})");
+        Walk(n.Right);
+    }
+    Walk(root);
+    return result;
++++
+class Node(int key)
+{
+    public int Key = key, Count = 1;
+    public Node Left, Right;
+}
++++
+static Node Insert(Node n, int v)
+{
+    if (n == null) return new Node(v);
+    if (v == n.Key) n.Count++;                   // same key: only count it
+    else if (v < n.Key) n.Left = Insert(n.Left, v);
+    else n.Right = Insert(n.Right, v);
+    return n;
+}
+---
+some repeats :: CountsInOrder([12, 10, 20, 9, 11, 10, 12, 12]) => [9(1), 10(2), 11(1), 12(3), 20(1)]
+no repeats :: CountsInOrder([2, 1, 3]) => [1(1), 2(1), 3(1)]
+all equal :: CountsInOrder([5, 5, 5]) => [5(3)]
+empty :: CountsInOrder([]) => []
+one value :: CountsInOrder([7]) => [7(1)]
+already sorted :: CountsInOrder([1, 1, 2, 2]) => [1(2), 2(2)]
+from big to small :: CountsInOrder([3, 2, 1, 2]) => [1(1), 2(2), 3(1)]
+negative numbers :: CountsInOrder([-1, 0, -1]) => [-1(2), 0(1)]
+=== 13-01 | Return the first index of x in the array, or -1. Look at the items one by one.
+static int LinearSearch(int[] a, int x)
+---
+    for (int i = 0; i < a.Length; i++)
+        if (a[i] == x) return i;
+    return -1;
+---
+in the middle :: LinearSearch([2, 3, 4, 10, 40], 10) => 3
+not there :: LinearSearch([2, 3, 4], 9) => -1
+first item :: LinearSearch([5, 6], 5) => 0
+last item :: LinearSearch([5, 6, 7], 7) => 2
+empty array :: LinearSearch([], 1) => -1
+first of two :: LinearSearch([1, 8, 8], 8) => 1
+not sorted :: LinearSearch([9, 1, 5], 1) => 1
+negative number :: LinearSearch([-3, -7], -7) => 1
