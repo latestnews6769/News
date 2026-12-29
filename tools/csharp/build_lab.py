@@ -1,4 +1,4 @@
-"""programs + tasks -> tech/lab/<id>.json and Run boxes in tech/g/<section>.json"""
+"""programs + tasks -> tech/lab/<id>.json and Run boxes in tech/g/<article id>.json"""
 import json,re,subprocess,os,glob,collections,sys
 from gen import *
 from tasks import auto
@@ -115,9 +115,9 @@ def main():
         for a,h in m.items():
             if a not in j:
                 rx=r'(<article[^>]*id="'+a+r'"[^>]*>)([\s\S]*?)(</article>)';_,ob,_=inline(re.search(rx,BASE)[2]);assert txt(h).split()==txt(ob).split(),a
-                h=h.replace('<pre class="code">','<pre>');page=re.sub(rx,lambda q:q[1]+(lambda t:t[0]+h+t[2])(inline(q[2]))+q[3],page,count=1);print('in page',a);continue
+                h=h.replace('<pre class="code">','<pre>');json.dump({a:h},open(f'{OUT}g/{a}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'));print('in page',a);continue
             assert txt(h).split()==txt(j[a]).split(),a;j[a]=h
-        json.dump(j,open(f'{OUT}g/{k}.json','w',encoding='utf-8'),ensure_ascii=False)
+            json.dump({a:h},open(f'{OUT}g/{a}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))  # one small file per guide
     open(OUT+'index.html','w',encoding='utf-8').write(page)
     print(np,'programs',nt,'tasks; dropped',dict(drop),'| lessons without a program',miss[:20]);print({a:v for a,v in pr.items() if isinstance(v[0],int) and v[1]<3})
 if __name__=='__main__': main()

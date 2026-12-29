@@ -1,0 +1,1 @@
+{"T":["Definition","L — Liskov Substitution","O — Open / Closed"],"D":["a class should have only one reason to change. Plainly: don’t let one class do everything — give each class a single, clear job so it stays small and easy to fix."],"ET":[],"ED":[]}

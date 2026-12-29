@@ -40,7 +40,7 @@ with sync_playwright() as p:
             elif lz:
                 f=lz[1]
                 if f not in G: G[f]=json.load(open(f'{ROOT}/{d}/g/{f}.json',encoding='utf-8'))
-                k=cnt(G[f].get(i,''),'body')
+                k=cnt(G[f].get(i,''),'' if 'data-outer' in body else 'body')
             else: k=cnt(body)
             if not k: return tag+body+end
             tot+=k;n+=1;return tag[:-1]+f' data-npg="{k}">'+body+end

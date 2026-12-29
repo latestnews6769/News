@@ -3145,9 +3145,10 @@ if(typeof document!=='undefined'&&document.querySelector)tgCodeHL();
 <script>/*TEXTLAYER*/
 (()=>{const fit=pg=>{if(pg.dataset.fit)return;const r=pg.getBoundingClientRect();if(!r.width)return;pg.dataset.fit=1;pg.querySelectorAll('.tl span').forEach(s=>{const pct=s.dataset.w||(s.dataset.w=parseFloat(s.style.width));const want=pct/100*r.width;s.style.width='auto';s.style.transform='';const got=s.getBoundingClientRect().width;if(got>0)s.style.transform='scaleX('+(want/got)+')';});};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fit(e.target);}}),{rootMargin:'400px'});
-document.querySelectorAll('.pgw').forEach(p=>io.observe(p));
+document.querySelectorAll('.pgw').forEach(p=>io.observe(p));document.addEventListener('tg-body',e=>e.detail.querySelectorAll('.pgw').forEach(p=>io.observe(p)));
 addEventListener('resize',()=>document.querySelectorAll('.pgw[data-fit]').forEach(p=>{delete p.dataset.fit;p.querySelectorAll('.tl span').forEach(s=>s.style.transform='');}),{passive:true});})();
 </script>
+<!--TGIDS--><script>window.TGIDS={"h03-jana-ah":"his-03","h03-tax-ah":"his-03","h03-magadha-ah":"his-03","h04-buddha-ah":"his-04","h04-ashrama-ah":"his-04","h05-empire-ah":"his-05","h05-kalinga-ah":"his-05","h06-village-ah":"his-06","h06-shreni-ah":"his-06","h06-arikamedu-ah":"his-06","h07-silk-ah":"his-07","h07-mahayana-ah":"his-07","h07-pilgrims-ah":"his-07","h08-samudra-ah":"his-08","h08-gupta-ah":"his-08","h08-admin-ah":"his-08","h09-stupa-ah":"his-09","h09-temple-ah":"his-09","h10-copy-ah":"his-10","h10-periods-ah":"his-10","h10-time-ah":"his-10","g03-forces-ah":"geo-03","g03-mtn-ah":"geo-03","g03-land-ah":"geo-03","g04-extent-ah":"geo-04","g04-nbr-ah":"geo-04","g04-phys-ah":"geo-04","g04-rivers-ah":"geo-04","g05-seasons-ah":"geo-05","g05-veg-ah":"geo-05","g06-env-ah":"geo-06","g06-pond-ah":"geo-06","g06-human-ah":"geo-06","g07-layers-ah":"geo-07","g07-rocks-ah":"geo-07","g07-cycle-ah":"geo-07","g08-forces-ah":"geo-08","g08-quake-ah":"geo-08","g08-quake-gq":"geo-08","g08-river-ah":"geo-08","g08-sea-ah":"geo-08","g09-air-ah":"geo-09","g09-layers-ah":"geo-09","g09-wind-ah":"geo-09","g09-oro-ah":"geo-09","g10-cycle-ah":"geo-10","g10-cycle-sw":"geo-10","g10-where-ah":"geo-10","g10-move-ah":"geo-10"}</script><!--/TGIDS-->
 <style>/*LAZYBODY*/
 #report .body[data-lazy]{min-height:70vh}
 #report .body .lzmsg{color:#6b6f86;font-style:italic}
@@ -3162,12 +3163,13 @@ addEventListener('resize',()=>document.querySelectorAll('.pgw[data-fit]').forEac
 <script>/*LAZYBODY*/
 /* Long guides (Python, C#) keep their text in g/<section>.json and load it when you get near them. */
 (()=>{
-const LZ={};
+const LZ={},RDY=document.readyState==='loading'?new Promise(f=>document.addEventListener('DOMContentLoaded',f)):0; /* text goes in only when every script is ready for it */
 const load=b=>{if(!b||!b.dataset.lazy||b.dataset.state)return;b.dataset.state='1';const art=b.closest('article'),k=b.dataset.lazy;
  b.innerHTML='<p class="lzmsg">Loading this guide…</p>';
- (LZ[k]=LZ[k]||fetch('g/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})).then(m=>{
-  b.innerHTML=m[art.id]||'<p>This guide is empty here — tap 📄 above.</p>';b.removeAttribute('data-lazy');delete b.dataset.state;
+ Promise.all([LZ[k]=LZ[k]||fetch('g/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}),RDY]).then(([m])=>{
+  const h=m[art.id]||'<p>This guide is empty here — tap 📄 above.</p>',full='full' in b.dataset;if('outer' in b.dataset&&m[art.id])b.outerHTML=h;else{b.innerHTML=h;b.removeAttribute('data-lazy');b.removeAttribute('data-full');delete b.dataset.state}
   try{window.tgCodeHL&&window.tgCodeHL(art)}catch(e){}
+  if(full){art.dataset.fresh=1;document.dispatchEvent(new CustomEvent('tg-body',{detail:art}))} /* tg-body: once per topic, for the scripts that prepare its text; tg-lazy: text is there */
   document.dispatchEvent(new CustomEvent('tg-lazy',{detail:art}));
  }).catch(()=>{delete LZ[k];delete b.dataset.state;b.innerHTML='<p class="lzmsg">Could not load this guide. <button type="button" class="lzretry">Try again</button> or tap 📄 above.</p>'});};
 document.addEventListener('click',e=>{const r=e.target.closest('.lzretry');if(r)load(r.closest('.body'))});
@@ -3177,6 +3179,13 @@ else bodies.forEach(load);
 const now=()=>{const id=decodeURIComponent(location.hash.slice(1));const a=id&&document.getElementById(id);if(a&&a.tagName==='ARTICLE')load(a.querySelector(':scope>.body[data-lazy]'))};
 addEventListener('hashchange',now);now();
 window.tgLazyLoad=load;
+/* a link to a place inside a topic whose text is not here yet: open the topic, then go to the place */
+const inner=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||document.getElementById(id))return;
+ let x=(window.TGIDS||{})[id]||id,a=null;while(x&&!(a=document.getElementById(x)))x=x.slice(0,Math.max(0,x.lastIndexOf('-')));
+ const b=a&&a.tagName==='ARTICLE'&&a.querySelector(':scope>.body[data-lazy]');if(!b)return;
+ const f=e=>{if(e.detail!==a)return;document.removeEventListener('tg-lazy',f);if(location.hash.slice(1)!==a.id||!document.getElementById(id))return;history.replaceState(null,'','#'+id);dispatchEvent(new HashChangeEvent('hashchange'))};
+ document.addEventListener('tg-lazy',f);history.replaceState(null,'','#'+a.id);dispatchEvent(new HashChangeEvent('hashchange'))};
+addEventListener('hashchange',()=>setTimeout(inner,0));if(!(/-[Lsxn]\d+$/.test(location.hash)&&document.querySelector('.gtoc,[data-words]')&&window.tgGuideIdx))inner();
 })();
 </script>
 <script>/*ENGTOGGLE*/
@@ -3223,11 +3232,12 @@ article.cz{padding-bottom:18px!important}
 <script>/*ENGPARA*/
 (()=>{const vis=x=>getComputedStyle(x).display!=='none';
 const set=(b,on)=>{b.textContent=on?'▲':'▼';b.setAttribute('aria-expanded',on)};
-document.querySelectorAll('#report article.hs .body .en,#report article.gg .body .en').forEach(x=>{
+const prep=R=>R.querySelectorAll('.body .en').forEach(x=>{
  if(x.parentElement.closest('.en')||x.closest('h2,h3,h4'))return;
  const b=document.createElement('button');b.type='button';b.className='enp';b.setAttribute('aria-label','Show or hide the English of this paragraph');set(b,false);b._en=x;
  const p=x.previousElementSibling;
  if(p&&p.matches('p,.box'))p.append(b);else x.before(b);});
+document.querySelectorAll('#report article.hs,#report article.gg').forEach(prep);document.addEventListener('tg-body',e=>{if(e.detail.matches('.hs,.gg'))prep(e.detail)});
 document.addEventListener('click',e=>{const b=e.target.closest('.enp');
  if(b){e.preventDefault();e.stopPropagation();const x=b._en,on=!vis(x);x.classList.toggle('en-open',on);x.classList.toggle('en-shut',!on);set(b,on);return}
  const g=e.target.closest('.entg');if(g){const a=g.closest('article');a.querySelectorAll('.en-open,.en-shut').forEach(x=>x.classList.remove('en-open','en-shut'));
@@ -3284,11 +3294,13 @@ function small(a,on){const sw=(n,f)=>{if(!n)return;if(on){if(n._h==null){n._h=n.
  const f=a.querySelector('label.rd.big2 span');f&&[...f.childNodes].filter(n=>n.nodeType===3&&/“/.test(n.data)||n._h!=null).forEach(n=>sw(n,s=>s.replace(/“.*”/,'“'+enT(a)+'”')))}
 let on=false;
 window.tgEnTitle=id=>{if(!on)return'';const a=document.getElementById(id);if(!a||!A.includes(a))return'';const n=a.querySelector('h2 .sdn');return(n?n.textContent.trim()+' ':'')+enT(a)};
-function apply(v){if(v===on)return;on=v;A.forEach(a=>{
+function one(a,v){
   if(v){a.classList.remove('show-en');const g=a.querySelector('.entg');if(g&&g.classList.contains('on')){g.classList.remove('on');g.setAttribute('aria-expanded',false)}
    a.querySelectorAll('.en-open,.en-shut').forEach(x=>x.classList.remove('en-open','en-shut'));a.querySelectorAll('.enp').forEach(b=>{b.textContent='▼';b.setAttribute('aria-expanded',false)});wrap(a)}
   a.classList.toggle('only-en',v);if(!v)unwrap(a);svgs(a,v);small(a,v);
-  a.querySelectorAll('td[data-l]').forEach(c=>{if(!v){if(c._l!=null){c.dataset.l=c._l;c._l=null}return}const r=c.closest('table').rows[0],e=r&&r.cells[c.cellIndex]&&r.cells[c.cellIndex].querySelector('.en');if(e){c._l=c.dataset.l;c.dataset.l=e.textContent.trim()}})});
+  a.querySelectorAll('td[data-l]').forEach(c=>{if(!v){if(c._l!=null){c.dataset.l=c._l;c._l=null}return}const r=c.closest('table').rows[0],e=r&&r.cells[c.cellIndex]&&r.cells[c.cellIndex].querySelector('.en');if(e){c._l=c.dataset.l;c.dataset.l=e.textContent.trim()}})}
+document.addEventListener('tg-body',e=>{const a=e.detail;if(on&&A.includes(a))queueMicrotask(()=>{unwrap(a);one(a,true)})});
+function apply(v){if(v===on)return;on=v;A.forEach(a=>one(a,v));
  document.querySelectorAll('[id^="s-his"],[id^="s-geo"]').forEach(c=>{if(c.querySelector('.en-v')){c.classList.toggle('only-en',v)}});
  document.querySelectorAll('.helang').forEach(b=>b.setAttribute('aria-checked',v));
  document.dispatchEvent(new CustomEvent('tg-helang',{detail:{en:v}}));if(window.gtTitle)window.gtTitle()}
@@ -3313,9 +3325,11 @@ function sections(root,tag,lvl,aid){
   const w=document.createElement('div');w.className='czs l'+lvl;w.dataset.cz=aid+':'+lvl+':'+(n++);p.insertBefore(w,h);h.classList.add('czh');w.appendChild(h);
   let s=w.nextSibling;while(s){const nx=s.nextSibling;if(s.nodeType===1&&(s.tagName===tag.toUpperCase()||(lvl===4&&s.tagName==='H3')||s.matches('aside,.czs.l3')||(s.querySelector&&s.querySelector(tag))&&s.tagName!=='DIV'))break;if(s.nodeType===1&&s.tagName==='ASIDE')break;w.appendChild(s);s=nx;}
   const st=S[w.dataset.cz];w.classList.toggle('cz',st===undefined?true:!!st);});});}
+const inside=a=>{if(!a.classList.contains('dr')){n=0;sections(a,'h3',3,a.id);[...a.querySelectorAll('.czs.l3')].forEach(s=>{n=100;sections(s,'h4',4,s.dataset.cz)});}};
+document.addEventListener('tg-body',e=>{const a=e.detail;inside(a);if(a.classList.contains('solo-on'))a.querySelectorAll('.czs.cz').forEach(x=>x.classList.remove('cz'))});
 arts.forEach(a=>{const h=a.querySelector(':scope>header h1, :scope>header h2');if(!h)return;h.classList.add('czh');a.dataset.cz=a.id;
  const st=S[a.id];a.classList.toggle('cz',st===undefined?true:!!st);
- if(!a.classList.contains('dr')){n=0;sections(a,'h3',3,a.id);[...a.querySelectorAll('.czs.l3')].forEach(s=>{n=100;sections(s,'h4',4,s.dataset.cz)});}});
+ inside(a)});
 document.addEventListener('click',e=>{const h=e.target.closest('.czh');if(!h||h.closest('#quiz')||e.target.closest('a,input,label,abbr,mark')||!getSelection().isCollapsed)return;
  const box=h.closest('.czs')&&h.parentElement.classList.contains('czs')?h.parentElement:h.closest('article');set(box,!box.classList.contains('cz'));save();});
 function reveal(el){let x=el;while(x&&x!==document.body){if(x.classList&&x.classList.contains('cz')&&(x.matches('article')||x.classList.contains('czs'))){x.classList.remove('cz');S[x.dataset.cz]=0;}x=x.parentElement;}save();}
@@ -3369,7 +3383,7 @@ const keys=Object.keys(F).sort((a,b)=>b.length-a.length);
 const RX=new RegExp('(^|[^A-Za-z0-9])('+keys.join('|')+')(?![A-Za-z0-9])','g');
 const SKIP='script,style,abbr,a,h1,h2,h3,button,label,summary,.kicker,.dek,.src,.rd,.mem b,.kpage,.sjump,mark.hl,.tl';
 const scopes=[...document.querySelectorAll('#report article:not(.dr), #summary .scard .lv, #summary .sintro .lv, #quiz, #mcq')];
-scopes.forEach(sc=>{const seen=new Set();const w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+const forms=sc=>{const seen=new Set();const w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  const nodes=[];let n;while(n=w.nextNode())if(RX.test(n.data)){nodes.push(n);}RX.lastIndex=0;
  nodes.forEach(n=>{const s=n.data;let last=0,m;const frag=document.createDocumentFragment();RX.lastIndex=0;
   while(m=RX.exec(s)){const st=m.index+m[1].length,k=m[2];frag.appendChild(document.createTextNode(s.slice(last,st)));
@@ -3378,7 +3392,8 @@ scopes.forEach(sc=>{const seen=new Set();const w=document.createTreeWalker(sc,No
    const inPre=n.parentElement.closest('pre,code');
    if(!seen.has(k)&&!already&&!inPre)a.classList.add('fx');seen.add(k);
    frag.appendChild(a);last=st+k.length;}
-  frag.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(frag,n);});});
+  frag.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(frag,n);});};
+scopes.forEach(sc=>{if(!sc.querySelector(':scope>.body[data-full]'))forms(sc)});document.addEventListener('tg-body',e=>{if(!e.detail.matches('.dr'))forms(e.detail)});
 const tip=document.getElementById('abtip');
 document.addEventListener('click',e=>{const a=e.target.closest('abbr.ab');if(!a||!getSelection().isCollapsed){tip.classList.remove('on');return;}
  tip.innerHTML='';const b=document.createElement('b');b.textContent=a.textContent;tip.append(b,' = '+a.dataset.f);tip.classList.add('on');
@@ -3536,7 +3551,7 @@ const AREA='#report article, #report .kpage, #summary .scard';
 const box=n=>{const e=n&&(n.nodeType===1?n:n.parentElement);return e&&(e.closest('.kpage')||e.closest('.pgw')||e.closest('#report article[id], #summary .scard[id]'))};
 const offIn=(c,node,o)=>{const r=document.createRange();r.setStart(c,0);r.setEnd(node,o);return r.toString().length};
 const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.rd,.en,.ewhi,input,.entg,.memsum').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
-function wrap(h){const c=document.getElementById(h.c);if(!c||c.querySelector('mark.hl[data-h="'+h.id+'"]'))return;
+function wrap(h){const c=document.getElementById(h.c);if(!c||c.querySelector(':scope>.body[data-lazy]')||c.querySelector('mark.hl[data-h="'+h.id+'"]'))return;
  const txt=c.textContent;let s=h.s;if(txt.substr(s,h.t.length)!==h.t){let b=-1;for(let i=txt.indexOf(h.t);i>=0;i=txt.indexOf(h.t,i+1))if(b<0||Math.abs(i-h.s)<Math.abs(b-h.s))b=i;s=b;}let e=s+h.t.length;if(s<0){/* text over several lines: compare without spaces */const at=[];let q='';for(let i=0;i<txt.length;i++)if(!/\s/.test(txt[i])){at.push(i);q+=txt[i]}const w0=h.t.replace(/\s+/g,'');if(!w0)return;let b=-1;for(let i=q.indexOf(w0);i>=0;i=q.indexOf(w0,i+1))if(b<0||Math.abs(at[i]-h.s)<Math.abs(at[b]-h.s))b=i;if(b<0)return;s=at[b];e=at[b+w0.length-1]+1}
  const w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT);let pos=0,n,parts=[];
  while(n=w.nextNode()){const L=n.data.length,a=Math.max(s,pos),b=Math.min(e,pos+L);if(a<b&&n.data.slice(a-pos,b-pos).trim()&&!n.parentElement.closest('svg,button,summary'))parts.push([n,a-pos,b-pos]);pos+=L;if(pos>=e)break;}
@@ -3612,7 +3627,7 @@ g('bkfile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=
  ['tg-hl-v1','tg-read-v1','tg-cm-v1','tg-time-v1','tg-pct-v1'].forEach(k=>{if(o[k]&&typeof o[k]==='object'){let c={};try{c=JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(x){}localStorage.setItem(k,JSON.stringify(Object.assign(c,o[k])))}});
  if(hdb&&o['tg-hl-v1'])Object.values(o['tg-hl-v1']).forEach(x=>x&&x.id&&hdb.collection('highlights').doc(x.id).set(x).catch(()=>{}));
  ['tg-hlcol','tg-pen'].forEach(k=>{if(k in o)localStorage.setItem(k,JSON.stringify(o[k]))});g('bkmsg').textContent='Restored — reloading…';setTimeout(()=>location.reload(),600)}).catch(()=>{g('bkmsg').textContent='That file is not a backup from this page.'})};
-Object.values(H).forEach(wrap);list();
+Object.values(H).forEach(wrap);list();document.addEventListener('tg-lazy',()=>Object.values(H).forEach(wrap));
 if(window.claude&&window.claude.use){window.claude.use('db').then(d=>{if(!d)return;hdb=d;
  d.doc('prefs/hl').get().then(s=>{if(s.exists){const v=s.data();if(v&&'pen' in v&&v.pen!==PEN)setPen(v.pen,true)}else if(PEN)d.doc('prefs/hl').set({pen:PEN}).catch(()=>{})}).catch(()=>{});
  d.collection('highlights').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(x=>{const v=x.data();if(v&&v.t)m[x.id]=v});
@@ -3640,11 +3655,12 @@ if(window.claude&&window.claude.use){window.claude.use('db').then(d=>{if(!d)retu
 const LK='tg-mem-v1';let M={};try{M=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){M={}}
 let mdb=null;const saveL=()=>{try{localStorage.setItem(LK,JSON.stringify(M))}catch(e){}};
 const boxes=[...document.querySelectorAll('[data-pane="sp"] .kverse[data-n],[data-pane="bk"] .kverse[data-n]')];
-const cnt={};boxes.forEach(v=>{const art=v.closest('article');if(!art)return;cnt[art.id]=(cnt[art.id]||0)+1;v.dataset.mem=art.id+':v'+cnt[art.id];
- const l=document.createElement('label');l.className='memck';l.title='Tick when you have memorized this verse';const i=document.createElement('input');i.type='checkbox';i.setAttribute('aria-label',l.title);l.appendChild(i);v.appendChild(l);});
+const cnt={};const verse=v=>{const art=v.closest('article');if(!art)return;cnt[art.id]=(cnt[art.id]||0)+1;v.dataset.mem=art.id+':v'+cnt[art.id];
+ const l=document.createElement('label');l.className='memck';l.title='Tick when you have memorized this verse';const i=document.createElement('input');i.type='checkbox';i.setAttribute('aria-label',l.title);l.appendChild(i);v.appendChild(l);};boxes.forEach(verse);
+document.addEventListener('tg-body',e=>{if(!e.detail.closest('[data-pane="sp"],[data-pane="bk"]'))return;const vs=[...e.detail.querySelectorAll('.kverse[data-n]')];vs.forEach(verse);boxes.push(...vs);paint()});
 const arts=[...document.querySelectorAll('[data-pane="sp"] article,[data-pane="bk"] article')];
 function paint(){boxes.forEach(v=>{const on=!!M[v.dataset.mem];v.classList.toggle('memok',on);const i=v.querySelector('.memck input');if(i)i.checked=on;});
- arts.forEach(a=>{const s=a.querySelector('.memsum');if(!s)return;const vs=[...a.querySelectorAll('.kverse[data-mem]')];const d=vs.filter(v=>M[v.dataset.mem]).length;s.textContent='याद किए: '+d+' / '+vs.length+(d===vs.length&&d?' · सब याद! 🎉':'');});}
+ arts.forEach(a=>{const s=a.querySelector('.memsum');if(!s)return;const vs=[...a.querySelectorAll('.kverse[data-mem]')];const lz=a.querySelector(':scope>.body[data-lazy]'),N=lz?+a.dataset.kv||0:vs.length,d=lz?Object.keys(M).filter(k=>k.startsWith(a.id+':v')).length:vs.filter(v=>M[v.dataset.mem]).length;s.textContent='याद किए: '+d+' / '+N+(d===N&&d?' · सब याद! 🎉':'');});}
 document.addEventListener('change',e=>{const i=e.target.closest('.memck input');if(!i)return;try{M=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){};const v=i.closest('.kverse');const k=v.dataset.mem;
  if(i.checked)M[k]={at:new Date().toISOString()};else delete M[k];saveL();paint();
  if(mdb){const r=mdb.collection('memlog').doc(k);(i.checked?r.set({mem:true,at:M[k].at}):r.delete()).catch(()=>{});}});
@@ -3863,7 +3879,7 @@ if(M){
 })();
 </script>
 
-<script src="maps.js?v=7"></script>
+<script src="maps.js?v=8"></script>
 </body>
 </html>
 
@@ -4105,7 +4121,7 @@ const g=id=>document.getElementById(id);const P=g('rdpct'),TM=g('rdtm'),TP=g('rd
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const setMin=m=>{TM.classList.toggle('min',m);MX.textContent=m?'⏱':'–';SV('tg-tmmin',m)};setMin(!!LS('tg-tmmin',false));MX.onclick=()=>setMin(!TM.classList.contains('min'));
 const arts=[...R.querySelectorAll('.pane>article[id]')].filter(a=>a.querySelector('h2'));
-const WPM=180,WC=new Map();const words=a=>{if(!WC.has(a))WC.set(a,(a.textContent||"").split(/\s+/).filter(Boolean).length);return WC.get(a)};
+const WPM=180,WC=new Map();const words=a=>{if(!WC.has(a))WC.set(a,+a.dataset.words||(a.textContent||"").split(/\s+/).filter(Boolean).length);return WC.get(a)};
 /* seconds spent per topic — same store as before, so time already counted is kept */
 const TK='tg-time-v1';const TT=LS(TK,{});const sec=id=>+TT[id]||0;let dirty=false;const save=()=>{if(dirty){SV(TK,TT);dirty=false}};
 let curA=null,last=Date.now();['scroll','mousemove','keydown','touchstart','click','wheel'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
@@ -4125,7 +4141,7 @@ let q=0;addEventListener('scroll',()=>{if(!q){q=requestAnimationFrame(()=>{q=0;u
 document.addEventListener('click',()=>setTimeout(upd,120));document.addEventListener('keydown',()=>setTimeout(upd,120));document.addEventListener('change',()=>setTimeout(upd,40));setTimeout(upd,300);setInterval(upd,1500);
 })();
 </script>
-<script src="maps.js?v=7"></script>
+<script src="maps.js?v=8"></script>
 <!--QCHECK-->
 <style>/*QCHECK*/
 .qchk{grid-column:1/-1;margin:26px 0 8px;border:1.5px solid #fff6cf;border-radius:16px;background:linear-gradient(180deg,#fffbe8,#fff);padding:4px 18px 14px}
@@ -4192,7 +4208,9 @@ function clozes(a){if(EN(a))return eclozes(a);const out=[];
 const paneOf=a=>a.closest('.pane');
 const pool=new Map();
 document.addEventListener('tg-helang',()=>{pool.clear();document.querySelectorAll('.qchk[data-built]').forEach(b=>{const a=b.closest('article');if(a.matches('.hs,.gg'))render(b,a)})});
-function paneTerms(p){if(!pool.has(p)){const T=[],D=[];[...p.querySelectorAll(':scope>article[id]')].forEach(x=>{if(x.matches(SKIP))return;pairs(x).forEach(([t,d])=>{T.push(t);D.push(d)});clozes(x).forEach(([t])=>T.push(t))});pool.set(p,{T,D})}return pool.get(p)}
+window.tgQTerms=x=>{const T=[],D=[];if(!x.matches(SKIP)){pairs(x).forEach(([t,d])=>{T.push(t);D.push(d)});clozes(x).forEach(([t])=>T.push(t))}return {T,D}};
+const QF=new Map(),QW=new Map();const need=a=>{const p=paneOf(a),k=p.dataset.pane;if(!QF.has(k))QF.set(k,fetch('g/q-'+k+'.json').then(r=>r.ok?r.json():0).catch(()=>0).then(j=>{if(j)QW.set(p,j);pool.clear()}));return QF.get(k)};
+function paneTerms(p){if(!pool.has(p)){const T=[],D=[],w=QW.get(p),en=p.querySelector(':scope>article.only-en');[...p.querySelectorAll(':scope>article[id]')].forEach(x=>{if(x.querySelector(':scope>.body[data-lazy]'))return;const q=tgQTerms(x);T.push(...q.T);D.push(...q.D)});if(w){T.push(...(en?w.ET:w.T));D.push(...(en?w.ED:w.D))}pool.set(p,{T,D})}return pool.get(p)}
 function build(a,round){const r=rnd(hash(a.id+'#'+round));const P=shuf(pairs(a),r),C=shuf(clozes(a),r);
  const PT=P.map(x=>x[0]),PD=P.map(x=>x[1]),CT=C.map(x=>x[0]);const pp=paneTerms(paneOf(a));
  const opts=(right,local,more)=>{let o=[...new Set(local.filter(x=>x!==right))];o=shuf(o,r).slice(0,3);if(o.length<3)o=o.concat(shuf([...new Set(more.filter(x=>x!==right&&!o.includes(x)))],r).slice(0,3-o.length));return o.length>=2?shuf([right,...o],r):null};
@@ -4226,9 +4244,9 @@ for(const a of arts){const box=document.createElement('details');box.className='
  badge(box.querySelector('.qsc'),J()[a.id]);
  const end=a.querySelector(':scope>div>label.rd.big2');const host=end?end.parentElement:null;
  if(host)a.insertBefore(box,host);else a.appendChild(box);
- box.addEventListener('toggle',()=>{if(box.open&&!box.dataset.built){box.dataset.built=1;render(box,a)}})}
+ box.addEventListener('toggle',()=>{if(box.open&&!box.dataset.built){box.dataset.built=1;need(a).then(()=>render(box,a))}})}
 /* drop the box on topics where no questions can be made (checked lazily, the first time the box comes near the screen) */
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target.closest('article');if(a.querySelector(':scope>.body[data-lazy]'))return;io.unobserve(e.target);if(!build(a,0).length)e.target.remove()}),{rootMargin:'600px'});document.querySelectorAll('.qchk').forEach(b=>io.observe(b));document.addEventListener('tg-lazy',e=>{const b=e.detail&&e.detail.querySelector(':scope>.qchk');if(b){io.unobserve(b);io.observe(b)}})}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target.closest('article');if(a.querySelector(':scope>.body[data-lazy]'))return;io.unobserve(e.target);need(a).then(()=>{if(!build(a,0).length)e.target.remove()})}),{rootMargin:'600px'});document.querySelectorAll('.qchk').forEach(b=>io.observe(b));document.addEventListener('tg-lazy',e=>{const b=e.detail&&e.detail.querySelector(':scope>.qchk');if(b){io.unobserve(b);io.observe(b)}})}
 })();
 </script>
 <!--HOMEBTN-->
@@ -4299,7 +4317,7 @@ const clean=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('
 const fams=[];const fm=new Map();
 document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if(SKIP.has(k))return;const arts=[...p.querySelectorAll(':scope>article[id]')].filter(a=>a.querySelector('h2'));if(!arts.length)return;
  const pname=clean(p.querySelector('.secband h2'))||k;const f=FAM[k]||pname;if(!fm.has(f)){const o={name:f,key:k,parts:[]};fm.set(f,o);fams.push(o)}
- const mkT=a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round(a.textContent.split(/\s+/).length/180+a.querySelectorAll('img.cspage').length*1.2))}};
+ const mkT=a=>{const l=a.querySelector('.rd[data-pdf]');const n=a.querySelector('h2 .sdn');return {id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+(+a.dataset.pics||a.querySelectorAll('img.cspage').length)*1.2))}};
  const pre=f+' · ',by=new Map();arts.forEach(a=>{const n=a.dataset.part||(pname.startsWith(pre)?pname.slice(pre.length):pname);by.has(n)||by.set(n,[]);by.get(n).push(a)});by.forEach((as,n)=>fm.get(f).parts.push({key:k,name:n,topics:as.map(mkT)}))});
 let filt='all',q='';const SK='tg-allt-open';const open=new Set(J(SK,[]));
 const fmt=s=>s<60?'0m':s<3600?Math.round(s/60)+'m':(s/3600).toFixed(1)+'h';
@@ -4678,7 +4696,7 @@ document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if
  const pn=clean(p.querySelector('.secband h2'))||k,f=FAM[k]||pn;if(!sm.has(f)){const o={name:f,topics:[]};sm.set(f,o);subs.push(o)}
  as.forEach(a=>{const l=a.querySelector('.rd[data-pdf]'),n=a.querySelector('h2 .sdn');
   const t={id:a.id,pdf:l?l.dataset.pdf:a.id,num:n?n.textContent.trim():'',title:clean(a.querySelector('h2')),sub:f,part:a.dataset.part||(pn.startsWith(f+' · ')?pn.slice(f.length+3):pn),
-   min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+a.querySelectorAll('img.cspage').length*1.2))};
+   min:Math.max(1,Math.round((+a.dataset.words||a.textContent.split(/\s+/).length)/180+(+a.dataset.pics||a.querySelectorAll('img.cspage').length)*1.2))};
   byId[t.id]=t;sm.get(f).topics.push(t);all.push(t)})});
 const uniq=[...new Map(all.map(t=>[t.pdf,t])).values()];
 if(P.next&&!sm.has(P.next))P.next='';P.open=P.open.filter(x=>sm.has(x));

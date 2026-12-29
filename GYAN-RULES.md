@@ -36,10 +36,14 @@ Content rules the reader asked for:
 
 `tg-read-v1` ticks · `tg-time-v1` seconds per topic · `tg-day-v1` reading per day · `tg-done-v1` tick day + report · `tg-qc-v1` quick-check scores · `tg-goal-v1` daily goal · `tg-hl-v1` highlights · `tg-dock-v1` side tools · `tg-rp-geo-v1` highlights panel place and size. Never rename these keys.
 
-## Long guides load on demand (LAZYBODY)
-- Python and the C# sections (csb, cv2, cv3, csa, cv5, cv6, csl, csd, cst, csy, csm, csp, csh) keep each guide's text in `tech/g/<section>.json` (article id → body HTML).
-- In the page the article has `<div class="body" data-lazy="<section>"></div>` and `data-words="N"` on the `<article>` (used for reading-time estimates).
-- The `<!--LAZYBODY-->` style + script (marked `/*LAZYBODY*/`) loads a body when it comes near the screen and fires a `tg-lazy` event; quick checks and highlights listen for it. Copy it byte-for-byte into future editions.
+## Every topic loads on its own (LAZYBODY, `tools/build_light.py`, 29 Dec 2026)
+The reader asked for light pages that stay light as the site grows: **a page holds only headings; the text of a topic loads when that topic is opened.** Never leave topic text inside `index.html`.
+- Text is in `<report>/g/<article id>.json` (`{id: html}`), one file per topic. In the page: `<div class="body" data-lazy="<article id>" data-full></div>`; `data-outer` when the file holds the whole block (`.kbook`, two bodies). English sets keep `g/ewNNN.json`.
+- To add or change a topic: write the full article in the page as before (or edit its file in `g/`), then run `python3 tools/build_light.py` (moves the text out, writes `data-words`, `data-pics`, `data-kv`, `<!--TGIDS-->` and `g/q-<section>.json`, the wrong answers of the quick check), then build_index → build_english → build_search → build_books → build_pages.
+- `navkar` and `deco` stay in the page: other scripts fill their boxes at once.
+- The loader fires `tg-body` once when the text of a `data-full` topic arrives, then `tg-lazy`. **A script that prepares topic text must do it for what is there and again on `tg-body` for `e.detail`** (folding headings, full forms, English per paragraph, verses, scanned text, maps, highlights do). `tg-lazy` can fire several times for one topic.
+- A link to a place inside a topic (`#dp-28`) opens the topic first, then the place.
+- Reading time and page counts must come from `data-words` / `data-npg`, never from the text on the page.
 - Article ids must stay unique across the whole page (the C# “Comparers” guide is `csl01` because `cl01` is Claude & AI).
 
 ## Source links are icons
@@ -47,7 +51,7 @@ Content rules the reader asked for:
 
 ## Search (GSEARCH)
 - `<!--GSEARCH-->` block (style + script marked `/*GSEARCH*/`, source in `tools/search_block.html`) sits just before `</body>` in tech, nontech and learn/index.html. Copy it byte-for-byte.
-- The index is `/search.json`, built by `python3 tools/build_search.py` from both reports (including the lazy `tech/g/*.json` bodies). **Re-run it after every edition** and commit `search.json` together with the pages.
+- The index is `/search.json`, built by `python3 tools/build_search.py` from both reports (including the texts in `g/`). **Re-run it after every edition** and commit `search.json` together with the pages.
 - Search is phonetic: Hindi/Sanskrit words are found from English letters (the `PHONETIC` part of the block). The All topics search box uses it too, through `window.tgPhon`.
 
 ## Per-paragraph English (`<!--ENGPARA-->`)
@@ -112,7 +116,6 @@ Content rules the reader asked for:
 - Every C# guide (179) has the green button and at least one task. The question banks `cp21`–`cp28` become `free` tasks (`qbank.py`): `want` is the guide's expected output, there is no solution, and the panel shows Mark as solved. `stdin` = typed input for tasks that read from the user.
 - `tasks.py` skips an exercise when the file numbers of starter, solution and heading do not agree (five in cp01, cp09, cp10).
 - Never renumber tasks: the guide's own tasks keep P1…, new ones get the next numbers. Solved marks and saved code use the number.
-- `csa03`, `csb01`–`csb03` and `csa02` have their text in `tech/index.html` itself; `build_lab.py` writes them there.
 - The original `pre` blocks stay in the text (hidden when the box is live), so saved highlights keep their place. Boxes live in a shadow root. In the guide, `csa41` still wraps pictures (`crop`, `gone`).
 - Never hide Run by screen width: the reader zooms the browser. The panel sits beside the guide from 800px and covers it below that. While writing, the code fills the panel; Run or the Show button opens the output, and typing hides it again. Full screen puts the output beside the code. The reader asked for both.
 - Code runs on Compiler Explorer (godbolt.org, .NET 10). Raise `V` in the LAB script whenever `run.js`, `lab.js` or `lab.css` changes. Saved in `tg-code-v1` on the device only.

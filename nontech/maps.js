@@ -159,5 +159,5 @@ function check(){document.querySelectorAll('#report .pane.on .maps').forEach(b=>
 let _mq;addEventListener('scroll',()=>{clearTimeout(_mq);_mq=setTimeout(check,150)},{passive:true});addEventListener('hashchange',()=>setTimeout(check,200));
 document.addEventListener('click',()=>setTimeout(check,60));addEventListener('keydown',()=>setTimeout(check,60));
 document.addEventListener('touchend',()=>setTimeout(check,120),{passive:true});
-setTimeout(check,300);
+setTimeout(check,300);document.addEventListener('tg-body',()=>setTimeout(check,60));
 })();

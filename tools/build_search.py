@@ -48,11 +48,12 @@ for rep,key in (('tech','t'),('nontech','n'),('spiritual','s')):
             num=re.search(r'<span class="sdn">([^<]*)</span>',h2.group(1));num=num.group(1) if num else ''
             title=text(re.sub(r'<span class="sdn">[^<]*</span>|<label[\s\S]*?</label>','',h2.group(1)))
             dk=re.search(r'<p class="dek">(.*?)</p>',a,re.S);dek=text(dk.group(1)) if dk else ''
-            lz=re.search(r'data-lazy="(\w+)"',a);body=a
+            lz=re.search(r'data-lazy="([\w-]+)"',a);body=a
             if lz:
                 f=lz.group(1)
                 if f not in lazy: lazy[f]=json.load(open(f'{ROOT}/{rep}/g/{f}.json',encoding='utf-8'))
                 body=lazy[f].get(aid,'')
+                if 'data-full' in a: body=a+body
             heads=' '.join(text(x) for x in re.findall(r'<h[3-5][^>]*>(.*?)</h[3-5]>',body,re.S))
             docs.append([aid,key,num,title,sec,dek[:160]]);rep_key.append(key)
             raw.append((toks(title),toks(sec),toks(heads),toks(dek),Counter(toks(text(body)))))
