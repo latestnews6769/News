@@ -1,0 +1,968 @@
+=== cv23
+@L7 A short name with using
+Give System.Text.StringBuilder the short name SB and use it to join the words.
+? using SB = System.Text.StringBuilder;
+---
+⟦using SB = System.Text.StringBuilder;⟧// using SB = ...⟧
+var sb = new ⟦SB⟧object⟧();
+⟦foreach (string w in new[] { "one", "two", "three" }) sb.Append(w).Append('-');⟧// append every word and a -⟧
+Console.WriteLine(sb.ToString().TrimEnd('-'));
+@L8 using static
+Import the members of Math so that you can write Sqrt and Max without Math.
+? using static System.Math;
+---
+⟦using static System.Math;
+Console.WriteLine(Sqrt(81));
+Console.WriteLine(Max(4, 9));⟧Console.WriteLine("write Sqrt(81) and Max(4, 9) without Math.");⟧
+@L3 Two namespaces, one class name
+Both namespaces have a class Report. Print both texts by using the full names.
+? new Sales.Report().Text
+---
+Console.WriteLine(⟦new Sales.Report().Text⟧""⟧);
+Console.WriteLine(⟦new School.Report().Text⟧""⟧);
+
+namespace Sales { class Report { public string Text => "Sales report"; } }
+namespace School { class Report { public string Text => "School report"; } }
+@L16 One class in two parts
+The class is split with partial. Add the missing part with the method Total.
+? partial class Bill { public int Total() => Price * Count; }
+---
+var b = new Bill { Price = 25, Count = 4 };
+Console.WriteLine(b.Total());
+
+partial class Bill { public int Price, Count; }
+⟦partial class Bill { public int Total() => Price * Count; }⟧partial class Bill { public int Total() => 0; }⟧
+=== cv24
+@L5 Show real data
+Print the student as Asha (roll 7) by overriding ToString.
+? public override string ToString() => ...
+---
+Console.WriteLine(new Student("Asha", 7));
+
+class Student(string name, int roll)
+{
+    ⟦public override string ToString() => $"{name} (roll {roll})";⟧public string Info => $"{name} (roll {roll})";⟧
+}
+@L11 Equal when the values are equal
+Two points with the same X and Y should be equal. Write Equals and GetHashCode.
+? obj is Point p && p.X == X && p.Y == Y, and HashCode.Combine(X, Y)
+---
+var a = new Point(1, 2);
+var b = new Point(1, 2);
+Console.WriteLine(a.Equals(b));
+Console.WriteLine(new HashSet<Point> { a, b }.Count);
+
+class Point(int x, int y)
+{
+    public int X = x, Y = y;
+    ⟦public override bool Equals(object obj) => obj is Point p && p.X == X && p.Y == Y;
+    public override int GetHashCode() => HashCode.Combine(X, Y);⟧// override Equals and GetHashCode⟧
+}
+@L3 What is inside?
+Print the type and the text of every object. For null print: nothing.
+? o?.GetType().Name gives null when o is null.
+---
+object[] box = { 5, "hi", 2.5, null };
+foreach (object o in box)
+    Console.WriteLine(⟦o is null ? "nothing" : $"{o.GetType().Name}: {o}"⟧o⟧);
+@L19 A shallow copy
+Write Clone with MemberwiseClone. The number becomes separate, the list stays shared.
+? return (Box)MemberwiseClone();
+---
+var a = new Box { Size = 1 };
+a.Items.Add("pen");
+var b = a.Clone();
+b.Size = 2;
+b.Items.Add("book");
+Console.WriteLine($"a: {a.Size}, {a.Items.Count} items");
+Console.WriteLine($"b: {b.Size}, {b.Items.Count} items");
+
+class Box
+{
+    public int Size; public List<string> Items = new();
+    public Box Clone() => ⟦(Box)MemberwiseClone()⟧this⟧;
+}
+=== cv25
+@L3 Safe division
+Catch the division by zero and print: Cannot divide by zero.
+? catch (DivideByZeroException)
+---
+foreach (int d in new[] { 5, 0 })
+{
+    ⟦try { Console.WriteLine(10 / d); }
+    catch (DivideByZeroException) { Console.WriteLine("Cannot divide by zero"); }⟧Console.WriteLine(10 / d);⟧
+}
+@L7 Specific first
+Print Not a number for a FormatException, Too big for an OverflowException, and Other problem for the rest.
+? Put the general catch (Exception) last.
+---
+foreach (string s in new[] { "12", "abc", "99999999999", null })
+{
+    try { Console.WriteLine(int.Parse(s)); }
+    ⟦catch (FormatException) { Console.WriteLine("Not a number"); }
+    catch (OverflowException) { Console.WriteLine("Too big"); }
+    catch (Exception) { Console.WriteLine("Other problem"); }⟧catch (Exception) { Console.WriteLine("Other problem"); }⟧
+}
+@L12 finally always runs
+Print Closed in both cases, with a single finally block.
+? finally runs after try and after catch.
+---
+foreach (bool fail in new[] { false, true })
+{
+    try
+    {
+        Console.WriteLine("Open");
+        if (fail) throw new Exception("broken");
+        Console.WriteLine("Work done");
+    }
+    catch (Exception e) { Console.WriteLine($"Error: {e.Message}"); }
+    ⟦finally { Console.WriteLine("Closed"); }⟧finally { }⟧
+}
+@L18 Your own exception
+Make AgeException and throw it when age is below 18. The message is: 15 is too young.
+? class AgeException(string m) : Exception(m) { }
+---
+foreach (int age in new[] { 20, 15 })
+{
+    try { Check(age); Console.WriteLine($"{age} is fine"); }
+    catch (AgeException e) { Console.WriteLine(e.Message); }
+}
+
+static void Check(int age)
+{
+    ⟦if (age < 18) throw new AgeException($"{age} is too young");⟧// throw an AgeException below 18⟧
+}
+class AgeException(string message) : Exception(message) { }
+@L8 A filter with when
+Handle only the code 404 here. The other code should reach the outer catch.
+? catch (WebError e) when (e.Code == 404)
+---
+foreach (int code in new[] { 404, 500 })
+{
+    try
+    {
+        try { throw new WebError(code); }
+        catch (WebError e) ⟦when (e.Code == 404) ⟧⟧{ Console.WriteLine("Page not found"); }
+    }
+    catch (WebError e) { Console.WriteLine($"Passed on: {e.Code}"); }
+}
+
+class WebError(int code) : Exception { public int Code = code; }
+@L19 Keep the real cause
+Wrap the error in a new one, but keep the old one as InnerException.
+? throw new Exception("Could not load", e);
+---
+try
+{
+    try { int.Parse("x1"); }
+    catch (FormatException e) { throw new Exception("Could not load"⟦, e⟧⟧); }
+}
+catch (Exception e)
+{
+    Console.WriteLine($"{e.Message} because of {e.InnerException?.GetType().Name ?? "nothing"}");
+}
+=== cv26
+@L10 Remove the short names
+Remove every name with fewer than 4 letters and print how many were removed.
+? list.RemoveAll(n => ...) returns the count.
+---
+var names = new List<string> { "Asha", "Raj", "Meena", "Om" };
+int removed = ⟦names.RemoveAll(n => n.Length < 4)⟧0⟧;
+Console.WriteLine($"removed {removed}: {string.Join(", ", names)}");
+@L15 Count the words
+Count how many times each word comes, with a Dictionary.
+? counts[w] = counts.GetValueOrDefault(w) + 1;
+---
+string[] words = "red blue red green blue red".Split(' ');
+var counts = new Dictionary<string, int>();
+foreach (string w in words)
+    ⟦counts[w] = counts.GetValueOrDefault(w) + 1;⟧counts[w] = 1;⟧
+foreach (var p in counts) Console.WriteLine($"{p.Key}: {p.Value}");
+@L6 Undo with a Stack
+Take back the last two actions. The last action comes out first.
+? Push adds, Pop takes from the top.
+---
+var done = new Stack<string>();
+foreach (string a in new[] { "type", "bold", "delete" }) done.Push(a);
+for (int i = 0; i < 2; i++)
+    Console.WriteLine($"Undo {⟦done.Pop()⟧done.Peek()⟧}");
+Console.WriteLine($"Left: {done.Count}");
+@L20 Most urgent first
+Put the patients in a PriorityQueue. The smallest number is treated first.
+? Enqueue(name, priority), then Dequeue until Count is 0.
+---
+var patients = new (string name, int level)[] { ("cold", 5), ("heart", 1), ("fever", 3) };
+var q = new PriorityQueue<string, int>();
+foreach (var p in patients) ⟦q.Enqueue(p.name, p.level);⟧q.Enqueue(p.name, 0);⟧
+while (q.Count > 0) Console.WriteLine(q.Dequeue());
+@L22 Unique and shared
+Print the subjects that both students take, in alphabetical order.
+? HashSet has IntersectWith. SortedSet keeps the order.
+---
+var asha = new SortedSet<string> { "Maths", "Hindi", "Art" };
+var ravi = new HashSet<string> { "Art", "Maths", "Music" };
+⟦asha.IntersectWith(ravi);⟧// keep only what both have⟧
+Console.WriteLine(string.Join(", ", asha));
+@L12 Sort in your own way
+Sort by length first, then by the alphabet, with an IComparer.
+? Compare the lengths. If the result is 0, compare the texts.
+---
+var fruit = new List<string> { "banana", "fig", "apple", "kiwi", "date" };
+fruit.Sort(new ByLength());
+Console.WriteLine(string.Join(" ", fruit));
+
+class ByLength : IComparer<string>
+{
+    public int Compare(string a, string b)
+    {
+        ⟦int c = a.Length.CompareTo(b.Length);
+        return c != 0 ? c : string.CompareOrdinal(a, b);⟧return 0;⟧
+    }
+}
+=== cv27
+@L2 A generic box
+Write Box<T> so that it can hold any type and give the value back.
+? private T item; Put stores it, Get returns it.
+---
+var a = new Box<int>(); a.Put(5);
+var b = new Box<string>(); b.Put("pen");
+Console.WriteLine($"{a.Get() + 1} {b.Get().ToUpper()}");
+
+class Box<T>
+{
+    private T item;
+    public void Put(T value) { ⟦item = value;⟧/* store it */⟧ }
+    public T Get() => ⟦item⟧default⟧;
+}
+@L6 A generic method
+Write Repeat<T> so that it returns a list with the value n times.
+? static List<T> Repeat<T>(T value, int n)
+---
+Console.WriteLine(string.Join(" ", Repeat("ha", 3)));
+Console.WriteLine(Repeat(7, 4).Sum());
+
+static List<T> Repeat<T>(T value, int n)
+{
+    var list = new List<T>();
+    ⟦for (int i = 0; i < n; i++) list.Add(value);⟧// add value n times⟧
+    return list;
+}
+@L13 The biggest of any type
+Write Max for every type that can be compared.
+? where T : IComparable<T> allows a.CompareTo(b).
+---
+Console.WriteLine(Max(3, 9));
+Console.WriteLine(Max("apple", "mango"));
+
+static T Max<T>(T a, T b)⟦ where T : IComparable<T>⟧⟧ => ⟦a.CompareTo(b) >= 0 ? a : b⟧a⟧;
+@L15 Make new objects
+Write a factory method that creates a T. It needs the new() constraint.
+? static T Make<T>() where T : new() => new T();
+---
+Console.WriteLine(Make<Car>().Name);
+Console.WriteLine(Make<List<int>>().Count);
+
+static T Make<T>() where T : new() => ⟦new T()⟧default⟧;
+class Car { public string Name = "New car"; }
+@L21 Add any numbers
+Write Sum for int and double with generic math.
+? where T : System.Numerics.INumber<T>, start with T.Zero
+---
+Console.WriteLine(Sum(new[] { 1, 2, 3 }));
+Console.WriteLine(Sum(new[] { 1.5, 2.5 }));
+
+static T Sum<T>(T[] values) where T : System.Numerics.INumber<T>
+{
+    T total = T.Zero;
+    ⟦foreach (T v in values) total += v;⟧// add every value⟧
+    return total;
+}
+=== cv28
+@L3 A missing mark
+Print the mark, or Absent when there is no value.
+? m.HasValue tells if there is a value.
+---
+int?[] marks = { 80, null, 0 };
+foreach (int? m in marks)
+    Console.WriteLine(⟦m.HasValue ? $"{m.Value}" : "Absent"⟧$"{m}"⟧);
+@L6 A value only when missing
+Use ??= so that only the missing nickname is filled.
+? nick ??= "Friend";
+---
+foreach (string start in new[] { "Bittu", null })
+{
+    string nick = start;
+    ⟦nick ??= "Friend";⟧// fill only when null⟧
+    Console.WriteLine(nick);
+}
+@L7 Walk safely
+Print the city of each person. Print No city when the person or the address is missing.
+? p?.Address?.City ?? "No city"
+---
+var people = new Person[] { new("Indore"), new(null), null };
+foreach (var p in people)
+    Console.WriteLine(⟦p?.Address?.City ?? "No city"⟧"?"⟧);
+
+class Address { public string City; }
+class Person
+{
+    public Address Address;
+    public Person(string city) { if (city != null) Address = new Address { City = city }; }
+}
+@L8 Add with nulls
+Add all marks. A missing mark counts as 0. (null + 5 would give null.)
+? total += m ?? 0;
+---
+int?[] marks = { 10, null, 25 };
+int total = 0;
+foreach (int? m in marks) ⟦total += m ?? 0;⟧total += 0;⟧
+Console.WriteLine(total);
+@L9 Yes, no or not answered
+Count the three kinds of answers with bool?.
+? a == true, a == false, a == null
+---
+bool?[] answers = { true, null, false, true, null };
+int yes = answers.Count(a => ⟦a == true⟧false⟧);
+int no = answers.Count(a => ⟦a == false⟧false⟧);
+int none = answers.Count(a => ⟦a == null⟧false⟧);
+Console.WriteLine($"yes {yes}, no {no}, no answer {none}");
+=== cv29
+@L2 Declare, create, call
+Make a delegate variable that points to Shout and call it.
+? Talk t = Shout; t("hello");
+---
+⟦Talk t = Shout;
+t("hello");⟧Talk t = null;
+t?.Invoke("hello");⟧
+
+static void Shout(string s) => Console.WriteLine(s.ToUpper() + "!");
+delegate void Talk(string text);
+@L8 The rule comes from outside
+Write Filter so that it keeps the numbers for which the rule is true.
+? if (rule(n)) result.Add(n);
+---
+int[] data = { 1, 6, 3, 8, 12 };
+Console.WriteLine(string.Join(" ", Filter(data, n => n % 2 == 0)));
+Console.WriteLine(string.Join(" ", Filter(data, n => n > 5)));
+
+static List<int> Filter(int[] numbers, Func<int, bool> rule)
+{
+    var result = new List<int>();
+    ⟦foreach (int n in numbers)
+        if (rule(n)) result.Add(n);⟧// add n when rule(n) is true⟧
+    return result;
+}
+@L13 Two jobs, one call
+Add both methods to one Action, call it, then remove Sms and call it again.
+? all += Sms; all -= Sms;
+---
+Action all = Mail;
+⟦all += Sms;⟧// add Sms⟧
+all();
+Console.WriteLine("--");
+⟦all -= Sms;⟧// remove Sms⟧
+all();
+
+static void Mail() => Console.WriteLine("mail sent");
+static void Sms() => Console.WriteLine("sms sent");
+@L11 A method that makes a method
+Write MultiplyBy so that it returns a function.
+? return x => x * n;
+---
+var twice = MultiplyBy(2);
+var ten = MultiplyBy(10);
+Console.WriteLine($"{twice(7)} {ten(7)}");
+
+static Func<int, int> MultiplyBy(int n) => ⟦x => x * n⟧x => x⟧;
+@L9 Call me back
+Download must call the callback with the text Done when it has finished.
+? whenDone("Done");
+---
+Download("notes.pdf", msg => Console.WriteLine($"Callback says: {msg}"));
+
+static void Download(string file, Action<string> whenDone)
+{
+    Console.WriteLine($"Loading {file}");
+    ⟦whenDone("Done");⟧// call the callback⟧
+}
+=== cv30
+@L3 Your first event
+Raise Clicked in Click so that the subscriber is called.
+? Clicked?.Invoke(this, EventArgs.Empty);
+---
+var b = new Button();
+b.Clicked += (s, e) => Console.WriteLine("Button was clicked");
+b.Click();
+
+class Button
+{
+    public event EventHandler Clicked;
+    public void Click()
+    {
+        ⟦Clicked?.Invoke(this, EventArgs.Empty);⟧Console.WriteLine("nothing happens");⟧
+    }
+}
+@L10 Send data with the event
+Send the new price to the subscribers.
+? new PriceArgs(value)
+---
+var p = new Product();
+p.PriceChanged += (s, e) => Console.WriteLine($"New price: {e.Price}");
+p.Price = 50;
+p.Price = 45;
+
+class PriceArgs(int price) : EventArgs { public int Price = price; }
+class Product
+{
+    private int price;
+    public event EventHandler<PriceArgs> PriceChanged;
+    public int Price
+    {
+        get => price;
+        set { price = value; ⟦PriceChanged?.Invoke(this, new PriceArgs(value));⟧/* raise the event */⟧ }
+    }
+}
+@L7 Leave the event
+Stop listening after the first ring, so that only one line is printed.
+? A lambda cannot be removed. Use the method name: bell.Ring -= Listen;
+---
+var bell = new Bell();
+bell.Ring += Listen;
+bell.Press();
+⟦bell.Ring -= Listen;⟧// unsubscribe⟧
+bell.Press();
+
+static void Listen(object s, EventArgs e) => Console.WriteLine("I hear the bell");
+class Bell { public event EventHandler Ring; public void Press() => Ring?.Invoke(this, EventArgs.Empty); }
+@L18 One bad subscriber
+The first handler throws and the second one never runs. Call every handler in its own try.
+? foreach (EventHandler h in Done.GetInvocationList())
+---
+var job = new Job();
+job.Done += (s, e) => throw new Exception("oops");
+job.Done += (s, e) => Console.WriteLine("second handler ran");
+job.Finish();
+
+class Job
+{
+    public event EventHandler Done;
+    public void Finish()
+    {
+        ⟦foreach (EventHandler h in Done.GetInvocationList())
+        {
+            try { h(this, EventArgs.Empty); }
+            catch (Exception e) { Console.WriteLine($"handler failed: {e.Message}"); }
+        }⟧try { Done?.Invoke(this, EventArgs.Empty); }
+        catch (Exception e) { Console.WriteLine($"handler failed: {e.Message}"); }⟧
+    }
+}
+=== cv31
+@L7 Func, Action, Predicate
+Fill the three variables with lambdas: square a number, print a text with >, test for more than 3 letters.
+? n => n * n, s => Console.WriteLine($"> {s}"), s => s.Length > 3
+---
+Func<int, int> square = ⟦n => n * n⟧n => 0⟧;
+Action<string> show = ⟦s => Console.WriteLine($"> {s}")⟧s => { }⟧;
+Predicate<string> isLong = ⟦s => s.Length > 3⟧s => false⟧;
+show($"{square(9)}");
+show($"{isLong("pen")} {isLong("pencil")}");
+@L8 Sort with a lambda
+Sort the names by their last letter.
+? names.Sort((a, b) => a[^1].CompareTo(b[^1]));
+---
+var names = new List<string> { "Asha", "Ravi", "Om", "Neel" };
+⟦names.Sort((a, b) => a[^1].CompareTo(b[^1]));⟧names.Sort();⟧
+Console.WriteLine(string.Join(" ", names));
+@L14 Fix the loop trap
+All three lambdas print 3, because they share one i. Give each its own copy.
+? int copy = i; inside the loop
+---
+var jobs = new List<Action>();
+for (int i = 0; i < 3; i++)
+{
+    ⟦int copy = i;
+    jobs.Add(() => Console.Write($"{copy} "));⟧jobs.Add(() => Console.Write($"{i} "));⟧
+}
+foreach (var j in jobs) j();
+Console.WriteLine();
+@L12 A counter that remembers
+Make a counter. Each call gives the next number, and two counters do not mix.
+? int n = 0; return () => ++n;
+---
+var a = MakeCounter();
+var b = MakeCounter();
+Console.WriteLine($"{a()} {a()} {a()} {b()}");
+
+static Func<int> MakeCounter()
+{
+    ⟦int n = 0;
+    return () => ++n;⟧return () => 1;⟧
+}
+@L5 Statement lambda
+Write a lambda with a body: for 0 return "zero", otherwise "plus" or "minus".
+? n => { if (n == 0) return "zero"; ... }
+---
+Func<int, string> sign = ⟦n =>
+{
+    if (n == 0) return "zero";
+    return n > 0 ? "plus" : "minus";
+}⟧n => "?"⟧;
+Console.WriteLine($"{sign(5)} {sign(0)} {sign(-2)}");
+=== cv32
+@L7 Names in capitals
+Give the names of the students with more than 60 marks, in capital letters.
+? Where first, then Select.
+---
+var students = new[] { ("Asha", 72), ("Ravi", 55), ("Meena", 90) };
+var top = ⟦students.Where(s => s.Item2 > 60).Select(s => s.Item1.ToUpper())⟧students.Select(s => s.Item1)⟧;
+Console.WriteLine(string.Join(", ", top));
+@L11 Total for each group
+Print the total sale of each city, the biggest first.
+? GroupBy(s => s.City), then Sum inside each group, then OrderByDescending.
+---
+var sales = new[] { (City: "Indore", Amount: 100), (City: "Pune", Amount: 250), (City: "Indore", Amount: 300) };
+var totals = ⟦sales.GroupBy(s => s.City)
+    .Select(g => (City: g.Key, Total: g.Sum(x => x.Amount)))
+    .OrderByDescending(t => t.Total)⟧sales.Select(s => (City: s.City, Total: s.Amount))⟧;
+foreach (var t in totals) Console.WriteLine($"{t.City}: {t.Total}");
+@L8 Flatten the lists
+Put all the subjects of all students into one list, without repeats, in alphabetical order.
+? SelectMany, Distinct, Order
+---
+var lists = new[] { new[] { "Maths", "Art" }, new[] { "Art", "Hindi" }, new[] { "Maths" } };
+var all = ⟦lists.SelectMany(x => x).Distinct().Order()⟧new string[0]⟧;
+Console.WriteLine(string.Join(" ", all));
+@L14 Join two lists
+Join the orders with the customers and print name and item.
+? customers.Join(orders, c => c.Id, o => o.CustomerId, (c, o) => ...)
+---
+var customers = new[] { (Id: 1, Name: "Asha"), (Id: 2, Name: "Ravi") };
+var orders = new[] { (CustomerId: 2, Item: "Pen"), (CustomerId: 1, Item: "Book"), (CustomerId: 2, Item: "Bag") };
+var lines = ⟦customers.Join(orders, c => c.Id, o => o.CustomerId, (c, o) => $"{c.Name}: {o.Item}")⟧orders.Select(o => o.Item)⟧;
+foreach (string l in lines) Console.WriteLine(l);
+@L18 The item, not the number
+Print the name of the cheapest product.
+? MinBy(p => p.Price) gives the whole item.
+---
+var products = new[] { (Name: "Pen", Price: 10), (Name: "Clip", Price: 2), (Name: "Bag", Price: 900) };
+var cheap = ⟦products.MinBy(p => p.Price)⟧products[0]⟧;
+Console.WriteLine($"{cheap.Name} costs {cheap.Price}");
+@L26 Pages of three
+Split the numbers 1 to 8 into groups of three.
+? Enumerable.Range(1, 8).Chunk(3)
+---
+foreach (var page in ⟦Enumerable.Range(1, 8).Chunk(3)⟧new[] { new[] { 0 } }⟧)
+    Console.WriteLine(string.Join(" ", page));
+@L30 Run it only once
+The query runs again on every use, so the work is done 6 times. Keep the result, so that it is done 3 times.
+? ToList() at the end of the query.
+---
+int work = 0;
+var q = new[] { 1, 2, 3 }.Select(n => { work++; return n * n; })⟦.ToList()⟧⟧;
+Console.WriteLine($"{q.Sum()} {q.Max()}");
+Console.WriteLine($"work done {work} times");
+=== cv33
+@L2 Your first extension method
+Write IsEven so that you can call it on any int.
+? static bool IsEven(this int n) => n % 2 == 0;
+---
+Console.WriteLine($"{4.IsEven()} {7.IsEven()}");
+
+static class NumberHelp
+{
+    public static bool IsEven(this int n) => ⟦n % 2 == 0⟧false⟧;
+}
+@L6 One method for every collection
+Write EveryOther, which gives the 1st, 3rd, 5th ... item of any collection.
+? this IEnumerable<T> source, and Where((x, i) => i % 2 == 0)
+---
+Console.WriteLine(string.Join(" ", new[] { 10, 20, 30, 40, 50 }.EveryOther()));
+Console.WriteLine(string.Join(" ", new List<string> { "a", "b", "c" }.EveryOther()));
+
+static class SeqHelp
+{
+    public static IEnumerable<T> EveryOther<T>(this IEnumerable<T> source) => ⟦source.Where((x, i) => i % 2 == 0)⟧source⟧;
+}
+@L9 Call it on null
+Write OrEmpty so that it gives (empty) for null and for "".
+? An extension method can be called on null: string.IsNullOrEmpty(s)
+---
+string a = null;
+Console.WriteLine($"{a.OrEmpty()} {"".OrEmpty()} {"hi".OrEmpty()}");
+
+static class TextHelp
+{
+    public static string OrEmpty(this string s) => ⟦string.IsNullOrEmpty(s) ? "(empty)" : s⟧s⟧;
+}
+@L14 A fluent chain
+Return the receiver so that the calls can be chained.
+? Change it, then return p;
+---
+var p = new Pizza().Add("cheese").Add("corn").Add("onion");
+Console.WriteLine(string.Join(" + ", p.Toppings));
+
+class Pizza { public List<string> Toppings = new(); }
+static class PizzaHelp
+{
+    public static Pizza Add(this Pizza p, string topping)
+    {
+        ⟦p.Toppings.Add(topping);⟧// add the topping⟧
+        return p;
+    }
+}
+=== cv34
+@L2 Your own yield method
+Write CountDown so that it gives n, n-1, ... 1.
+? yield return inside a loop
+---
+foreach (int i in CountDown(4)) Console.Write($"{i} ");
+Console.WriteLine("Go!");
+
+static IEnumerable<int> CountDown(int n)
+{
+    ⟦for (int i = n; i >= 1; i--)
+        yield return i;⟧yield break;⟧
+}
+@L6 Stop at the first bad value
+Give the numbers until the first negative one, then stop.
+? yield break ends the sequence.
+---
+Console.WriteLine(string.Join(" ", UntilNegative(new[] { 4, 7, -1, 9 })));
+
+static IEnumerable<int> UntilNegative(int[] data)
+{
+    foreach (int d in data)
+    {
+        ⟦if (d < 0) yield break;⟧// stop at a negative number⟧
+        yield return d;
+    }
+}
+@L11 Fibonacci forever
+Write the endless Fibonacci sequence. Take(8) stops it.
+? Keep two numbers: (a, b) = (b, a + b)
+---
+Console.WriteLine(string.Join(" ", Fib().Take(8)));
+
+static IEnumerable<int> Fib()
+{
+    int a = 0, b = 1;
+    while (true)
+    {
+        yield return a;
+        ⟦(a, b) = (b, a + b);⟧a++;⟧
+    }
+}
+@L10 Walk a tree
+Give the names of a folder and of all folders inside it.
+? foreach child: foreach (string s in Walk(child)) yield return s;
+---
+var root = new Folder("Notes", new Folder("Tech", new Folder("CSharp")), new Folder("Hindi"));
+foreach (string n in Walk(root)) Console.WriteLine(n);
+
+static IEnumerable<string> Walk(Folder f)
+{
+    yield return f.Name;
+    ⟦foreach (var child in f.Children)
+        foreach (string s in Walk(child))
+            yield return s;⟧// walk the children too⟧
+}
+class Folder(string name, params Folder[] children) { public string Name = name; public Folder[] Children = children; }
+=== cv35
+@L3 Build a path
+Print only the file name, the name without the extension, and the extension.
+? Path.GetFileName, GetFileNameWithoutExtension, GetExtension
+---
+string path = Path.Combine("home", "asha", "notes.txt");
+Console.WriteLine(⟦Path.GetFileName(path)⟧path⟧);
+Console.WriteLine(⟦Path.GetFileNameWithoutExtension(path)⟧path⟧);
+Console.WriteLine(⟦Path.GetExtension(path)⟧path⟧);
+@L6 Write and read lines
+Write the three lines to a file, add one more, and print the number of lines.
+? File.WriteAllLines, File.AppendAllText, File.ReadAllLines
+---
+string file = Path.GetTempFileName();
+string[] lines = { "one", "two", "three" };
+⟦File.WriteAllLines(file, lines);
+File.AppendAllText(file, "four\n");⟧// write lines, then add "four"⟧
+var read = File.ReadAllLines(file);
+Console.WriteLine($"{read.Length} lines, last: {read.LastOrDefault()}");
+File.Delete(file);
+@L9 The file is not there
+Catch the error and print: No such file.
+? catch (FileNotFoundException)
+---
+⟦try
+{
+    Console.WriteLine(File.ReadAllText("missing-file.txt"));
+}
+catch (FileNotFoundException)
+{
+    Console.WriteLine("No such file");
+}⟧Console.WriteLine(File.ReadAllText("missing-file.txt"));⟧
+@L17 Read without a file
+Use a StringReader to read line by line and print the lines with numbers.
+? while ((line = reader.ReadLine()) != null)
+---
+string text = "milk\nbread\neggs";
+using var reader = new StringReader(text);
+int n = 0;
+string line;
+⟦while ((line = reader.ReadLine()) != null)
+    Console.WriteLine($"{++n}. {line}");⟧line = reader.ReadLine();
+Console.WriteLine($"{++n}. {line}");⟧
+@L24 Object to JSON and back
+Turn the book into JSON text, print it, and read it back.
+? JsonSerializer.Serialize(book) and Deserialize<Book>(json)
+---
+using System.Text.Json;
+var book = new Book { Title = "Gita", Pages = 700 };
+string json = ⟦JsonSerializer.Serialize(book)⟧"{}"⟧;
+Console.WriteLine(json);
+var back = ⟦JsonSerializer.Deserialize<Book>(json)⟧new Book()⟧;
+Console.WriteLine($"{back.Title}: {back.Pages}");
+
+class Book { public string Title { get; set; } public int Pages { get; set; } }
+=== cv36
+@L2 One line instead of a class
+Replace the class with a record so that printing and == work.
+? record Point(int X, int Y);
+---
+var a = new Point(1, 2);
+var b = new Point(1, 2);
+Console.WriteLine(a);
+Console.WriteLine(a.Equals(b));
+
+⟦record⟧class⟧ Point(int X, int Y);
+@L8 A changed copy
+Make a copy of the student with 95 marks. The original must not change.
+? s with { Marks = 95 }
+---
+var s = new Student("Asha", 80);
+var better = ⟦s with { Marks = 95 }⟧s⟧;
+Console.WriteLine(s);
+Console.WriteLine(better);
+
+record Student(string Name, int Marks);
+@L15 Take it apart
+Put the parts of the record into two variables.
+? var (name, price) = item;
+---
+var item = new Item("Pen", 10);
+⟦var (name, price) = item;⟧string name = ""; int price = 0;⟧
+Console.WriteLine($"{name} costs {price}");
+
+record Item(string Name, int Price);
+@L16 Swap in one line
+Swap the two texts with a tuple, without a third variable.
+? (a, b) = (b, a);
+---
+string a = "left", b = "right";
+⟦(a, b) = (b, a);⟧// swap⟧
+Console.WriteLine($"{a} {b}");
+@L6 The list trap
+Two records with equal lists are not equal. Compare the lists with SequenceEqual.
+? x.Name == y.Name && x.Tags.SequenceEqual(y.Tags)
+---
+var x = new Note("a", new() { 1, 2 });
+var y = new Note("a", new() { 1, 2 });
+Console.WriteLine($"with ==: {x == y}");
+bool same = ⟦x.Name == y.Name && x.Tags.SequenceEqual(y.Tags)⟧x == y⟧;
+Console.WriteLine($"really the same: {same}");
+
+record Note(string Name, List<int> Tags);
+=== cv37
+@L2 Which type is it?
+Print the double of an int, the length of a string, and Unknown for the rest.
+? o switch { int n => ..., string s => ..., _ => ... }
+---
+foreach (object o in new object[] { 21, "hello", 2.5 })
+    Console.WriteLine(⟦o switch
+    {
+        int n => $"double is {n * 2}",
+        string s => $"length is {s.Length}",
+        _ => "Unknown"
+    }⟧"Unknown"⟧);
+@L6 Ranges
+Child below 13, Teen from 13 to 19, Adult above that.
+? >= 13 and <= 19 => "Teen"
+---
+foreach (int age in new[] { 8, 13, 19, 40 })
+    Console.WriteLine($"{age}: {⟦age switch { < 13 => "Child", <= 19 => "Teen", _ => "Adult" }⟧"?"⟧}");
+@L9 Look inside
+Orders from Indore above 1000 are free to send. Use a property pattern.
+? o is { City: "Indore", Amount: > 1000 }
+---
+var orders = new[] { new Order("Indore", 1500), new Order("Indore", 200), new Order("Pune", 5000) };
+foreach (var o in orders)
+    Console.WriteLine(⟦o is { City: "Indore", Amount: > 1000 }⟧false⟧ ? "free" : "paid");
+
+record Order(string City, int Amount);
+@L11 Rock, paper, scissors
+Say who wins, with a tuple pattern.
+? (a, b) switch { ("rock", "scissors") => "A wins", ... }
+---
+Console.WriteLine(Play("rock", "scissors"));
+Console.WriteLine(Play("rock", "paper"));
+Console.WriteLine(Play("paper", "paper"));
+
+static string Play(string a, string b) => (a, b) switch
+{
+    ⟦("rock", "scissors") or ("paper", "rock") or ("scissors", "paper") => "A wins",
+    _ when a == b => "draw",
+    _ => "B wins"⟧_ => "?"⟧
+};
+@L13 List patterns
+Describe the lists: empty, one item, or first and last.
+? [] , [var x] , [var first, .., var last]
+---
+foreach (var a in new[] { new int[0], new[] { 5 }, new[] { 1, 2, 3, 9 } })
+    Console.WriteLine(a switch
+    {
+        ⟦[] => "empty",
+        [var x] => $"only {x}",
+        [var first, .., var last] => $"{first} to {last}"⟧_ => "?"⟧
+    });
+=== cv38
+@L11 using closes it for you
+Make sure that the door is closed, even though the work throws.
+? using (var d = new Door()) { ... }
+---
+try
+{
+    ⟦using var d = new Door();⟧var d = new Door();⟧
+    Console.WriteLine("working");
+    throw new Exception("problem");
+}
+catch (Exception e) { Console.WriteLine(e.Message); }
+
+class Door : IDisposable
+{
+    public Door() => Console.WriteLine("open");
+    public void Dispose() => Console.WriteLine("closed");
+}
+@L14 Call Dispose twice
+Dispose must do its work only once, also when it is called two times.
+? Keep a bool disposed and return early.
+---
+var f = new Handle();
+f.Dispose();
+f.Dispose();
+
+class Handle : IDisposable
+{
+    private bool disposed;
+    public void Dispose()
+    {
+        ⟦if (disposed) return;
+        disposed = true;⟧// return when it was already disposed⟧
+        Console.WriteLine("released");
+    }
+}
+@L13 In which order?
+Open A, then B, with two using declarations. They close in reverse order.
+? using var a = new Res("A");
+---
+Work();
+Console.WriteLine("end");
+
+static void Work()
+{
+    ⟦using var a = new Res("A");
+    using var b = new Res("B");⟧// open A, then B⟧
+    Console.WriteLine("work");
+}
+class Res : IDisposable
+{
+    private readonly string name;
+    public Res(string n) { name = n; Console.WriteLine($"open {n}"); }
+    public void Dispose() => Console.WriteLine($"close {name}");
+}
+@L14 Use after Dispose
+Throw ObjectDisposedException when somebody reads after Dispose.
+? ObjectDisposedException.ThrowIf(closed, this);
+---
+var r = new Reader();
+Console.WriteLine(r.Read());
+r.Dispose();
+try { Console.WriteLine(r.Read()); }
+catch (ObjectDisposedException) { Console.WriteLine("already closed"); }
+
+class Reader : IDisposable
+{
+    private bool closed;
+    public string Read()
+    {
+        ⟦ObjectDisposedException.ThrowIf(closed, this);⟧// check closed⟧
+        return "data";
+    }
+    public void Dispose() => closed = true;
+}
+=== cv39
+@L2 Add two points
+Write the + operator for Point.
+? public static Point operator +(Point a, Point b) => new(a.X + b.X, a.Y + b.Y);
+---
+Console.WriteLine(new Point(1, 2) + new Point(10, 20));
+
+record Point(int X, int Y)
+{
+    public static Point operator +(Point a, Point b) => ⟦new(a.X + b.X, a.Y + b.Y)⟧a⟧;
+}
+@L5 Money times a number
+Make 3 * price and price * 3 both work.
+? Two operators: (Money, int) and (int, Money).
+---
+var price = new Money(25);
+Console.WriteLine(price * 3);
+Console.WriteLine(3 * price);
+
+record Money(int Rupees)
+{
+    public static Money operator *(Money m, int n) => ⟦new(m.Rupees * n)⟧m⟧;
+    public static Money operator *(int n, Money m) => ⟦m * n⟧m⟧;
+    public override string ToString() => $"Rs {Rupees}";
+}
+@L7 Which is bigger?
+Write > and < for Box by comparing the volume.
+? Comparison operators come in pairs.
+---
+var a = new Box(2, 3, 4);
+var b = new Box(5, 5, 1);
+Console.WriteLine($"{a > b} {a < b}");
+
+class Box(int w, int h, int d)
+{
+    public int Volume = w * h * d;
+    public static bool operator >(Box x, Box y) => ⟦x.Volume > y.Volume⟧false⟧;
+    public static bool operator <(Box x, Box y) => ⟦x.Volume < y.Volume⟧false⟧;
+}
+@L14 Convert with a cast
+Write an explicit conversion from Fahrenheit to Celsius: (f - 32) * 5 / 9.
+? public static explicit operator Celsius(Fahrenheit f) => ...
+---
+var f = new Fahrenheit(212);
+var c = (Celsius)f;
+Console.WriteLine($"{f.Degrees} F = {c.Degrees} C");
+
+record Celsius(double Degrees);
+record Fahrenheit(double Degrees)
+{
+    public static explicit operator Celsius(Fahrenheit f) => ⟦new((f.Degrees - 32) * 5 / 9)⟧new(0)⟧;
+}
+@L19 An indexer with a name
+Write an indexer so that marks["Asha"] works. Give 0 for a name that is not there.
+? public int this[string name] { get => ...; set => ...; }
+---
+var marks = new Marks();
+marks["Asha"] = 90;
+Console.WriteLine($"{marks["Asha"]} {marks["Ravi"]}");
+
+class Marks
+{
+    private readonly Dictionary<string, int> d = new();
+    public int this[string name]
+    {
+        get => ⟦d.GetValueOrDefault(name)⟧0⟧;
+        set => ⟦d[name] = value⟧_ = value⟧;
+    }
+}

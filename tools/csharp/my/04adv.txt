@@ -1,0 +1,1079 @@
+=== cv40
+@L5 A task that returns a value
+Await the task and print the answer plus 1.
+? int n = await GetAsync();
+---
+⟦int n = await GetAsync();⟧int n = 0;⟧
+Console.WriteLine(n + 1);
+
+static async Task<int> GetAsync() { await Task.Delay(50); return 41; }
+@L15 All at the same time
+Start the three downloads together and wait for all of them. The results stay in order.
+? await Task.WhenAll(tasks)
+---
+var sw = System.Diagnostics.Stopwatch.StartNew();
+int[] sizes = { 1, 2, 3 };
+⟦int[] results = await Task.WhenAll(sizes.Select(LoadAsync));⟧var results = new int[3];
+for (int i = 0; i < 3; i++) results[i] = await LoadAsync(sizes[i]); // one after another⟧
+Console.WriteLine(string.Join(" ", results));
+Console.WriteLine(sw.ElapsedMilliseconds < 900 ? "together" : "one after another");
+
+static async Task<int> LoadAsync(int n) { await Task.Delay(400); return n * 100; }
+@L16 Do not wait too long
+Print Too slow when the work takes more than 100 ms.
+? Task.WhenAny(work, Task.Delay(100)) gives the task that ended first.
+---
+var work = Task.Delay(2000);
+⟦var first = await Task.WhenAny(work, Task.Delay(100));
+bool done = first == work;⟧bool done = true;⟧
+Console.WriteLine(done ? "Finished" : "Too slow");
+@L22 Cancel the work
+Pass the token on, so that the work stops when it is cancelled.
+? await Task.Delay(50, token);
+---
+using var cts = new CancellationTokenSource(200);
+try { await WorkAsync(cts.Token); Console.WriteLine("Finished"); }
+catch (OperationCanceledException) { Console.WriteLine("Cancelled"); }
+
+static async Task WorkAsync(CancellationToken token)
+{
+    for (int i = 0; i < 20; i++) await Task.Delay(50⟦, token⟧⟧);
+}
+@L33 Try again
+Try up to 3 times. The call fails twice and works the third time.
+? A for loop with try and catch. Return when it works.
+---
+int calls = 0;
+Console.WriteLine(await RetryAsync(3));
+
+async Task<string> RetryAsync(int times)
+{
+    ⟦for (int i = 1; ; i++)
+    {
+        try { return await CallAsync(); }
+        catch (Exception) when (i < times) { Console.WriteLine($"Try {i} failed"); }
+    }⟧try { return await CallAsync(); }
+    catch (Exception e) { return e.Message; }⟧
+}
+async Task<string> CallAsync()
+{
+    await Task.Delay(10);
+    if (++calls < 3) throw new Exception("server is busy");
+    return "Got the data";
+}
+@L31 An async stream
+Read the numbers one by one with await foreach and print their total.
+? await foreach (int n in ReadAsync()) total += n;
+---
+int total = 0;
+⟦await foreach (int n in ReadAsync()) total += n;⟧// add every number⟧
+Console.WriteLine(total);
+
+static async IAsyncEnumerable<int> ReadAsync()
+{
+    for (int i = 1; i <= 4; i++) { await Task.Delay(10); yield return i * 10; }
+}
+=== cv42
+@L8 Safe counting
+Four tasks add to one counter. Make the total exactly 400000 with Interlocked.
+? Interlocked.Increment(ref count);
+---
+int count = 0;
+Parallel.For(0, 4, _ => { for (int i = 0; i < 100_000; i++) ⟦Interlocked.Increment(ref count);⟧count++;⟧ });
+Console.WriteLine(count);
+@L10 A lock around the bank account
+Two threads take money at the same time. Use lock so that the balance never goes below 0.
+? Check and subtract inside the same lock.
+---
+var acc = new Account();
+Parallel.For(0, 200, _ => acc.Withdraw(10));
+Console.WriteLine($"Balance {acc.Balance}, paid out {acc.Paid}");
+
+class Account
+{
+    private readonly object gate = new();
+    public int Balance = 1000, Paid;
+    public void Withdraw(int amount)
+    {
+        ⟦lock (gate)
+        {
+            if (Balance < amount) return;
+            Balance -= amount;
+            Paid += amount;
+        }⟧if (Balance < amount) return;
+        Thread.Yield();
+        Balance -= amount;
+        Paid += amount;⟧
+    }
+}
+@L21 Only two at a time
+Let at most 2 workers in with SemaphoreSlim, and print the biggest number of workers inside.
+? await gate.WaitAsync(); try { ... } finally { gate.Release(); }
+---
+var gate = new SemaphoreSlim(2);
+int inside = 0, most = 0;
+var lk = new object();
+await Task.WhenAll(Enumerable.Range(1, 6).Select(async _ =>
+{
+    ⟦await gate.WaitAsync();⟧// wait for a place⟧
+    lock (lk) { inside++; most = Math.Max(most, inside); }
+    await Task.Delay(50);
+    lock (lk) inside--;
+    ⟦gate.Release();⟧// give the place back⟧
+}));
+Console.WriteLine($"most at the same time: {most}");
+@L24 Wait for three jobs
+Wait until all three jobs have signalled, then print All done.
+? cd.Signal() in every job, cd.Wait() in main
+---
+using var cd = new CountdownEvent(3);
+int finished = 0;
+for (int i = 0; i < 3; i++)
+    new Thread(() => { Thread.Sleep(80); Interlocked.Increment(ref finished); ⟦cd.Signal();⟧/* signal */⟧ }).Start();
+⟦cd.Wait();⟧// wait for the three signals⟧
+Console.WriteLine($"All done: {finished}");
+@L15 Create it once
+Many threads ask for the settings. Create them only once with Lazy<T>.
+? static readonly Lazy<Settings> lazy = new(() => new Settings());
+---
+Parallel.For(0, 20, _ => { var s = Settings.Current; });
+Console.WriteLine($"created {Settings.Created} time(s)");
+
+class Settings
+{
+    public static int Created;
+    ⟦private static readonly Lazy<Settings> lazy = new(() => new Settings());
+    public static Settings Current => lazy.Value;⟧public static Settings Current => new Settings();⟧
+    private Settings() => Interlocked.Increment(ref Created);
+}
+@L17 No deadlock
+Two transfers lock in the opposite order and can block each other forever. Always lock the smaller Id first.
+? Sort the two accounts by Id before you lock.
+---
+var a = new Acc(1); var b = new Acc(2);
+var t1 = new Thread(() => Move(a, b)); var t2 = new Thread(() => Move(b, a));
+t1.Start(); t2.Start();
+if (!t1.Join(3000) | !t2.Join(1000)) { Console.WriteLine("deadlock!"); Environment.Exit(0); }
+Console.WriteLine($"done: {a.Money} {b.Money}");
+
+static void Move(Acc from, Acc to)
+{
+    var (first, second) = ⟦from.Id < to.Id ? (from, to) : (to, from)⟧(from, to)⟧;
+    lock (first) { Thread.Sleep(100); lock (second) { from.Money--; to.Money++; } }
+}
+class Acc(int id) { public int Id = id, Money = 100; }
+=== cv43
+@L2 Your async iterator
+Write TicksAsync, which gives tick 1 to tick n with a short wait before each.
+? await Task.Delay(20); yield return $"tick {i}";
+---
+await foreach (string s in TicksAsync(3)) Console.WriteLine(s);
+Console.WriteLine("end");
+
+static async IAsyncEnumerable<string> TicksAsync(int n)
+{
+    ⟦for (int i = 1; i <= n; i++)
+    {
+        await Task.Delay(20);
+        yield return $"tick {i}";
+    }⟧await Task.Yield();
+    yield break;⟧
+}
+@L5 Stop early
+Read until the first number above 20, then leave the loop.
+? break works inside await foreach.
+---
+await foreach (int n in NumbersAsync())
+{
+    ⟦if (n > 20) break;⟧// stop above 20⟧
+    Console.WriteLine(n);
+}
+
+static async IAsyncEnumerable<int> NumbersAsync()
+{
+    try { for (int i = 5; i < 50; i += 10) { await Task.Yield(); yield return i; } }
+    finally { Console.WriteLine("cleaned up"); }
+}
+@L14 Producer and consumer
+Write the three orders into the channel and complete it. The reader prints them.
+? await ch.Writer.WriteAsync(x); then ch.Writer.Complete();
+---
+using System.Threading.Channels;
+var ch = Channel.CreateUnbounded<string>();
+var reader = Task.Run(async () => { await foreach (string o in ch.Reader.ReadAllAsync()) Console.WriteLine($"cooking {o}"); });
+⟦foreach (string o in new[] { "tea", "toast", "soup" })
+    await ch.Writer.WriteAsync(o);⟧// write tea, toast and soup⟧
+ch.Writer.Complete();
+await reader;
+Console.WriteLine("kitchen closed");
+@L13 Keep only the newest
+The channel has 2 places. When it is full, drop the oldest value.
+? new BoundedChannelOptions(2) { FullMode = BoundedChannelFullMode.DropOldest }
+---
+using System.Threading.Channels;
+var ch = Channel.CreateBounded<int>(new BoundedChannelOptions(2) { FullMode = ⟦BoundedChannelFullMode.DropOldest⟧BoundedChannelFullMode.DropWrite⟧ });
+for (int i = 1; i <= 5; i++) ch.Writer.TryWrite(i);
+ch.Writer.Complete();
+await foreach (int n in ch.Reader.ReadAllAsync()) Console.WriteLine(n);
+=== cv44
+@L3 List the properties
+Print the names and types of all public properties of Book.
+? typeof(Book).GetProperties()
+---
+foreach (var p in ⟦typeof(Book).GetProperties()⟧new System.Reflection.PropertyInfo[0]⟧)
+    Console.WriteLine($"{p.Name}: {p.PropertyType.Name}");
+
+class Book { public string Title { get; set; } public int Pages { get; set; } }
+@L9 Call a method by its name
+Find the method whose name is in the text and call it.
+? typeof(Calc).GetMethod(name).Invoke(calc, new object[] { 6, 7 })
+---
+var calc = new Calc();
+foreach (string name in new[] { "Add", "Multiply" })
+{
+    object result = ⟦typeof(Calc).GetMethod(name).Invoke(calc, new object[] { 6, 7 })⟧0⟧;
+    Console.WriteLine($"{name}: {result}");
+}
+
+class Calc { public int Add(int a, int b) => a + b; public int Multiply(int a, int b) => a * b; }
+@L17 Read your own attribute
+Print the text of the Info attribute on each class that has one.
+? type.GetCustomAttribute<InfoAttribute>()
+---
+using System.Reflection;
+foreach (var t in new[] { typeof(Tea), typeof(Coffee), typeof(Water) })
+{
+    var info = ⟦t.GetCustomAttribute<InfoAttribute>()⟧(InfoAttribute)null⟧;
+    Console.WriteLine($"{t.Name}: {info?.Text ?? "no info"}");
+}
+
+class InfoAttribute(string text) : Attribute { public string Text = text; }
+[Info("hot and green")] class Tea { }
+[Info("strong")] class Coffee { }
+class Water { }
+@L22 A tiny validator
+Print the name of every property that has [Required] but is empty.
+? Check IsDefined(typeof(RequiredAttribute)) and the value with GetValue.
+---
+using System.Reflection;
+var u = new User { Name = "Asha", Email = "" };
+foreach (var p in typeof(User).GetProperties())
+{
+    bool bad = ⟦p.IsDefined(typeof(RequiredAttribute)) && string.IsNullOrEmpty((string)p.GetValue(u))⟧false⟧;
+    if (bad) Console.WriteLine($"{p.Name} is required");
+}
+Console.WriteLine("checked");
+
+class RequiredAttribute : Attribute { }
+class User { [Required] public string Name { get; set; } [Required] public string Email { get; set; } public string City { get; set; } }
+=== cv45
+@L6 Cats are animals
+Count accepts only a List<Animal>. Change the parameter so that you can call Count(cats) with a List<Cat>.
+? IEnumerable<out T> is covariant.
+---
+var cats = new List<Cat> { new(), new() };
+Console.WriteLine($"{⟦Count(cats)⟧Count(new List<Animal>())⟧} animals");
+
+static int Count(⟦IEnumerable<Animal>⟧List<Animal>⟧ animals) => animals.Count();
+class Animal { }
+class Cat : Animal { }
+@L8 Out means output only
+Make IBox covariant with out, so that a box of strings can be used as a box of objects.
+? interface IBox<out T>
+---
+object box = new Box<string>("sweets");
+Console.WriteLine(box is IBox<object> b ? $"box of {b.Get()}" : "not possible");
+
+interface IBox<⟦out ⟧⟧T> { T Get(); }
+class Box<T>(T item) : IBox<T> { public T Get() => item; }
+@L10 In means input only
+A printer for objects can print strings too. Make IPrinter contravariant.
+? interface IPrinter<in T>
+---
+object p = new AnyPrinter();
+Console.WriteLine(p is IPrinter<string> ? "can print strings" : "cannot print strings");
+
+interface IPrinter<⟦in ⟧⟧T> { void Print(T item); }
+class AnyPrinter : IPrinter<object> { public void Print(object o) => Console.WriteLine(o); }
+@L21 Average of any numbers
+Write Average for int and double. The result is a double.
+? double.CreateChecked(sum) / values.Length
+---
+Console.WriteLine(Average(new[] { 1, 2 }));
+Console.WriteLine(Average(new[] { 2.5, 3.5 }));
+
+static double Average<T>(T[] values) where T : System.Numerics.INumber<T>
+{
+    T sum = T.Zero;
+    foreach (T v in values) sum += v;
+    return ⟦double.CreateChecked(sum) / values.Length⟧0⟧;
+}
+@L20 A builder that returns itself
+Fix Named so that you can still call Wheels after it.
+? class Builder<T> where T : Builder<T> and return (T)this;
+---
+Console.WriteLine(new CarBuilder().Named("Swift").Wheels(4).Text);
+
+class Builder<T> where T : Builder<T>
+{
+    public string Text = "";
+    public T Named(string n) { ⟦Text += n;⟧Text += "?";⟧ return (T)this; }
+}
+class CarBuilder : Builder<CarBuilder>
+{
+    public CarBuilder Wheels(int n) { ⟦Text += $" with {n} wheels";⟧/* add " with 4 wheels" */⟧ return this; }
+}
+=== cv46
+@L3 Copy or share?
+Say what is printed, then change Data to a class so that both variables share one object.
+? class = one object, two names.
+---
+var a = new Data { N = 1 };
+var b = a;
+b.N = 2;
+Console.WriteLine($"{a.N} {b.N}");
+
+⟦class⟧struct⟧ Data { public int N; }
+@L6 No hidden boxing
+ArrayList boxes every number. Use a List<int>, and print the type that is inside.
+? var list = new List<int>();
+---
+using System.Collections;
+⟦var list = new List<int>();⟧var list = new ArrayList();⟧
+for (int i = 1; i <= 5; i++) list.Add(i);
+int sum = 0;
+foreach (int n in list) sum += n;
+Console.WriteLine($"{sum} in {list.GetType().Name}");
+@L21 Slice without a copy
+Add the digits after the dash, without making a new string for the part.
+? text.AsSpan(text.IndexOf('-') + 1)
+---
+string text = "AB-1234";
+ReadOnlySpan<char> part = ⟦text.AsSpan(text.IndexOf('-') + 1)⟧text⟧;
+int sum = 0;
+foreach (char c in part) if (char.IsDigit(c)) sum += c - '0';
+Console.WriteLine($"{part.Length} letters, sum {sum}");
+@L23 Rent a buffer
+Rent an array from the pool, use it, and give it back in finally.
+? ArrayPool<int>.Shared.Rent(10) can give a bigger array than you asked for.
+---
+using System.Buffers;
+int[] buf = ⟦ArrayPool<int>.Shared.Rent(10)⟧new int[10]⟧;
+try
+{
+    for (int i = 0; i < 10; i++) buf[i] = i;
+    Console.WriteLine($"sum {buf.AsSpan(0, 10).ToArray().Sum()}, length at least 10: {buf.Length >= 10}, rented size: {buf.Length}");
+}
+finally { ⟦ArrayPool<int>.Shared.Return(buf);⟧/* give it back */⟧ }
+=== cv47
+@L5 Split with spans
+Print the day, month and year from the text without Split or Substring.
+? s[..2], s[3..5], s[6..] and int.Parse(span)
+---
+ReadOnlySpan<char> s = "29-12-2026";
+int day = ⟦int.Parse(s[..2])⟧0⟧;
+int month = ⟦int.Parse(s[3..5])⟧0⟧;
+int year = ⟦int.Parse(s[6..])⟧0⟧;
+Console.WriteLine($"{day} {month} {year}");
+@L9 A tiny buffer on the stack
+Build the letters in a stackalloc buffer and turn them into one string.
+? Span<char> buf = stackalloc char[5];
+---
+Span<char> buf = ⟦stackalloc char[5]⟧new char[1]⟧;
+for (int i = 0; i < buf.Length; i++) buf[i] = (char)('A' + i);
+Console.WriteLine(new string(buf));
+@L18 Build long text
+Join 1 to 1000 with StringBuilder, and print the length and the first 10 letters.
+? var sb = new StringBuilder(); sb.Append(i);
+---
+using System.Text;
+⟦var sb = new StringBuilder();
+for (int i = 1; i <= 1000; i++) sb.Append(i);
+string all = sb.ToString();⟧string all = "";⟧
+Console.WriteLine($"{all.Length} {all[..Math.Min(10, all.Length)]}");
+=== cv48
+@L2 Your first pointer
+Change n through a pointer.
+? int* p = &n; *p = 99;
+---
+unsafe
+{
+    int n = 5;
+    ⟦int* p = &n;
+    *p = 99;⟧int* p = &n;⟧
+    Console.WriteLine(n);
+}
+@L5 Walk through an array
+Add all numbers with a pointer that moves.
+? fixed (int* start = data) and then p++ or start[i]
+---
+int[] data = { 4, 8, 15 };
+int sum = 0;
+unsafe
+{
+    fixed (int* start = data)
+    {
+        ⟦for (int* p = start; p < start + data.Length; p++)
+            sum += *p;⟧// add data.Length numbers from start⟧
+    }
+}
+Console.WriteLine(sum);
+@L6 Swap with pointers
+Write Swap so that a and b change places.
+? int t = *x; *x = *y; *y = t;
+---
+unsafe
+{
+    int a = 1, b = 2;
+    Swap(&a, &b);
+    Console.WriteLine($"{a} {b}");
+}
+
+static unsafe void Swap(int* x, int* y)
+{
+    ⟦int t = *x;
+    *x = *y;
+    *y = t;⟧// swap the two values⟧
+}
+=== cv49
+@L2 Look at the parts
+Print the body and the parameter name of the lambda.
+? e.Body and e.Parameters[0].Name
+---
+using System.Linq.Expressions;
+Expression<Func<int, int>> e = x => x * 2 + 1;
+Console.WriteLine(⟦e.Body⟧""⟧);
+Console.WriteLine(⟦e.Parameters[0].Name⟧""⟧);
+@L4 Turn it into code
+Compile the expression and call it with 10.
+? var f = e.Compile();
+---
+using System.Linq.Expressions;
+Expression<Func<int, int>> e = x => x * 2 + 1;
+int answer = ⟦e.Compile()(10)⟧0⟧;
+Console.WriteLine(answer);
+@L6 Build it by hand
+Build x => x > 5 with the Expression class and use it as a filter.
+? Expression.GreaterThan(x, Expression.Constant(5))
+---
+using System.Linq.Expressions;
+var x = Expression.Parameter(typeof(int), "x");
+var body = ⟦Expression.GreaterThan(x, Expression.Constant(5))⟧Expression.Constant(true)⟧;
+var rule = Expression.Lambda<Func<int, bool>>(body, x);
+Console.WriteLine(rule);
+Console.WriteLine(string.Join(" ", new[] { 3, 6, 9 }.Where(rule.Compile())));
+=== cv50
+@L2 dynamic decides at run time
+Write Describe with dynamic so that both objects work, although they share no interface.
+? static string Describe(dynamic d) => d.Name;
+---
+Console.WriteLine(Describe(new Cat()));
+Console.WriteLine(Describe(new City()));
+
+static string Describe(⟦dynamic⟧object⟧ d) => ⟦d.Name⟧d.ToString()⟧;
+class Cat { public string Name = "Mini"; }
+class City { public string Name => "Indore"; }
+@L6 Add members while running
+Give the ExpandoObject a Name and an Age, then print all its members.
+? dynamic p = new ExpandoObject(); p.Name = "Asha";
+---
+using System.Dynamic;
+dynamic p = new ExpandoObject();
+⟦p.Name = "Asha";
+p.Age = 21;⟧// add Name = "Asha" and Age = 21⟧
+foreach (var pair in (IDictionary<string, object>)p) Console.WriteLine($"{pair.Key} = {pair.Value}");
+Console.WriteLine("end");
+@L5 The mistake shows up late
+The method does not exist. Catch the run-time error and print: No such method.
+? catch (Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
+---
+dynamic text = "hello";
+⟦try { text.Fly(); }
+catch (Microsoft.CSharp.RuntimeBinder.RuntimeBinderException) { Console.WriteLine("No such method"); }⟧text.Fly();⟧
+=== cv51
+@L2 The code a generator writes
+A source generator writes boring code for you. Write by hand what it would add: the other half of the partial class with ToText.
+? partial class Person { public string ToText() => $"Name={Name}, Age={Age}"; }
+---
+Console.WriteLine(new Person { Name = "Asha", Age = 21 }.ToText());
+
+partial class Person { public string Name; public int Age; }
+partial class Person
+{
+    public string ToText() => ⟦$"Name={Name}, Age={Age}"⟧""⟧;
+}
+@L3 A partial method hook
+The generated half calls OnNameChanged. Fill in the hook so that it prints the new name.
+? partial void OnNameChanged(string value) => ...
+---
+new Contact { Name = "Ravi" };
+Console.WriteLine("saved");
+
+partial class Contact   // the generated half
+{
+    private string name;
+    public string Name { get => name; set { name = value; OnNameChanged(value); } }
+    partial void OnNameChanged(string value);
+}
+partial class Contact   // your half
+{
+    ⟦partial void OnNameChanged(string value) => Console.WriteLine($"Name is now {value}");⟧// implement OnNameChanged⟧
+}
+@L4 JSON with a list of properties
+Generators often read the properties of a class. Build this text from the properties: Title;Pages
+? typeof(Book).GetProperties().Select(p => p.Name)
+---
+string columns = ⟦string.Join(";", typeof(Book).GetProperties().Select(p => p.Name))⟧""⟧;
+Console.WriteLine(columns);
+
+class Book { public string Title { get; set; } public int Pages { get; set; } }
+=== cv52
+@L2 Bytes in memory
+Print how many bytes the struct takes when it goes to native code.
+? Marshal.SizeOf<Point>()
+---
+using System.Runtime.InteropServices;
+Console.WriteLine(⟦Marshal.SizeOf<Point>()⟧0⟧);
+
+[StructLayout(LayoutKind.Sequential)]
+struct Point { public int X; public double Y; public byte Z; }
+@L3 Pack it tightly
+Remove the empty bytes between the fields.
+? [StructLayout(LayoutKind.Sequential, Pack = 1)]
+---
+using System.Runtime.InteropServices;
+Console.WriteLine(Marshal.SizeOf<Point>());
+
+[StructLayout(LayoutKind.Sequential⟦, Pack = 1⟧⟧)]
+struct Point { public int X; public double Y; public byte Z; }
+@L4 Native memory
+Take memory for 3 ints, write 10, 20, 30, read them back and free it.
+? Marshal.WriteInt32(ptr, i * 4, value) and Marshal.FreeHGlobal(ptr)
+---
+using System.Runtime.InteropServices;
+IntPtr ptr = Marshal.AllocHGlobal(3 * sizeof(int));
+try
+{
+    for (int i = 0; i < 3; i++) ⟦Marshal.WriteInt32(ptr, i * 4, (i + 1) * 10);⟧Marshal.WriteInt32(ptr, i * 4, 0);⟧
+    int sum = 0;
+    for (int i = 0; i < 3; i++) sum += Marshal.ReadInt32(ptr, i * 4);
+    Console.WriteLine(sum);
+}
+finally { Marshal.FreeHGlobal(ptr); }
+=== cv53
+@S1 One job for each class
+Report makes the text and also saves it. Move Save into its own class.
+? class Saver { public void Save(string text) ... }
+---
+var r = new Report("sales");
+new Saver().Save(r.Text());
+Console.WriteLine(typeof(Report).GetMethod("Save") == null ? "Report has one job" : "Report has two jobs");
+
+class Report(string name)
+{
+    public string Text() => $"Report: {name}";
+    ⟦⟧public void Save(string text) => Console.WriteLine($"Saved [{text}]");⟧
+}
+class Saver
+{
+    ⟦public void Save(string text) => Console.WriteLine($"Saved [{text}]");⟧public void Save(string text) => new Report("").Save(text);⟧
+}
+@S2 Add without changing
+Add a new discount for students (20 percent) without touching Shop.
+? class Student : IDiscount
+---
+var shop = new Shop();
+Console.WriteLine(shop.Pay(100, new Normal()));
+Console.WriteLine(shop.Pay(100, new Student()));
+
+interface IDiscount { double Apply(double price); }
+class Normal : IDiscount { public double Apply(double p) => p; }
+class Student : IDiscount { public double Apply(double p) => ⟦p * 0.8⟧p⟧; }
+class Shop { public double Pay(double price, IDiscount d) => d.Apply(price); }
+@S3 Children must keep the promise
+Penguin cannot fly and breaks the loop. Only flying birds should have Fly.
+? Move Fly into an interface IFlyer and use OfType<IFlyer>().
+---
+Bird[] birds = { new Sparrow(), new Penguin() };
+foreach (var b in ⟦birds.OfType<IFlyer>()⟧birds.Take(0).OfType<IFlyer>()⟧) b.Fly();
+Console.WriteLine($"{birds.Length} birds, no crash");
+
+interface IFlyer { void Fly(); }
+class Bird { }
+class Sparrow : Bird⟦, IFlyer⟧⟧ { public void Fly() => Console.WriteLine("Sparrow flies"); }
+class Penguin : Bird { }
+@S4 Depend on the interface
+Light is built inside Switch. Give it from outside, so that a Fan works too.
+? class Switch(IDevice device)
+---
+new Switch(new Light()).Press();
+new Switch(new Fan()).Press();
+
+interface IDevice { void On(); }
+class Light : IDevice { public void On() => Console.WriteLine("Light on"); }
+class Fan : IDevice { public void On() => Console.WriteLine("Fan on"); }
+class Switch(IDevice device)
+{
+    public void Press() => ⟦device.On()⟧new Light().On()⟧;
+}
+=== cv54
+@S1 Strategy: choose the way to pay
+Add the class Upi and let the Cart use whatever it gets.
+? Cart calls way.Pay(total).
+---
+new Cart(new Card()).Checkout(500);
+new Cart(new Upi()).Checkout(90);
+
+interface IPay { void Pay(int amount); }
+class Card : IPay { public void Pay(int a) => Console.WriteLine($"Card: {a}"); }
+class Upi : IPay { public void Pay(int a) => ⟦Console.WriteLine($"UPI: {a}")⟧Console.WriteLine("?")⟧; }
+class Cart(IPay way) { public void Checkout(int total) => ⟦way.Pay(total)⟧new Card().Pay(total)⟧; }
+@S2 Factory: one place that creates
+Return the right shape for the name, and throw for an unknown name.
+? kind switch { "circle" => new Circle(), ... }
+---
+foreach (string k in new[] { "circle", "square", "star" })
+{
+    try { Console.WriteLine(ShapeFactory.Make(k).Name); }
+    catch (ArgumentException e) { Console.WriteLine(e.Message); }
+}
+
+abstract class Shape { public string Name => GetType().Name; }
+class Circle : Shape { }
+class Square : Shape { }
+static class ShapeFactory
+{
+    public static Shape Make(string kind) => ⟦kind switch
+    {
+        "circle" => new Circle(),
+        "square" => new Square(),
+        _ => throw new ArgumentException($"No shape called {kind}")
+    }⟧new Circle()⟧;
+}
+@S3 Observer: tell everybody
+The channel must tell all subscribers about a new video.
+? Keep a list of subscribers and loop over it.
+---
+var ch = new Channel();
+ch.Subscribe(v => Console.WriteLine($"Asha sees {v}"));
+ch.Subscribe(v => Console.WriteLine($"Ravi sees {v}"));
+ch.Upload("C# in 10 minutes");
+
+class Channel
+{
+    private readonly List<Action<string>> subs = new();
+    public void Subscribe(Action<string> s) => subs.Add(s);
+    public void Upload(string video)
+    {
+        ⟦foreach (var s in subs) s(video);⟧// tell every subscriber⟧
+    }
+}
+@S4 Decorator: add extras
+Each extra wraps the coffee and adds to the text and the price.
+? Text => inner.Text + ", milk" and Price => inner.Price + 15
+---
+ICoffee c = new Milk(new Sugar(new Plain()));
+Console.WriteLine($"{c.Text} = {c.Price}");
+
+interface ICoffee { string Text { get; } int Price { get; } }
+class Plain : ICoffee { public string Text => "coffee"; public int Price => 50; }
+class Sugar(ICoffee inner) : ICoffee { public string Text => inner.Text + ", sugar"; public int Price => inner.Price + 5; }
+class Milk(ICoffee inner) : ICoffee
+{
+    public string Text => ⟦inner.Text + ", milk"⟧inner.Text⟧;
+    public int Price => ⟦inner.Price + 15⟧inner.Price⟧;
+}
+@S5 Builder: step by step
+Write the builder so that the calls can be chained.
+? Every method returns this.
+---
+Console.WriteLine(new HouseBuilder().Rooms(3).Garden().Build());
+
+class HouseBuilder
+{
+    private int rooms = 1; private bool garden;
+    public HouseBuilder Rooms(int n) { ⟦rooms = n;⟧/* keep n */⟧ return this; }
+    public HouseBuilder Garden() { ⟦garden = true;⟧/* keep it */⟧ return this; }
+    public string Build() => $"House with {rooms} rooms{(garden ? " and a garden" : "")}";
+}
+=== cv55
+@S1 Inject by constructor
+Greeter creates its own clock, so it cannot be tested. Take the clock from outside.
+? class Greeter(IClock clock)
+---
+Console.WriteLine(new Greeter(new FakeClock(9)).Hello());
+Console.WriteLine(new Greeter(new FakeClock(20)).Hello());
+
+interface IClock { int Hour { get; } }
+class FakeClock(int hour) : IClock { public int Hour => hour; }
+class Greeter(IClock clock)
+{
+    public string Hello() => ⟦clock.Hour⟧12⟧ < 12 ? "Good morning" : "Good evening";
+}
+@S2 A tiny container
+Write Register and Get so that the container knows which class to create.
+? Keep a Dictionary<Type, Func<object>>.
+---
+var box = new Container();
+box.Register<IMessage>(() => new Email());
+box.Get<IMessage>().Send("hi");
+
+interface IMessage { void Send(string t); }
+class Email : IMessage { public void Send(string t) => Console.WriteLine($"Email: {t}"); }
+class Container
+{
+    private readonly Dictionary<Type, Func<object>> map = new();
+    public void Register<T>(Func<T> make) where T : class { ⟦map[typeof(T)] = make;⟧/* store make for typeof(T) */⟧ }
+    public T Get<T>() where T : class => ⟦(T)map[typeof(T)]()⟧null⟧;
+}
+@S3 Singleton or transient
+Transient gives a new object each time. Write Singleton so that it always gives the same one.
+? Create it once and keep it.
+---
+var t = Life.Transient(() => new object());
+var s = Life.Singleton(() => new object());
+Console.WriteLine($"transient same: {ReferenceEquals(t(), t())}");
+Console.WriteLine($"singleton same: {ReferenceEquals(s(), s())}");
+
+static class Life
+{
+    public static Func<T> Transient<T>(Func<T> make) => make;
+    public static Func<T> Singleton<T>(Func<T> make) where T : class
+    {
+        ⟦T one = null;
+        return () => one ??= make();⟧return make;⟧
+    }
+}
+=== cv56
+@S1 Three layers
+Screen asks the service, the service asks the repository. Write the service rule: names must not be empty.
+? Return false for an empty name, otherwise save it.
+---
+var repo = new Repo();
+var service = new StudentService(repo);
+Console.WriteLine(service.Add("Asha"));
+Console.WriteLine(service.Add(" "));
+Console.WriteLine($"saved: {repo.All.Count}");
+
+class Repo { public List<string> All = new(); public void Save(string n) => All.Add(n); }
+class StudentService(Repo repo)
+{
+    public bool Add(string name)
+    {
+        ⟦if (string.IsNullOrWhiteSpace(name)) return false;⟧// check the rule⟧
+        repo.Save(name);
+        return true;
+    }
+}
+@S2 Parts that talk through events
+Order does not know Billing or Stock. Send the event to every listener on the bus.
+? foreach (var h in handlers) h(e);
+---
+var bus = new Bus();
+bus.On(e => Console.WriteLine($"Billing: {e}"));
+bus.On(e => Console.WriteLine($"Stock: {e}"));
+bus.Publish("order 7 placed");
+
+class Bus
+{
+    private readonly List<Action<string>> handlers = new();
+    public void On(Action<string> h) => handlers.Add(h);
+    public void Publish(string e) { ⟦foreach (var h in handlers) h(e);⟧/* call every handler */⟧ }
+}
+=== cv57
+@S1 Arrange, act, assert
+Write a tiny test: 2 + 3 must be 5. Print PASS or FAIL.
+? Compare the result with the expected value.
+---
+Test("adds two numbers", Calc.Add(2, 3), 5);
+Test("adds negatives", Calc.Add(-2, -3), -5);
+
+static void Test(string name, int got, int want)
+    => Console.WriteLine(⟦got == want ? $"PASS {name}" : $"FAIL {name}: got {got}, expected {want}"⟧name⟧);
+static class Calc { public static int Add(int a, int b) => a + b; }
+@S2 The test found a bug
+A test fails for an empty cart. Fix Average so that it returns 0 for no items.
+? Check Length before you call Average().
+---
+Check("three prices", Cart.Average(new[] { 10, 20, 30 }) == 20);
+Check("empty cart", Cart.Average(new int[0]) == 0);
+
+static void Check(string name, bool ok) => Console.WriteLine($"{(ok ? "PASS" : "FAIL")} {name}");
+static class Cart
+{
+    public static double Average(int[] prices) => ⟦prices.Length == 0 ? 0 : prices.Average()⟧prices.DefaultIfEmpty(-1).Average()⟧;
+}
+@S3 Check for an exception
+Write Throws, which returns true when the code throws the exception T.
+? try { code(); return false; } catch (T) { return true; }
+---
+Console.WriteLine(Throws<FormatException>(() => int.Parse("abc")));
+Console.WriteLine(Throws<FormatException>(() => int.Parse("12")));
+
+static bool Throws<T>(Action code) where T : Exception
+{
+    ⟦try { code(); return false; }
+    catch (T) { return true; }⟧return false;⟧
+}
+@S4 A fake that remembers
+The test must know what was sent. Let the fake keep every message.
+? sent.Add(text);
+---
+var fake = new FakeSms();
+new Alarm(fake).Fire();
+Console.WriteLine(fake.Sent.Count == 1 && fake.Sent[0] == "Fire!" ? "PASS" : "FAIL");
+
+interface ISms { void Send(string text); }
+class FakeSms : ISms { public List<string> Sent = new(); public void Send(string text) { ⟦Sent.Add(text);⟧/* remember it */⟧ } }
+class Alarm(ISms sms) { public void Fire() => sms.Send("Fire!"); }
+=== cv58
+@S1 Log levels
+Print only the messages from the chosen level and above.
+? if (level < min) return;
+---
+var log = new Logger(Level.Warning);
+log.Write(Level.Info, "started");
+log.Write(Level.Warning, "disk is almost full");
+log.Write(Level.Error, "disk is full");
+
+enum Level { Debug, Info, Warning, Error }
+class Logger(Level min)
+{
+    public void Write(Level level, string text)
+    {
+        ⟦if (level < min) return;⟧// skip the low levels⟧
+        Console.WriteLine($"[{level}] {text}");
+    }
+}
+@S2 Read settings
+Read the lines name=value into a dictionary. Skip empty lines and lines that start with #.
+? line.Split('=', 2)
+---
+string text = "# my settings\ncolor=blue\n\nsize=14";
+var settings = new Dictionary<string, string>();
+foreach (string line in text.Split('\n'))
+{
+    ⟦if (line.Length == 0 || line[0] == '#') continue;
+    var p = line.Split('=', 2);
+    settings[p[0]] = p[1];⟧// fill the dictionary⟧
+}
+Console.WriteLine($"{settings.Count} settings, size = {settings.GetValueOrDefault("size")}");
+@S3 The later one wins
+Later settings replace earlier ones, like appsettings and then environment variables.
+? all[p.Key] = p.Value; replaces the old value.
+---
+var file = new Dictionary<string, string> { ["db"] = "local", ["color"] = "blue" };
+var env = new Dictionary<string, string> { ["db"] = "server" };
+var all = new Dictionary<string, string>();
+foreach (var source in new[] { file, env })
+    foreach (var p in source) ⟦all[p.Key] = p.Value;⟧all.TryAdd(p.Key, p.Value);⟧
+foreach (var p in all) Console.WriteLine($"{p.Key} = {p.Value}");
+=== cv59
+@S1 A middleware chain
+Each middleware does something before and after the next one. Write Timer around next.
+? print "timer start", call next(), print "timer stop"
+---
+Action app = () => Console.WriteLine("hello page");
+app = Log(app);
+app = Timer(app);
+app();
+
+static Action Log(Action next) => () => { Console.WriteLine("log in"); next(); Console.WriteLine("log out"); };
+static Action Timer(Action next) => () => { ⟦Console.WriteLine("timer start"); next(); Console.WriteLine("timer stop");⟧next();⟧ };
+@S2 Routes
+Find the handler for the method and path. Give 404 when there is none.
+? routes.TryGetValue((method, path), out var h)
+---
+var routes = new Dictionary<(string, string), Func<string>>
+{
+    [("GET", "/")] = () => "200 Home",
+    [("GET", "/books")] = () => "200 All books",
+    [("POST", "/books")] = () => "201 Book added",
+};
+foreach (var (m, p) in new[] { ("GET", "/books"), ("POST", "/books"), ("GET", "/cars") })
+    Console.WriteLine(⟦routes.TryGetValue((m, p), out var h) ? h() : "404 Not found"⟧"?"⟧);
+@S3 Read the id from the path
+Return the number from /books/42, or -1 when it is not a number.
+? path.Split('/')[^1] and int.TryParse
+---
+foreach (string path in new[] { "/books/42", "/books/abc" })
+    Console.WriteLine(Id(path));
+
+static int Id(string path) => ⟦int.TryParse(path.Split('/')[^1], out int id) ? id : -1⟧0⟧;
+=== cv60
+@S1 A repository in memory
+Write Find and Remove for the repository.
+? items.FirstOrDefault(b => b.Id == id)
+---
+var repo = new BookRepo();
+repo.Add(new Book(1, "Gita")); repo.Add(new Book(2, "Panchatantra"));
+Console.WriteLine(repo.Find(2)?.Title ?? "not found");
+Console.WriteLine(repo.Remove(1));
+Console.WriteLine(repo.Find(1)?.Title ?? "not found");
+
+record Book(int Id, string Title);
+class BookRepo
+{
+    private readonly List<Book> items = new();
+    public void Add(Book b) => items.Add(b);
+    public Book Find(int id) => ⟦items.FirstOrDefault(b => b.Id == id)⟧null⟧;
+    public bool Remove(int id) => ⟦items.RemoveAll(b => b.Id == id) > 0⟧false⟧;
+}
+@S2 The N+1 problem
+The loop asks the database once for each author. Load all books with one query.
+? Load once, then use ToLookup by author id.
+---
+var db = new Db();
+var authors = db.Authors();
+⟦var books = db.AllBooks().ToLookup(b => b.AuthorId);
+foreach (var a in authors)
+    Console.WriteLine($"{a.Name}: {books[a.Id].Count()}");⟧foreach (var a in authors)
+    Console.WriteLine($"{a.Name}: {db.BooksOf(a.Id).Count}");⟧
+Console.WriteLine($"queries: {db.Queries}");
+
+class Db
+{
+    public int Queries;
+    private readonly (int AuthorId, string Title)[] books = { (1, "A"), (1, "B"), (2, "C") };
+    public (int Id, string Name)[] Authors() { Queries++; return new[] { (1, "Asha"), (2, "Ravi"), (3, "Meena") }; }
+    public List<(int AuthorId, string Title)> BooksOf(int id) { Queries++; return books.Where(b => b.AuthorId == id).ToList(); }
+    public (int AuthorId, string Title)[] AllBooks() { Queries++; return books; }
+}
+@S3 Pages from a big table
+Return page 2 with 3 rows on each page.
+? Skip((page - 1) * size).Take(size), always after OrderBy.
+---
+var rows = Enumerable.Range(1, 8);
+int page = 2, size = 3;
+var result = ⟦rows.OrderBy(r => r).Skip((page - 1) * size).Take(size)⟧rows⟧;
+Console.WriteLine(string.Join(" ", result));
+=== cv61
+@S1 Tell the screen about a change
+Raise PropertyChanged so that the screen updates.
+? PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));
+---
+using System.ComponentModel;
+var vm = new PersonVm();
+vm.PropertyChanged += (s, e) => Console.WriteLine($"Screen updates {e.PropertyName}");
+vm.Name = "Asha";
+Console.WriteLine(vm.Name);
+
+class PersonVm : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler PropertyChanged;
+    private string name;
+    public string Name
+    {
+        get => name;
+        set { name = value; ⟦PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Name)));⟧/* raise the event */⟧ }
+    }
+}
+@S2 A command for a button
+The button may run only when there is some text.
+? new Command(run, canRun)
+---
+string text = "";
+var save = new Command(() => Console.WriteLine($"Saved: {text}"), () => ⟦text.Length > 0⟧true⟧);
+save.Click();
+text = "note";
+save.Click();
+
+class Command(Action run, Func<bool> canRun)
+{
+    public void Click() { if (canRun()) run(); else Console.WriteLine("Button is off"); }
+}
+=== cv62
+@S1 The game loop
+Move the player by speed times time in every frame.
+? x += speed * dt;
+---
+double x = 0, speed = 4, dt = 0.5;
+for (int frame = 1; frame <= 4; frame++)
+{
+    ⟦x += speed * dt;⟧// move the player⟧
+    Console.WriteLine($"frame {frame}: x = {x:F0}");
+}
+@S2 Did they touch?
+Two boxes touch when they overlap in x and in y. Write Hit.
+? a.X < b.X + b.W && b.X < a.X + a.W, and the same for Y
+---
+var player = new Box(0, 0, 10, 10);
+Console.WriteLine(Hit(player, new Box(5, 5, 10, 10)));
+Console.WriteLine(Hit(player, new Box(20, 0, 5, 5)));
+
+static bool Hit(Box a, Box b) => ⟦a.X < b.X + b.W && b.X < a.X + a.W && a.Y < b.Y + b.H && b.Y < a.Y + a.H⟧false⟧;
+record Box(int X, int Y, int W, int H);
+@S3 Health that stays in range
+Damage must never bring the health below 0. Print Game over at 0.
+? Math.Max(0, health - damage)
+---
+int health = 50;
+foreach (int damage in new[] { 20, 25, 30 })
+{
+    health = ⟦Math.Max(0, health - damage)⟧health - damage⟧;
+    Console.WriteLine(health == 0 ? "Game over" : $"health {health}");
+}
+=== cv63
+@S1 Circuit breaker
+Stop calling a broken service after 3 errors in a row.
+? if (errors >= 3) return "blocked"; before the call
+---
+var b = new Breaker();
+for (int i = 1; i <= 5; i++) Console.WriteLine($"{i}: {b.Call(() => throw new Exception())}");
+
+class Breaker
+{
+    private int errors;
+    public string Call(Action service)
+    {
+        ⟦if (errors >= 3) return "blocked";⟧// block after 3 errors⟧
+        try { service(); errors = 0; return "ok"; }
+        catch { errors++; return "failed"; }
+    }
+}
+@S2 The same message twice
+Queues can deliver a message two times. Handle each id only once.
+? seen.Add(id) is false when the id was there already.
+---
+var seen = new HashSet<int>();
+foreach (int id in new[] { 1, 2, 1, 3, 2 })
+    if (⟦seen.Add(id)⟧true⟧) Console.WriteLine($"paid order {id}");
+@S3 Health check
+The app is healthy only when every part is healthy.
+? parts.All(p => p.Ok)
+---
+Console.WriteLine(Status(("db", true), ("cache", true)));
+Console.WriteLine(Status(("db", true), ("cache", false)));
+
+static string Status(params (string Name, bool Ok)[] parts)
+    => ⟦parts.All(p => p.Ok) ? "Healthy" : "Unhealthy: " + string.Join(", ", parts.Where(p => !p.Ok).Select(p => p.Name))⟧"Healthy"⟧;
+=== cv64
+@S1 Compare versions
+Sort the versions the right way. As text, 1.10 comes before 1.9.
+? Version.Parse(v) compares number by number.
+---
+string[] versions = { "1.10.0", "1.9.2", "2.0.0", "1.2.0" };
+var sorted = versions.OrderBy(v => ⟦Version.Parse(v)⟧(object)v⟧);
+Console.WriteLine(string.Join(" < ", sorted));
+@S2 Read command-line options
+Read --name Asha --count 2 into a dictionary.
+? Go in steps of two: args[i] is the option, args[i + 1] is the value.
+---
+string[] options = { "--name", "Asha", "--count", "2" };
+var map = new Dictionary<string, string>();
+⟦for (int i = 0; i < options.Length; i += 2)
+    map[options[i][2..]] = options[i + 1];⟧// fill map: name = Asha, count = 2⟧
+foreach (var p in map) Console.WriteLine($"{p.Key} = {p.Value}");
+Console.WriteLine($"{map.Count} options");
+@S3 A switch for debug lines
+Print the debug line only when Debug is true.
+? if (Debug) in front of the print.
+---
+const bool Debug = false;
+Log("starting");
+Console.WriteLine("ready");
+
+static void Log(string text)
+{
+    ⟦if (Debug) Console.WriteLine($"debug: {text}");⟧Console.WriteLine($"debug: {text}");⟧
+}

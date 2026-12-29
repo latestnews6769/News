@@ -1,0 +1,416 @@
+=== cv04
+@L4 Marks to a whole number
+A student scored 87.9. Store only the whole part in an int with a cast, then print it.
+? Put (int) before the value. A cast chops the decimals, it does not round.
+---
+double marks = 87.9;
+int whole = ⟦(int)marks⟧0⟧;
+Console.WriteLine($"Whole marks: {whole}");
+@L6 Next letter
+Print the letter that comes after the given letter. Letters are numbers inside, so you can add 1 and cast back to char.
+? 'C' + 1 gives an int. Cast that int back with (char).
+---
+foreach (char c in "CAT")
+{
+    char next = ⟦(char)(c + 1)⟧c⟧;
+    Console.WriteLine($"{c} -> {next}");
+}
+@L7 A correct average
+Three marks add up to 250. The average prints 83 because int divided by int drops the decimals. Fix it so that it prints 83.33.
+? Make one side a double before you divide.
+---
+int total = 250, count = 3;
+double average = ⟦(double)total / count⟧total / count⟧;
+Console.WriteLine($"Average: {average:F2}");
+@L9 Chop or round?
+Print each price two ways: cut with a cast, and rounded with Convert.ToInt32.
+? Convert.ToInt32(2.5) gives 2, because a half goes to the even number.
+---
+double[] prices = { 2.4, 2.5, 3.5, 9.9 };
+foreach (double p in prices)
+{
+    int cut = ⟦(int)p⟧0⟧;
+    int rounded = ⟦Convert.ToInt32(p)⟧0⟧;
+    Console.WriteLine($"{p:F1}: cut {cut}, rounded {rounded}");
+}
+@L12 Add only the real numbers
+Add all the texts that are numbers. Skip the others without any crash.
+? int.TryParse(text, out int n) gives true only when the text is a number.
+---
+string[] inputs = { "10", "abc", "25", "", "7x", "5" };
+int sum = 0;
+foreach (string text in inputs)
+{
+    ⟦if (int.TryParse(text, out int n)) sum += n;
+    else Console.WriteLine($"Skipped: '{text}'");⟧// add the number, or print: Skipped: '<text>'⟧
+}
+Console.WriteLine($"Sum: {sum}");
+@L18 Binary and hex
+Print 200 in binary (base 2) and in hex (base 16, capital letters).
+? Convert.ToString(number, 2) gives binary. The format "X" gives hex.
+---
+int number = 200;
+string binary = ⟦Convert.ToString(number, 2)⟧""⟧;
+string hex = ⟦number.ToString("X")⟧""⟧;
+Console.WriteLine($"binary {binary}, hex {hex}");
+@L20 Catch the overflow
+Adding 1 to the biggest int silently becomes a negative number. Use checked so that it throws, and print the message Too big!
+? checked { ... } turns the overflow into an OverflowException.
+---
+int max = int.MaxValue;
+try
+{
+    ⟦int next = checked(max + 1);⟧int next = max + 1;⟧
+    Console.WriteLine($"Next: {next}");
+}
+catch (OverflowException)
+{
+    Console.WriteLine("Too big!");
+}
+=== cv05
+@L5 Odd or even
+Print whether each number is odd or even with the remainder operator.
+? n % 2 is 0 for even numbers.
+---
+int[] numbers = { 4, 7, 10, 13 };
+foreach (int n in numbers)
+{
+    string kind = ⟦n % 2 == 0 ? "even" : "odd"⟧"?"⟧;
+    Console.WriteLine($"{n} is {kind}");
+}
+@L5 Minutes to hours
+Turn 135 minutes into hours and minutes using / and %.
+? 135 / 60 gives the hours, 135 % 60 gives what is left.
+---
+int total = 135;
+int hours = ⟦total / 60⟧0⟧;
+int minutes = ⟦total % 60⟧0⟧;
+Console.WriteLine($"{hours} h {minutes} min");
+@L10 Before or after?
+Use a++ in one line and ++a in the other so that the output is 5 then 7.
+? a++ gives the old value first. ++a adds first, then gives the value.
+---
+int a = 5;
+Console.WriteLine(⟦a++⟧a⟧);
+Console.WriteLine(⟦++a⟧a⟧);
+@L14 Safe check with short-circuit
+Print the length only when the name is not null and not empty. Write one if with &&.
+? Put name != null first. If it is false, the right side never runs.
+---
+string[] names = { "Asha", null, "" };
+foreach (string name in names)
+{
+    if (⟦name != null && name.Length > 0⟧true⟧)
+        Console.WriteLine($"{name}: {name.Length}");
+    else
+        Console.WriteLine("no name");
+}
+@L18 A name for guests
+Use ?? to print Guest when the name is null, and ??= to give the city a value only if it is missing.
+? a ?? b gives b when a is null.
+---
+string name = null, city = null;
+Console.WriteLine($"Hello {⟦name ?? "Guest"⟧name⟧}");
+⟦city ??= "Indore";⟧// give city the value Indore only if it is null⟧
+city ??= "Delhi";
+Console.WriteLine(city);
+@L16 Double and half with shifts
+Print 12 doubled and 12 halved with the shift operators << and >>.
+? Moving bits one place left doubles a number.
+---
+int n = 12;
+Console.WriteLine($"double {⟦n << 1⟧n⟧}, half {⟦n >> 1⟧n⟧}");
+=== cv06
+@L5 Grade from marks
+Print A for 90 and above, B for 75 and above, C for 50 and above, otherwise Fail.
+? Start from the highest limit and go down with else if.
+---
+int[] marks = { 95, 80, 50, 32 };
+foreach (int m in marks)
+{
+    string grade;
+    ⟦if (m >= 90) grade = "A";
+    else if (m >= 75) grade = "B";
+    else if (m >= 50) grade = "C";
+    else grade = "Fail";⟧grade = "?"; // use an else-if ladder⟧
+    Console.WriteLine($"{m}: {grade}");
+}
+@L13 Day type with a switch expression
+Return Weekend for Sat and Sun, Weekday for the other days.
+? "Sat" or "Sun" => "Weekend", _ => "Weekday"
+---
+foreach (string day in new[] { "Mon", "Sat", "Sun" })
+{
+    string type = day switch
+    {
+        ⟦"Sat" or "Sun" => "Weekend",
+        _ => "Weekday"⟧_ => "?"⟧
+    };
+    Console.WriteLine($"{day}: {type}");
+}
+@L16 Count the digits
+Count how many digits 90817 has, using a while loop and division by 10.
+? Each n / 10 removes one digit. Stop when n is 0.
+---
+int n = 90817, digits = 0;
+⟦while (n > 0)
+{
+    n /= 10;
+    digits++;
+}⟧// write the while loop⟧
+Console.WriteLine($"Digits: {digits}");
+@L20 Factorial with a for loop
+Print 6! (6 x 5 x 4 x 3 x 2 x 1).
+? Start the result at 1, not 0.
+---
+int number = 6;
+long result = 1;
+⟦for (int i = 2; i <= number; i++)
+    result *= i;⟧// multiply result by 2, 3, 4 ... number⟧
+Console.WriteLine($"{number}! = {result}");
+@L22 A triangle of stars
+Print 4 rows. Row 1 has one star, row 4 has four stars.
+? The inner loop runs row times.
+---
+for (int row = 1; row <= 4; row++)
+{
+    ⟦for (int col = 1; col <= row; col++)
+        Console.Write("*");⟧// inner loop: write one star, row times⟧
+    Console.WriteLine();
+}
+@L25 Skip and stop
+Go through the numbers. Skip the negative ones with continue, and stop completely at the first 0 with break.
+? continue goes to the next round, break leaves the loop.
+---
+int[] data = { 5, -2, 8, -7, 3, 0, 99 };
+foreach (int d in data)
+{
+    ⟦if (d == 0) break;
+    if (d < 0) continue;⟧// skip negatives, stop at 0⟧
+    Console.WriteLine(d);
+}
+=== cv07
+@L10 Say it with interpolation
+Print: Asha is 21 years old and 1.62 m tall. Use one $"..." string.
+? {height:F2} shows two decimals.
+---
+string name = "Asha";
+int age = 21;
+double height = 1.619;
+Console.WriteLine(⟦$"{name} is {age} years old and {height:F2} m tall."⟧""⟧);
+@L8 A path and quotes
+Print these two lines exactly: C:\temp\notes.txt and She said "hi". Use escape sequences.
+? Write \\ for one backslash and \" for a quote.
+---
+Console.WriteLine(⟦"C:\\temp\\notes.txt"⟧""⟧);
+Console.WriteLine(⟦"She said \"hi\""⟧""⟧);
+@L12 A neat table
+Print the items in columns: name left in 10 places, price right in 8 places with 2 decimals.
+? {name,-10} is left, {price,8:F2} is right.
+---
+string[] items = { "Pen", "Notebook", "Bag" };
+double[] prices = { 10, 55.5, 1250 };
+for (int i = 0; i < items.Length; i++)
+    Console.WriteLine(⟦$"|{items[i],-10}|{prices[i],8:F2}|"⟧items[i]⟧);
+@L11 Leading zeros
+Print the roll numbers with 4 digits, like 0007.
+? The format D4 adds the zeros.
+---
+int[] rolls = { 7, 42, 1305 };
+foreach (int r in rolls)
+    Console.WriteLine(⟦r.ToString("D4")⟧r⟧);
+@L13 Dates your way
+Print the date as 05-Mar-2026 and as 2026/03/05.
+? dd is the day, MMM the short month name, MM the month number.
+---
+var d = new DateTime(2026, 3, 5);
+var plain = System.Globalization.CultureInfo.InvariantCulture;
+Console.WriteLine(d.ToString(⟦"dd-MMM-yyyy"⟧"d"⟧, plain));
+Console.WriteLine(d.ToString(⟦"yyyy'/'MM'/'dd"⟧"d"⟧, plain));
+@L20 Many values on one line
+The line holds numbers with spaces between them. Print their count and their total.
+? Split(' ', StringSplitOptions.RemoveEmptyEntries) and then int.Parse each part.
+---
+string line = "12 7  30 1";
+int[] numbers = ⟦line.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray()⟧new int[0]⟧;
+Console.WriteLine($"{numbers.Length} numbers, total {numbers.Sum()}");
+=== cv08
+@L7 Biggest and smallest
+Find the biggest and the smallest number with one loop, without LINQ.
+? Start both with the first element, then compare every element.
+---
+int[] a = { 12, 45, 3, 99, 27 };
+int max = a[0], min = a[0];
+⟦foreach (int n in a)
+{
+    if (n > max) max = n;
+    if (n < min) min = n;
+}⟧// loop over a and update max and min⟧
+Console.WriteLine($"max {max}, min {min}");
+@L4 Swap first and last
+Swap the first and the last element.
+? (x, y) = (y, x) swaps two values. The last index is ^1.
+---
+string[] w = { "one", "two", "three", "four" };
+⟦(w[0], w[^1]) = (w[^1], w[0]);⟧// swap w[0] and the last element⟧
+Console.WriteLine(string.Join(" ", w));
+@L11 A real copy
+Changing copy also changes original, because both names point to one array. Make a real copy.
+? (int[])original.Clone() or original.ToArray() makes a new array.
+---
+int[] original = { 1, 2, 3 };
+int[] copy = ⟦(int[])original.Clone()⟧original⟧;
+copy[0] = 100;
+Console.WriteLine($"{original[0]} {copy[0]}");
+@L14 Slice the week
+Take the first three days and the last two days with ranges.
+? days[..3] and days[^2..]
+---
+string[] days = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+string[] start = ⟦days[..3]⟧days⟧;
+string[] end = ⟦days[^2..]⟧days⟧;
+Console.WriteLine(string.Join(",", start));
+Console.WriteLine(string.Join(",", end));
+@L18 Row totals
+Print the total of each row of the 2D array.
+? GetLength(0) is the number of rows, GetLength(1) the number of columns.
+---
+int[,] m = { { 1, 2, 3 }, { 4, 5, 6 } };
+for (int r = 0; r < m.GetLength(0); r++)
+{
+    int total = 0;
+    ⟦for (int c = 0; c < m.GetLength(1); c++)
+        total += m[r, c];⟧// add every column of row r⟧
+    Console.WriteLine($"row {r}: {total}");
+}
+@L20 Jagged marks
+Each student has a different number of marks. Print the average of each student.
+? marks[i] is an int[]. It has its own Length.
+---
+int[][] marks = { new[] { 80, 90 }, new[] { 50, 60, 70 }, new[] { 100 } };
+for (int i = 0; i < marks.Length; i++)
+{
+    double avg = ⟦marks[i].Average()⟧0⟧;
+    Console.WriteLine($"student {i + 1}: {marks[i].Length} marks, average {avg}");
+}
+=== cv09
+@L5 Area of a rectangle
+Write the method Area so that it returns width times height.
+? A method with a result needs return.
+---
+Console.WriteLine(Area(4, 5));
+Console.WriteLine(Area(2.5, 2));
+
+static double Area(double width, double height)
+{
+    ⟦return width * height;⟧return 0;⟧
+}
+@L10 Swap with ref
+Write Swap so that x and y really change places.
+? Both the method and the call need the word ref.
+---
+int x = 1, y = 2;
+Swap(ref x, ref y);
+Console.WriteLine($"x={x} y={y}");
+
+static void Swap(ref int a, ref int b)
+{
+    ⟦int temp = a;
+    a = b;
+    b = temp;⟧// change a and b⟧
+}
+@L11 Two answers with out
+Write Divide so that it gives the quotient and the remainder back through out parameters.
+? Every out parameter must get a value before the method ends.
+---
+Divide(17, 5, out int q, out int r);
+Console.WriteLine($"17 = 5 x {q} + {r}");
+
+static void Divide(int a, int b, out int quotient, out int remainder)
+{
+    quotient = ⟦a / b⟧0⟧;
+    remainder = ⟦a % b⟧0⟧;
+}
+@L18 Any number of values
+Write Total with params so that it can add any number of ints.
+? static int Total(params int[] numbers)
+---
+Console.WriteLine(Total(1, 2, 3));
+Console.WriteLine(Total(10));
+Console.WriteLine(Total());
+
+static int Total(params int[] numbers)
+{
+    ⟦int sum = 0;
+    foreach (int n in numbers) sum += n;
+    return sum;⟧return 0;⟧
+}
+@L21 Recursion: sum of digits
+Write DigitSum with recursion. 472 gives 4 + 7 + 2 = 13.
+? The last digit is n % 10. The rest is n / 10. Stop when n is below 10.
+---
+Console.WriteLine(DigitSum(472));
+Console.WriteLine(DigitSum(9));
+
+static int DigitSum(int n)
+{
+    ⟦if (n < 10) return n;
+    return n % 10 + DigitSum(n / 10);⟧return 0;⟧
+}
+@L26 Return two values in a tuple
+Write MinMax so that it returns the smallest and the biggest number together.
+? return (numbers.Min(), numbers.Max());
+---
+var (low, high) = MinMax(new[] { 8, 3, 15, 6 });
+Console.WriteLine($"{low} to {high}");
+
+static (int min, int max) MinMax(int[] numbers)
+{
+    return ⟦(numbers.Min(), numbers.Max())⟧(0, 0)⟧;
+}
+=== cv10
+@L3 Catch the new string
+The code prints the old name because string methods return a new string. Fix it.
+? Store the result: name = name.ToUpper();
+---
+string name = "asha";
+⟦name = name.ToUpper();⟧name.ToUpper();⟧
+Console.WriteLine(name);
+@L9 First names only
+Split the full names and print only the first names, joined with " & ".
+? full.Split(' ')[0] is the first word.
+---
+string[] people = { "Asha Jain", "Ravi Kumar", "Meena Shah" };
+var first = people.Select(p => ⟦p.Split(' ')[0]⟧p⟧);
+Console.WriteLine(string.Join(" & ", first));
+@L10 Clean the text
+Remove the spaces at both ends, change "-" to " ", and fill the left side with dots up to 12 places.
+? Trim, Replace, PadLeft can be chained.
+---
+string raw = "  blue-pen  ";
+string clean = ⟦raw.Trim().Replace("-", " ").PadLeft(12, '.')⟧raw⟧;
+Console.WriteLine($"[{clean}]");
+@L13 Compare without caring about capitals
+Count how many answers mean yes, whatever the capital letters are.
+? string.Equals(a, b, StringComparison.OrdinalIgnoreCase)
+---
+string[] answers = { "yes", "YES", "no", "Yes", "yep" };
+int count = answers.Count(a => ⟦string.Equals(a, "yes", StringComparison.OrdinalIgnoreCase)⟧a == "yes"⟧);
+Console.WriteLine($"{count} yes");
+@L21 Palindrome
+Print whether each word reads the same from both ends. Ignore capital letters.
+? Compare the word with its reverse, or walk from both ends to the middle.
+---
+foreach (string word in new[] { "Level", "Radar", "Pencil" })
+{
+    ⟦string w = word.ToLower();
+    bool same = w == new string(w.Reverse().ToArray());⟧bool same = false;⟧
+    Console.WriteLine($"{word}: {same}");
+}
+@L24 First letter that comes once
+Find the first letter that appears only one time in the word.
+? word.First(c => word.Count(x => x == c) == 1)
+---
+string word = "swiss";
+char once = ⟦word.First(c => word.Count(x => x == c) == 1)⟧word[0]⟧;
+Console.WriteLine($"First unique letter in {word}: {once}");

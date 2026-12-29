@@ -1,0 +1,1045 @@
+=== csb01
+@S1 Your first program
+Print two lines: Hello C# and My name is Asha.
+? Console.WriteLine("...") prints one line.
+---
+⟦Console.WriteLine("Hello C#");
+Console.WriteLine("My name is Asha");⟧// print the two lines⟧
+Console.WriteLine("end");
+@S2 Which .NET is running?
+Print the big version number of .NET that runs your code.
+? Environment.Version.Major
+---
+Console.WriteLine($"I run on .NET {⟦Environment.Version.Major⟧0⟧}");
+@S3 The classic form
+Write the same program with a class and a Main method.
+? static void Main() is where the program starts.
+---
+class Program
+{
+    static void Main()
+    {
+        ⟦Console.WriteLine("Main is the door of the program");⟧// print: Main is the door of the program⟧
+        Console.WriteLine("bye");
+    }
+}
+=== csb02
+@S1 Fix the mistakes
+The compiler finds three mistakes. Read the messages, then repair the code.
+? Look for a missing ; a missing " and the word console with a small c.
+---
+⟦Console.WriteLine("one");
+Console.WriteLine("two");
+Console.WriteLine("three");⟧Console.WriteLine("one")
+Console.WriteLine("two);
+console.WriteLine("three");⟧
+@S2 Use the arguments
+dotnet run can send words to the program. Print how many came in and the first one.
+? args.Length and args[0]
+---
+string[] words = { "blue", "green" }; // like: dotnet run blue green
+Console.WriteLine($"{⟦words.Length⟧0⟧} words, first: {⟦words[0]⟧""⟧}");
+@S3 Find the bug like a debugger
+The total should be 6. Print i and total in every round, find the bug and fix it.
+? The loop stops one step too early.
+---
+int total = 0;
+for (int i = 1; i ⟦<=⟧<⟧ 3; i++)
+    total += i;
+Console.WriteLine($"total {total}");
+=== csb03
+@S1 Labelled boxes
+Make variables for a name, an age and a price, and print them.
+? string, int and double (or decimal for money).
+---
+⟦string name = "Asha";
+int age = 21;
+decimal price = 49.50m;⟧string name = "";
+int age = 0;
+decimal price = 0;⟧
+Console.WriteLine($"{name}, {age}, {price}");
+@S2 The right number type
+World population is 8 200 000 000. It does not fit into an int. Choose the right type.
+? long holds very big whole numbers.
+---
+⟦long people = 8_200_000_000;⟧int people = int.MaxValue;⟧
+Console.WriteLine(people);
+@S3 Money needs decimal
+0.1 + 0.2 is not exactly 0.3 with double. Use decimal so that it prints True.
+? Write 0.1m and 0.2m.
+---
+Console.WriteLine(⟦0.1m + 0.2m == 0.3m⟧0.1 + 0.2 == 0.3⟧);
+@S4 A constant
+Make VAT a constant of 18 and print the price with VAT for 200.
+? const int Vat = 18;
+---
+const int Vat = ⟦18⟧0⟧;
+int price = 200;
+Console.WriteLine(⟦price + price * Vat / 100⟧price⟧);
+@S5 Smallest and biggest
+Print the smallest and biggest value of byte and short.
+? byte.MinValue, byte.MaxValue
+---
+Console.WriteLine($"byte {⟦byte.MinValue} to {byte.MaxValue⟧0⟧}");
+Console.WriteLine($"short {⟦short.MinValue} to {short.MaxValue⟧0⟧}");
+=== csa02
+@S1 पहला thread
+एक नया Thread बनाओ जो "worker" print करे, फिर उसका इंतज़ार करके "main" print करो।
+? t.Start(); फिर t.Join();
+---
+⟦var t = new Thread(() => Console.WriteLine("worker"));
+t.Start();
+t.Join();⟧// thread बनाओ, Start और Join करो⟧
+Console.WriteLine("main");
+@S2 Thread को data दो
+तीन threads को 1, 2, 3 दो। हर thread अपना number जोड़े। Total 6 आना चाहिए।
+? int copy = i; और Interlocked.Add(ref total, copy);
+---
+int total = 0;
+var list = new List<Thread>();
+for (int i = 1; i <= 3; i++)
+{
+    int copy = i;
+    var t = new Thread(() => ⟦Interlocked.Add(ref total, copy)⟧Interlocked.Add(ref total, 0)⟧);
+    list.Add(t);
+    t.Start();
+}
+foreach (var t in list) t.Join();
+Console.WriteLine($"total {total}");
+@S3 lock से एक बार में एक
+दो threads list में add करते हैं। lock लगाओ ताकि गिनती ठीक 20000 आए।
+? lock (gate) list.Add(i);
+---
+var gate = new object();
+var list = new List<int>();
+Parallel.Invoke(Add, Add);
+Console.WriteLine(list.Count);
+
+void Add()
+{
+    for (int i = 0; i < 10_000; i++)
+        ⟦lock (gate) list.Add(i);⟧if (i % 2 == 0) lock (gate) list.Add(i);⟧
+}
+=== csa03
+@S1 A job for the pool
+Give the job to the thread pool and wait for its signal.
+? ThreadPool.QueueUserWorkItem(_ => { ...; done.Set(); });
+---
+using var done = new ManualResetEventSlim();
+bool pool = false;
+⟦ThreadPool.QueueUserWorkItem(_ => { pool = Thread.CurrentThread.IsThreadPoolThread; done.Set(); });
+done.Wait();⟧// queue the job and wait⟧
+Console.WriteLine($"ran on a pool thread: {pool}");
+@S2 Send data to the job
+Pass the name as the state of the job and read it inside.
+? ThreadPool.QueueUserWorkItem(s => ..., "Asha");
+---
+using var done = new CountdownEvent(1);
+ThreadPool.QueueUserWorkItem(state => { Console.WriteLine($"Hello {⟦state⟧"?"⟧}"); done.Signal(); }, "Asha");
+done.Wait();
+@S3 Join with a time limit
+Wait at most 100 ms for the slow thread and say if it finished.
+? bool ok = t.Join(100);
+---
+var t = new Thread(() => Thread.Sleep(600));
+t.Start();
+bool ok = ⟦t.Join(100)⟧true⟧;
+Console.WriteLine(ok ? "finished" : "still working");
+=== cl09
+@S1 let keeps a middle result
+Give the words with more than 4 letters, in capitals, and use let for the length.
+? let len = w.Length
+---
+string[] words = { "pen", "pencil", "book", "eraser" };
+var q = from w in words
+        ⟦let len = w.Length
+        where len > 4
+        select $"{w.ToUpper()} ({len})"⟧select w⟧;
+foreach (string s in q) Console.WriteLine(s);
+@S2 Shape new objects
+Make an anonymous object with Name and Total for each order.
+? new { o.Name, Total = o.Price * o.Count }
+---
+var orders = new[] { (Name: "Pen", Price: 10, Count: 3), (Name: "Bag", Price: 900, Count: 1) };
+var q = orders.Select(o => new { o.Name, Total = ⟦o.Price * o.Count⟧0⟧ });
+foreach (var x in q) Console.WriteLine(x);
+@S3 Flatten and count
+Count all the items of all orders.
+? SelectMany(o => o).Count()
+---
+var orders = new[] { new[] { "pen", "clip" }, new[] { "bag" }, new string[0] };
+Console.WriteLine(⟦orders.SelectMany(o => o).Count()⟧0⟧);
+=== cl11
+@S1 Two worlds: IEnumerable and IQueryable
+Turn the list into an IQueryable and print the expression that it would send to a database.
+? list.AsQueryable().Where(n => n > 2).Expression
+---
+var list = new List<int> { 1, 2, 3 };
+var q = ⟦list.AsQueryable().Where(n => n > 2)⟧list.AsQueryable()⟧;
+Console.WriteLine(((System.Linq.Expressions.MethodCallExpression)⟦q.Expression⟧list.AsQueryable().Skip(0).Expression⟧).Method.Name);
+Console.WriteLine(string.Join(" ", q));
+=== cl15
+@S1 Loop by hand
+Do the work of foreach yourself with an enumerator.
+? while (e.MoveNext()) Console.WriteLine(e.Current);
+---
+var names = new List<string> { "Asha", "Ravi" };
+using var e = names.GetEnumerator();
+⟦while (e.MoveNext()) Console.WriteLine(e.Current);⟧// MoveNext and Current⟧
+Console.WriteLine("end");
+@S2 Your own enumerator
+Finish MoveNext so that it counts from 1 to max.
+? return ++Current <= max;
+---
+var c = new Counter(3);
+while (c.MoveNext()) Console.WriteLine(c.Current);
+
+class Counter(int max)
+{
+    public int Current { get; private set; }
+    public bool MoveNext() => ⟦++Current <= max⟧false⟧;
+}
+@S3 The first two
+Print only the first two values, although there are more.
+? Call MoveNext two times.
+---
+IEnumerator<int> e = Enumerable.Range(10, 100).GetEnumerator();
+for (int i = 0; ⟦i < 2 && e.MoveNext()⟧i < 1 && e.MoveNext()⟧; i++) Console.WriteLine(e.Current);
+=== cl16
+@S1 A class you can loop over
+Make Week work in foreach.
+? public IEnumerator<string> GetEnumerator() with yield return, or return the list's enumerator.
+---
+foreach (string d in new Week()) Console.Write($"{d} ");
+Console.WriteLine();
+
+class Week : IEnumerable<string>
+{
+    private readonly string[] days = { "Mon", "Tue", "Wed" };
+    public IEnumerator<string> GetEnumerator()
+    {
+        ⟦foreach (string d in days) yield return d;⟧yield break;⟧
+    }
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+}
+@S2 Lazy or not?
+Print start before the numbers are made. The method must be lazy.
+? Use yield return instead of building a list.
+---
+var q = Make();
+Console.WriteLine("start");
+Console.WriteLine(q.Sum());
+
+static IEnumerable<int> Make()
+{
+    ⟦Console.WriteLine("making");
+    yield return 1;
+    yield return 2;⟧Console.WriteLine("making");
+    return new List<int> { 1, 2 };⟧
+}
+@S3 One parameter for all collections
+Write Longest so that it takes a list, an array or a query.
+? static string Longest(IEnumerable<string> words)
+---
+Console.WriteLine(Longest(new[] { "a", "abc", "ab" }));
+Console.WriteLine(Longest(new List<string> { "tea", "coffee" }));
+
+static string Longest(IEnumerable<string> words) => ⟦words.MaxBy(w => w.Length)⟧words.First()⟧;
+=== cd02
+@S1 Read all pages
+Follow the token from page to page until it is null, and print all names.
+? do { ... token = page.Next; } while (token != null);
+---
+string token = null;
+var all = new List<string>();
+⟦do
+{
+    var page = GetPage(token);
+    all.AddRange(page.Names);
+    token = page.Next;
+} while (token != null);⟧var page = GetPage(token);
+all.AddRange(page.Names); // only the first page⟧
+Console.WriteLine(string.Join(" ", all));
+
+static (string[] Names, string Next) GetPage(string token) => token switch
+{
+    null => (new[] { "Asha", "Ravi" }, "p2"),
+    "p2" => (new[] { "Meena" }, "p3"),
+    _ => (new[] { "Neel" }, null),
+};
+@S2 Make a token
+The token says where the next page starts. Give 2 items and the next token, or null at the end.
+? int start = token == null ? 0 : int.Parse(token);
+---
+string token = null;
+do { var r = Page(token); Console.WriteLine($"{string.Join(",", r.Items)} next={r.Next ?? "none"}"); token = r.Next; } while (token != null);
+
+static (int[] Items, string Next) Page(string token)
+{
+    int[] data = { 1, 2, 3, 4, 5 };
+    int start = ⟦token == null ? 0 : int.Parse(token)⟧4⟧;
+    int next = start + 2;
+    return (data.Skip(start).Take(2).ToArray(), next < data.Length ? next.ToString() : null);
+}
+=== cd05
+@S1 Ask for what you need
+Shop makes its own mailer. Take the mailer in the constructor.
+? class Shop(IMailer mailer)
+---
+new Shop(new ScreenMailer()).Sell("pen");
+
+interface IMailer { void Send(string t); }
+class ScreenMailer : IMailer { public void Send(string t) => Console.WriteLine($"mail: {t}"); }
+class Shop(IMailer mailer)
+{
+    public void Sell(string item) => ⟦mailer.Send($"{item} sold")⟧Console.WriteLine("?")⟧;
+}
+@S2 Swap without touching
+Use a second mailer that writes in capitals. Shop must not change.
+? class LoudMailer : IMailer
+---
+foreach (IMailer m in new IMailer[] { new Normal(), new Loud() }) new Shop(m).Sell();
+
+interface IMailer { void Send(string t); }
+class Normal : IMailer { public void Send(string t) => Console.WriteLine(t); }
+class Loud : IMailer { public void Send(string t) => ⟦Console.WriteLine(t.ToUpper())⟧Console.WriteLine(t)⟧; }
+class Shop(IMailer mailer) { public void Sell() => mailer.Send("one pen sold"); }
+@S3 Many services of one kind
+Send the message to every notifier that was registered.
+? foreach (var n in all) n.Send(text);
+---
+var hub = new Hub(new INotify[] { new Sms(), new Mail() });
+hub.Tell("exam on Monday");
+
+interface INotify { void Send(string t); }
+class Sms : INotify { public void Send(string t) => Console.WriteLine($"sms: {t}"); }
+class Mail : INotify { public void Send(string t) => Console.WriteLine($"mail: {t}"); }
+class Hub(IEnumerable<INotify> all) { public void Tell(string text) { ⟦foreach (var n in all) n.Send(text);⟧all.First().Send(text);⟧ } }
+=== cd06
+@S1 Transient, scoped, singleton
+Write the three rules: always new, one per scope, one for ever.
+? Keep scoped objects in the scope and the singleton in a static field.
+---
+var s1 = new Scope(); var s2 = new Scope();
+Console.WriteLine($"transient: {s1.Transient() == s1.Transient()}");
+Console.WriteLine($"scoped, same scope: {s1.Scoped() == s1.Scoped()}");
+Console.WriteLine($"scoped, other scope: {s1.Scoped() == s2.Scoped()}");
+Console.WriteLine($"singleton: {s1.Singleton() == s2.Singleton()}");
+
+class Scope
+{
+    private static object one;
+    private object mine;
+    public object Transient() => new object();
+    public object Scoped() => ⟦mine ??= new object()⟧new object()⟧;
+    public object Singleton() => ⟦one ??= new object()⟧new object()⟧;
+}
+@S2 Clean up at the end of a scope
+Dispose every object that the scope made, the newest first.
+? Keep a Stack<IDisposable> and Pop until it is empty.
+---
+using (var scope = new Scope()) { scope.Make("db"); scope.Make("file"); Console.WriteLine("work"); }
+
+class Res(string name) : IDisposable { public void Dispose() => Console.WriteLine($"close {name}"); }
+class Scope : IDisposable
+{
+    private readonly Stack<IDisposable> made = new();
+    public Res Make(string n) { var r = new Res(n); made.Push(r); return r; }
+    public void Dispose() { ⟦while (made.Count > 0) made.Pop().Dispose();⟧/* dispose all */⟧ }
+}
+=== ct08
+@S1 Lock the counter
+Two threads count up. Lock the update so that the total is exactly 200000.
+? lock (gate) counter++;
+---
+object gate = new();
+int counter = 0;
+void Work() { for (int i = 0; i < 100_000; i++) ⟦lock (gate) counter++;⟧{ int c = counter; Thread.Yield(); counter = c + 1; if (i > 2000) break; }⟧ }
+var a = new Thread(Work); var b = new Thread(Work);
+a.Start(); b.Start(); a.Join(); b.Join();
+Console.WriteLine(counter);
+@S2 Do not wait forever
+Try for 100 ms to enter. Print busy when the lock is taken.
+? Monitor.TryEnter(gate, 100)
+---
+object gate = new();
+var holder = new Thread(() => { lock (gate) Thread.Sleep(800); });
+holder.Start();
+Thread.Sleep(100);
+⟦bool got = Monitor.TryEnter(gate, 100);⟧bool got = true;⟧
+Console.WriteLine(got ? "I am in" : "busy");
+holder.Join();
+@S3 Wait and Pulse
+The cook puts the food on the table. The guest must wait until it is there.
+? while (food == null) Monitor.Wait(gate); and Monitor.Pulse(gate);
+---
+object gate = new();
+string food = null;
+var guest = new Thread(() =>
+{
+    lock (gate)
+    {
+        ⟦while (food == null) Monitor.Wait(gate);⟧// wait until food is there⟧
+        Console.WriteLine($"guest eats {food}");
+    }
+});
+guest.Start();
+Thread.Sleep(100);
+lock (gate) { food = "dal"; Monitor.Pulse(gate); }
+guest.Join();
+=== ct14
+@S1 Atomic maximum
+Many threads report a number. Keep the biggest one with CompareExchange.
+? Read the old value, stop when yours is not bigger, otherwise try to swap and repeat.
+---
+int best = 0;
+Parallel.For(0, 1000, i => Report(i));
+Console.WriteLine(best);
+
+void Report(int value)
+{
+    ⟦int old;
+    do
+    {
+        old = Volatile.Read(ref best);
+        if (value <= old) return;
+    } while (Interlocked.CompareExchange(ref best, value, old) != old);⟧if (value < 500) best = value;⟧
+}
+@S2 Add a big number safely
+Add i for every i from 1 to 1000 in parallel with Interlocked.Add.
+? Interlocked.Add(ref sum, i);
+---
+long sum = 0;
+Parallel.For(1, 1001, i => ⟦Interlocked.Add(ref sum, i)⟧Interlocked.Add(ref sum, 1)⟧);
+Console.WriteLine(sum);
+=== ca02
+@S1 Before and after await
+Put the lines in this order: start, waiting, got 5, end.
+? Start the task first, print waiting, then await it.
+---
+Console.WriteLine("start");
+⟦var t = GetAsync();
+Console.WriteLine("waiting");
+Console.WriteLine($"got {await t}");⟧Console.WriteLine($"got {await GetAsync()}");
+Console.WriteLine("waiting");⟧
+Console.WriteLine("end");
+
+static async Task<int> GetAsync() { await Task.Delay(100); return 5; }
+@S2 Await your own type
+Make seconds awaitable, so that await 0.1.Seconds() works.
+? TimeSpan has no GetAwaiter. Add an extension method that returns Task.Delay(t).GetAwaiter().
+---
+var sw = System.Diagnostics.Stopwatch.StartNew();
+await TimeSpan.FromMilliseconds(300);
+Console.WriteLine(sw.ElapsedMilliseconds >= 250 ? "waited" : "did not wait");
+
+static class AwaitHelp
+{
+    public static System.Runtime.CompilerServices.TaskAwaiter GetAwaiter(this TimeSpan t) => ⟦Task.Delay(t).GetAwaiter()⟧Task.CompletedTask.GetAwaiter()⟧;
+}
+@S3 The fast path
+Return the cached value without waiting when it is there.
+? if (cache is int v) return v;
+---
+int? cache = null;
+int loads = 0;
+Console.WriteLine(await GetAsync());
+Console.WriteLine(await GetAsync());
+Console.WriteLine($"loaded {loads} time(s)");
+
+async Task<int> GetAsync()
+{
+    ⟦if (cache is int v) return v;⟧// use the cache⟧
+    await Task.Delay(50);
+    loads++;
+    cache = 42;
+    return 42;
+}
+=== ca03
+@S1 One step for each await
+Finish CookAsync so that the steps run in this order.
+? await each step before you start the next one.
+---
+await CookAsync();
+
+static async Task CookAsync()
+{
+    ⟦await Step("wash");
+    await Step("cut");
+    await Step("cook");⟧// steps: wash, cut, cook⟧
+    Console.WriteLine("ready");
+}
+static async Task Step(string s) { await Task.Delay(30); Console.WriteLine(s); }
+@S2 Return Task directly
+A method with one await at the end can just return the task. Write Forward like that.
+? static Task<int> Forward() => LoadAsync();
+---
+Console.WriteLine(await Forward());
+
+static Task<int> Forward() => ⟦LoadAsync()⟧Task.FromResult(0)⟧;
+static async Task<int> LoadAsync() { await Task.Delay(20); return 7; }
+=== ca10
+@S1 A stream with a filter
+Write the async iterator EvenAsync that passes only even numbers on.
+? await foreach (int n in source) if (n % 2 == 0) yield return n;
+---
+await foreach (int n in EvenAsync(CountAsync(6))) Console.WriteLine(n);
+Console.WriteLine("done");
+
+static async IAsyncEnumerable<int> CountAsync(int max) { for (int i = 1; i <= max; i++) { await Task.Yield(); yield return i; } }
+static async IAsyncEnumerable<int> EvenAsync(IAsyncEnumerable<int> source)
+{
+    ⟦await foreach (int n in source)
+        if (n % 2 == 0) yield return n;⟧await Task.Yield();
+    yield break;⟧
+}
+@S2 Collect a stream
+Put all values of the stream into a list.
+? list.Add(n) inside await foreach
+---
+var list = new List<int>();
+⟦await foreach (int n in SquaresAsync()) list.Add(n);⟧// fill the list⟧
+Console.WriteLine($"{list.Count} values: {string.Join(" ", list)}");
+
+static async IAsyncEnumerable<int> SquaresAsync() { for (int i = 1; i <= 4; i++) { await Task.Delay(5); yield return i * i; } }
+=== ca19
+@S1 No context in a console app
+Print if there is a SynchronizationContext here.
+? SynchronizationContext.Current is null in a console app.
+---
+Console.WriteLine(⟦SynchronizationContext.Current == null⟧false⟧ ? "no context" : "there is a context");
+=== cm05
+@S1 Count the queries
+The loop sends one query for each customer. Send only two queries in total.
+? Load all orders once, then group them with ToLookup.
+---
+var db = new Db();
+var customers = db.Customers();
+⟦var orders = db.AllOrders().ToLookup(o => o.CustomerId);
+foreach (int c in customers) Console.WriteLine($"customer {c}: {orders[c].Sum(o => o.Amount)}");⟧foreach (int c in customers) Console.WriteLine($"customer {c}: {db.OrdersOf(c).Sum(o => o.Amount)}");⟧
+Console.WriteLine($"queries: {db.Count}");
+
+class Db
+{
+    public int Count;
+    private readonly (int CustomerId, int Amount)[] rows = { (1, 50), (2, 20), (1, 30) };
+    public int[] Customers() { Count++; return new[] { 1, 2, 3 }; }
+    public (int CustomerId, int Amount)[] AllOrders() { Count++; return rows; }
+    public (int CustomerId, int Amount)[] OrdersOf(int id) { Count++; return rows.Where(r => r.CustomerId == id).ToArray(); }
+}
+@S2 Take only what you need
+Select only the names, not the big photos.
+? rows.Select(r => r.Name)
+---
+var rows = new[] { (Name: "Asha", Photo: new byte[1000]), (Name: "Ravi", Photo: new byte[1000]) };
+var names = rows.Select(r => ⟦r.Name⟧$"{r.Name} + {r.Photo.Length} bytes"⟧);
+Console.WriteLine(string.Join(", ", names));
+=== cm06
+@S1 Prepare once, use often
+Compiling a query costs time. Compile it once and use it for every id.
+? Move Compile() out of the loop.
+---
+int compiled = 0;
+⟦var find = Compile();
+foreach (int id in new[] { 1, 2, 3 }) Console.WriteLine(find(id));⟧foreach (int id in new[] { 1, 2, 3 }) Console.WriteLine(Compile()(id));⟧
+Console.WriteLine($"compiled {compiled} time(s)");
+
+Func<int, string> Compile() { compiled++; return id => $"book {id}"; }
+=== cm07
+@S1 Save in groups
+Save the rows in groups of 100 and count how often you save.
+? foreach (var group in rows.Chunk(100)) Save(group);
+---
+int saves = 0;
+var rows = Enumerable.Range(1, 250).ToArray();
+⟦foreach (var group in rows.Chunk(100)) Save(group);⟧foreach (int r in rows) Save(new[] { r });⟧
+Console.WriteLine($"saved with {saves} calls");
+
+void Save(int[] group) => saves++;
+@S2 Change many at once
+Raise all prices below 100 by 10 in one statement, like ExecuteUpdate does.
+? Build the new list with Select.
+---
+int[] prices = { 50, 200, 90 };
+int[] result = ⟦prices.Select(p => p < 100 ? p + 10 : p).ToArray()⟧prices⟧;
+Console.WriteLine(string.Join(" ", result));
+=== cm08
+@S1 Tracked or not
+The tracker keeps a copy of every row that may be changed. For reading only, do not track.
+? Load(track: false)
+---
+var ctx = new Context();
+var list = ctx.Load(⟦track: false⟧track: true⟧);
+Console.WriteLine($"{list.Count} rows, {ctx.Tracked} tracked");
+
+class Context
+{
+    public int Tracked;
+    public List<int> Load(bool track) { var r = Enumerable.Range(1, 5).ToList(); if (track) Tracked += r.Count; return r; }
+}
+=== cm09
+@S1 What will be saved?
+The context remembers Added and Changed. Write SaveChanges: print both counts and then reset them.
+? Print first, then set both to 0.
+---
+var db = new Context();
+db.Add("Pen"); db.Add("Bag"); db.Update("Book");
+db.SaveChanges();
+db.SaveChanges();
+
+class Context
+{
+    private int added, changed;
+    public void Add(string s) => added++;
+    public void Update(string s) => changed++;
+    public void SaveChanges()
+    {
+        Console.WriteLine($"{added} added, {changed} changed");
+        ⟦added = 0;
+        changed = 0;⟧// start again from zero⟧
+    }
+}
+@S2 Include the children
+Print each author with the books.
+? books.Where(b => b.AuthorId == a.Id)
+---
+var authors = new[] { (Id: 1, Name: "Premchand"), (Id: 2, Name: "Tagore") };
+var books = new[] { (AuthorId: 1, Title: "Godan"), (AuthorId: 2, Title: "Gitanjali"), (AuthorId: 1, Title: "Gaban") };
+foreach (var a in authors)
+    Console.WriteLine($"{a.Name}: {string.Join(", ", ⟦books.Where(b => b.AuthorId == a.Id).Select(b => b.Title)⟧books.Take(0).Select(b => b.Title)⟧)}");
+=== cp02
+@S1 Quick check: Func
+Make a Func that adds two ints.
+? Func<int, int, int> add = (a, b) => a + b;
+---
+Func<int, int, int> add = ⟦(a, b) => a + b⟧(a, b) => 0⟧;
+Console.WriteLine(add(2, 5));
+@S2 Quick check: multicast
+Call both methods with one delegate.
+? d += Two;
+---
+Action d = One;
+⟦d += Two;⟧// add Two⟧
+d();
+static void One() => Console.WriteLine("one");
+static void Two() => Console.WriteLine("two");
+@S3 Quick check: event
+Raise the event safely.
+? Done?.Invoke(this, EventArgs.Empty);
+---
+var j = new Job();
+j.Run();
+j.Done += (s, e) => Console.WriteLine("finished");
+j.Run();
+class Job { public event EventHandler Done; public void Run() { Console.WriteLine("run"); ⟦Done?.Invoke(this, EventArgs.Empty);⟧/* raise Done */⟧ } }
+=== cp03
+@S1 Quick check: Span
+Add the middle three numbers without copying them.
+? data.AsSpan(1, 3)
+---
+int[] data = { 1, 2, 3, 4, 5 };
+int sum = 0;
+foreach (int n in ⟦data.AsSpan(1, 3)⟧data.AsSpan()⟧) sum += n;
+Console.WriteLine(sum);
+@S2 Quick check: using
+Close the file reader automatically.
+? using var r = new R();
+---
+{
+    ⟦using ⟧⟧var r = new R();
+    Console.WriteLine("read");
+}
+class R : IDisposable { public void Dispose() => Console.WriteLine("closed"); }
+=== cp04
+@S1 Quick check: Interlocked
+Count to 10000 from many threads.
+? Interlocked.Increment(ref n)
+---
+int n = 0;
+Parallel.For(0, 10_000, i => { ⟦Interlocked.Increment(ref n);⟧if (i % 2 == 0) Interlocked.Increment(ref n);⟧ });
+Console.WriteLine(n);
+@S2 Quick check: SemaphoreSlim with async
+Protect the shared list with a SemaphoreSlim(1, 1).
+? await gate.WaitAsync(); try { ... } finally { gate.Release(); }
+---
+var gate = new SemaphoreSlim(1, 1);
+var list = new List<int>();
+await Task.WhenAll(Enumerable.Range(1, 50).Select(async i =>
+{
+    await Task.Yield();
+    ⟦await gate.WaitAsync();
+    try { list.Add(i); }
+    finally { gate.Release(); }⟧if (i < 0) list.Add(i);⟧
+}));
+Console.WriteLine(list.Count);
+=== cp05
+@S1 Quick check: constructor injection
+Give the logger to the service from outside.
+? class Service(ILog log)
+---
+new Service(new ConsoleLog()).Run();
+interface ILog { void Write(string s); }
+class ConsoleLog : ILog { public void Write(string s) => Console.WriteLine($"log: {s}"); }
+class Service(ILog log) { public void Run() => ⟦log.Write("running")⟧log.Write("?")⟧; }
+=== cp06
+@S1 Quick check: background thread
+A background thread does not keep the program alive. Make this one a background thread.
+? t.IsBackground = true;
+---
+var t = new Thread(() => { Thread.Sleep(1500); Console.WriteLine("I should not be seen"); });
+⟦t.IsBackground = true;⟧// make it a background thread⟧
+t.Start();
+Console.WriteLine("main ends");
+@S2 Quick check: Join
+Make sure that worker comes before main.
+? t.Join();
+---
+var t = new Thread(() => { Thread.Sleep(200); Console.WriteLine("worker"); });
+t.Start();
+⟦t.Join();⟧// wait for t⟧
+Console.WriteLine("main");
+=== cp07
+@S1 Quick check: WhenAll
+Add the results of three tasks.
+? (await Task.WhenAll(tasks)).Sum()
+---
+var tasks = new[] { 1, 2, 3 }.Select(async n => { await Task.Delay(20); return n * 10; });
+int sum = ⟦(await Task.WhenAll(tasks)).Sum()⟧0⟧;
+Console.WriteLine(sum);
+@S2 Quick check: catch in async code
+Catch the exception of the awaited task.
+? try { await BadAsync(); } catch (InvalidOperationException e) { ... }
+---
+⟦try { await BadAsync(); }
+catch (InvalidOperationException e) { Console.WriteLine($"caught: {e.Message}"); }⟧_ = BadAsync();⟧
+Console.WriteLine("go on");
+static async Task BadAsync() { await Task.Delay(10); throw new InvalidOperationException("no data"); }
+=== cp08
+@S1 Quick check: paging
+Give page 3 with 4 rows on a page.
+? OrderBy, Skip((page - 1) * size), Take(size)
+---
+var rows = Enumerable.Range(1, 20);
+int page = 3, size = 4;
+Console.WriteLine(string.Join(" ", rows.OrderBy(r => r).⟦Skip((page - 1) * size)⟧Skip(0)⟧.Take(size)));
+@S2 Quick check: Any or Count
+Stop at the first match. Any looks at 2 rows here, Count looks at all.
+? Rows().Any(r => r == 2)
+---
+int seen = 0;
+bool found = ⟦Rows().Any(r => r == 2)⟧Rows().Count(r => r == 2) > 0⟧;
+Console.WriteLine($"{found}, rows seen: {seen}");
+IEnumerable<int> Rows() { for (int i = 1; i <= 100; i++) { seen++; yield return i; } }
+=== cp09
+@S1 Quick check: which came first?
+Print the name of the faster task.
+? await await Task.WhenAny(a, b)
+---
+var a = Run("slow", 600);
+var b = Run("fast", 50);
+Console.WriteLine(⟦await await Task.WhenAny(a, b)⟧await a⟧);
+static async Task<string> Run(string n, int ms) { await Task.Delay(ms); return n; }
+@S2 Quick check: task states
+Print if the task has ended well, failed or was cancelled.
+? t.IsCanceled, t.IsFaulted, t.IsCompletedSuccessfully
+---
+foreach (var t in new Task[] { Task.CompletedTask, Task.FromException(new Exception()), Task.FromCanceled(new CancellationToken(true)) })
+    Console.WriteLine(⟦t.IsFaulted ? "failed" : t.IsCanceled ? "cancelled" : "ended well"⟧"?"⟧);
+=== cp10
+@S1 Quick check: capacity
+Give the list enough room at the start, so that it never has to grow.
+? new List<int>(1000)
+---
+var list = ⟦new List<int>(1000)⟧new List<int>()⟧;
+int first = list.Capacity;
+for (int i = 0; i < 1000; i++) list.Add(i);
+Console.WriteLine(first == list.Capacity ? "never had to grow" : "had to grow");
+=== cp12
+@S1 A calculator with a dictionary of functions
+Choose the function by its sign.
+? ops[sign](a, b)
+---
+var ops = new Dictionary<char, Func<int, int, int>>
+{
+    ['+'] = (a, b) => a + b,
+    ⟦['-'] = (a, b) => a - b,
+    ['*'] = (a, b) => a * b,⟧// add - and *⟧
+};
+foreach (char sign in "+-*") Console.WriteLine($"8 {sign} 3 = {(ops.TryGetValue(sign, out var f) ? f(8, 3) : "?")}");
+@S2 A temperature alarm
+Raise TooHot only when the temperature goes above 40.
+? if (value > 40) TooHot?.Invoke(value);
+---
+var s = new Sensor();
+s.TooHot += t => Console.WriteLine($"Alarm: {t}");
+foreach (int t in new[] { 35, 41, 39, 50 }) s.Read(t);
+class Sensor { public event Action<int> TooHot; public void Read(int value) { ⟦if (value > 40) ⟧⟧TooHot?.Invoke(value); } }
+@S3 Add up the results of a multicast delegate
+A multicast Func gives only the last result. Collect them all.
+? f.GetInvocationList().Cast<Func<int>>().Sum(g => g())
+---
+Func<int> f = () => 1;
+f += () => 2;
+f += () => 3;
+Console.WriteLine(⟦f.GetInvocationList().Cast<Func<int>>().Sum(g => g())⟧f()⟧);
+=== cp15
+@S1 Give the right class for the word
+Register payments by name and pick one at run time.
+? ways["upi"]().Pay(100);
+---
+var ways = new Dictionary<string, Func<IPay>> { ["card"] = () => new Card()⟦, ["upi"] = () => new Upi()⟧⟧ };
+foreach (string w in new[] { "card", "upi" })
+    if (ways.TryGetValue(w, out var make)) make().Pay(100); else Console.WriteLine($"{w} is not registered");
+interface IPay { void Pay(int a); }
+class Card : IPay { public void Pay(int a) => Console.WriteLine($"card {a}"); }
+class Upi : IPay { public void Pay(int a) => Console.WriteLine($"upi {a}"); }
+@S2 Wrap a service
+Add a cache around the slow service, without changing it.
+? if (!cache.TryGetValue(id, out var v)) cache[id] = v = inner.Get(id);
+---
+IBooks books = new Cached(new Slow());
+Console.WriteLine(books.Get(1)); Console.WriteLine(books.Get(1));
+interface IBooks { string Get(int id); }
+class Slow : IBooks { public string Get(int id) { Console.WriteLine("(slow work)"); return $"book {id}"; } }
+class Cached(IBooks inner) : IBooks
+{
+    private readonly Dictionary<int, string> cache = new();
+    public string Get(int id)
+    {
+        ⟦if (!cache.TryGetValue(id, out var v)) cache[id] = v = inner.Get(id);
+        return v;⟧return inner.Get(id);⟧
+    }
+}
+=== cp18
+@S1 Group and total like SQL
+Same as: SELECT City, SUM(Amount) GROUP BY City HAVING SUM(Amount) > 100.
+? GroupBy, Select, Where on the total
+---
+var rows = new[] { (City: "Indore", Amount: 80), (City: "Pune", Amount: 60), (City: "Indore", Amount: 70) };
+var q = ⟦rows.GroupBy(r => r.City).Select(g => (City: g.Key, Total: g.Sum(r => r.Amount))).Where(x => x.Total > 100)⟧rows.Select(r => (City: r.City, Total: r.Amount))⟧;
+foreach (var x in q) Console.WriteLine($"{x.City} {x.Total}");
+@S2 Soft delete
+Do not remove the row. Mark it and hide it from the list.
+? row.Deleted = true; and Where(r => !r.Deleted)
+---
+var t = new Table();
+t.Add("a"); t.Add("b"); t.Delete("a");
+Console.WriteLine($"visible {t.Visible.Count()}, stored {t.Rows.Count}");
+class Row { public string Name; public bool Deleted; }
+class Table
+{
+    public List<Row> Rows = new();
+    public void Add(string n) => Rows.Add(new Row { Name = n });
+    public void Delete(string n) { ⟦Rows.First(r => r.Name == n).Deleted = true;⟧Rows.RemoveAll(r => r.Name == n);⟧ }
+    public IEnumerable<Row> Visible => Rows.Where(r => !r.Deleted);
+}
+=== cp29
+@S1 Interview: reverse a text
+Reverse the text without Array.Reverse or LINQ.
+? Go from the last letter to the first and append.
+---
+Console.WriteLine(Reverse("interview"));
+static string Reverse(string s)
+{
+    var sb = new System.Text.StringBuilder();
+    ⟦for (int i = s.Length - 1; i >= 0; i--) sb.Append(s[i]);⟧// append the letters from the end⟧
+    return sb.ToString();
+}
+@S2 Interview: two numbers with a sum
+Return the positions of the two numbers that give the target, with one loop.
+? Keep the numbers that you have seen in a Dictionary: number -> position.
+---
+Console.WriteLine(string.Join(",", TwoSum(new[] { 2, 7, 11, 15 }, 26)));
+static int[] TwoSum(int[] a, int target)
+{
+    var seen = new Dictionary<int, int>();
+    for (int i = 0; i < a.Length; i++)
+    {
+        ⟦if (seen.TryGetValue(target - a[i], out int j)) return new[] { j, i };
+        seen[a[i]] = i;⟧// look for target - a[i], then remember a[i]⟧
+    }
+    return new[] { -1, -1 };
+}
+@S3 Interview: brackets
+Say if the brackets are closed in the right order.
+? Push an opening bracket, Pop and compare for a closing one.
+---
+foreach (string s in new[] { "([]{})", "(]", "((" }) Console.WriteLine($"{s} {Ok(s)}");
+static bool Ok(string s)
+{
+    var st = new Stack<char>();
+    foreach (char c in s)
+    {
+        ⟦if (c is '(' or '[' or '{') { st.Push(c); continue; }
+        if (st.Count == 0) return false;
+        char open = st.Pop();
+        if ((open, c) is not (('(', ')') or ('[', ']') or ('{', '}'))) return false;⟧// use the stack⟧
+    }
+    return st.Count == 0;
+}
+=== ch01
+@S1 Event की घंटी
+Doorbell दबने पर event raise करो ताकि दोनों लोग सुनें।
+? Pressed?.Invoke();
+---
+var d = new Doorbell();
+d.Pressed += () => Console.WriteLine("माँ ने सुना");
+d.Pressed += () => Console.WriteLine("भाई ने सुना");
+d.Press();
+Console.WriteLine("end");
+class Doorbell { public event Action Pressed; public void Press() { ⟦Pressed?.Invoke();⟧/* event raise करो */⟧ } }
+@S2 सुनना बंद करो
+पहली बार के बाद -= से unsubscribe करो। "beep" एक ही बार आना चाहिए।
+? t.Tick -= Beep;
+---
+var t = new Clock();
+t.Tick += Beep;
+t.Run();
+⟦t.Tick -= Beep;⟧// unsubscribe करो⟧
+t.Run();
+static void Beep() => Console.WriteLine("beep");
+class Clock { public event Action Tick; public void Run() => Tick?.Invoke(); }
+=== ch02
+@S1 Generic डिब्बा
+Box<T> लिखो जो किसी भी type की चीज़ रखे और वापस दे।
+? public T Item { get; } और constructor में Item = item;
+---
+Console.WriteLine(new Box<int>(5).Item + 1);
+Console.WriteLine(new Box<string>("आम").Item);
+class Box<T>(T item) { public T Item => ⟦item⟧default⟧; }
+@S2 सबसे बड़ा
+Max<T> लिखो जो int और string दोनों पर चले।
+? where T : IComparable<T> और a.CompareTo(b)
+---
+Console.WriteLine(Max(3, 8));
+Console.WriteLine(Max("kela", "aam"));
+static T Max<T>(T a, T b) where T : IComparable<T> => ⟦a.CompareTo(b) > 0 ? a : b⟧a⟧;
+=== ch03
+@S1 Filter और sort
+100 से ज़्यादा दाम वाली किताबें, दाम के क्रम में print करो (जैसे EF Core query)।
+? Where, फिर OrderBy
+---
+var books = new[] { (Name: "Gita", Price: 250), (Name: "Kosh", Price: 90), (Name: "Itihas", Price: 150) };
+var q = ⟦books.Where(b => b.Price > 100).OrderBy(b => b.Price)⟧books.Take(1)⟧;
+foreach (var b in q) Console.WriteLine($"{b.Name} {b.Price}");
+=== ch04
+@S1 yield से अपनी list
+Write Tables so that it gives the table of n: n, 2n, ... 5n.
+? yield return n * i;
+---
+Console.WriteLine(string.Join(" ", Table(7)));
+static IEnumerable<int> Table(int n)
+{
+    ⟦for (int i = 1; i <= 5; i++) yield return n * i;⟧yield break;⟧
+}
+@S2 Take stops the work
+Only 3 values should be made, although the source has 100.
+? Take(3) before the loop
+---
+int made = 0;
+foreach (int n in Source()⟦.Take(3)⟧⟧) { }
+Console.WriteLine($"made {made}");
+IEnumerable<int> Source() { for (int i = 0; i < 100; i++) { made++; yield return i; } }
+=== ch05
+@S1 Add filters step by step
+Add the city filter only when a city was given.
+? if (city != null) q = q.Where(p => p.City == city);
+---
+Console.WriteLine(Search(null)); Console.WriteLine(Search("Pune"));
+static int Search(string city)
+{
+    var people = new[] { (Name: "Asha", City: "Indore"), (Name: "Ravi", City: "Pune"), (Name: "Neel", City: "Pune") };
+    IQueryable<(string Name, string City)> q = people.AsQueryable();
+    ⟦if (city != null) q = q.Where(p => p.City == city);⟧// add the filter⟧
+    return q.Count();
+}
+@S2 See the query
+Print the names of the operators inside the expression, from the last to the first.
+? Walk with (MethodCallExpression)e and go to Arguments[0].
+---
+using System.Linq.Expressions;
+var q = new[] { 1, 2, 3 }.AsQueryable().Where(n => n > 1).OrderBy(n => n);
+Expression e = q.Expression;
+while (e is MethodCallExpression m) { Console.WriteLine(⟦m.Method.Name⟧"?"⟧); e = m.Arguments[0]; }
+=== ch06
+@S1 IQueryable जोड़ते जाओ
+पहले Where, फिर OrderByDescending जोड़ो। Query अंत में चलती है।
+? q = q.Where(...); q = q.OrderByDescending(...);
+---
+IQueryable<int> q = new[] { 4, 9, 1, 7 }.AsQueryable();
+⟦q = q.Where(n => n > 3);
+q = q.OrderByDescending(n => n);⟧// 3 से बड़े, बड़े से छोटे⟧
+Console.WriteLine(string.Join(" ", q));
+=== ch07
+@S1 Three steps in one chain
+Even numbers, squared, biggest first.
+? Where, Select, OrderByDescending
+---
+int[] n = { 1, 2, 3, 4, 5, 6 };
+Console.WriteLine(string.Join(" ", ⟦n.Where(x => x % 2 == 0).Select(x => x * x).OrderByDescending(x => x)⟧n⟧));
+@S2 Group by first letter
+Print each first letter with its words.
+? GroupBy(w => w[0])
+---
+string[] words = { "apple", "banana", "avocado", "blueberry", "cherry" };
+foreach (var g in words.GroupBy(w => ⟦w[0]⟧'?'⟧)) Console.WriteLine($"{g.Key}: {string.Join(", ", g)}");
+=== ch08
+@S1 lock लगाओ
+चार tasks एक ही bank balance बदलते हैं। अंत में 4000 आना चाहिए।
+? lock (gate) balance += 1;
+---
+object gate = new();
+int balance = 0;
+Parallel.For(0, 4, _ => { for (int i = 0; i < 1000; i++) ⟦lock (gate) balance += 1;⟧{ int b = balance; Thread.Yield(); balance = b + 1; if (i > 900) break; }⟧ });
+Console.WriteLine(balance);
+@S2 एक बार में दो
+SemaphoreSlim(2) से एक समय में सिर्फ़ 2 लोग अंदर जाएँ।
+? gate.Wait(); ... gate.Release();
+---
+var gate = new SemaphoreSlim(2);
+int inside = 0, most = 0;
+var ts = Enumerable.Range(1, 5).Select(i => new Thread(() =>
+{
+    ⟦gate.Wait();⟧// अंदर आने का इंतज़ार⟧
+    int now = Interlocked.Increment(ref inside);
+    lock (gate) most = Math.Max(most, now);
+    Thread.Sleep(80);
+    Interlocked.Decrement(ref inside);
+    ⟦gate.Release();⟧// जगह छोड़ो⟧
+})).ToList();
+ts.ForEach(t => t.Start()); ts.ForEach(t => t.Join());
+Console.WriteLine($"सबसे ज़्यादा: {most}");
+=== ch09
+@S1 await से result लो
+दोनों tasks साथ चलाओ और जोड़ print करो।
+? await Task.WhenAll(a, b)
+---
+Task<int> a = Get(20), b = Get(22);
+int[] r = ⟦await Task.WhenAll(a, b)⟧new[] { 0, 0 }⟧;
+Console.WriteLine(r.Sum());
+static async Task<int> Get(int n) { await Task.Delay(50); return n; }
+@S2 Error पकड़ो
+await वाली गलती को try और catch से पकड़ो।
+? catch (Exception e)
+---
+⟦try { await Bad(); }
+catch (Exception e) { Console.WriteLine($"पकड़ा: {e.Message}"); }⟧_ = Bad();⟧
+Console.WriteLine("आगे चलो");
+static async Task Bad() { await Task.Delay(10); throw new Exception("network नहीं है"); }
+=== ch11
+@S1 Covariance: out
+Make ISource covariant, so that a source of strings is also a source of objects.
+? interface ISource<out T>
+---
+object s = new Names();
+Console.WriteLine(s is ISource<object> o ? $"works: {o.Next()}" : "does not fit");
+interface ISource<⟦out ⟧⟧T> { T Next(); }
+class Names : ISource<string> { public string Next() => "Asha"; }
+@S2 Contravariance: in
+An Action<object> can take the place of an Action<string>. Use it.
+? Action<string> show = any;
+---
+Action<object> any = o => Console.WriteLine($"got {o}");
+Action<string> show = ⟦any⟧s => { }⟧;
+show("tea");
+Console.WriteLine("ok");

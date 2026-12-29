@@ -2,8 +2,13 @@
 import json,re,subprocess,os,glob,collections,sys
 from gen import *
 from tasks import auto
+import qbank
+from ext import inline,s as BASE
+BANK=['cp21','cp22','cp23','cp24','cp25','cp26','cp27','cp28']
 OUT='/home/claude/news/tech/'
 def run(items,name,inv=False):
+    if os.path.exists(name+'.out') and os.path.exists(name+'.in') and json.load(open(name+'.in'))==items: return {x['id']:x for x in json.load(open(name+'.out'))}
+    if os.path.exists(name+'.out'): os.remove(name+'.out')
     json.dump(items,open(name+'.in','w'));env=dict(os.environ)
     if inv: env['DOTNET_SYSTEM_GLOBALIZATION_INVARIANT']='1'
     subprocess.run(['dotnet','bin/chk.dll',name+'.in',name+'.out'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -23,10 +28,13 @@ def mine():
     return T
 norm=lambda x,c:(lambda a:'\n'.join(sorted(a) if c>=1 else a))([re.sub(r'\d+([.,]\d+)*','#',l) if c>=2 else l for l in (re.sub(r'\s+',' ',l).strip() for l in x.replace('\r','').split('\n')) if l])
 def main():
-    o,meta=load();MY=mine();TP=[];tasks={};pr={}
+    o,meta=load();MY=mine();TP=[];tasks={};pr={};free={}
     for k,a,t,b in topics():
         if a=='csa41': continue
-        bl,res=pick(a,b,o,meta);pr[a]=(bl,res);tasks[a]=auto(a,b,o,meta);TP.append((k,a,t,b))
+        if a=='csa41': continue
+        bl,res=pick(a,b,o,meta);pr[a]=(bl,res);tasks[a]=auto(a,b,o,meta);
+        if a in BANK: free[a]=qbank.tasks(b)
+        TP.append((k,a,t,b))
         for x in MY.get(a,[]): tasks[a].append(x)
     for a in MY:
         if a not in tasks: print('NO TOPIC',a);
@@ -34,6 +42,13 @@ def main():
     it=[{'id':f'{a}|{i}','src':USE+x['sol']} for a,T in tasks.items() for i,x in enumerate(T)]
     R=[run(it,'t1'),run(it,'t2',True),run(it,'t3'),run(it,'t4',True)];S=run([{'id':f'{a}|{i}','src':USE+x['start']} for a,T in tasks.items() for i,x in enumerate(T)],'t5')
     PR=run([{'id':f'{a}|{r[0]}','src':USE+r[2]} for a,(bl,res) in pr.items() for r in res],'p2')
+    # a sample input that is not C# goes into comments
+    FS=run([{'id':f'{a}|{i}','src':USE+x['start']} for a,T in free.items() for i,x in enumerate(T)],'t6');cm=0
+    for a,T in free.items():
+        for i,x in enumerate(T):
+            r=FS[f'{a}|{i}']
+            if not r['ok'] and any(not re.match(r'CS(5001|0103|1061|0246|0305|0234|0117|0012|1929|7036|0308|0029|0266|1503|0305|1501|0411)',e) for e in r.get('err') or ['x']):
+                x['start']='// Input:\n'+'\n'.join('// '+l for l in x['start'].split('\n\n// write')[0].split('\n') if l.strip())+'\n\n// write your code here\n';cm+=1;print('comment',a,x['title'][:50],r.get('err'))
     drop=collections.Counter();np=nt=0;G=collections.defaultdict(dict);miss=[]
     for k,a,t,b in TP:
         T=[]
@@ -73,9 +88,9 @@ def main():
             for y in bl[i+1:i+n+1]: ins.append((y['s'],y['e'],b[y['s']:y['e']].replace('<pre ',f'<pre data-rx="{g["id"]}" ',1)))
         # my tasks in lesson order first, then the guide's exercises
         T.sort(key=lambda x:(0,int(re.sub(r'\D','',x['L']) or 99)) if 'L' in x else (1,x['at']))
-        TT=[]
+        TT=[];ID={id(x):f'P{i+1}' for i,x in enumerate([x for x in T if 'L' not in x]+[x for x in T if 'L' in x])}  # the guide's own tasks keep their numbers
         for i,x in enumerate(T):
-            y=dict(id=f'P{i+1}',title=x['title'],desc=x['desc'],start=x['start'],sol=x['sol'],want=x['want'],cmp=x['cmp'],hint=x['hint'] or 'Read the comments in the code and compare your output with the expected output.')
+            y=dict(id=ID[id(x)],title=x['title'],desc=x['desc'],start=x['start'],sol=x['sol'],want=x['want'],cmp=x['cmp'],hint=x['hint'] or 'Read the comments in the code and compare your output with the expected output.')
             if x.get('need'): y['need']=x['need']
             if 'L' in x and x['L'][0]=='L':
                 n=int(x['L'][1:]);y['at']='L%d'%n
@@ -85,17 +100,24 @@ def main():
                 g=next((p for p,(i2,n2,_,_) in zip(P,res) if i2==x['at']),None)
                 if g: y['lesson']=g['id']
             TT.append(y)
+        for x in free.get(a,[]):
+            TT.append(dict(id=f'P{len(TT)+1}',title=x['title'],desc=x['desc'],start=x['start'],want=x['want'],cmp=0,hint=x['hint'],free=1,**({'stdin':x['stdin']} if 'stdin' in x else {})))
         np+=len(P);nt+=len(TT)
         json.dump(dict(title=t,programs=P,tasks=TT),open(f'{OUT}lab/{a}.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
         out='';pos=0
         for s0,e,h in sorted(ins): out+=b[pos:s0]+h;pos=e
         out+=b[pos:];lab='⌨ Practice tasks and my code' if TT else '⌨ Write and run my own code'
-        G[k][a]=f'<div class="labrun"><button type="button" data-for="{a}" data-task="{"P1" if TT else "M"}" data-t="{lab}" aria-label="{lab[2:]}"></button></div>\n'+out
+        G[k][a]=f'<div class="labrun"><button type="button" data-for="{a}" data-task="{TT[0]["id"] if TT else "M"}" data-t="{lab}" aria-label="{lab[2:]}"></button></div>\n'+out
         pr[a]=(len(P),len(TT))
+    page=open(OUT+'index.html',encoding='utf-8').read()
     for k,m in G.items():
         j=json.load(open(f'base/g/{k}.json',encoding='utf-8'));raw=open(f'base/g/{k}.json',encoding='utf-8').read()
         for a,h in m.items():
+            if a not in j:
+                rx=r'(<article[^>]*id="'+a+r'"[^>]*>)([\s\S]*?)(</article>)';_,ob,_=inline(re.search(rx,BASE)[2]);assert txt(h).split()==txt(ob).split(),a
+                h=h.replace('<pre class="code">','<pre>');page=re.sub(rx,lambda q:q[1]+(lambda t:t[0]+h+t[2])(inline(q[2]))+q[3],page,count=1);print('in page',a);continue
             assert txt(h).split()==txt(j[a]).split(),a;j[a]=h
         json.dump(j,open(f'{OUT}g/{k}.json','w',encoding='utf-8'),ensure_ascii=False)
+    open(OUT+'index.html','w',encoding='utf-8').write(page)
     print(np,'programs',nt,'tasks; dropped',dict(drop),'| lessons without a program',miss[:20]);print({a:v for a,v in pr.items() if isinstance(v[0],int) and v[1]<3})
 if __name__=='__main__': main()

@@ -1,0 +1,824 @@
+=== cv11
+@L6 Your first class
+Add a method Describe to the class so that it prints: Honda City, 2021.
+? Inside the class you can use the fields directly.
+---
+var car = new Car();
+car.Model = "Honda City";
+car.Year = 2021;
+car.Describe();
+
+class Car
+{
+    public string Model;
+    public int Year;
+    public void Describe()
+    {
+        ⟦Console.WriteLine($"{Model}, {Year}");⟧// print Model and Year⟧
+    }
+}
+@L7 Each object has its own data
+Write Deposit so that each account keeps its own balance.
+? Balance += amount; works on the object you called.
+---
+var a = new Account();
+var b = new Account();
+a.Deposit(100);
+a.Deposit(50);
+b.Deposit(10);
+Console.WriteLine($"a: {a.Balance}, b: {b.Balance}");
+
+class Account
+{
+    public int Balance;
+    public void Deposit(int amount)
+    {
+        ⟦Balance += amount;⟧// add amount to this account⟧
+    }
+}
+@L9 Object initializer
+Create the book in one statement with { } and give it both values.
+? new Book { Title = "...", Pages = ... }
+---
+var book = ⟦new Book { Title = "C# Basics", Pages = 240 }⟧new Book()⟧;
+Console.WriteLine($"{book.Title} has {book.Pages} pages");
+
+class Book
+{
+    public string Title;
+    public int Pages;
+}
+@L15 Two names, one object
+second should be a separate object. Now both names point to one object, so the change shows in both.
+? Create a new Pen and copy the Color into it.
+---
+var first = new Pen { Color = "blue" };
+var second = ⟦new Pen { Color = first.Color }⟧first⟧;
+second.Color = "red";
+Console.WriteLine($"{first.Color} {second.Color}");
+
+class Pen { public string Color; }
+@L12 Use this
+The parameter has the same name as the field, so the field stays empty. Fix SetName with this.
+? this.name is the field, name is the parameter.
+---
+var s = new Student();
+s.SetName("Meena");
+Console.WriteLine($"Name: {s.GetName()}");
+
+class Student
+{
+    private string name;
+    public void SetName(string name)
+    {
+        ⟦this.name = name;⟧name = name;⟧
+    }
+    public string GetName() => name;
+}
+=== cv12
+@L5 Guard the age
+Write the setter so that a negative age is ignored and the old value stays.
+? if (value >= 0) age = value;
+---
+var p = new Person();
+p.Age = 30;
+p.Age = -5;
+Console.WriteLine(p.Age);
+
+class Person
+{
+    private int age;
+    public int Age
+    {
+        get => age;
+        set
+        {
+            ⟦if (value >= 0) age = value;⟧age = value;⟧
+        }
+    }
+}
+@L11 A computed property
+Add the property Area. It must always match the current Width and Height.
+? public double Area => Width * Height;
+---
+var r = new Rectangle { Width = 4, Height = 3 };
+Console.WriteLine(r.Area);
+r.Width = 10;
+Console.WriteLine(r.Area);
+
+class Rectangle
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+    public double Area => ⟦Width * Height⟧0⟧;
+}
+@L9 Change only from inside
+Balance can be read by everyone, but only Deposit may change it. Make the setter private and write Deposit.
+? public int Balance { get; private set; }
+---
+var acc = new Account();
+acc.Deposit(200);
+acc.Deposit(-50);
+Console.WriteLine(acc.Balance);
+Console.WriteLine(typeof(Account).GetProperty("Balance").SetMethod.IsPublic ? "anyone can set it" : "only the class can set it");
+
+class Account
+{
+    public int Balance { get; ⟦private set⟧set⟧; }
+    public void Deposit(int amount)
+    {
+        ⟦if (amount > 0) Balance += amount;⟧Balance += amount;⟧
+    }
+}
+@L8 Starting values
+Give the new settings these starting values: Theme is Light and FontSize is 14.
+? public string Theme { get; set; } = "Light";
+---
+var s = new Settings();
+Console.WriteLine($"{s.Theme} {s.FontSize}");
+
+class Settings
+{
+    public string Theme { get; set; }⟦ = "Light";⟧⟧
+    public int FontSize { get; set; }⟦ = 14;⟧⟧
+}
+=== cv13
+@L5 A constructor with values
+Write the constructor so that a book can be made in one line.
+? The constructor has the class name and no return type.
+---
+var b = new Book("Panchatantra", 180);
+Console.WriteLine($"{b.Title}: {b.Pages}");
+
+class Book
+{
+    public string Title;
+    public int Pages;
+    public Book(string title, int pages)
+    {
+        ⟦Title = title;
+        Pages = pages;⟧// copy the parameters into the fields⟧
+    }
+}
+@L11 Chain with this(...)
+The short constructor should call the long one with size "Medium".
+? public Pizza(string name) : this(name, "Medium") { }
+---
+Console.WriteLine(new Pizza("Margherita").Text);
+Console.WriteLine(new Pizza("Farmhouse", "Large").Text);
+
+class Pizza
+{
+    public string Text;
+    public Pizza(string name)⟦ : this(name, "Medium")⟧⟧ { }
+    public Pizza(string name, string size) { Text = $"{size} {name}"; }
+}
+@L12 Copy constructor
+Write a constructor that makes a new Point from another Point.
+? Copy X and Y from the other object.
+---
+var a = new Point(3, 4);
+var b = new Point(a);
+b.X = 99;
+Console.WriteLine($"a.X={a.X} b.X={b.X} b.Y={b.Y}");
+
+class Point
+{
+    public int X, Y;
+    public Point(int x, int y) { X = x; Y = y; }
+    public Point(Point other)
+    {
+        ⟦X = other.X;
+        Y = other.Y;⟧// copy from other⟧
+    }
+}
+@L15 Refuse bad values
+Throw an ArgumentException with the message "Price must be positive" when the price is not above 0.
+? throw new ArgumentException("Price must be positive");
+---
+foreach (int price in new[] { 50, -1 })
+{
+    try { Console.WriteLine($"Made an item for {new Item(price).Price}"); }
+    catch (ArgumentException e) { Console.WriteLine(e.Message); }
+}
+
+class Item
+{
+    public int Price;
+    public Item(int price)
+    {
+        ⟦if (price <= 0) throw new ArgumentException("Price must be positive");⟧// check price first⟧
+        Price = price;
+    }
+}
+@L20 Only one object
+Make Config a singleton: private constructor and one shared Instance.
+? public static readonly Config Instance = new Config();
+---
+var a = Config.Instance;
+var b = Config.Instance;
+Console.WriteLine(ReferenceEquals(a, b) ? "same object" : "two objects");
+
+class Config
+{
+    ⟦public static readonly Config Instance = new Config();
+    private Config() { }⟧public static Config Instance => new Config();⟧
+}
+=== cv14
+@L5 Private balance, public method
+Make balance private, and let the outside read it only through Show().
+? private int balance = 500;
+---
+var w = new Wallet();
+w.Show();
+var f = typeof(Wallet).GetField("balance", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+Console.WriteLine(f != null && f.IsPrivate ? "balance is private" : "balance is open to everyone");
+
+class Wallet
+{
+    ⟦private⟧public⟧ int balance = 500;
+    public void Show() => Console.WriteLine($"Balance: {balance}");
+}
+@L6 Protected for the child
+The child class Dog must be able to set name, but nobody outside. Choose the right modifier.
+? protected means this class and its children.
+---
+var d = new Dog();
+d.SetName("Bruno");
+d.Print();
+Console.WriteLine(typeof(Animal).GetField("name", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.IsFamily == true ? "protected" : "not protected");
+
+class Animal
+{
+    ⟦protected⟧public⟧ string name = "?";
+    public void Print() => Console.WriteLine(name);
+}
+class Dog : Animal
+{
+    public void SetName(string n) => name = n;
+}
+@L15 Read outside, write inside
+Everyone may read Score, but only the class may change it.
+? { get; private set; }
+---
+var g = new Game();
+g.Win(); g.Win();
+Console.WriteLine(g.Score);
+Console.WriteLine(typeof(Game).GetProperty("Score").SetMethod?.IsPublic == true ? "set: public" : "set: private");
+
+class Game
+{
+    public int Score { get; ⟦private set⟧set⟧; }
+    public void Win() => Score += 10;
+}
+@L13 Same class, other object
+Write IsRicherThan. It may read the private field of another Person, because private works per class.
+? return money > other.money;
+---
+var a = new Person("Asha", 500);
+var b = new Person("Ravi", 300);
+Console.WriteLine(a.IsRicherThan(b));
+Console.WriteLine(b.IsRicherThan(a));
+
+class Person
+{
+    private string name; private int money;
+    public Person(string n, int m) { name = n; money = m; }
+    public bool IsRicherThan(Person other) => ⟦money > other.money⟧false⟧;
+}
+=== cv15
+@L6 Safe withdraw
+Write Withdraw. Refuse when the amount is not positive or is bigger than the balance. Return true only when it worked.
+? Check first, change the balance after that.
+---
+var acc = new Account(100);
+Console.WriteLine(acc.Withdraw(30));
+Console.WriteLine(acc.Withdraw(500));
+Console.WriteLine(acc.Withdraw(-5));
+Console.WriteLine(acc.Balance);
+
+class Account
+{
+    public int Balance { get; private set; }
+    public Account(int start) => Balance = start;
+    public bool Withdraw(int amount)
+    {
+        ⟦if (amount <= 0 || amount > Balance) return false;⟧// refuse bad amounts⟧
+        Balance -= amount;
+        return true;
+    }
+}
+@L11 Do not leak the list
+Outside code clears our list. Return a read-only view so that this is not possible.
+? items.AsReadOnly() gives a wrapper that cannot be changed.
+---
+var cart = new Cart();
+cart.Add("Pen"); cart.Add("Book");
+if (cart.Items is List<string> leaked) leaked.Clear();
+Console.WriteLine($"{cart.Items.Count} items");
+
+class Cart
+{
+    private readonly List<string> items = new();
+    public IReadOnlyList<string> Items => ⟦items.AsReadOnly()⟧items⟧;
+    public void Add(string s) => items.Add(s);
+}
+@L14 Marks and grade
+Marks must stay between 0 and 100 (use Math.Clamp). Grade is computed: Pass from 40, else Fail.
+? Math.Clamp(value, 0, 100)
+---
+foreach (int m in new[] { 120, 35, -10, 40 })
+{
+    var s = new Student { Marks = m };
+    Console.WriteLine($"{m} -> {s.Marks} {s.Grade}");
+}
+
+class Student
+{
+    private int marks;
+    public int Marks
+    {
+        get => marks;
+        set => marks = ⟦Math.Clamp(value, 0, 100)⟧value⟧;
+    }
+    public string Grade => ⟦marks >= 40 ? "Pass" : "Fail"⟧"?"⟧;
+}
+@L15 Stock that never goes below zero
+Write Sell. Throw InvalidOperationException "Not enough stock" when there is too little.
+? Compare count with Stock before you subtract.
+---
+var p = new Product(5);
+p.Sell(3);
+Console.WriteLine($"Left: {p.Stock}");
+try { p.Sell(10); }
+catch (InvalidOperationException e) { Console.WriteLine(e.Message); }
+Console.WriteLine($"Left: {p.Stock}");
+
+class Product
+{
+    public int Stock { get; private set; }
+    public Product(int stock) => Stock = stock;
+    public void Sell(int count)
+    {
+        ⟦if (count > Stock) throw new InvalidOperationException("Not enough stock");⟧// check the stock⟧
+        Stock -= count;
+    }
+}
+=== cv16
+@L3 Share common code
+Both classes repeat Name and Eat. Let Dog and Cat inherit them from Animal.
+? class Dog : Animal
+---
+new Dog { Name = "Bruno" }.Eat();
+new Cat { Name = "Mini" }.Eat();
+Console.WriteLine(new Dog() is Animal ? "Dog is an Animal" : "Dog is not an Animal");
+
+class Animal
+{
+    public string Name;
+    public void Eat() => Console.WriteLine($"{Name} eats");
+}
+class Dog ⟦: Animal { }⟧{ public string Name; public void Eat() => Console.WriteLine($"{Name} eats"); }⟧
+class Cat ⟦: Animal { }⟧{ public string Name; public void Eat() => Console.WriteLine($"{Name} eats"); }⟧
+@L5 Send values to the parent
+Pass the name from the Manager constructor to the Employee constructor.
+? public Manager(string name, int team) : base(name)
+---
+var m = new Manager("Asha", 6);
+Console.WriteLine($"{m.Name} leads {m.Team} people");
+
+class Employee
+{
+    public string Name;
+    public Employee(string name = "nobody") => Name = name;
+}
+class Manager : Employee
+{
+    public int Team;
+    public Manager(string name, int team)⟦ : base(name)⟧⟧ => Team = team;
+}
+@L10 Add to the parent's work
+Override Describe. Call the parent's version first, then print the extra line.
+? base.Describe();
+---
+new Laptop().Describe();
+
+class Product
+{
+    public virtual void Describe() => Console.WriteLine("A product");
+}
+class Laptop : Product
+{
+    public override void Describe()
+    {
+        ⟦base.Describe();⟧// call the parent's version⟧
+        Console.WriteLine("with 16 GB memory");
+    }
+}
+@L17 HAS-A: a car has an engine
+A car is not an engine, it has one. Write Start so that it starts the engine first.
+? Call engine.Start() inside Car.Start().
+---
+new Car().Start();
+
+class Engine { public void Start() => Console.WriteLine("Engine on"); }
+class Car
+{
+    private readonly Engine engine = new();
+    public void Start()
+    {
+        ⟦engine.Start();⟧// start the engine⟧
+        Console.WriteLine("Car moves");
+    }
+}
+@L24 Vehicle rental
+Rent is price per day times days. A bike gets 10 percent off when it is rented for more than 3 days.
+? Override Cost in Bike and use base.Cost(days).
+---
+Vehicle[] list = { new Vehicle(1000), new Bike(300) };
+foreach (var v in list)
+    Console.WriteLine($"{v.GetType().Name}: {v.Cost(5):F0}");
+
+class Vehicle
+{
+    protected double perDay;
+    public Vehicle(double p) => perDay = p;
+    public virtual double Cost(int days) => perDay * days;
+}
+class Bike : Vehicle
+{
+    public Bike(double p) : base(p) { }
+    ⟦public override double Cost(int days) => days > 3 ? base.Cost(days) * 0.9 : base.Cost(days);⟧// override Cost⟧
+}
+=== cv17
+@L4 Overload Add
+Write a second Add for three numbers and a third one for two strings (join them with a space).
+? Same name, different parameters.
+---
+Console.WriteLine(Calc.Add(2, 3));
+Console.WriteLine(Calc.Add(2, 3, 4));
+Console.WriteLine(Calc.Add("Good", "day"));
+
+static class Calc
+{
+    public static int Add(int a, int b) => a + b;
+    public static int Add(int a, int b, int c) => ⟦a + b + c⟧0⟧;
+    public static string Add(string a, string b) => ⟦a + " " + b⟧""⟧;
+}
+@L11 One loop, many shapes
+Give every shape its own Area so that the loop prints the right total.
+? Mark the parent method virtual (or abstract) and use override in the children.
+---
+Shape[] shapes = { new Square(3), new Rect(2, 5) };
+int total = 0;
+foreach (var s in shapes) { Console.WriteLine($"{s.GetType().Name}: {s.Area()}"); total += s.Area(); }
+Console.WriteLine($"Total: {total}");
+
+class Shape { public virtual int Area() => 0; }
+class Square(int side) : Shape
+{
+    public int Side = side;
+    ⟦public override int Area() => Side * Side;⟧// override Area⟧
+}
+class Rect(int w, int h) : Shape
+{
+    public int W = w, H = h;
+    ⟦public override int Area() => W * H;⟧// override Area⟧
+}
+@L15 A useful ToString
+Override ToString so that the object prints as Pen (Rs 10).
+? public override string ToString() => ...
+---
+Console.WriteLine(new Item { Name = "Pen", Price = 10 });
+
+class Item
+{
+    public string Name; public int Price;
+    ⟦public override string ToString() => $"{Name} (Rs {Price})";⟧// override ToString⟧
+}
+@L17 Override, not hide
+The parent variable calls the parent's method, because the child only hides it. Fix the child.
+? Replace new with override.
+---
+Printer p = new ColorPrinter();
+p.Print();
+
+class Printer { public virtual void Print() => Console.WriteLine("black and white"); }
+class ColorPrinter : Printer
+{
+    public ⟦override⟧new⟧ void Print() => Console.WriteLine("in colour");
+}
+@L20 Through an interface
+Let both classes implement IPlayer so that the loop can use them.
+? class Radio : IPlayer
+---
+foreach (IPlayer p in new object[] { new Radio(), new Phone() }.OfType<IPlayer>())
+    p.Play();
+Console.WriteLine("done");
+
+interface IPlayer { void Play(); }
+class Radio⟦ : IPlayer⟧⟧ { public void Play() => Console.WriteLine("Radio plays"); }
+class Phone⟦ : IPlayer⟧⟧ { public void Play() => Console.WriteLine("Phone plays"); }
+=== cv18
+@L8 Finish the abstract method
+Write the missing GetSalary in both classes. Permanent: basic plus 20 percent. Hourly: hours times rate.
+? The child must override every abstract member.
+---
+Employee[] all = { new Permanent(1000), new Hourly(40, 5) };
+foreach (var e in all) Console.WriteLine($"{e.GetType().Name}: {e.GetSalary():F0}");
+
+abstract class Employee { public abstract double GetSalary(); }
+class Permanent(double basic) : Employee
+{
+    public override double GetSalary() => ⟦basic * 1.2⟧basic⟧;
+}
+class Hourly(int hours, double rate) : Employee
+{
+    public override double GetSalary() => ⟦hours * rate⟧hours + rate⟧;
+}
+@L18 Template method: make a drink
+The steps are fixed in Make. Fill in the changing steps for Tea.
+? Override Brew and AddExtras.
+---
+new Tea().Make();
+
+abstract class Drink
+{
+    public void Make() { Console.WriteLine("Boil water"); Brew(); AddExtras(); Console.WriteLine("Serve"); }
+    protected abstract void Brew();
+    protected virtual void AddExtras() { }
+}
+class Tea : Drink
+{
+    protected override void Brew() => ⟦Console.WriteLine("Add tea leaves")⟧Console.WriteLine("?")⟧;
+    ⟦protected override void AddExtras() => Console.WriteLine("Add ginger");⟧// also print: Add ginger⟧
+}
+@L12 A constructor in the abstract class
+Let the parent store the name, so that Describe can print it.
+? public Circle() : base("Circle") { }
+---
+new Circle().Describe();
+new Line().Describe();
+
+abstract class Shape
+{
+    private readonly string name;
+    protected Shape(string name = "?") => this.name = name;
+    public void Describe() => Console.WriteLine($"I am a {name}");
+}
+class Circle : Shape { public Circle()⟦ : base("Circle")⟧⟧ { } }
+class Line : Shape { public Line()⟦ : base("Line")⟧⟧ { } }
+@L20 Notification service
+Write SmsSender so that the Alarm can use it without any change.
+? Implement Send(string text) and print SMS: and the text.
+---
+new Alarm(new EmailSender()).Ring();
+new Alarm(new SmsSender()).Ring();
+
+interface ISender { void Send(string text); }
+class EmailSender : ISender { public void Send(string text) => Console.WriteLine($"Email: {text}"); }
+class SmsSender : ISender
+{
+    public void Send(string text) => ⟦Console.WriteLine($"SMS: {text}")⟧Console.WriteLine("?")⟧;
+}
+class Alarm(ISender sender) { public void Ring() => sender.Send("Wake up"); }
+=== cv19
+@L3 Implement the contract
+Make Dog fulfil IAnimal: Name is Dog and Speak prints Woof.
+? You need a property and a method, both public.
+---
+IAnimal a = new Dog();
+Console.Write($"{a.Name}: ");
+a.Speak();
+
+interface IAnimal { string Name { get; } void Speak(); }
+class Dog : IAnimal
+{
+    public string Name => ⟦"Dog"⟧"?"⟧;
+    public void Speak() => ⟦Console.WriteLine("Woof")⟧Console.WriteLine()⟧;
+}
+@L10 Two interfaces, one method name
+Both interfaces have Show. Give each its own answer with explicit implementation.
+? void IScreen.Show() => ... has no public word.
+---
+var d = new Device();
+((IScreen)d).Show();
+((IPrinter)d).Show();
+
+interface IScreen { void Show(); }
+interface IPrinter { void Show(); }
+class Device : IScreen, IPrinter
+{
+    ⟦void IScreen.Show() => Console.WriteLine("on the screen");
+    void IPrinter.Show() => Console.WriteLine("on paper");⟧public void Show() => Console.WriteLine("?");⟧
+}
+@L13 Who can fly?
+Let only the things that can fly fly. Use is with IFlyer.
+? if (thing is IFlyer f) f.Fly();
+---
+object[] things = { new Bird(), new Stone(), new Plane() };
+foreach (var thing in things)
+{
+    ⟦if (thing is IFlyer f) f.Fly();
+    else Console.WriteLine($"{thing.GetType().Name} stays");⟧Console.WriteLine($"{thing.GetType().Name} stays");⟧
+}
+
+interface IFlyer { void Fly(); }
+class Bird : IFlyer { public void Fly() => Console.WriteLine("Bird flies"); }
+class Plane : IFlyer { public void Fly() => Console.WriteLine("Plane flies"); }
+class Stone { }
+@L16 A fake for testing
+OrderService should not send a real email in a test. Write FakeMailer that only counts.
+? Send just adds 1 to Count.
+---
+var fake = new FakeMailer();
+var service = new OrderService(fake);
+service.Place("Book"); service.Place("Pen");
+Console.WriteLine($"Mails that would go out: {fake.Count}");
+
+interface IMailer { void Send(string text); }
+class FakeMailer : IMailer
+{
+    public int Count;
+    public void Send(string text)⟦ => Count++;⟧ { }⟧
+}
+class OrderService(IMailer mailer) { public void Place(string item) => mailer.Send($"Order: {item}"); }
+@L18 Sort your own type
+Implement IComparable<Student> so that Sort puts the highest marks first.
+? return other.Marks.CompareTo(Marks);
+---
+var list = new List<Student> { new("Asha", 70), new("Ravi", 95), new("Meena", 82) };
+list.Sort();
+foreach (var s in list) Console.WriteLine($"{s.Name} {s.Marks}");
+
+class Student(string name, int marks) : IComparable<Student>
+{
+    public string Name = name; public int Marks = marks;
+    public int CompareTo(Student other) => ⟦other.Marks.CompareTo(Marks)⟧0⟧;
+}
+=== cv20
+@L2 Count the objects
+Count how many Student objects were made.
+? A static field is shared by all objects. Add 1 in the constructor.
+---
+new Student(); new Student(); new Student();
+Console.WriteLine($"Students: {Student.Count}");
+
+class Student
+{
+    public static int Count;
+    public Student() { ⟦Count++;⟧/* count it */⟧ }
+}
+@L4 A static helper
+Write CToF, which turns Celsius into Fahrenheit: c * 9 / 5 + 32.
+? static methods are called with the class name.
+---
+Console.WriteLine(Temp.CToF(100));
+Console.WriteLine(Temp.CToF(37));
+
+static class Temp
+{
+    public static double CToF(double c) => ⟦c * 9 / 5 + 32⟧c⟧;
+}
+@L8 In which order?
+Add the static constructor so that Loading prints once, before the first object.
+? static Config() has no public and no parameters.
+---
+new Config(); new Config();
+
+class Config
+{
+    ⟦static Config() => Console.WriteLine("Loading");⟧// print Loading only once⟧
+    public Config() => Console.WriteLine("Object made");
+}
+@L17 const or readonly
+Give each circle its own radius that cannot change later, and one shared Pi.
+? const double Pi = 3.14; and readonly double radius;
+---
+Console.WriteLine($"{new Circle(1).Area():F2}");
+Console.WriteLine($"{new Circle(10).Area():F2}");
+Console.WriteLine(typeof(Circle).GetField("radius", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).IsInitOnly ? "readonly" : "can change");
+
+class Circle
+{
+    const double Pi = ⟦3.14⟧0⟧;
+    private ⟦readonly ⟧⟧double radius;
+    public Circle(double r) => radius = r;
+    public double Area() => Pi * radius * radius;
+}
+@L5 Static cannot see instance
+Total must use the prices of the object it receives. Fix the static method.
+? A static method needs the object as a parameter: c.Prices
+---
+var c = new Cart { Prices = { 10, 20, 30 } };
+Console.WriteLine(Cart.Total(c));
+
+class Cart
+{
+    public List<int> Prices { get; } = new();
+    public static int Total(Cart c) => ⟦c.Prices.Sum()⟧0⟧;
+}
+=== cv21
+@L8 Struct copies, class shares
+Change only the keyword so that the change to b does not touch a.
+? A struct is copied when you assign it.
+---
+var a = new Point { X = 1 };
+var b = a;
+b.X = 50;
+Console.WriteLine($"a.X={a.X} b.X={b.X}");
+
+⟦struct⟧class⟧ Point { public int X; }
+@L6 Unbox the right way
+The box holds an int. Read it safely and print it plus 1.
+? if (box is int n) ...
+---
+object box = 41;
+⟦if (box is int n) Console.WriteLine(n + 1);⟧// unbox it and print the number plus 1⟧
+@L11 Change the caller's variable
+Double must change the number of the caller.
+? Use ref in the method and in the call.
+---
+int n = 21;
+⟦Double(ref n);⟧Double(n);⟧
+Console.WriteLine(n);
+
+static void Double(⟦ref ⟧⟧int x) => x *= 2;
+@L16 record struct
+Compare the two points by value. Use a record struct so that == works.
+? readonly record struct Point(int X, int Y);
+---
+var a = new Point(2, 3);
+var b = new Point(2, 3);
+Console.WriteLine(a.Equals(b));
+Console.WriteLine(a);
+
+⟦readonly record struct⟧class⟧ Point(int X, int Y);
+@L21 The hidden copy
+A struct in a List comes out as a copy, so the change is lost. Put the changed value back.
+? Copy it to a variable, change that, then list[0] = copy;
+---
+var list = new List<Score> { new Score { Points = 5 } };
+⟦var s = list[0];
+s.Points = 10;
+list[0] = s;⟧var s = list[0];
+s.Points = 10;⟧
+Console.WriteLine(list[0].Points);
+
+struct Score { public int Points; }
+=== cv22
+@L3 Numbers behind the names
+Give the levels the numbers 10, 20 and 30.
+? enum Level { Low = 10, ... }
+---
+foreach (Level l in Enum.GetValues<Level>())
+    Console.WriteLine($"{l} = {(int)l}");
+
+enum Level { ⟦Low = 10, Medium = 20, High = 30⟧Low, Medium, High⟧ }
+@L9 Text to enum
+Read the colours safely. Capital letters do not matter. Print Unknown for the others.
+? Enum.TryParse<Color>(text, true, out var c)
+---
+foreach (string text in new[] { "red", "Blue", "pink" })
+{
+    ⟦if (Enum.TryParse<Color>(text, true, out var c)) Console.WriteLine(c);
+    else Console.WriteLine("Unknown");⟧Console.WriteLine(text);⟧
+}
+
+enum Color { Red, Green, Blue }
+@L6 Is this number allowed?
+99 is not a day, but the cast does not complain. Check it with Enum.IsDefined.
+? Enum.IsDefined((Day)n)
+---
+foreach (int n in new[] { 1, 99 })
+{
+    bool ok = ⟦Enum.IsDefined((Day)n)⟧true⟧;
+    Console.WriteLine(ok ? $"{n} is {(Day)n}" : $"{n} is not a day");
+}
+
+enum Day { Sun, Mon, Tue }
+@L14 Permissions with flags
+Give Read and Write, then remove Write, and check what is left.
+? Add with |, remove with & ~, check with HasFlag.
+---
+var p = Perm.None;
+⟦p |= Perm.Read | Perm.Write;⟧// add Read and Write⟧
+Console.WriteLine(p);
+⟦p &= ~Perm.Write;⟧// remove Write⟧
+Console.WriteLine(p);
+Console.WriteLine(p.HasFlag(Perm.Write));
+
+[Flags] enum Perm { None = 0, Read = 1, Write = 2, Delete = 4 }
+@L17 A helper method for an enum
+Write the extension method Next so that Red gives Green, Green gives Yellow, Yellow gives Red.
+? (Light)(((int)l + 1) % 3)
+---
+var l = Light.Red;
+for (int i = 0; i < 4; i++) { Console.Write($"{l} "); l = l.Next(); }
+Console.WriteLine();
+
+enum Light { Red, Green, Yellow }
+static class LightHelp
+{
+    public static Light Next(this Light l) => ⟦(Light)(((int)l + 1) % 3)⟧l⟧;
+}

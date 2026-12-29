@@ -1,7 +1,9 @@
 import json,subprocess
 from gen import *
-o,meta=load();it=[]
+import sys
+o,meta=load();it=[];ONLY=sys.argv[1:]
 for i,src in meta.items():
+    if ONLY and i.split('#')[0] not in ONLY: continue
     if good(o.get(i)) or i.endswith('w'): continue
     if not re.search(r'\bMain\s*\(',src) or re.search(r'class\s+Program',src): continue
     us=re.findall(r'^\s*using [\w.]+;.*$',src,re.M);body=re.sub(r'^\s*using [\w.]+;.*\n?','',src,flags=re.M)
