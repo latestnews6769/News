@@ -97,6 +97,9 @@ Content rules the reader asked for:
 - The full highlights list is not shown on this page (the reader asked). Highlights stay in the text and in the side panel; `#hlrev` must stay because it holds the backup buttons.
 - Page choices (hidden parts, sort, filter, pace) are saved in `tg-prog-v1` (tech) and `tg-prog-nt-v1` (non-tech). A new section also goes in `FAM` in this block.
 
+## Ctrl + Z for highlights (`/*HLUNDO*/`, 29 Dec 2026)
+- Inside the highlighter script of all six reader pages: Ctrl+Z takes back the last highlight change (added, removed, recoloured), Ctrl+Y or Ctrl+Shift+Z does it again, for as long as the page is open. It never acts while typing in a box or in the code editor. Every change of `H` must go through `saveH()`, which is what records the steps.
+
 ## Highlighter bar folds away (`<!--HLMIN-->…<!--/HLMIN-->`, 23 Dec 2026)
 - Both reports, just before PROGPAGE. The bar starts as a small tab at the left edge with an arrow to open and close it (`tg-pen-min`). Copy it byte-for-byte; never show the full bar by default.
 

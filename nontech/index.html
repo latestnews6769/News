@@ -9764,7 +9764,19 @@ body.penon #report,body.penon #summary{cursor:var(--pencur),text}
 (()=>{
 const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const LK='tg-hl-v1';let H=J(LK,{});let hdb=null;const saveH=()=>S(LK,H);
+const LK='tg-hl-v1';let H=J(LK,{});let hdb=null;
+/*HLUNDO: Ctrl+Z takes back the last highlight change (added, removed or recoloured), Ctrl+Y or Ctrl+Shift+Z does it again */
+let was=new Map(Object.entries(H).map(([k,v])=>[k,JSON.stringify(v)])),undo=[],redo=[];
+const saveH=quiet=>{S(LK,H);const ch=[];new Set([...was.keys(),...Object.keys(H)]).forEach(k=>{const a=was.get(k),b=H[k]?JSON.stringify(H[k]):undefined;if(a!==b){ch.push([k,a,b]);b===undefined?was.delete(k):was.set(k,b)}});
+ if(quiet!==true&&ch.length&&ch.length<20){undo.push(ch);redo=[];if(undo.length>100)undo.shift()}};
+let _ut;const told=t=>{let b=document.getElementById('hlmsg');if(!b){b=document.createElement('div');b.id='hlmsg';b.setAttribute('role','status');b.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:120;background:#25273a;color:#fff;border-radius:99px;padding:10px 18px;font:600 14px/1.2 Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none';document.body.appendChild(b)}b.textContent=t;b.hidden=false;clearTimeout(_ut);_ut=setTimeout(()=>b.hidden=true,1800)};
+function step(from,to,i){const ch=from.pop();if(!ch)return false;let n='';ch.forEach(c=>{const id=c[0],v=c[i];unwrap(id);if(v===undefined){delete H[id];n='Highlight removed'}else{n=H[id]?'Highlight colour changed back':'Highlight is back';H[id]=JSON.parse(v);wrap(H[id])}
+  if(hdb){const r=hdb.collection('highlights').doc(id);(v===undefined?r.delete():r.set(H[id])).catch(()=>{})}});
+ saveH(true);to.push(ch);const rb=document.getElementById('hlrm');if(rb)rb.hidden=true;list();told(n);return true}
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.code==='KeyZ'||e.key.toLowerCase()==='z'?'z':e.code==='KeyY'||e.key.toLowerCase()==='y'?'y':'';if(!k)return;
+ const t=(e.composedPath&&e.composedPath()[0])||e.target;if(t&&t.closest&&t.closest('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=""],[contenteditable=true],#lab'))return;
+ const re=k==='y'||e.shiftKey;if(re?step(redo,undo,2):step(undo,redo,1))e.preventDefault()});
+
 const PN={allt:'All topics',front:'Front page',sd:'System Design · Beginner',sdi:'System Design · Intermediate',sda:'System Design · Advanced',sdr:'System Design · Real Systems',sdeb:'System Design · Educative · Building Blocks',sder:'System Design · Educative · Real Systems',py:'Python',csb:'C# Basics',csa:'C# Advanced',dp:'Design Patterns',dpp:'Design Principles',dpg:'Design Patterns · 23 easy guides',ml:'Machine Learning',dsa:'DSA',kf:'Kafka',cas:'Cassandra',dk:'Docker',cl:'Claude & AI',ms:'Microsoft & Azure',nw:'.NET Web',wb:'Web',jv:'Java',dbs:'Databases',kb:'Kubernetes',hs:'History',cty:'Countries',sci:'Science',ca:'Current affairs',itd:'Today in History',gg:'Geography',ew:'English words',gk:'GK',sp:'Stotras',bk:'Bhaktamar',pu:'Puranas',dh:'Dharam',nv:'Navkar Mantra',quiz:'Quiz desk',library:'Library',progress:'Progress'};
 const PORDER=[...document.querySelectorAll('#report>.pane')].map(p=>p.dataset.pane).concat(['summary']);
 const AREA='#report article, #report .kpage, #summary .scard';
