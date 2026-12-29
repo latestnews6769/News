@@ -7123,8 +7123,13 @@ const DK='tg-day-v1';let D=J(DK,{});let dirty=false,last=Date.now();
 const arts=[...R.querySelectorAll('.pane>article[id]')].filter(a=>a.querySelector('h2'));
 function cur(){const s=document.querySelector('#report .pane>article.solo-on');if(document.body.classList.contains('solo')&&s)return s;
  const p=R.querySelector(':scope>.pane.on');if(!p)return null;let c=null;const lim=innerHeight*.35;for(const a of arts){if(a.closest('.pane')!==p||!a.offsetParent)continue;if(a.getBoundingClientRect().top<=lim)c=a;else if(c)break}return c}
-setInterval(()=>{if(document.visibilityState!=='visible'||!document.hasFocus()||Date.now()-last>120000)return;const k=day();D=J(DK,D);const o=D[k]=D[k]||{s:0,a:{},r:{}};o.s+=5;o.r=o.r||{};o.r[REP]=(o.r[REP]||0)+5;const a=cur();if(a){o.a[a.id]=(o.a[a.id]||0)+5}dirty=true},5000);
-const flush=()=>{if(!dirty)return;dirty=false;const keys=Object.keys(D).sort();while(keys.length>400)delete D[keys.shift()];S(DK,D)};
+let W={};/* counted since the last save */
+setInterval(()=>{if(document.visibilityState!=='visible'||!document.hasFocus()||Date.now()-last>120000)return;const k=day(),o=W[k]=W[k]||{s:0,a:{}};o.s+=5;const a=cur();if(a)o.a[a.id]=(o.a[a.id]||0)+5;dirty=true},5000);
+const flush=()=>{if(!dirty)return;dirty=false;D=J(DK,{});for(const k in W){const o=D[k]=D[k]||{s:0,a:{},r:{},v:2},w=W[k];o.a=o.a||{};o.r=o.r||{};o.s=(o.s||0)+w.s;o.r[REP]=(o.r[REP]||0)+w.s;for(const id in w.a){o.a[id]=(o.a[id]||0)+w.a[id];if(o.v!==2){o.f=o.f||{};o.f[id]=(o.f[id]||0)+w.a[id]}}}W={};
+ const keys=Object.keys(D).sort();while(keys.length>400)delete D[keys.shift()];S(DK,D)};
+/* until 29 Dec 2026 the daily log kept only 5 of every 30 seconds; the time per topic (tg-time-v1) was right, so those older entries are scaled up to it when shown (at most 6 times). Saved data is not changed. New days have v:2; on a day begun by the old log, f holds the correctly counted part. */
+window.tgFixDays=function(days,time){const N={},O={},out={};for(const k in days){const o=days[k]||{},a=o.a||{};for(const id in a){const f=o.v===2?a[id]:Math.min(a[id],(o.f||{})[id]||0);N[id]=(N[id]||0)+f;O[id]=(O[id]||0)+a[id]-f}}
+ for(const k in days){const o=days[k]||{},a=o.a||{},b={};let x=0,y=0;for(const id in a){const f=o.v===2?a[id]:Math.min(a[id],(o.f||{})[id]||0),m=O[id]>0?Math.min(6,Math.max(1,((+time[id]||0)-N[id])/O[id])):1;b[id]=Math.round(f+(a[id]-f)*m);x+=a[id];y+=b[id]}const q=x?y/x:1,r={};for(const z in (o.r||{}))r[z]=o.r[z]*q;out[k]=Object.assign({},o,{a:b,s:(o.s||0)*q,r})}return out};
 setInterval(flush,30000);addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 /* ---- 2. which report each tick belongs to, and when ---- */
 const DONE='tg-done-v1';
@@ -7446,7 +7451,7 @@ document.querySelectorAll('#report>.pane').forEach(p=>{const k=p.dataset.pane;if
 const uniq=[...new Map(all.map(t=>[t.pdf,t])).values()];
 if(P.next&&!sm.has(P.next))P.next='';P.open=P.open.filter(x=>sm.has(x));
 let R,T,Q,D,N,q='',sel=null,cus=false;
-const load=()=>{R=J('tg-read-v1',{});T=J('tg-time-v1',{});Q=J('tg-qc-v1',{});D=J('tg-day-v1',{});N=J('tg-done-v1',{})};
+const load=()=>{R=J('tg-read-v1',{});T=J('tg-time-v1',{});Q=J('tg-qc-v1',{});D=(window.tgFixDays||(x=>x))(J('tg-day-v1',{}),T);N=J('tg-done-v1',{})};
 const st=t=>R[t.pdf]?'d':((T[t.id]||0)>=60||Q[t.id])?'r':'n';
 const dd=t=>{const r=R[t.pdf];if(!r)return null;if(N[t.pdf]&&N[t.pdf].d)return N[t.pdf].d;const d=new Date(r.at);return isNaN(d)?null:day(d)};
 const ONE=subs.length===1; /* the light English page holds one subject: count only its own reading time */
@@ -7505,7 +7510,7 @@ function pace(){const c=cnt(uniq),left=c.d<uniq.length?uniq.length-c.d:0;let n=0
  return '<div class="cd"><div class="hd"><h3>Finish date</h3></div>'+(left?'<div class="pace">At <button type="button" data-pace="-1" aria-label="Fewer topics a day">−</button><output>'+P.pace+'</output><button type="button" data-pace="1" aria-label="More topics a day">+</button> '+(P.pace===1?'topic':'topics')+' a day, you finish on <b>'+f(P.pace)+'</b></div><p class="mu" style="margin-top:12px">'+(n?'Your last 14 days: '+pl(n,'topic')+' done. At that speed you finish on '+f(n/14)+'.':'No topic ticked in the last 14 days.')+'</p>':'<p class="em">Every topic is done.</p>')+'</div>'}
 
 function render(){load();const F={next,act,sub,rev,pace};
- let h='<div class="top"><h2>'+(ONE?esc(subs[0].name)+' progress':'Progress')+'</h2><button type="button" data-cus="1" aria-expanded="'+cus+'">Customise</button></div><div class="cd cus'+(cus?' open':'')+'"><div class="hd"><h3>Show on this page</h3></div><div class="rw">'+SEC.map(s=>chip('sec',s[0],s[1],on(s[0]))).join('')+'</div></div>'+overview();
+ let h='<div class="top"><h2>'+(ONE?esc(subs[0].name)+' progress':'Progress')+'</h2><button type="button" data-cus="1" aria-expanded="'+cus+'">Customise</button></div><p style="margin:0 0 14px"><a href="../learn/progress.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#ffe27a;color:#3a2c00;font-weight:700;text-decoration:none">See all reports together: each day, pages and time left →</a></p><div class="cd cus'+(cus?' open':'')+'"><div class="hd"><h3>Show on this page</h3></div><div class="rw">'+SEC.map(s=>chip('sec',s[0],s[1],on(s[0]))).join('')+'</div></div>'+overview();
  ['next','act','sub'].forEach(k=>{if(on(k))h+=F[k]()});
  const b=['rev','pace'].filter(on);if(b.length)h+='<div class="two'+(b.length===1?' one':'')+'">'+b.map(k=>F[k]()).join('')+'</div>';
  box.innerHTML=h}
@@ -7694,7 +7699,7 @@ addEventListener('hashchange',()=>setTimeout(locate,700));setTimeout(locate,1200
 @media print{.pgm{display:none!important}}
 </style>
 <script>/*PAGES — pages of every topic: total, read, not read. One page = about 250 words (a picture counts by its height), the same on every device. Texts that already come in short book pages keep those pages.
-Saved in tg-pct-v1 (synced): {article id:{n:total pages,p:{page:1}}}. A page is read after 10 active seconds on screen with its end seen; tapping its label changes it by hand. A ticked topic counts as fully read.
+Saved in tg-pct-v1 (synced): {article id:{n:total pages,p:{page:day read, like 20261230}}} (1 = read on 29 Dec 2026, before days were kept). A page is read after 10 active seconds on screen with its end seen; tapping its label changes it by hand. A ticked topic counts as fully read.
 All new words are drawn from attributes, so saved highlights keep their place. data-npg on each article = its number of pages, written by tools/build_pages.py. Source of this block: tools/pages_block.html */
 (()=>{
 const R0=document.getElementById('report');if(!R0)return;
@@ -7720,7 +7725,7 @@ function setup(a){
  const mk=sets.map(s=>s.map((x,i)=>{const m=el('button','pgm');m.type='button';m.dataset.n=i+1;x.before(m);m.onclick=e=>{e.stopPropagation();set(i+1,!read(i+1))};return m}));
  const dw={},end={},o={a,rs,N,cur:1};M[a.id]=o;
  const got=()=>(J()[a.id]||{}).p||{},read=n=>ticked(a)||!!got()[n];
- function set(n,v){if(ticked(a))return;const all=J(),e=all[a.id]=all[a.id]||{};e.n=N;e.p=e.p||{};if(v)e.p[n]=1;else{delete e.p[n];dw[n]=-30}localStorage.setItem(K,JSON.stringify(all));paint()}
+ function set(n,v){if(ticked(a))return;const all=J(),e=all[a.id]=all[a.id]||{};e.n=N;e.p=e.p||{};if(v)e.p[n]=+tgDay().replace(/-/g,'');else{delete e.p[n];dw[n]=-30}localStorage.setItem(K,JSON.stringify(all));paint()}
  const hs=[...b.querySelectorAll('.czh[id]')],m0=mk[0],pg=x=>{let n=1;m0.forEach((m,i)=>{if(m.compareDocumentPosition(x)&4)n=i+1});return n};
  const toc=[...b.querySelectorAll('.gtoc a[href^="#"]')].map(l=>({l,i:hs.findIndex(z=>'#'+z.id===l.getAttribute('href')),top:l.parentElement.matches('.a1')})).filter(x=>x.i>=0);
  toc.forEach((x,k)=>{x.f=pg(hs[x.i]);let e=toc.slice(k+1).find(y=>!x.top||y.top);const c=e&&hs[e.i];if(!e)x.t=N;else{const q=pg(c);const m=m0[q-1];/* the next heading opens a new page: this one ends on the page before */let z=m.nextElementSibling;while(z&&/^H[1-6]$/.test(z.tagName)&&z!==c)z=z.nextElementSibling;const f1=z===c||(m.nextElementSibling&&m.nextElementSibling.contains(c)&&!c.previousElementSibling);x.t=Math.max(x.f,f1?q-1:q)}});

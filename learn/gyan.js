@@ -50,8 +50,11 @@
     return fresh();
   }
 
+  /* until 29 Dec 2026 the daily log kept only 5 of every 30 seconds; the time per topic (tg-time-v1) was right, so those older entries are scaled up to it when shown (at most 6 times). Saved data is not changed. New days have v:2; on a day begun by the old log, f holds the correctly counted part. */
+  const fixDays = function(days,time){const N={},O={},out={};for(const k in days){const o=days[k]||{},a=o.a||{};for(const id in a){const f=o.v===2?a[id]:Math.min(a[id],(o.f||{})[id]||0);N[id]=(N[id]||0)+f;O[id]=(O[id]||0)+a[id]-f}}
+ for(const k in days){const o=days[k]||{},a=o.a||{},b={};let x=0,y=0;for(const id in a){const f=o.v===2?a[id]:Math.min(a[id],(o.f||{})[id]||0),m=O[id]>0?Math.min(6,Math.max(1,((+time[id]||0)-N[id])/O[id])):1;b[id]=Math.round(f+(a[id]-f)*m);x+=a[id];y+=b[id]}const q=x?y/x:1,r={};for(const z in (o.r||{}))r[z]=o.r[z]*q;out[k]=Object.assign({},o,{a:b,s:(o.s||0)*q,r})}return out};
   function state() {
-    return { read: J('tg-read-v1', {}), time: J('tg-time-v1', {}), qc: J('tg-qc-v1', {}), days: J('tg-day-v1', {}), done: J('tg-done-v1', {}), goal: Object.assign({ tech: 1, nontech: 2 }, J('tg-goal-v1', {})), pct: J('tg-pct-v1', {}) };
+    return { read: J('tg-read-v1', {}), time: J('tg-time-v1', {}), qc: J('tg-qc-v1', {}), days: fixDays(J('tg-day-v1', {}), J('tg-time-v1', {})), done: J('tg-done-v1', {}), goal: Object.assign({ tech: 1, nontech: 2 }, J('tg-goal-v1', {})), pct: J('tg-pct-v1', {}) };
   }
   function status(t, st) {
     if (st.read[t.pdf]) return 'd';
@@ -64,7 +67,7 @@
   function pages(ts, st) { const s = new Set(); let r = 0, n = 0; ts.forEach(t => { const k = t.rep + '|' + t.id; if (s.has(k)) return; s.add(k); r += pgRead(t, st); n += t.pg || 0 }); return { r, n, text: r.toLocaleString('en-IN') + ' of ' + n.toLocaleString('en-IN') + ' pages read' } }
   /* her private books: only titles and page counts are public */
   const BOOKS = [{ f: '../tools/books.json', name: 'Puranas (private books)', url: '../spiritual/books.html', rep: 'spiritual' }, { f: '../tools/ncert.json', name: 'NCERT Hindi + English (private books)', url: '../nontech/books.html', rep: 'nontech' }];
-  async function books() { const o = []; for (const b of BOOKS) { try { const L = await (await fetch(b.f, { cache: 'no-cache' })).json(); o.push({ name: b.name, url: b.url, rep: b.rep, topics: L.flatMap(k => k.ch.map(c => ({ id: c.id, pdf: c.id.replace(/^pv-(.+)-(\d+)$/, 'pv:$1:$2'), pg: c.n || 0, rep: 'books' }))) }) } catch (e) { } } return o }
+  async function books() { const o = []; for (const b of BOOKS) { try { const L = await (await fetch(b.f, { cache: 'no-cache' })).json(); o.push({ name: b.name, url: b.url, rep: b.rep, topics: L.flatMap(k => k.ch.map(c => ({ title: c.t, part: k.t, url: b.url + '#' + c.id, id: c.id, pdf: c.id.replace(/^pv-(.+)-(\d+)$/, 'pv:$1:$2'), pg: c.n || 0, rep: 'books' }))) }) } catch (e) { } } return o }
   /* date a topic was finished (local day) */
   function doneDay(t, st) { const r = st.read[t.pdf]; if (!r) return null; if (st.done[t.pdf] && st.done[t.pdf].d) return st.done[t.pdf].d; const d = r.at ? new Date(r.at) : null; return d && !isNaN(d) ? day(d) : null }
 

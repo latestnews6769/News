@@ -79,182 +79,183 @@ lastSnap=snap();if(cfg())sync();
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>⠀</title><link rel="icon" type="image/svg+xml" href="../globe.svg"><link rel="icon" type="image/png" sizes="32x32" href="../globe-32.png"><link rel="apple-touch-icon" href="../globe-180.png">
-<style>
-.viz-root{color-scheme:light;--surface-1:#ffffff;--page:#fffbe8;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--rule:#e8dcb2;
- --series-1:#257de0;--good:#0aac23;--warn:#fbb315;--idle:#e8dcb2;--acc:#8a5a00}
-*{box-sizing:border-box}
+<style>/*PROGRESS2*/
+:root{color-scheme:light;--page:#fffbe8;--card:#fff;--ink:#191919;--ink2:#5f5a4c;--rule:#e8dcb2;--acc:#8a5a00;--bar:#257de0;--good:#0b7a1c;--track:#eee3bd;--hi:#ffe27a}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
-a{color:var(--acc)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+a{color:var(--acc)}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
 header.top{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
-header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
-header.top h1{font-weight:800;font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em}
+header.top .wrap{max-width:1180px;display:flex;align-items:center;gap:8px 14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+header.top h1{font-weight:800;font-size:21px;line-height:1.2;margin:0}
 header.top nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 header.top nav a{padding:7px 12px;border-radius:99px;text-decoration:none;color:#3c3f58;font-weight:600;font-size:14px;border:1px solid var(--rule);background:#fff}
-header.top nav a.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
-.tabs{display:flex;gap:6px;margin:20px 0 6px}
-.tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:99px;border:1.5px solid #fff6cf;background:#fff;font-weight:600;font-size:14px;color:#3c3f58}
-.tabs button.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
-.card{background:var(--surface-1);border:1px solid var(--rule);border-radius:18px;padding:18px 20px}
-h2.sec{font-weight:800;font-size:20px;line-height:1.3;margin:30px 0 12px}
-.sub{color:var(--ink2);font-size:14px;margin:-6px 0 12px}
-.hero{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;margin-top:12px}
-.donutc{display:flex;flex-direction:column;align-items:center;gap:12px}
-.donutc svg{width:210px;height:210px}
-.lg{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:14px;color:var(--ink)}
-.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:11px;height:11px;border-radius:3px;display:inline-block}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tile{background:var(--surface-1);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.tile .tl{font-size:13px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
-.tile .tv{font-weight:800;font-size:32px;line-height:1;letter-spacing:-.02em}.tile .tv small{font-size:14px;font-weight:600;color:var(--ink2);margin-left:4px}
-.tile .tm{font-size:13.5px;color:var(--ink2)}
-.tile .dots{display:flex;gap:5px;margin-top:2px}.tile .dots i{width:14px;height:14px;border-radius:4px;background:#e8dcb2;display:inline-block}.tile .dots i.y{background:var(--good)}
-.meter{height:10px;border-radius:99px;background:#e8dcb2;overflow:hidden;display:flex;gap:2px}.meter i{display:block;height:100%}
-.chartbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
-.chartbar .rng{display:flex;gap:6px;margin-left:auto}
-.chartbar button{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;border:1.5px solid #fff6cf;font-size:13px;font-weight:600;color:#3c3f58;background:#fff}
-.chartbar button.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
-.chart{position:relative}
-.chart svg{display:block;width:100%;height:auto;overflow:visible}
-.chart .tip{position:absolute;pointer-events:none;background:#191919;color:#fff;font-size:13px;line-height:1.4;padding:7px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
-.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
-.reps{display:grid;gap:14px}
-.rep h3{margin:0 0 4px;font-size:16px}.rep .pc{font-weight:800;font-size:26px;line-height:1}
-.rep .meta{font-size:13.5px;color:var(--ink2);margin-top:6px}
-.fams{display:grid;gap:0;padding:6px 0}
-.fam{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 120px 22px;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid #e8dcb2;cursor:pointer}
-.fam:last-child{border-bottom:0}.fam:hover{background:#fffbe8}
-.fam b{font-size:15.5px}.fam .rp{font-size:11.5px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;display:block}
-.fam .num{text-align:right;font-size:14px;font-weight:700}.fam .num small{display:block;font-weight:500;color:var(--ink2);font-size:12.5px}
-.fam .go{color:#9a9db4;font-size:20px}
-#detail{scroll-margin-top:84px}.detail{margin-top:14px}
-.detail .dh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.detail .dh h3{margin:0;font-size:20px}
-.detail .dh button{all:unset;cursor:pointer;padding:7px 12px;border-radius:99px;border:1.5px solid #fff6cf;background:#fff;font-weight:600;font-size:13.5px}
-.flt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
-.flt button{all:unset;cursor:pointer;padding:7px 13px;border-radius:99px;border:1.5px solid #fff6cf;background:#fff;font-weight:600;font-size:13.5px;color:#3c3f58}
-.flt button.on{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
-.psec{background:#fff;border:1px solid var(--rule);border-radius:16px;margin:0 0 12px;overflow:hidden}
-.psec>header{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:14px;align-items:center;padding:12px 18px;background:#fffbe8;border-bottom:1px solid #e8dcb2}
-.psec>header b{font-size:16px}
-.psec ul{list-style:none;margin:0;padding:2px 0}
-.psec li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 18px;border-bottom:1px solid #fffbe8}
-.psec li:last-child{border-bottom:0}
-.psec li a{color:#8a5a00;text-decoration:none;font-weight:600}.psec li a:hover{text-decoration:underline}
-.psec li.dn a{color:#6c7088}
-.st{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12px;padding:5px 8px;border-radius:99px;white-space:nowrap;justify-self:start}
-.st.d{background:#e6f7ea;color:#16794a}.st.r{background:#fff4d9;color:#8a5a00}.st.n{background:#e8dcb2;color:#666}
-.mm{font-size:12.5px;color:var(--ink2);text-align:right;white-space:nowrap}
-.sdn{font:700 11px/1 ui-monospace,monospace;color:#8a5a00;background:#fff6cf;border-radius:5px;padding:3px 5px;margin-right:7px;vertical-align:2px}
-.tile[data-p]{cursor:pointer;transition:border-color .15s}.tile[data-p]:hover{border-color:#9fa3e6}.tile.on{border-color:#8a5a00;box-shadow:0 0 0 2px #8a5a00 inset}
-.plist{list-style:none;margin:0;padding:0}.plist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid #fffbe8}.plist li a{color:#8a5a00;text-decoration:none;font-weight:600;font-size:14.5px}.plist li a:hover{text-decoration:underline}
-@media(max-width:600px){.plist li{grid-template-columns:auto minmax(0,1fr)}.plist li .mm{grid-column:2;text-align:left}}
-.note{font-size:13px;color:var(--ink2);margin:26px 0 40px}
-.loading{padding:60px 0;text-align:center;color:var(--ink2)}
-table.tv{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}table.tv th,table.tv td{border-bottom:1px solid #eee;padding:5px 8px;text-align:right}table.tv th:first-child,table.tv td:first-child{text-align:left}
-details.tbl summary{cursor:pointer;font-size:13px;color:var(--acc);margin-top:8px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-@media(max-width:600px){.fam{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px}.fam .meter{grid-column:1/-1;order:3}.fam .go{display:none}
- .psec>header{grid-template-columns:minmax(0,1fr) auto}.psec>header .meter{grid-column:1/-1;order:3}.psec li{grid-template-columns:auto minmax(0,1fr);padding:9px 14px}.psec li .mm{grid-column:2;text-align:left}
- .tile .tv{font-size:26px}header.top nav{margin-left:0}}
-</style>
-<style>/*YELLOW*/
-#hs.secband{background:linear-gradient(90deg,#fff0b3,#fff9e0)!important}#gtprog i,#progress .bar i,.bar i{background:#f2c530!important}
+header.top nav a.on{background:var(--hi);border-color:#e3bd3f;color:#3a2c00}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px 20px}
+h2{font-weight:800;font-size:21px;line-height:1.3;margin:34px 0 2px}.note{color:var(--ink2);font-size:14.5px;margin:0 0 12px}
+.bar1{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:18px 0 12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button,.pill{min-height:44px;padding:0 15px;border-radius:99px;border:1px solid var(--rule);background:#fff;font-weight:600;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--hi);border-color:#e3bd3f;color:#3a2c00}
+.sy{font-size:13.5px;color:var(--ink2)}.sy b{color:var(--good)}
+.hero{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+.ring{position:relative;width:200px;max-width:100%;aspect-ratio:1;margin:0 auto}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:34px;line-height:1.1;font-weight:800}.ring span{font-size:13.5px;color:var(--ink2)}
+.say{font-size:clamp(20px,2.6vw,25px);line-height:1.35;font-weight:700;margin:0 0 14px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px}.kv span{display:block;font-size:13px;color:var(--ink2)}.kv b{font-size:19px}
+.per{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.per button{text-align:left;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column}.per .c{margin-top:auto}.per button:hover{border-color:#c9a94a}
+.per button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc) inset}
+.per .l{font-weight:700;font-size:14.5px;color:var(--ink2)}.per .t{display:block;font-weight:800;font-size:27px;line-height:1.25;margin:2px 0}.per .p{display:block;font-size:15px}.per .c{display:block;font-size:13px;color:var(--ink2);border-top:1px solid var(--rule);padding-top:6px}.per .p:last-of-type{margin-bottom:6px}
+.chart{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;height:190px;border-bottom:1px solid #9b9071;margin-top:26px}
+.chart button{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;box-sizing:border-box;border-radius:6px 6px 0 0}
+.chart button:hover,.chart button.on{background:#fff6cf}.chart button:focus-visible{outline:3px solid var(--bar)}
+.chart em{font-style:normal;font-size:12px;color:var(--ink2);white-space:nowrap;line-height:1.5}.chart i{display:block;width:62%;max-width:44px;background:var(--bar);border-radius:4px 4px 0 0}
+.xl{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;font-size:12px;line-height:1.3;color:var(--ink2);text-align:center;margin-top:6px}
+.dn{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}.dn button,.dn input{min-height:46px;border:1px solid var(--rule);border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--ink);padding:0 10px}.dn button{font-size:22px}.dn button:disabled{opacity:.35;cursor:default}
+.sumr{font-size:18px;font-weight:700;margin:16px 0 4px}
+.grp{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px}.grp h3{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;font-size:17px;margin:0 0 4px}.grp h3 small{font-size:14px;font-weight:600;color:var(--ink2)}
+ul.tl{list-style:none;margin:0;padding:0}ul.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:9px 0;border-top:1px solid #f4ecd0}ul.tl li:first-child{border-top:0}
+ul.tl a{font-weight:600;text-decoration:none}ul.tl a:hover{text-decoration:underline}ul.tl .r{font-size:14px;text-align:right;white-space:nowrap}ul.tl small{display:block;font-size:13.5px;color:var(--ink2)}
+.ok{color:var(--good);font-weight:700}
+.sec{border:1px solid var(--rule);border-radius:16px;background:#fff;margin-top:10px;overflow:hidden}
+.sec>button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;width:100%;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1fr) 20px;gap:6px 20px;align-items:center;padding:14px 18px}.sec>button:hover{background:#fffdf3}.sec>button:focus-visible{outline:3px solid var(--bar);outline-offset:-3px}
+.sec .nm{font-weight:700;font-size:16.5px}.sec .nm small,.sec .lf small,.sec .md small{display:block;font-weight:400;font-size:13.5px;color:var(--ink2)}
+.mt{display:block;height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin-bottom:4px}.mt i{display:block;height:100%;background:var(--good);border-radius:5px}
+.sec .lf{text-align:right;font-weight:700}.sec .ar{color:var(--ink2);transition:transform .15s}.sec.op .ar{transform:rotate(90deg)}
+.in2{padding:2px 18px 16px}.in2 .why{background:#fffbe8;border-radius:10px;padding:10px 14px;font-size:14.5px;margin:0 0 8px}
+.in2 details{border-top:1px solid var(--rule)}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}summary small{font-weight:400;color:var(--ink2);font-size:13.5px;margin-left:8px}
+.plan{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.plan input{width:92px;min-height:46px;border:1px solid #c9b872;border-radius:10px;font:inherit;font-size:18px;font-weight:700;text-align:center;background:#fff}
+.fin{font-size:16px;margin:12px 0 0}.fin b{font-size:19px}
+.bk{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;cursor:pointer}.bk input{width:20px;height:20px;accent-color:var(--good)}
+.scroll{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse;font-size:15px}th{position:sticky;top:0;background:#fff;text-align:right;font-size:13.5px;color:var(--ink2);padding:8px;border-bottom:1.5px solid #9b9071}td{text-align:right;padding:4px 8px;border-bottom:1px solid #f4ecd0;white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}td button{all:unset;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;color:var(--acc);font-weight:600;text-decoration:underline}
+.off{background:#fff3c4;border:1px solid #e3bd3f;border-radius:12px;padding:12px 16px;margin:16px 0 0}
+.loading{padding:60px 0;text-align:center;color:var(--ink2)}.how{margin:34px 0 50px}.how li{margin:6px 0}
+@media(max-width:820px){.per{grid-template-columns:repeat(2,minmax(0,1fr))}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){header.top nav{margin-left:0}.hero{grid-template-columns:minmax(0,1fr);gap:16px}.ring{width:170px}.card{padding:15px 14px}.per{gap:8px}.per button{padding:12px}.per .t{font-size:22px}
+ .sec>button{grid-template-columns:minmax(0,1fr) auto;padding:13px 14px}.sec .md{grid-column:1/-1;order:3}.sec .ar{display:none}.in2{padding:2px 14px 14px}
+ .chart,.xl{gap:2px}.chart em{font-size:10.5px}.xl{font-size:10.5px}.chart.many em{visibility:hidden}.chart.many button.on em{visibility:visible}ul.tl li{grid-template-columns:minmax(0,1fr)}ul.tl .r{text-align:left;white-space:normal}td,th{padding-left:5px;padding-right:5px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body class="viz-root">
-<header class="top"><div class="wrap"><h1>📊 Your progress</h1><nav><a href="./">Home</a><a href="progress.html" class="on">Progress</a><a href="../tech/">Tech</a><a href="../nontech/">Non-tech</a><a href="../spiritual/">Spiritual</a><a href="../coding/">Coding</a></nav></div></header>
+<body>
+<header class="top"><div class="wrap"><h1>📊 My reading progress</h1><nav><a href="./">Home</a><a href="progress.html" class="on">Progress</a><a href="../tech/">Tech</a><a href="../nontech/">Non-tech</a><a href="../spiritual/">Spiritual</a><a href="../coding/">Coding</a></nav></div></header>
 <main class="wrap" id="app"><div class="loading">Loading your progress…</div></main>
-<script src="gyan.js?v=7"></script>
+<script src="gyan.js?v=8"></script>
 <script>
+/* The combined progress page. Nothing is typed in: topics come from the three reports and the private book lists, reading from the saved (synced) progress. */
 (async()=>{
-const G=window.Gyan;const app=document.getElementById('app');
+const G=window.Gyan,app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let cat=await G.catalog(c=>{cat=c;draw()});let books=[];
-let rep='all',range=7,openFam=null,filt='all',openP=null;
-const C={d:'#0aac23',r:'#fbb315',n:'#e8dcb2'};const LBL={d:'✓ Done',r:'▸ Reading',n:'○ Not started'};
-const pc=(a,b)=>b?a*100/b:0;const f1=x=>(Math.round(x*10)/10).toString();
-function dayOffset(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d}
+const DEF=250/180*60;           /* seconds a page before there is any reading to measure: 250 words at 180 words a minute */
+const FIRST='2026-12-29';       /* pages saved without a day were all read on this day, when page counting began */
+const REPN={tech:'Tech',nontech:'Non-tech',spiritual:'Spiritual'};
+const U=Object.assign({rep:'all',books:true,m:'time',by:'day',mins:0,show:'started'},G.J('tg-prog2-v1',{}));const keepU=()=>G.S('tg-prog2-v1',U);
+let sel={k:'day',d:G.day()},open=new Set(),dets=new Set(),books=[];
+let cat=await G.catalog(c=>{cat=c;draw()});
+const n0=x=>Math.round(x).toLocaleString('en-IN'),pl=(n,w)=>n0(n)+' '+w+(n===1?'':'s');
+const tm=s=>{s=Math.round(s);if(s<=0)return '0 min';if(s<60)return 'under 1 min';const m=Math.round(s/60);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return n0(h)+' h'+(r&&h<100?' '+r+' min':'')};
+const spd=s=>s<120?Math.round(s)+' sec':Math.floor(s/60)+' min'+(Math.round(s%60)?' '+Math.round(s%60)+' sec':'');
+const D=k=>new Date(k+'T12:00:00'),add=(k,n)=>{const d=D(k);d.setDate(d.getDate()+n);return G.day(d)};
+const nice=k=>D(k).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),shrt=k=>D(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),dm=k=>D(k).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const mon=k=>add(k,-((D(k).getDay()+6)%7));
+const ranges=a=>{a=[...a].sort((x,y)=>x-y);const o=[];for(let i=0;i<a.length;){let j=i;while(a[j+1]===a[j]+1)j++;o.push(i===j?a[i]:a[i]+'–'+a[j]);i=j+1}return o.join(', ')};
+const pcf=(a,b)=>{const x=b?a*100/b:0;return x>0&&x<.1?'<0.1%':(x<10?Math.round(x*10)/10:Math.floor(x))+'%'};
+
+/* ---- one record per day and topic: seconds, page numbers, finished ---- */
+function model(){
+ const st=G.state(),T=[],seen=new Set(),pn={};cat.panes.forEach(p=>pn[p.rep+p.key]=p.name);
+ cat.topics.forEach(t=>{if(seen.has(t.id))return;seen.add(t.id);T.push({id:t.id,pdf:t.pdf,title:t.title,num:t.num,url:t.url,pg:t.pg||0,rep:t.rep,sec:t.fam,part:pn[t.rep+t.pane]||t.fam})});
+ if(U.books)books.forEach(b=>b.topics.forEach(t=>T.push({id:t.id,pdf:t.pdf,title:t.title,num:'',url:t.url,pg:t.pg||0,rep:b.rep,sec:b.rep==='spiritual'?'My Purana books':'My NCERT books',part:t.part})));
+ const by={};T.forEach(t=>by[t.id]=t);const days={};
+ const cell=(k,id)=>{const d=days[k]=days[k]||{};return d[id]=d[id]||{s:0,p:0,l:[],f:false}};
+ for(const k in st.days){const o=st.days[k],a=o.a||{};let x=0;for(const id in a){x+=a[id];if(!by[id]){if(/^pv-/.test(id))continue;by[id]={id,title:'A topic that is no longer in the report',url:'',pg:0,rep:/^(ew|his|geo|cty|ca|gk)/.test(id)?'nontech':'tech',sec:'Older topics',part:'',gone:true}}cell(k,id).s+=a[id]}
+  const rest=(o.s||0)-x;if(rest>=5){const id='*';by[id]=by[id]||{id,title:'Topic lists, quiz and search',url:'',pg:0,rep:'',sec:'Other',part:'',gone:true};cell(k,id).s+=rest}}
+ T.forEach(t=>{const P=(st.pct[t.id]||{}).p||{},L=Object.keys(P).map(Number).filter(n=>n>=1&&n<=t.pg);
+  t.nr=L.length;L.forEach(n=>{const v=P[n],k=v>2e7?String(v).replace(/(\d{4})(\d\d)(\d\d)/,'$1-$2-$3'):FIRST,c=cell(k,t.id);c.p++;c.l.push(n)});
+  t.done=!!st.read[t.pdf];if(t.done){const k=G.doneDay(t,st)||FIRST,c=cell(k,t.id);c.f=true;c.p+=Math.max(0,t.pg-t.nr);t.nr=t.pg}t.s=t.c=0});
+ for(const k in days)for(const id in days[k]){const t=by[id],x=days[k][id].s;t.s=(t.s||0)+x;if(t.done||k>=FIRST)t.c=(t.c||0)+x}
+ const ok=t=>U.rep==='all'||t.rep===U.rep;
+ for(const k in days)for(const id in days[k])if(!ok(by[id]))delete days[k][id];
+ const L=T.filter(ok),keys=Object.keys(days).filter(k=>Object.keys(days[k]).length).sort();
+ const secs=[],sm={};L.forEach(t=>{const k=t.rep+'|'+t.sec;if(!sm[k]){sm[k]={k,name:t.sec,rep:t.rep,ts:[]};secs.push(sm[k])}sm[k].ts.push(t)});
+ /* t.c = time used for speed: of a topic still being read, only the time since pages are counted.
+    speed: time spent on topics with pages read. A topic ticked with under 10 seconds a page was not read here, so it is left out */
+ const speed=ts=>{let s=0,p=0;ts.forEach(t=>{if(t.nr&&t.c/t.nr>=10){s+=t.c;p+=t.nr}});return {s,p,v:p?s/p:0}};
+ const all=speed(T),base=all.p>=5?all.v:DEF;
+ secs.forEach(x=>{x.n=x.ts.reduce((a,t)=>a+t.pg,0);x.r=x.ts.reduce((a,t)=>a+t.nr,0);x.s=x.ts.reduce((a,t)=>a+t.s,0);x.d=x.ts.filter(t=>t.done).length;const v=speed(x.ts);x.own=v.p>=5;x.m=v;x.v=x.own?v.v:base;x.left=(x.n-x.r)*x.v});
+ return {st,by,days,keys,L,secs,base,known:all.p>=5}}
+let M;
+const tot=ks=>{const o={s:0,p:0,f:0};ks.forEach(k=>{const d=M.days[k];if(!d)return;for(const id in d){o.s+=d[id].s;o.p+=d[id].p;if(d[id].f)o.f++}});return o};
+const span=(a,b)=>{const o=[];for(let k=a;k<=b;k=add(k,1))o.push(k);return o};
+const today=()=>G.day();
+function period(k){const t=today(),m=t.slice(0,8)+'01',w=mon(t);
+ if(k==='day')return [t];if(k==='week')return span(w,t);if(k==='month')return span(m,t);return M.keys}
+const PN={day:'Today',week:'This week',month:'This month',all:'So far'};
+/* what was read in these days: section, then topic */
+function readList(ks){const T={};ks.forEach(k=>{const d=M.days[k]||{};for(const id in d){const o=T[id]=T[id]||{s:0,p:0,l:[],f:false,ds:0},c=d[id];o.s+=c.s;o.p+=c.p;o.l.push(...c.l);o.f=o.f||c.f;o.ds++}});
+ const S={};let few=0;for(const id in T){const o=T[id],t=M.by[id];if(o.s<20&&!o.p&&!o.f){few++;continue}const k=t.rep+'|'+t.sec;(S[k]=S[k]||{t,s:0,p:0,rows:[]}).rows.push({t,o});S[k].s+=o.s;S[k].p+=o.p}
+ const G2=Object.values(S).sort((a,b)=>(a.t.rep?0:1)-(b.t.rep?0:1)||b.s-a.s);
+ return (G2.length?G2.map(g=>'<div class="grp"><h3><span>'+esc(g.t.sec)+(g.t.rep?' <small>'+REPN[g.t.rep]+'</small>':'')+'</span><small>'+tm(g.s)+' · '+pl(g.p,'page')+'</small></h3><ul class="tl">'+g.rows.sort((a,b)=>b.o.s-a.o.s).map(({t,o})=>
+  '<li><span>'+(t.url?'<a href="'+esc(t.url)+'">'+(t.num?esc(t.num)+' ':'')+esc(t.title)+'</a>':esc(t.title))+'<small>'+[t.part&&t.part!==t.sec?esc(t.part):'',o.l.length?'page'+(o.l.length>1?'s ':' ')+ranges(o.l)+' of '+t.pg:'',t.pg&&!t.done&&t.nr?pl(t.pg-t.nr,'page')+' left in this topic':''].filter(Boolean).join(' · ')+'</small></span><span class="r">'+tm(o.s)+(o.p?' · '+pl(o.p,'page'):'')+(o.f?' <span class="ok">✓ Finished</span>':'')+'</span></li>').join('')+'</ul></div>').join(''):'<p class="note" style="margin:14px 0 0">'+(ks.length===1&&ks[0]===today()?'Nothing read yet today. Open a topic and it will show here.':'Nothing was read in this time.')+'</p>')+(few?'<p class="note" style="margin:12px 0 0">Also opened '+pl(few,'topic')+' for a few seconds only.</p>':'')}
+const finish=(sec,mins)=>{if(!(sec>0))return null;const d=Math.ceil(sec/60/mins);return {d,t:d>36500?'more than 100 years':d>730?'about '+(d/365).toFixed(1)+' years':pl(d,'day'),on:d<=3650?D(add(today(),d-1)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''}};
+const seg=(a,L,v)=>'<div class="seg">'+L.map(([k,l])=>'<button type="button" data-a="'+a+'" data-v="'+k+'" aria-pressed="'+(String(v)===String(k))+'">'+l+'</button>').join('')+'</div>';
+
 function draw(){
- const st=G.state();const T=cat.topics.filter(t=>rep==='all'||t.rep===rep);
- /* de-duplicate topics that share one tick (e.g. two parts of one PDF) */
- const uniq=[];const seen=new Set();T.forEach(t=>{if(seen.has(t.pdf))return;seen.add(t.pdf);uniq.push(t)});
- const tot=uniq.length;const sOf=t=>G.status(t,st);let d=0,r=0;uniq.forEach(t=>{const s=sOf(t);if(s==='d')d++;else if(s==='r')r++});const n=tot-d-r;
- const doneOn=k=>uniq.filter(t=>G.doneDay(t,st)===k).length;
- const minOn=k=>rep==='all'?G.minutes(st,k):G.minutes(st,k,rep);
- const period=(days,label,from)=>{let topics=0,mins=0,met=0;const keys=[];for(let i=0;i<days;i++){const k=G.day(dayOffset(i));keys.push(k);topics+=doneOn(k);mins+=minOn(k);if(G.goalMet(cat,st,k))met++}return {label,topics,mins,met,days,keys,pct:pc(topics,tot)}};
- const now=new Date();const dow=(now.getDay()+6)%7;const dom=now.getDate();
- const P=[period(1,'Today'),period(5,'Last 5 days'),period(dow+1,'This week'),period(dom,'This month')];
- let h='<div class="tabs" role="tablist">'+[['all','Everything'],['tech','Tech'],['nontech','Non-tech'],['spiritual','Spiritual']].map(([k,l])=>'<button type="button" data-r="'+k+'" class="'+(rep===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
- /* hero: donut + period tiles */
- h+='<div class="hero"><div class="card donutc"><b style="align-self:flex-start">Overall</b>'+donut([[d,C.d,'Done'],[r,C.r,'Reading'],[n,C.n,'Not started']],Math.round(pc(d,tot))+'%',d+' of '+tot+' done')+
-  '<div style="color:#0b6b19;font-weight:700">📄 '+G.pages(uniq,st).text+'</div>'+
-  '<div class="lg"><span><i style="background:'+C.d+'"></i>✓ Done '+d+'</span><span><i style="background:'+C.r+'"></i>▸ Reading '+r+'</span><span><i style="background:'+C.n+'"></i>○ Not started '+n+'</span></div></div>'+
-  '<div><div class="tiles">'+P.map((p,pi)=>'<div class="tile'+(openP===pi?' on':'')+'" data-p="'+pi+'" role="button" tabindex="0" title="Show the topics finished in this period"><span class="tl">'+p.label+' ›</span><span class="tv">+'+f1(p.pct)+'%<small>of all topics</small></span><span class="tm"><b>'+p.topics+'</b> topic'+(p.topics===1?'':'s')+' finished · <b>'+G.fmtMin(p.mins)+'</b> reading</span>'+
-   (p.days>1?'<span class="tm">Daily goal met on <b>'+p.met+' of '+p.days+'</b> days</span><span class="dots" aria-hidden="true">'+p.keys.slice(0,31).reverse().map(k=>'<i class="'+(G.goalMet(cat,st,k)?'y':'')+'" title="'+k+'"></i>').join('')+'</span>':'<span class="tm">'+(G.goalMet(cat,st,p.keys[0])?'✅ Daily goal met':'Goal: '+st.goal.tech+' tech + '+st.goal.nontech+' non-tech or spiritual topics')+'</span>')+'</div>').join('')+'</div>'+
-  (openP!=null?periodPanel(P[openP],uniq,st):'')+'<div class="card" style="margin-top:12px"><div class="chartbar"><b>Reading time per day</b><div class="rng">'+[[5,'5 days'],[7,'7 days'],[30,'30 days']].map(([k,l])=>'<button type="button" data-rg="'+k+'" class="'+(range===k?'on':'')+'">'+l+'</button>').join('')+'</div></div><div class="chart" id="c1"></div>'+daytable(range,doneOn,minOn)+'</div></div></div>';
- /* weekly + report split */
- const W=[];for(let w=7;w>=0;w--){let tp=0,mn=0;const start=dayOffset(dow+7*w);for(let i=0;i<7;i++){const dd=new Date(start);dd.setDate(start.getDate()+i);if(dd>now)break;const k=G.day(dd);tp+=doneOn(k);mn+=minOn(k)}W.push({label:(start.getDate())+' '+start.toLocaleString('en',{month:'short'}),v:tp,m:mn})}
- const M=[];for(let mo=5;mo>=0;mo--){const first=new Date(now.getFullYear(),now.getMonth()-mo,1);const last=new Date(now.getFullYear(),now.getMonth()-mo+1,0);let tp=0,mn=0;for(let dd=new Date(first);dd<=last&&dd<=now;dd.setDate(dd.getDate()+1)){const k=G.day(dd);tp+=doneOn(k);mn+=minOn(k)}M.push({label:first.toLocaleString('en',{month:'short'}),v:tp,m:mn})}
- h+='<div class="two" style="margin-top:16px"><div class="card"><div class="chartbar"><b>Topics finished per week</b><span class="sub" style="margin:0">last 8 weeks, week starting Monday</span></div><div class="chart" id="c2"></div></div><div class="card"><div class="chartbar"><b>Topics finished per month</b><span class="sub" style="margin:0">last 6 months</span></div><div class="chart" id="c3"></div></div></div><div class="two" style="margin-top:16px"><div class="card reps"><b>By report</b>'+
-  G.REPORTS.map(R=>{const ts=[];const s2=new Set();cat.topics.filter(t=>t.rep===R.key).forEach(t=>{if(!s2.has(t.pdf)){s2.add(t.pdf);ts.push(t)}});let dd=0,rr=0;ts.forEach(t=>{const s=G.status(t,st);if(s==='d')dd++;else if(s==='r')rr++});const left=ts.filter(t=>G.status(t,st)!=='d').reduce((a,t)=>a+t.min,0);
-   return '<div class="rep"><h3><a href="'+R.url+'">'+R.name+'</a></h3><div class="pc">'+Math.round(pc(dd,ts.length))+'%</div>'+meter(dd,rr,ts.length-dd-rr)+'<div class="meta">'+dd+' of '+ts.length+' done · '+rr+' reading · about '+G.fmtMin(left)+' left</div><div class="meta" style="color:#0b6b19;font-weight:600">📄 '+G.pages(ts,st).text+'</div></div>'}).join('')+books.map(b=>{const g=G.pages(b.topics,st);return '<div class="rep"><h3><a href="'+b.url+'">'+b.name+'</a></h3><div class="pc">'+Math.round(pc(g.r,g.n))+'%</div>'+meter(g.r,0,Math.max(0,g.n-g.r))+'<div class="meta" style="color:#0b6b19;font-weight:600">📄 '+g.text+'</div></div>'}).join('')+'</div>'+overallCard(uniq,st)+'</div>';
- /* families */
- const fams=[];const fm=new Map();T.forEach(t=>{const k=t.rep+'|'+t.fam;if(!fm.has(k)){const o={k,rep:t.rep,fam:t.fam,topics:[]};fm.set(k,o);fams.push(o)}fm.get(k).topics.push(t)});
- h+='<h2 class="sec">By section</h2><p class="sub">Tap a section to see every topic in it, done and not done.</p><div class="card fams" style="padding:0">'+fams.map(f=>{let dd=0,rr=0;f.topics.forEach(t=>{const s=G.status(t,st);if(s==='d')dd++;else if(s==='r')rr++});const nn=f.topics.length-dd-rr;
-  return '<div class="fam" data-f="'+esc(f.k)+'" role="button" tabindex="0"><div><span class="rp">'+({tech:'Tech',nontech:'Non-tech',spiritual:'Spiritual'}[f.rep])+'</span><b>'+esc(f.fam)+'</b></div>'+meter(dd,rr,nn)+'<div class="num">'+Math.round(pc(dd,f.topics.length))+'%<small>'+dd+' / '+f.topics.length+' done</small><small style="color:#0b6b19">'+G.pages(f.topics,st).text+'</small></div><span class="go">›</span></div>'}).join('')+'</div>';
- h+='<div id="detail"></div>';
- h+='<p class="note">How this works: a topic is <b>Done</b> when you tick it as read, <b>Reading</b> once you have spent a minute on it or tried its quick check, otherwise <b>Not started</b>. A page counts as read after about 10 seconds on your screen with its end reached. Reading time is counted while a report is open in front of you and you were active in the last 2 minutes. With sync on (see <a href="./#backup">Sync across your devices</a> on the home page) the same progress shows on every phone, laptop and browser.</p>';
- app.innerHTML=h;
- bars(document.getElementById('c1'),[...Array(range)].map((_,i)=>{const dd=dayOffset(range-1-i);const k=G.day(dd);return {label:range>7?String(dd.getDate()):dd.toLocaleString('en',{weekday:'short'}),v:Math.round(minOn(k)),tip:dd.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+' · '+G.fmtMin(minOn(k))+' · '+doneOn(k)+' topic'+(doneOn(k)===1?'':'s')+' finished'}}),'min');
- bars(document.getElementById('c2'),W.map(w=>({label:w.label,v:w.v,tip:'Week of '+w.label+' · '+w.v+' topic'+(w.v===1?'':'s')+' · '+G.fmtMin(w.m)})),'topics');
- bars(document.getElementById('c3'),M.map(m=>({label:m.label,v:m.v,tip:m.label+' · '+m.v+' topic'+(m.v===1?'':'s')+' · '+G.fmtMin(m.m)})),'topics');
- app.querySelectorAll('.tile[data-p]').forEach(t=>{const go=()=>{const i=+t.dataset.p;openP=openP===i?null:i;draw()};t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
- app.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{ovTab=b.dataset.ov;draw()});
- app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{rep=b.dataset.r;openFam=null;openP=null;draw()});
- app.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{range=+b.dataset.rg;draw()});
- app.querySelectorAll('.fam').forEach(el=>{const go=()=>{openFam=el.dataset.f;filt='all';detail(fams.find(f=>f.k===openFam),st);document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'})};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
- if(openFam){const f=fams.find(x=>x.k===openFam);if(f)detail(f,st)}
-}
-function detail(f,st){const box=document.getElementById('detail');if(!f){box.innerHTML='';return}
- const panes=[];const pm=new Map();f.topics.forEach(t=>{if(!pm.has(t.pane)){const p=cat.panes.find(x=>x.key===t.pane&&x.rep===t.rep);const o={name:p?p.name:t.pane,topics:[]};pm.set(t.pane,o);panes.push(o)}pm.get(t.pane).topics.push(t)});
- let dd=0;f.topics.forEach(t=>{if(G.status(t,st)==='d')dd++});
- let h='<h2 class="sec">'+esc(f.fam)+' · every topic</h2><div class="detail"><div class="dh"><span class="sub" style="margin:0">'+dd+' of '+f.topics.length+' done. Read the ones marked ○ Not started next.</span><button type="button" id="dclose">Close ✕</button></div>'+
-  '<div class="flt">'+[['all','All'],['todo','Not done'],['r','Reading'],['d','Done']].map(([k,l])=>'<button type="button" data-ft="'+k+'" class="'+(filt===k?'on':'')+'">'+l+'</button>').join('')+'</div>';
- panes.forEach(p=>{const rows=p.topics.map(t=>({t,s:G.status(t,st)}));const d=rows.filter(x=>x.s==='d').length,r=rows.filter(x=>x.s==='r').length;const vis=rows.filter(x=>filt==='all'||(filt==='todo'?x.s!=='d':x.s===filt));
-  h+='<section class="psec"><header><b>'+esc(p.name)+'</b>'+meter(d,r,rows.length-d-r)+'<span class="num" style="font-weight:700;font-size:14px">'+d+' / '+rows.length+' done</span></header><ul>'+
-   (vis.length?vis.map(({t,s})=>{const q=st.qc[t.id];const sp=st.time[t.id]||0;return '<li class="'+(s==='d'?'dn':'')+'"><span class="st '+s+'">'+LBL[s]+'</span><a href="'+esc(t.url)+'">'+(t.num?'<span class="sdn">'+esc(t.num)+'</span>':'')+esc(t.title)+'</a><span class="mm">'+(t.pg?'<b style="color:#0b6b19;font-weight:600">'+G.pgRead(t,st)+' of '+t.pg+' pages</b> · ':'')+'~'+t.min+' min'+(sp>=60?' · spent '+G.fmtMin(sp/60):'')+(q&&q.t?' · check '+q.s+'/'+q.t:'')+(G.doneDay(t,st)?' · done '+G.doneDay(t,st):'')+'</span></li>'}).join(''):'<li><span></span><span class="mm" style="text-align:left">Nothing here for this filter.</span></li>')+'</ul></section>'});
- box.innerHTML=h+'</div>';
- box.querySelector('#dclose').onclick=()=>{openFam=null;box.innerHTML=''};
- box.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{filt=b.dataset.ft;detail(f,st)})}
-let ovTab='n';
-function periodPanel(p,uniq,st){const ks=new Set(p.keys);const list=uniq.filter(t=>ks.has(G.doneDay(t,st)));const studied=new Set();p.keys.forEach(k=>{const a=(st.days[k]||{}).a||{};Object.keys(a).forEach(id=>studied.add(id))});
- const reading=uniq.filter(t=>studied.has(t.id)&&G.status(t,st)!=='d');
- return '<div class="card" style="margin-top:12px"><div class="chartbar"><b>'+p.label+': '+list.length+' finished · '+reading.length+' opened but not finished</b></div>'+
-  (list.length?'<ul class="plist">'+list.map(t=>'<li><span class="st d">✓ Done</span><a href="'+esc(t.url)+'">'+esc(t.title)+'</a><span class="mm">'+esc(t.fam)+' · '+G.doneDay(t,st)+'</span></li>').join('')+'</ul>':'<p class="sub" style="margin:0">No topic ticked as read in this period yet.</p>')+
-  (reading.length?'<p class="sub" style="margin:12px 0 4px">Opened in this period but not finished:</p><ul class="plist">'+reading.map(t=>'<li><span class="st r">▸ Reading</span><a href="'+esc(t.url)+'">'+esc(t.title)+'</a><span class="mm">'+esc(t.fam)+'</span></li>').join('')+'</ul>':'')+'</div>'}
-function overallCard(uniq,st){const groups={d:[],r:[],n:[]};uniq.forEach(t=>groups[G.status(t,st)].push(t));const L={n:'Not done',r:'Reading',d:'Done'};
- const list=groups[ovTab];
- return '<div class="card"><div class="chartbar"><b>All topics</b><div class="rng">'+['n','r','d'].map(k=>'<button type="button" data-ov="'+k+'" class="'+(ovTab===k?'on':'')+'">'+L[k]+' '+groups[k].length+'</button>').join('')+'</div></div><ul class="plist" style="max-height:340px;overflow:auto">'+
-  (list.length?list.map(t=>'<li><span class="st '+ovTab+'">'+(ovTab==='d'?'✓':ovTab==='r'?'▸':'○')+'</span><a href="'+esc(t.url)+'">'+esc(t.title)+'</a><span class="mm">'+esc(t.fam)+' · ~'+t.min+' min</span></li>').join(''):'<li><span></span><span class="mm" style="text-align:left">Nothing here.</span></li>')+'</ul></div>'}
-function meter(d,r,n){const t=d+r+n||1;return '<span class="meter" role="img" aria-label="'+d+' done, '+r+' reading, '+n+' not started">'+(d?'<i style="flex:'+d+';background:'+C.d+'"></i>':'')+(r?'<i style="flex:'+r+';background:'+C.r+'"></i>':'')+(n?'<i style="flex:'+n+';background:'+C.n+'"></i>':'')+'</span>'}
-function donut(parts,big,small){const tot=parts.reduce((a,p)=>a+p[0],0)||1;const R=80,W=26,c=2*Math.PI*R;let off=0;const gap=parts.filter(p=>p[0]>0).length>1?3:0;
- const segs=parts.map(([v,col,l])=>{if(!v)return'';const len=v/tot*c;const s='<circle r="'+R+'" cx="105" cy="105" fill="none" stroke="'+col+'" stroke-width="'+W+'" stroke-dasharray="'+Math.max(0,len-gap)+' '+(c-Math.max(0,len-gap))+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 105 105)"><title>'+l+': '+v+' ('+Math.round(v*100/tot)+'%)</title></circle>';off+=len;return s}).join('');
- return '<svg viewBox="0 0 210 210" role="img" aria-label="'+parts.map(p=>p[2]+' '+p[0]).join(', ')+'"><circle r="'+R+'" cx="105" cy="105" fill="none" stroke="#e8dcb2" stroke-width="'+W+'"/>'+segs+'<text x="105" y="104" text-anchor="middle" font-size="34" font-weight="800" fill="#191919">'+big+'</text><text x="105" y="128" text-anchor="middle" font-size="13" fill="#666">'+small+'</text></svg>'}
-function bars(el,data,unit){const W=640,H=220,L=34,B=26,T=12;const mx=Math.max(1,...data.map(d=>d.v));const nice=mx<=5?5:mx<=10?10:Math.ceil(mx/10)*10;const bw=(W-L)/data.length;const w=Math.max(4,Math.min(40,bw*.62));
- let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart, '+unit+'">';
- [0,.5,1].forEach(f=>{const y=T+(H-T-B)*(1-f);s+='<line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e7e7e7"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#666">'+Math.round(nice*f)+'</text>'});
- data.forEach((d,i)=>{const x=L+bw*i+(bw-w)/2;const h=(H-T-B)*d.v/nice;const y=H-B-h;
-  if(d.v>0)s+='<path d="M'+x+','+(H-B)+'V'+(y+Math.min(4,h))+'q0,-4 4,-4h'+(w-8)+'q4,0 4,4V'+(H-B)+'Z" fill="#257de0"/>';
-  s+='<rect class="hit" data-i="'+i+'" x="'+(L+bw*i)+'" y="'+T+'" width="'+bw+'" height="'+(H-T)+'" fill="transparent"/>';
-  if(data.length<=10||i%Math.ceil(data.length/10)===0||i===data.length-1)s+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#666">'+d.label+'</text>'});
- s+='<text x="'+L+'" y="8" font-size="11" fill="#666">'+unit+'</text></svg><div class="tip"></div>';el.innerHTML=s;
- const tip=el.querySelector('.tip');el.querySelectorAll('.hit').forEach(r=>{const show=()=>{const d=data[+r.dataset.i];const box=el.getBoundingClientRect(),rb=r.getBoundingClientRect();tip.textContent=d.tip;tip.style.left=(rb.left-box.left+rb.width/2)+'px';tip.style.top=((H-B-(H-T-B)*d.v/nice)/H*box.height)+'px';tip.style.opacity=1;r.setAttribute('fill','rgba(37,125,224,.08)')};
-  r.addEventListener('mouseenter',show);r.addEventListener('touchstart',show,{passive:true});r.addEventListener('mouseleave',()=>{tip.style.opacity=0;r.setAttribute('fill','transparent')})})}
-function daytable(range,doneOn,minOn){let rows='';for(let i=0;i<range;i++){const dd=dayOffset(i);const k=G.day(dd);rows+='<tr><td>'+dd.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+'</td><td>'+Math.round(minOn(k))+'</td><td>'+doneOn(k)+'</td></tr>'}
- return '<details class="tbl"><summary>Show as a table</summary><table class="tv"><thead><tr><th>Day</th><th>Minutes</th><th>Topics finished</th></tr></thead><tbody>'+rows+'</tbody></table></details>'}
-draw();G.books().then(b=>{books=b;draw()});
-addEventListener('storage',draw);addEventListener('gyan-synced',()=>draw());
+ M=model();const t=today(),A=tot(M.keys),n=M.L.reduce((a,x)=>a+x.pg,0),r=M.L.reduce((a,x)=>a+x.nr,0),dn=M.L.filter(x=>x.done).length,left=M.secs.reduce((a,x)=>a+x.left,0);
+ const first=M.keys[0]||t,wk=span(add(t,-6)<first?first:add(t,-6),t),avg=tot(wk).s/60/wk.length;const mins=U.mins||Math.max(5,Math.round(avg/5)*5)||15;
+ const act=k=>{const d=M.days[k];return !!d&&tot([k]).s>=60};let sk=0;for(let k=act(t)?t:add(t,-1);act(k);k=add(k,-1))sk++;
+ let best=null;M.keys.forEach(k=>{const x=tot([k]);if(!best||x.s>best.s)best={k,s:x.s}});
+ const sp=(()=>{let s=0,p=0;M.L.forEach(x=>{if(x.nr&&x.c/x.nr>=10){s+=x.c;p+=x.nr}});return p>=5?s/p:M.base})();
+ const Y=window.gyanSync?gyanSync.status():{},on=window.gyanSync&&gyanSync.on();
+ let h='<div class="bar1">'+seg('rep',[['all','Everything'],['tech','Tech'],['nontech','Non-tech'],['spiritual','Spiritual']],U.rep)+'<span class="sy">'+(on?(Y.ok?'<b>● Live</b> · '+esc(Y.status):esc(Y.status||'Syncing…')):'Updates by itself')+'</span></div>';
+ if(!on)h+='<p class="off">Sync is off in this browser, so this page shows only what was read here. <a href="./#backup">Turn on sync</a></p><br>';
+ const C=2*Math.PI*84,f=n?r/n:0;
+ h+='<section class="card hero"><div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="#eee3bd" stroke-width="16"/>'+(r?'<circle cx="100" cy="100" r="84" fill="none" stroke="#0b7a1c" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+Math.max(1,C*f)+' '+C+'"/>':'')+'</svg><div class="in"><b>'+pcf(r,n)+'</b><span>of all pages read</span></div></div><div><p class="say">'+(r||A.s?'You have read '+pl(r,'page')+' in '+tm(A.s)+' so far.':'Your reading starts today.')+'</p><div class="kv"><div><span>Pages left</span><b>'+n0(n-r)+'</b></div><div><span>Topics finished</span><b>'+n0(dn)+' of '+n0(M.L.length)+'</b></div><div><span>Your speed</span><b>'+spd(sp)+' a page</b></div><div><span>Time left at this speed</span><b>'+tm(left)+'</b></div><div><span>Days in a row</span><b>'+sk+'</b></div><div><span>Average, last 7 days</span><b>'+tm(avg*60)+' a day</b></div><div><span>Best day</span><b>'+(best?dm(best.k):'–')+'</b></div><div><span>Read on that day</span><b>'+(best?tm(best.s):'–')+'</b></div></div></div></section>';
+ /* periods */
+ const pt=add(t,-1),pw=mon(t),pm=t.slice(0,8)+'01',lm=add(pm,-1).slice(0,8)+'01';
+ const cmp={day:'Yesterday: '+tm(tot([pt]).s)+', '+pl(tot([pt]).p,'page'),week:'Last week: '+(()=>{const x=tot(span(add(pw,-7),add(pw,-1)));return tm(x.s)+', '+pl(x.p,'page')})(),month:'Last month: '+(()=>{const x=tot(span(lm,add(pm,-1)));return tm(x.s)+', '+pl(x.p,'page')})(),all:'Since '+dm(first)};
+ h+='<div class="per">'+['day','week','month','all'].map(k=>{const x=tot(period(k));const pr=sel.k===k&&(k!=='day'||sel.d===t);return '<button type="button" data-a="per" data-v="'+k+'" aria-pressed="'+pr+'"><span class="l">'+PN[k]+'</span><span class="t">'+tm(x.s)+'</span><span class="p">'+pl(x.p,'page')+'</span><span class="p">'+pl(x.f,'topic')+' finished</span><span class="c">'+cmp[k]+'</span></button>'}).join('')+'</div>';
+ /* what I read */
+ const ks=sel.k==='day'?[sel.d]:period(sel.k),X=tot(ks);
+ h+='<h2 id="what">What I read</h2><p class="note">Pick a day here, press a card above, or press a bar below.</p><section class="card"><div class="dn"><button type="button" data-a="go" data-v="-1" aria-label="Previous day">‹</button><input type="date" id="dd" aria-label="Day" max="'+t+'" value="'+(sel.k==='day'?sel.d:'')+'"><button type="button" data-a="go" data-v="1" aria-label="Next day"'+(sel.k==='day'&&sel.d>=t?' disabled':'')+'>›</button></div><p class="sumr">'+(sel.k==='day'?(sel.d===t?'Today, ':'')+nice(sel.d):PN[sel.k])+'</p><p class="note" style="margin:0">'+tm(X.s)+' · '+pl(X.p,'page')+' · '+pl(X.f,'topic')+' finished</p>'+readList(ks)+'</section>';
+ /* chart */
+ let B=[];if(U.by==='day')for(let i=13;i>=0;i--){const k=add(t,-i);B.push({ks:[k],l:D(k).toLocaleDateString('en-GB',{weekday:'short'})+'<br>'+D(k).getDate(),n:shrt(k),d:k})}
+ if(U.by==='week')for(let i=7;i>=0;i--){const a=add(mon(t),-7*i);B.push({ks:span(a,add(a,6)),l:dm(a),n:'Week from '+dm(a)})}
+ if(U.by==='month')for(let i=5;i>=0;i--){const q=D(t);q.setDate(1);q.setMonth(q.getMonth()-i);const a=G.day(q);q.setMonth(q.getMonth()+1);q.setDate(0);B.push({ks:span(a,G.day(q)),l:D(a).toLocaleDateString('en-GB',{month:'short'}),n:D(a).toLocaleDateString('en-GB',{month:'long',year:'numeric'})})}
+ B.forEach(b=>{b.x=tot(b.ks);b.v=U.m==='time'?b.x.s/60:U.m==='pages'?b.x.p:b.x.f});const mx=Math.max(1,...B.map(b=>b.v));
+ h+='<h2>'+({day:'Daily',week:'Weekly',month:'Monthly'}[U.by])+' reading</h2><p class="note">'+({day:'Last 14 days. Press a bar to see what you read that day.',week:'Last 8 weeks, Monday to Sunday.',month:'Last 6 months.'}[U.by])+'</p><section class="card"><div class="bar1" style="margin:0">'+seg('by',[['day','Daily'],['week','Weekly'],['month','Monthly']],U.by)+seg('m',[['time','Time'],['pages','Pages'],['topics','Topics finished']],U.m)+'</div><div class="chart'+(B.length>8?' many':'')+'" style="--n:'+B.length+'">'+B.map(b=>{const T=b.n+': '+tm(b.x.s)+', '+pl(b.x.p,'page')+', '+pl(b.x.f,'topic')+' finished',o=b.d&&sel.k==='day'&&sel.d===b.d;return '<button type="button" data-a="'+(b.d?'day':'none')+'" data-v="'+(b.d||'')+'" class="'+(o?'on':'')+'" title="'+T+'" aria-label="'+T+'">'+(b.v>0?'<em>'+(U.m==='time'?(b.v<1?'<1 min':b.v<60?Math.round(b.v)+' min':(b.v/60).toFixed(1)+' h'):n0(b.v))+'</em><i style="height:'+Math.max(2,b.v/mx*150)+'px"></i>':'')+'</button>'}).join('')+'</div><div class="xl" style="--n:'+B.length+'">'+B.map(b=>'<span>'+b.l+'</span>').join('')+'</div></section>';
+ /* sections */
+ const F=finish(left,mins),vis=M.secs.filter(x=>U.show==='all'||x.r||x.s>=60).sort((a,b)=>U.show==='all'?0:b.s-a.s);
+ h+='<h2>Time left in each section</h2><p class="note">Worked out from your own reading speed. It changes by itself as you read more.</p><section class="card"><div class="plan"><label for="mn">If I read</label><input id="mn" type="number" inputmode="numeric" min="1" max="1440" value="'+mins+'"><span>minutes a day</span>'+(U.mins?'<button type="button" class="pill" data-a="avg">Use my own average</button>':'<span class="sy">(your average for the last 7 days)</span>')+'</div>'+(F?'<p class="fin">'+(U.rep==='all'?'Everything':'All of '+REPN[U.rep])+' would take <b>'+F.t+'</b>'+(F.on?', until '+F.on:'')+'.</p>':'<p class="fin">Everything here is read.</p>')+'<label class="bk"><input type="checkbox" id="bk"'+(U.books?' checked':'')+'> Count my private books too (Puranas and NCERT)</label></section>';
+ h+='<div class="bar1">'+seg('show',[['started','Started sections'],['all','All '+M.secs.length+' sections']],U.show)+'</div>';
+ h+=vis.map(x=>{const o=open.has(x.k),e=finish(x.left,mins);return '<div class="sec'+(o?' op':'')+'"><button type="button" data-a="sec" data-v="'+esc(x.k)+'" aria-expanded="'+o+'"><span class="nm">'+esc(x.name)+'<small>'+REPN[x.rep]+' · '+x.d+' of '+pl(x.ts.length,'topic')+' done</small></span><span class="md"><span class="mt"><i style="width:'+(x.r?Math.max(1,x.r/Math.max(1,x.n)*100):0)+'%"></i></span><small>'+n0(x.r)+' of '+pl(x.n,'page')+' read ('+pcf(x.r,x.n)+') · '+tm(x.s)+' spent</small></span><span class="lf">'+(x.left>0?tm(x.left)+' left<small>'+e.t+' at '+mins+' min a day</small>':'<span class="ok">✓ All read</span>')+'</span><span class="ar" aria-hidden="true">›</span></button>'+(o?inside(x):'')+'</div>'}).join('')||'<p class="note">Nothing started here yet. Press the All sections button to see everything.</p>';
+ /* every day */
+ h+='<h2>Every day</h2><p class="note">Your full record, newest first. Press a date to see what you read.</p><section class="card"><div class="scroll"><table><thead><tr><th>Day</th><th>Time</th><th>Pages</th><th>Finished</th></tr></thead><tbody>'+[...M.keys].reverse().map(k=>{const x=tot([k]);return '<tr><td><button type="button" data-a="day" data-v="'+k+'">'+shrt(k)+'</button></td><td>'+tm(x.s)+'</td><td>'+n0(x.p)+'</td><td>'+n0(x.f)+'</td></tr>'}).join('')+'</tbody></table></div></section>';
+ h+='<section class="card how"><details data-d="how"'+(dets.has('how')?' open':'')+'><summary>How this is counted</summary><ul><li><b>Time</b> counts while a topic is open in front of you and you were active in the last 2 minutes.</li><li><b>A page</b> is about 250 words. It counts as read after about 10 seconds on screen, once you reach its end.</li><li><b>A topic you tick as done</b> counts all its pages on the day you ticked it.</li><li><b>Speed</b> is your time divided by the pages you read. A section with 5 or more pages read uses its own speed; the others use your overall speed. Topics ticked without reading them here are left out.</li><li><b>Days before 30 December 2026:</b> the daily timer was missing time, so those times are corrected from the total time saved for each topic. They are close, not exact. Page counting began on 29 December.</li></ul></details></section>';
+ const y=scrollY,ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.a?'[data-a="'+ae.dataset.a+'"][data-v="'+CSS.escape(ae.dataset.v||'')+'"]':null;
+ app.innerHTML=h;if(scrollY!==y)scrollTo(0,y);if(fk){const e=app.querySelector(fk);if(e)e.focus({preventScroll:true})}}
+function inside(x){const P=[],pm={};x.ts.forEach(t=>{if(!pm[t.part]){pm[t.part]={n:t.part,ts:[]};P.push(pm[t.part])}pm[t.part].ts.push(t)});
+ const row=t=>'<li><span><a href="'+esc(t.url)+'">'+(t.num?esc(t.num)+' ':'')+esc(t.title)+'</a><small>'+n0(t.nr)+' of '+pl(t.pg,'page')+' read'+(t.s>=60?' · '+tm(t.s)+' spent':'')+'</small></span><span class="r">'+(t.done||(t.pg&&t.nr>=t.pg)?'<span class="ok">✓ Read</span>':(t.nr||t.s>=60?'Reading · ':'')+tm((t.pg-t.nr)*x.v)+' left')+'</span></li>';
+ return '<div class="in2"><p class="why">'+(x.own?'Your speed here is <b>'+spd(x.m.v)+' a page</b>, from '+pl(x.m.p,'page')+' in '+tm(x.m.s)+'.':'You have not read enough here yet to measure, so this uses '+(M.known?'your overall speed':'an average reading speed')+', <b>'+spd(x.v)+' a page</b>.')+' '+(x.n>x.r?pl(x.n-x.r,'page')+' left take about <b>'+tm(x.left)+'</b>.':'')+'</p>'+
+ (P.length===1?'<ul class="tl">'+x.ts.map(row).join('')+'</ul>':P.map(p=>{const k=x.k+'|'+p.n,r=p.ts.reduce((a,t)=>a+t.nr,0),n=p.ts.reduce((a,t)=>a+t.pg,0);return '<details data-d="'+esc(k)+'"'+(dets.has(k)?' open':'')+'><summary>'+esc(p.n)+'<small>'+n0(r)+' of '+pl(n,'page')+' read'+(n>r?' · '+tm((n-r)*x.v)+' left':'')+'</small></summary><ul class="tl">'+p.ts.map(row).join('')+'</ul></details>'}).join(''))+'</div>'}
+const what=()=>{const e=document.getElementById('what'),r=e.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-120,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+app.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a==='rep'||a==='by'||a==='m'||a==='show'){U[a]=v;keepU();draw()}
+ else if(a==='per'){sel=v==='day'?{k:'day',d:today()}:{k:v};draw();what()}
+ else if(a==='day'){sel={k:'day',d:v};draw();what()}
+ else if(a==='go'){const c=sel.k==='day'?sel.d:today(),k=sel.k==='day'?add(c,+v):c;if(k<=today()){sel={k:'day',d:k};draw()}}
+ else if(a==='sec'){open.has(v)?open.delete(v):open.add(v);draw()}
+ else if(a==='avg'){U.mins=0;keepU();draw()}});
+app.addEventListener('change',e=>{if(e.target.id==='dd'&&e.target.value&&e.target.value<=today()){sel={k:'day',d:e.target.value};draw()}
+ if(e.target.id==='mn'){U.mins=Math.min(1440,Math.max(1,Math.round(+e.target.value)||0));keepU();draw()}
+ if(e.target.id==='bk'){U.books=e.target.checked;keepU();draw()}});
+app.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.d;if(k)e.target.open?dets.add(k):dets.delete(k)},true);
+/* live: redraw when something new was saved here, in another tab, or on another device */
+let sig='',cd=today();const mk=()=>['tg-read-v1','tg-time-v1','tg-day-v1','tg-pct-v1','tg-done-v1'].map(k=>localStorage.getItem(k)||'').join('|');
+const live=()=>{const s=mk(),n=today(),i=document.activeElement&&document.activeElement.matches('input:not([type=checkbox])');if((s===sig&&n===cd)||i)return;if(n!==cd&&sel.k==='day'&&sel.d===cd)sel.d=n;cd=n;sig=s;draw()};
+sig=mk();draw();G.books().then(b=>{books=b;draw()});
+addEventListener('storage',live);addEventListener('gyan-synced',live);addEventListener('focus',live);document.addEventListener('visibilitychange',live);setInterval(live,15000);
+document.addEventListener('gyan-sync',()=>{const e=app.querySelector('.sy');if(e&&window.gyanSync&&gyanSync.on()){const Y=gyanSync.status();e.innerHTML=(Y.ok?'<b>● Live</b> · ':'')+esc(Y.status)}});
 })();
 </script>
 </body>

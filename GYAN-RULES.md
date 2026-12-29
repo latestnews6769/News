@@ -178,5 +178,12 @@ Content rules the reader asked for:
 - **Run `python3 tools/build_pages.py` last**, after index, english, search and books. It puts `tools/pages_block.html` and `tools/pages_head.html` into all six reader pages, writes `data-npg` (number of pages) on every article and adds page counts to the topic lists. Edit those two source files, never the copies in the pages.
 - One page = about 250 words; a picture counts by its height. Books that already have short printed pages (Stotras, Bhaktamar, Padma Purana) keep those. Counts of the private books are in `tools/books.json` and `tools/ncert.json` as `n`.
 - Shown at each page start, in the contents list, in the side panel, in All topics, and on Home and Progress (`G.pages` in `learn/gyan.js`). **No box of page numbers above the text**: she removed it.
-- Saved in `tg-pct-v1` (`{article id: {n, p: {page: 1}}}`), already synced. Page words come from attributes (`data-l`, `data-p`), never as text in the body, so highlights keep their place.
+- Saved in `tg-pct-v1` (`{article id: {n, p: {page: 20261230}}}`: the value is the day the page was read; `1` = read on 29 Dec 2026, before days were kept), already synced. Page words come from attributes (`data-l`, `data-p`), never as text in the body, so highlights keep their place.
 - Changing a guide's text moves its pages. Avoid it for guides she has started.
+
+## Combined progress page (`learn/progress.html`, rebuilt 29 Dec 2026)
+- The reader asked for one page for all reports: today, this week, this month and so far (time, pages, topics finished), what was read on any day by section and topic, and the time left per section at her own speed. Laid out like her Navkar progress sheet. Keep it simple and in this order.
+- Nothing is typed in. Topics, sections and page counts come from the reports (`data-npg`, `FAM` in `gyan.js`) and `tools/books.json` / `tools/ncert.json`, so new topics appear by themselves. It redraws when saved progress changes.
+- Speed = time / pages read; a section with 5 or more pages read uses its own speed, others her overall speed. Topics ticked with under 10 seconds a page are left out.
+- **Daily log fix:** until 29 Dec 2026 the ACTIVITY block lost about 5 of every 6 seconds in `tg-day-v1`. New days carry `v:2`; on a day begun by the old log, `f` holds the correctly counted part. `tgFixDays` (ACTIVITY block) and `fixDays` (`gyan.js`) scale only the old entries when shown, using `tg-time-v1`. Keep both the same, and never rewrite the saved days.
+- Raise `gyan.js?v=` in `learn/index.html` and `learn/progress.html` whenever `gyan.js` changes.

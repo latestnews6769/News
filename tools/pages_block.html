@@ -11,7 +11,7 @@
 @media print{.pgm{display:none!important}}
 </style>
 <script>/*PAGES — pages of every topic: total, read, not read. One page = about 250 words (a picture counts by its height), the same on every device. Texts that already come in short book pages keep those pages.
-Saved in tg-pct-v1 (synced): {article id:{n:total pages,p:{page:1}}}. A page is read after 10 active seconds on screen with its end seen; tapping its label changes it by hand. A ticked topic counts as fully read.
+Saved in tg-pct-v1 (synced): {article id:{n:total pages,p:{page:day read, like 20261230}}} (1 = read on 29 Dec 2026, before days were kept). A page is read after 10 active seconds on screen with its end seen; tapping its label changes it by hand. A ticked topic counts as fully read.
 All new words are drawn from attributes, so saved highlights keep their place. data-npg on each article = its number of pages, written by tools/build_pages.py. Source of this block: tools/pages_block.html */
 (()=>{
 const R0=document.getElementById('report');if(!R0)return;
@@ -37,7 +37,7 @@ function setup(a){
  const mk=sets.map(s=>s.map((x,i)=>{const m=el('button','pgm');m.type='button';m.dataset.n=i+1;x.before(m);m.onclick=e=>{e.stopPropagation();set(i+1,!read(i+1))};return m}));
  const dw={},end={},o={a,rs,N,cur:1};M[a.id]=o;
  const got=()=>(J()[a.id]||{}).p||{},read=n=>ticked(a)||!!got()[n];
- function set(n,v){if(ticked(a))return;const all=J(),e=all[a.id]=all[a.id]||{};e.n=N;e.p=e.p||{};if(v)e.p[n]=1;else{delete e.p[n];dw[n]=-30}localStorage.setItem(K,JSON.stringify(all));paint()}
+ function set(n,v){if(ticked(a))return;const all=J(),e=all[a.id]=all[a.id]||{};e.n=N;e.p=e.p||{};if(v)e.p[n]=+tgDay().replace(/-/g,'');else{delete e.p[n];dw[n]=-30}localStorage.setItem(K,JSON.stringify(all));paint()}
  const hs=[...b.querySelectorAll('.czh[id]')],m0=mk[0],pg=x=>{let n=1;m0.forEach((m,i)=>{if(m.compareDocumentPosition(x)&4)n=i+1});return n};
  const toc=[...b.querySelectorAll('.gtoc a[href^="#"]')].map(l=>({l,i:hs.findIndex(z=>'#'+z.id===l.getAttribute('href')),top:l.parentElement.matches('.a1')})).filter(x=>x.i>=0);
  toc.forEach((x,k)=>{x.f=pg(hs[x.i]);let e=toc.slice(k+1).find(y=>!x.top||y.top);const c=e&&hs[e.i];if(!e)x.t=N;else{const q=pg(c);const m=m0[q-1];/* the next heading opens a new page: this one ends on the page before */let z=m.nextElementSibling;while(z&&/^H[1-6]$/.test(z.tagName)&&z!==c)z=z.nextElementSibling;const f1=z===c||(m.nextElementSibling&&m.nextElementSibling.contains(c)&&!c.previousElementSibling);x.t=Math.max(x.f,f1?q-1:q)}});
