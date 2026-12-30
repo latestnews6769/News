@@ -230,5 +230,6 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 - The roadmap (`sdrm`) lists them in Stage 7 with keys `sd:easy guides/<number> <name>`.
 
 ## C# easy guide: threads and thread pool (`csth01`, 30 Dec 2026)
-- She asked for an easy, beginner friendly guide on the topics of `csa03`, in the style of the 38 System Design guides. It stands directly after `csa03`; `csa03` stays as it is. Tick = Drive id of its PDF; never change it.
+- She asked for an easy, beginner friendly guide on the topics of `csa03`, in the style of the 38 System Design guides. It stands directly after `csa03`; `csa03` stays as it is. Tick = Drive id of its first PDF; never change it (the PDF icon opens the newer file).
+- She asked (30 Dec 2026): **every program needs an explanation.** After the output: "What is this program doing?" in one sentence, "Step by step" as a numbered list that names the lines, and "Why this output?" where it is not obvious. Do this in all new guides.
 - Format as in `/*HOLG*/` (`gtoc`, `csth01-s<n>`, `csth01-L<n>`), and with run boxes: `tech/lab/csth01.json` has its 35 programs and 12 tasks. It is written by hand, not by `tools/csharp/build_lab.py`: do not let that tool overwrite it.
