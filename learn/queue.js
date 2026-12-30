@@ -60,7 +60,41 @@ function setList(id,v){const S=load();if(!S.L[id])return;S.L[id]=Object.assign({
 const curList=S=>{const c=J(CK,BASE);return S.L[c]&&!S.L[c].x?c:BASE};
 const setCur=l=>{try{localStorage.setItem(CK,JSON.stringify(l))}catch(e){}};
 function curKey(){if(!REPORT)return null;const a=document.querySelector('#report>.pane>article.solo-on');return a?norm(HERE,a.id):null}
-function open(key,l){if(l)setCur(l);panel(false);hideNext();const [p,id]=key.split('#');if(p===HERE&&REPORT){if(location.hash==='#'+id)dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=id}else location.href=url(key)}
+function open(key,l){if(l){setCur(l);setPlay(l)}panel(false);hideNext();const [p,id]=key.split('#');if(p===HERE&&REPORT){if(location.hash==='#'+id)dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=id}else location.href=url(key)}
+
+/* ---------- reading from a list: the arrows follow the list, not the page ----------
+   Starts when a topic is opened from a list, and is kept for this tab only (tg-queue-play = list id). It holds while the open topic is in that list;
+   opening a topic from the index, menu or search goes back to the page's own order. Both ends of the list stop. */
+const PK='tg-queue-play';
+const setPlay=l=>{try{l?sessionStorage.setItem(PK,l):sessionStorage.removeItem(PK)}catch(e){}};
+const getPlay=()=>{try{return sessionStorage.getItem(PK)}catch(e){return null}};
+function playing(){const l=getPlay(),k=l&&curKey();if(!k)return null;const S=load();if(!S.L[l]||S.L[l].x)return null;const all=items(S,l),i=all.findIndex(z=>z.k===k);return i<0?null:{l,n:S.L[l].n,i,all,pv:all[i-1],nx:all[i+1]}}
+const ARW={gprev:-1,gnext:1,soloup:-1,solodn:1};
+let orig=null,deco=false,mSolo=null,mBar=null;
+const soloBar=()=>document.querySelector('#report>.pane.on>.solobar');
+const grab=()=>{const u=$('soloup'),d=$('solodn'),b=soloBar();orig={u:[u.disabled,u.title],d:[d.disabled,d.title],pos:$('solopos').textContent,b,h:b?b.innerHTML:''};deco=false};
+const put=(e,off,t)=>{if(!e)return;if(e.disabled!==off)e.disabled=off;if(t!==undefined&&e.title!==t)e.title=t};
+function arrows(){if(!mSolo||!orig)return;const A=playing(),u=$('soloup'),d=$('solodn');
+ if(A){const T=(w,i)=>i?w+' in '+A.n+': '+i.t:'';put(u,!A.pv,T('Previous',A.pv));put(d,!A.nx,T('Next',A.nx));put($('gprev'),!A.pv);put($('gnext'),!A.nx);
+  $('solopos').textContent=(A.i+1)+' / '+A.all.length;$('solopos').title='Reading from '+A.n;
+  const link=(i,w,p)=>i?'<a class="pnarr" aria-label="'+w+' in '+esc(A.n)+'" title="'+esc(i.t)+'" href="'+esc(url(i.k))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg></a>':'<a class="pnarr off"></a>';
+  if(orig.b)orig.b.innerHTML=link(A.pv,'Previous','M19 12H5M11 5l-7 7 7 7')+link(A.nx,'Next','M5 12h14M13 5l7 7-7 7');deco=true}
+ else if(deco){deco=false;put(u,...orig.u);put(d,...orig.d);$('solopos').textContent=orig.pos;$('solopos').title='';if(orig.b)orig.b.innerHTML=orig.h;if(window.gtTitle)window.gtTitle()}
+ $('solonav').classList.toggle('gqon',!!A);mSolo.takeRecords();if(mBar)mBar.takeRecords()}
+function watchArrows(){if(!REPORT||!$('solopos'))return;
+ /* the page writes the counter every time it opens a topic, and the top bar's buttons on every scroll */
+ mSolo=new MutationObserver(()=>{grab();arrows()});mSolo.observe($('solopos'),{childList:true});
+ let n=0;const bar=()=>{const a=$('gprev'),b=$('gnext');if(a&&b){mBar=new MutationObserver(()=>{if(deco)arrows()});[a,b].forEach(x=>mBar.observe(x,{attributes:true,attributeFilter:['disabled']}));arrows()}else if(++n<60)setTimeout(bar,150)};bar();
+ if(curKey()){grab();arrows()}}
+/* true = the list has dealt with this arrow */
+function turn(d){const A=playing();if(!A){setPlay(null);return false}const t=d<0?A.pv:A.nx;if(t){const M=$('gmdrop');if(M)M.hidden=true;open(t.k,A.l)}return true}
+addEventListener('click',e=>{if(!getPlay()||e.button||e.ctrlKey||e.metaKey||e.shiftKey||!e.target.closest)return;
+ const b=e.target.closest('#gprev,#gnext,#soloup,#solodn,.solobar a');
+ if(b){if(turn(ARW[b.id]||(b.previousElementSibling?1:-1))){e.preventDefault();e.stopImmediatePropagation()}return}
+ const a=e.target.closest('.gqw>a,.gqw>button.sub,.gqh a[href*="#"]');if(a){const same=curKey()&&keyOf(a.href||'#'+a.dataset.a)===curKey();setPlay(null);if(same)arrows()}},true);
+addEventListener('keydown',e=>{if(!getPlay()||e.altKey||e.ctrlKey||e.metaKey||!curKey())return;const d=e.key==='ArrowRight'||(e.shiftKey&&e.key==='ArrowDown')?1:e.key==='ArrowLeft'||(e.shiftKey&&e.key==='ArrowUp')?-1:0;if(!d)return;
+ if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable],#gqpan,#gqmenu'))return;
+ if(turn(d)){e.preventDefault();e.stopImmediatePropagation()}},true);
 
 /* ---------- look ---------- */
 const css=document.createElement('style');css.textContent=`
@@ -121,6 +155,7 @@ const css=document.createElement('style');css.textContent=`
 #gqtoast{position:fixed;z-index:9400;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 20px);background:#25273a;color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;font-size:14.5px;box-shadow:0 8px 26px rgba(0,0,0,.3)}#gqtoast[hidden]{display:none}
 #gqtoast button{all:unset;cursor:pointer;color:#ffe27a;font-weight:700;white-space:nowrap;padding:4px}#gqtoast button:focus-visible{outline:2px solid #ffe27a}
 #gqhome{background:#fff;border:1px solid #e8dcb2;border-radius:18px;padding:16px 20px}#gqhome h2{margin:0 0 6px;font-size:18px}#gqhome .gqrow{margin:10px 0 0}#gqhome .n{font-weight:700;font-size:16.5px;overflow-wrap:anywhere}
+#solonav.gqon .pos{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 @media print{.gqd,#gqbtn,#gqmenu,#gqpan,#gqveil,#gqnext,#gqtoast{display:none!important}}`;
 document.head.appendChild(css);
 const mk=(t,id,h)=>{const e=document.createElement(t);e.id=id;e.hidden=!!h;document.body.appendChild(e);return e};
@@ -241,8 +276,9 @@ addEventListener('hashchange',()=>{hideNext();closeMenu();paint();draw()});
 
 /* ---------- button in the top bar, card on Home ---------- */
 function paint(){const S=load();document.querySelectorAll('.gqd[data-k]').forEach(b=>mark(b,S));const b=$('gqbtn');if(b){const n=stat(S,curList(S)).todo.length;b.querySelector('b').textContent=n?(n>99?'99+':n):''}
- const H=$('gqhome');if(H){const c=curList(S),x=stat(S,c),n=x.todo[0];H.classList.add('gqui');H.innerHTML='<h2>📑 My reading list'+(x.all.length?': '+esc(S.L[c].n):'')+'</h2>'+(x.all.length?'<p>'+x.today+' of '+x.g+' done today · '+pl(x.todo.length,'topic')+' left</p>'+(n?'<div class="n" style="margin-top:8px">Next: '+esc(n.t)+'</div>':'')+'<div class="gqrow">'+(n?'<a class="gqb y" href="'+esc(url(n.k))+'">▶ Read it</a>':'')+'<a class="gqb" href="list.html">Open my lists</a></div>':'<p>Press ⋮ next to any topic in the reports to add it here, and read your topics one after another.</p><div class="gqrow"><a class="gqb" href="list.html">Open my lists</a></div>')}}
-function changed(){paint();draw()}
+ const H=$('gqhome');if(H){const c=curList(S),x=stat(S,c),n=x.todo[0];H.classList.add('gqui');H.innerHTML='<h2>📑 My reading list'+(x.all.length?': '+esc(S.L[c].n):'')+'</h2>'+(x.all.length?'<p>'+x.today+' of '+x.g+' done today · '+pl(x.todo.length,'topic')+' left</p>'+(n?'<div class="n" style="margin-top:8px">Next: '+esc(n.t)+'</div>':'')+'<div class="gqrow">'+(n?'<a class="gqb y" data-play="'+esc(c)+'" href="'+esc(url(n.k))+'">▶ Read it</a>':'')+'<a class="gqb" href="list.html">Open my lists</a></div>':'<p>Press ⋮ next to any topic in the reports to add it here, and read your topics one after another.</p><div class="gqrow"><a class="gqb" href="list.html">Open my lists</a></div>')}}
+function changed(){paint();draw();arrows()}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#gqhome a[data-play]');if(a){setCur(a.dataset.play);setPlay(a.dataset.play)}});
 const addBtn=()=>{const h=$('gsbtn')||$('ghome');if(!h||$('gqbtn'))return !!$('gqbtn');const b=document.createElement('button');b.type='button';b.id='gqbtn';b.className='ib';b.title='My reading lists';b.setAttribute('aria-label','My reading lists');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h9M16.5 12.5v7l5-3.5z"/></svg><b></b>';b.onclick=e=>{e.stopPropagation();panel(!pan||pan.hidden)};h.after(b);return true};
 
 /* ---------- sync: gyan-list.json in her private repo, same key as the progress sync ---------- */
@@ -267,7 +303,7 @@ addEventListener('storage',e=>{if(e.key===K||e.key==='tg-read-v1'||e.key==='tg-d
 function refresh(){if(!REPORT)return;const S=load();let ch=false;for(const k in S.I){const i=S.I[k];if(i.x)continue;const key=k.slice(k.indexOf('|')+1),id=key.split('#')[1];if(key.split('#')[0]!==HERE||!artOf(id))continue;const f=info(key);if(['t','s','p','n','m'].some(z=>f[z]!==i[z])){Object.assign(i,f);i.u++;ch=true}}if(ch)save(S)}
 
 window.tgQueue={load,merge,open:l=>{if(l)view=l;panel(true)},sync};
-function start(){if(PAGE){PAGE.classList.add('gqui');acts(PAGE);draw()}attach();refresh();if(REPORT&&!addBtn()){let n=0;const t=setInterval(()=>{if(addBtn()||++n>60){clearInterval(t);paint()}},150)}else paint();
+function start(){if(PAGE){PAGE.classList.add('gqui');acts(PAGE);draw()}attach();refresh();watchArrows();if(REPORT&&!addBtn()){let n=0;const t=setInterval(()=>{if(addBtn()||++n>60){clearInterval(t);paint()}},150)}else paint();
  /* the search button arrives a moment later: keep the order home, search, lists */
  setTimeout(()=>{const s=$('gsbtn'),b=$('gqbtn');if(s&&b&&s.nextSibling!==b)s.after(b)},1500);sync()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
