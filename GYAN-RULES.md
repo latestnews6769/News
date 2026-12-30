@@ -228,3 +228,7 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 - The title keeps the guide number ("Guide 6.5 · Recommendations …"), `data-part` is its group. New guides go at the end of their group with the next number.
 - Same format as the holiday guides (`/*HOLG*/`, `gtoc`, anchors `<id>-s<n>` and `<id>-L<n>`). "guide 7.5" inside a text is a link to that guide. All programs are Python and were run; the output boxes are real. The older topics on the same designs stay.
 - The roadmap (`sdrm`) lists them in Stage 7 with keys `sd:easy guides/<number> <name>`.
+
+## C# easy guide: threads and thread pool (`csth01`, 30 Dec 2026)
+- She asked for an easy, beginner friendly guide on the topics of `csa03`, in the style of the 38 System Design guides. It stands directly after `csa03`; `csa03` stays as it is. Tick = Drive id of its PDF; never change it.
+- Format as in `/*HOLG*/` (`gtoc`, `csth01-s<n>`, `csth01-L<n>`), and with run boxes: `tech/lab/csth01.json` has its 35 programs and 12 tasks. It is written by hand, not by `tools/csharp/build_lab.py`: do not let that tool overwrite it.
