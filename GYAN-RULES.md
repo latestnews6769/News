@@ -183,7 +183,8 @@ The reader asked for light pages that stay light as the site grows: **a page hol
 - One page = about 250 words; a picture counts by its height. Books that already have short printed pages (Stotras, Bhaktamar, Padma Purana) keep those. Counts of the private books are in `tools/books.json` and `tools/ncert.json` as `n`.
 - Shown at each page start, in the contents list, in the side panel, in All topics, and on Home and Progress (`G.pages` in `learn/gyan.js`). **No box of page numbers above the text**: she removed it.
 - Saved in `tg-pct-v1` (`{article id: {n, p: {page: 20261230}}}`: the value is the day the page was read; `1` = read on 29 Dec 2026, before days were kept), already synced. Page words come from attributes (`data-l`, `data-p`), never as text in the body, so highlights keep their place.
-- **Each page can be minimised** (she asked, 30 Dec 2026): the small arrow before its label (or the line after it) folds the page and opens it again. Saved in `tg-fold-v1`, this browser only. A folded page is never counted as being read, and search, contents, highlights and links open it before they jump.
+- **Each page can be minimised** (she asked, 30 Dec 2026): the small arrow before its label (or the line after it) folds the page and opens it again. **Every page starts folded** (she asked, 30 Dec 2026); only the pages she opened are saved, in `tg-open-v1`, this browser only. A folded page is never counted as being read, and search, contents, highlights and links open it before they jump.
+- **All pages at once** (she asked, 30 Dec 2026): the button "Minimise all pages / Open all pages" above page 1 in every topic with 2 or more pages, and the double arrow after every page label for the middle of a long topic. The line that was tapped stays in its place on the screen.
 - Changing a guide's text moves its pages. Avoid it for guides she has started.
 
 ## Combined progress page (`learn/progress.html`, rebuilt 29 Dec 2026)
