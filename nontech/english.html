@@ -4939,9 +4939,14 @@ addEventListener('hashchange',()=>setTimeout(locate,700));setTimeout(locate,1200
 <!--PAGES-->
 <style>/*PAGES*/
 #report .pgm{display:flex;align-items:center;gap:12px;width:100%;grid-column:1/-1;flex:0 0 100%;margin:26px 0 14px;padding:0;min-height:36px;border:0;background:none;box-shadow:none;color:#7a6420;font:600 13px/1.2 system-ui,sans-serif;text-align:left;cursor:pointer;scroll-margin-top:96px}
-#report .pgm::before{content:attr(data-l);flex:none;padding:7px 12px;border-radius:99px;background:#fff6cf;border:1px solid #e3bf3d}
+#report .pgm button{all:unset;box-sizing:border-box;flex:none;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}#report .pgm button:focus-visible{outline:3px solid #8a5a00;outline-offset:2px;border-radius:10px}
+/* the small arrow folds the page; the line beside the label does the same */
+#report .pgm .pgf{width:32px;height:36px;margin-right:-10px;display:flex;align-items:center;justify-content:center}#report .pgm .pgf::before{content:"";width:9px;height:9px;margin-top:-4px;border:solid currentColor;border-width:0 2.2px 2.2px 0;transform:rotate(45deg);transition:transform .15s}
+#report .pgm.f .pgf::before{margin:0 0 0 -4px;transform:rotate(-45deg)}#report .pgm.f{margin:10px 0}
+@media screen{#report .pgoff{display:none!important}}
+#report .pgm .pgl::before{content:attr(data-l);display:block;padding:7px 12px;border-radius:99px;background:#fff6cf;border:1px solid #e3bf3d}
 #report .pgm::after{content:"";flex:1;border-top:1.5px dashed #e3bf3d}
-#report .pgm.r{color:#0b6b19}#report .pgm.r::before{background:#e3f6e5;border-color:#7cc987}#report .pgm.r::after{border-color:#7cc987}
+#report .pgm.r{color:#0b6b19}#report .pgm.r .pgl::before{background:#e3f6e5;border-color:#7cc987}#report .pgm.r::after{border-color:#7cc987}
 #report article[data-gx] .gtoc a[data-p]::after{content:attr(data-p);display:block;font:600 11.5px/1.3 system-ui,sans-serif;color:#7a6420}
 #report article[data-gx] .gtoc a.pgr[data-p]::after{color:#0b6b19}
 #rdpg{font:600 11.5px/1.35 system-ui,sans-serif;color:#3c3f58;text-align:center;background:#fff;border:1px solid #e8dcb2;border-radius:10px;padding:5px 6px}#rdpg b{display:block;color:#0b6b19}
@@ -4949,11 +4954,12 @@ addEventListener('hashchange',()=>setTimeout(locate,700));setTimeout(locate,1200
 @media print{.pgm{display:none!important}}
 </style>
 <script>/*PAGES — pages of every topic: total, read, not read. One page = about 250 words (a picture counts by its height), the same on every device. Texts that already come in short book pages keep those pages.
-Saved in tg-pct-v1 (synced): {article id:{n:total pages,p:{page:day read, like 20261230}}} (1 = read on 29 Dec 2026, before days were kept). A page is read after 10 active seconds on screen with its end seen; tapping its label changes it by hand. A ticked topic counts as fully read.
+Saved in tg-pct-v1 (synced): {article id:{n:total pages,p:{page:day read, like 20261230}}} (1 = read on 29 Dec 2026, before days were kept). A page is read after 10 active seconds on screen with its end seen; tapping its label changes it by hand. The arrow before the label folds the page (tg-fold-v1 = {article id:{page:1}}, this browser only); a folded page is not counted as being read, and any jump into it opens it. A ticked topic counts as fully read.
 All new words are drawn from attributes, so saved highlights keep their place. data-npg on each article = its number of pages, written by tools/build_pages.py. Source of this block: tools/pages_block.html */
 (()=>{
 const R0=document.getElementById('report');if(!R0)return;
 const K='tg-pct-v1',WORDS=250,SECS=10,J=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}};
+const FK='tg-fold-v1',FJ=()=>{try{return JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){return {}}};
 const M={};let last=Date.now();['scroll','mousemove','keydown','touchstart','click','wheel'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const ticked=a=>[...a.querySelectorAll(':scope>header .rd input,.rd.big2 input')].some(i=>i.checked);
@@ -4969,26 +4975,39 @@ function starts(b,want){const bl=blocks(b);if(!bl.length)return [];
  const kp=[...b.querySelectorAll('.kpage')];if(!want&&kp.length>1&&words(b)/kp.length<=600)return kp.map(k=>bl.find(x=>k.contains(x))).filter(Boolean);
  if(want){const W=bl.map(weight),T=W.reduce((x,y)=>x+y,0);let acc=0,st=[];bl.forEach((x,i)=>{if(st.length<want&&acc>=T*st.length/want)st.push(x);acc+=W[i]});return st}
  const st=[bl[0]];let acc=0;bl.forEach((x,i)=>{const w=weight(x);if(i&&acc>=WORDS*.5&&acc+w>WORDS*1.1){let j=i;while(j>1&&/^H[1-6]$/.test(bl[j-1].tagName))j--;if(bl[j]!==st[st.length-1]){st.push(bl[j]);acc=0;for(let k=j;k<i;k++)acc+=weight(bl[k])}}acc+=w});return st}
+/* everything between one page label and the next, whatever boxes they are in */
+const STAY='.gtoc,.pgm,.qc,.qcheck,.pvd,.kfoot,script,style';
+function inside(m,nx,b){const o=[];let x=m;for(;;){while(x!==b&&!x.nextElementSibling)x=x.parentElement;if(x===b)break;x=x.nextElementSibling;while(nx&&x!==nx&&x.contains(nx))x=x.firstElementChild;if(x===nx)break;if(!x.matches(STAY))o.push(x)}return o}
+/* search, contents, highlights and links all come here: open the folded page they go to */
+{const sv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...z){if(this.closest('.pgoff')){const a=this.closest('article[id]'),o=a&&M[a.id];if(o)o.show(this)}return sv.apply(this,z)}}
 function setup(a){
  if(M[a.id])return;const rs=root(a);if(!rs.length||rs.some(b=>b.dataset.lazy||b.dataset.state||b.querySelector(':scope>.lzmsg')))return;
  let first=starts(rs[0]);if(!first.length)return;const fix=+a.dataset.npg;if(fix&&first.length!==fix)first=starts(rs[0],fix);/* formulas drawn later change the text: keep the listed count */const N=first.length,b=rs[0],sets=[first,...rs.slice(1).map(r=>starts(r,N))];
- const mk=sets.map(s=>s.map((x,i)=>{const m=el('button','pgm');m.type='button';m.dataset.n=i+1;x.before(m);m.onclick=e=>{e.stopPropagation();set(i+1,!read(i+1))};return m}));
+ const mk=sets.map(s=>s.map((x,i)=>{const m=el('div','pgm'),f=el('button','pgf'),l=el('button','pgl');f.type=l.type='button';m.dataset.n=i+1;m.append(f,l);x.before(m);m.onclick=e=>{e.stopPropagation();if(l.contains(e.target))set(i+1,!read(i+1));else fold(i+1,!F[i+1])};return m}));
  const dw={},end={},o={a,rs,N,cur:1};M[a.id]=o;
+ let F=FJ()[a.id]||{};
+ const part=(g,i)=>inside(mk[g][i],mk[g][i+1],rs[g]);
+ const hide=()=>mk.forEach((g,k)=>g.forEach((m,i)=>{if(F[i+1])part(k,i).forEach(x=>x.classList.add('pgoff'))}));
+ const face=()=>mk.forEach(g=>g.forEach((m,i)=>{const v=!!F[i+1],f=m.firstChild;m.classList.toggle('f',v);f.setAttribute('aria-expanded',!v);f.title=v?'Open this page':'Minimise this page';f.setAttribute('aria-label',f.title)}));
+ function fold(n,v){F=FJ()[a.id]||{};if(v)F[n]=1;else delete F[n];const all=FJ();if(Object.keys(F).length)all[a.id]=F;else delete all[a.id];try{localStorage.setItem(FK,JSON.stringify(all))}catch(e){}
+  rs.forEach(b=>b.querySelectorAll('.pgoff').forEach(x=>x.classList.remove('pgoff')));hide();face()}
+ o.show=t=>{for(const n of Object.keys(F))if(mk.some((g,k)=>g[n-1]&&part(k,n-1).some(x=>x.contains(t))))fold(+n,false)};
  const got=()=>(J()[a.id]||{}).p||{},read=n=>ticked(a)||!!got()[n];
  function set(n,v){if(ticked(a))return;const all=J(),e=all[a.id]=all[a.id]||{};e.n=N;e.p=e.p||{};if(v)e.p[n]=+tgDay().replace(/-/g,'');else{delete e.p[n];dw[n]=-30}localStorage.setItem(K,JSON.stringify(all));paint()}
  const hs=[...b.querySelectorAll('.czh[id]')],m0=mk[0],pg=x=>{let n=1;m0.forEach((m,i)=>{if(m.compareDocumentPosition(x)&4)n=i+1});return n};
  const toc=[...b.querySelectorAll('.gtoc a[href^="#"]')].map(l=>({l,i:hs.findIndex(z=>'#'+z.id===l.getAttribute('href')),top:l.parentElement.matches('.a1')})).filter(x=>x.i>=0);
  toc.forEach((x,k)=>{x.f=pg(hs[x.i]);let e=toc.slice(k+1).find(y=>!x.top||y.top);const c=e&&hs[e.i];if(!e)x.t=N;else{const q=pg(c);const m=m0[q-1];/* the next heading opens a new page: this one ends on the page before */let z=m.nextElementSibling;while(z&&/^H[1-6]$/.test(z.tagName)&&z!==c)z=z.nextElementSibling;const f1=z===c||(m.nextElementSibling&&m.nextElementSibling.contains(c)&&!c.previousElementSibling);x.t=Math.max(x.f,f1?q-1:q)}});
  function paint(){let r=0;const cnt=Array.from({length:N},(_,i)=>{const v=read(i+1);if(v)r++;return v});
-  mk.forEach(g=>g.forEach((m,i)=>{const v=cnt[i],L='Page '+(i+1)+' of '+N+(v?'  ✓ read':'  · not read');if(m.dataset.l!==L){m.dataset.l=L;m.setAttribute('aria-label',L+'. Tap to change');m.classList.toggle('r',v)}}));
+  mk.forEach(g=>g.forEach((m,i)=>{const v=cnt[i],L='Page '+(i+1)+' of '+N+(v?'  ✓ read':'  · not read');if(m.lastChild.dataset.l!==L){m.lastChild.dataset.l=L;m.lastChild.setAttribute('aria-label',L+'. Tap to change');m.classList.toggle('r',v)}}));
   toc.forEach(x=>{let k=0;for(let i=x.f;i<=x.t;i++)if(cnt[i-1])k++;const n=x.t-x.f+1,all=k===n;x.l.dataset.p=(n>1?'pages '+x.f+'–'+x.t:'page '+x.f)+(all?' · ✓ read':k?' · '+k+' of '+n+' read':'');x.l.classList.toggle('pgr',all)});
   o.r=r;chip()}
  o.paint=paint;
- o.tick=()=>{const s=rs.findIndex(x=>x.offsetParent);if(!a.offsetParent||s<0)return;const g=mk[s],bb=rs[s].getBoundingClientRect();if(bb.bottom<0||bb.top>innerHeight)return;
+ o.tick=()=>{const s=rs.findIndex(x=>x.offsetParent);if(!a.offsetParent||s<0)return;hide();/* text that came later, like the Hindi */const g=mk[s],bb=rs[s].getBoundingClientRect();if(bb.bottom<0||bb.top>innerHeight)return;
   const v=g.map(m=>m.offsetParent?m.getBoundingClientRect().top:null);let best=0,bo=0;const on=[];
   v.forEach((y,i)=>{if(y==null)return;let e=bb.bottom;for(let k=i+1;k<g.length;k++)if(v[k]!=null){e=v[k];break}if(e<=innerHeight&&e>0)end[i+1]=1;const ov=Math.min(e,innerHeight)-Math.max(y,70);if(ov>bo){bo=ov;best=i+1}if(ov>0&&(ov>(e-y)*.5||ov>innerHeight*.5))on.push(i+1)});
   if(best){if(o.cur!==best){o.cur=best;chip()}
-   if(document.visibilityState==='visible'&&document.hasFocus()&&Date.now()-last<120000)on.forEach(n=>{if(read(n))return;dw[n]=(dw[n]||0)+1;if(dw[n]>=SECS&&end[n])set(n,true)})}};
+   if(document.visibilityState==='visible'&&document.hasFocus()&&Date.now()-last<120000)on.forEach(n=>{if(F[n]||read(n))return;dw[n]=(dw[n]||0)+1;if(dw[n]>=SECS&&end[n])set(n,true)})}};
+ hide();face();const h=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(h&&h!==a&&h.closest('.pgoff'))o.show(h);
  paint()}
 /* small counter in the side panel */
 let C=null;const chip=()=>{const p=document.getElementById('rdpct');if(!p)return;if(!C){C=el('div','dki');C.id='rdpg'}if(C.nextSibling!==p)p.before(C);
