@@ -74,11 +74,11 @@ let orig=null,deco=false,mSolo=null,mBar=null;
 const soloBar=()=>document.querySelector('#report>.pane.on>.solobar');
 const grab=()=>{const u=$('soloup'),d=$('solodn'),b=soloBar();orig={u:[u.disabled,u.title],d:[d.disabled,d.title],pos:$('solopos').textContent,b,h:b?b.innerHTML:''};deco=false};
 const put=(e,off,t)=>{if(!e)return;if(e.disabled!==off)e.disabled=off;if(t!==undefined&&e.title!==t)e.title=t};
-/* the list's own arrows, bottom right: shown only while a topic is read from a list. – makes them one small icon (kept in this browser, tg-queue-min) */
+/* the list's own arrows, bottom right: shown only while a topic is read from a list. – leaves only a tiny + (kept in this browser, tg-queue-min) */
 let pbar=null;const MK='tg-queue-min';
 function playBar(){const A=playing();if(!A){if(pbar)pbar.hidden=true;return}
  if(!pbar){pbar=mk('div','gqplay',true);pbar.setAttribute('role','navigation');pbar.setAttribute('aria-label','Playlist');const sv=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';
-  pbar.innerHTML='<button type="button" data-b="pv">'+sv('M15 5l-7 7 7 7')+'</button><button type="button" data-b="nx">'+sv('M9 5l7 7-7 7')+'</button><button type="button" data-b="min" title="Minimise" aria-label="Minimise playlist arrows">'+sv('M6 12h12')+'</button><button type="button" data-b="max" aria-label="Show playlist arrows">'+sv('M4 6h16M4 12h9M4 18h9M16.5 12.5v7l5-3.5z')+'</button>';
+  pbar.innerHTML='<button type="button" data-b="pv">'+sv('M15 5l-7 7 7 7')+'</button><button type="button" data-b="nx">'+sv('M9 5l7 7-7 7')+'</button><button type="button" data-b="min" title="Minimise" aria-label="Minimise playlist arrows">'+sv('M6 12h12')+'</button><button type="button" data-b="max" aria-label="Show playlist arrows">'+sv('M12 6v12M6 12h12')+'</button>';
   const size=m=>{pbar.classList.toggle('min',m)};size(!!J(MK,0));
   pbar.onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;e.stopPropagation();const q=b.dataset.b;if(q==='pv')turn(-1);else if(q==='nx')turn(1);else{const m=q==='min';size(m);try{localStorage.setItem(MK,m?'1':'0')}catch(x){}pbar.querySelector('[data-b='+(m?'max':'min')+']').focus({preventScroll:true})}}}
  const B=q=>pbar.querySelector('[data-b='+q+']'),at=A.n+' '+(A.i+1)+' / '+A.all.length,lab=(b,w,i)=>{b.disabled=!i;b.title=i?w+' in '+A.n+': '+i.t:'';b.setAttribute('aria-label',w+' in playlist')};
@@ -166,13 +166,13 @@ const css=document.createElement('style');css.textContent=`
 #gqtoast button{all:unset;cursor:pointer;color:#ffe27a;font-weight:700;white-space:nowrap;padding:4px}#gqtoast button:focus-visible{outline:2px solid #ffe27a}
 #gqhome{background:#fff;border:1px solid #e8dcb2;border-radius:18px;padding:16px 20px}#gqhome h2{margin:0 0 6px;font-size:18px}#gqhome .gqrow{margin:10px 0 0}#gqhome .n{font-weight:700;font-size:16.5px;overflow-wrap:anywhere}
 #gqplay{position:fixed;z-index:47;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center}#gqplay[hidden]{display:none}
-#gqplay button{all:unset;box-sizing:border-box;flex:none;width:40px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#25273a;-webkit-tap-highlight-color:transparent}
+#gqplay button{all:unset;box-sizing:border-box;flex:none;width:32px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#25273a;-webkit-tap-highlight-color:transparent}
 /* no box and no colour; the white edge keeps the arrows readable over text and pictures */
-#gqplay svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
+#gqplay svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
 #gqplay button:disabled{opacity:.25;cursor:default}#gqplay button:focus-visible{outline:2px solid #25273a;outline-offset:-3px;border-radius:10px}
-#gqplay [data-b=min]{width:28px}#gqplay [data-b=min] svg{width:18px;height:18px}#gqplay [data-b=max] svg{width:22px;height:22px}
+#gqplay [data-b=min]{width:26px}#gqplay [data-b=min] svg,#gqplay [data-b=max] svg{width:13px;height:13px}#gqplay [data-b=max] svg{opacity:.55}
 #gqplay [data-b=max],#gqplay.min button{display:none}#gqplay.min [data-b=max]{display:flex}
-@media(max-width:640px){#gqplay{right:2px}#gqplay button{width:36px}#gqplay [data-b=min]{position:absolute;right:0;bottom:100%;width:36px;height:28px}}
+@media(max-width:640px){#gqplay{right:2px}#gqplay button{width:34px}#gqplay [data-b=min]{position:absolute;right:0;bottom:100%;width:34px;height:28px}}
 #solonav.gqon .pos{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
 @media print{#gqplay,.gqd,#gqbtn,#gqmenu,#gqpan,#gqveil,#gqnext,#gqtoast{display:none!important}}`;
 document.head.appendChild(css);
