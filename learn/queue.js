@@ -74,7 +74,15 @@ let orig=null,deco=false,mSolo=null,mBar=null;
 const soloBar=()=>document.querySelector('#report>.pane.on>.solobar');
 const grab=()=>{const u=$('soloup'),d=$('solodn'),b=soloBar();orig={u:[u.disabled,u.title],d:[d.disabled,d.title],pos:$('solopos').textContent,b,h:b?b.innerHTML:''};deco=false};
 const put=(e,off,t)=>{if(!e)return;if(e.disabled!==off)e.disabled=off;if(t!==undefined&&e.title!==t)e.title=t};
-function arrows(){if(!mSolo||!orig)return;const A=playing(),u=$('soloup'),d=$('solodn');
+/* the list's own small bar: shown only while a topic is read from a list. ✕ = back to the page's order */
+let pbar=null;
+function playBar(){const A=playing();if(!A){if(pbar)pbar.hidden=true;return}
+ if(!pbar){pbar=mk('div','gqplay',true);pbar.setAttribute('role','navigation');pbar.setAttribute('aria-label','Playlist');const sv=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';
+  pbar.innerHTML='<button type="button" data-b="pv">'+sv('M15 5l-7 7 7 7')+'</button><button type="button" data-b="list" title="See this playlist">'+sv('M4 6h16M4 12h9M4 18h9M16.5 12.5v7l5-3.5z')+'<span></span><b></b></button><button type="button" data-b="nx">'+sv('M9 5l7 7-7 7')+'</button><button type="button" data-b="x" title="Leave the playlist" aria-label="Leave the playlist">✕</button>';
+  pbar.onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;e.stopPropagation();const q=b.dataset.b;if(q==='pv')turn(-1);else if(q==='nx')turn(1);else if(q==='list'){const P=playing();if(P)view=P.l;panel(true)}else{setPlay(null);arrows();playBar()}}}
+ const B=q=>pbar.querySelector('[data-b='+q+']'),lab=(b,w,i)=>{b.disabled=!i;b.title=i?w+' in playlist: '+i.t:'';b.setAttribute('aria-label',w+' in playlist')};
+ lab(B('pv'),'Previous',A.pv);lab(B('nx'),'Next',A.nx);B('list').querySelector('span').textContent=A.n;B('list').querySelector('b').textContent=(A.i+1)+' / '+A.all.length;pbar.hidden=false}
+function arrows(){playBar();if(!mSolo||!orig)return;const A=playing(),u=$('soloup'),d=$('solodn');
  if(A){const T=(w,i)=>i?w+' in '+A.n+': '+i.t:'';put(u,!A.pv,T('Previous',A.pv));put(d,!A.nx,T('Next',A.nx));put($('gprev'),!A.pv);put($('gnext'),!A.nx);
   $('solopos').textContent=(A.i+1)+' / '+A.all.length;$('solopos').title='Reading from '+A.n;
   const link=(i,w,p)=>i?'<a class="pnarr" aria-label="'+w+' in '+esc(A.n)+'" title="'+esc(i.t)+'" href="'+esc(url(i.k))+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg></a>':'<a class="pnarr off"></a>';
@@ -84,6 +92,7 @@ function arrows(){if(!mSolo||!orig)return;const A=playing(),u=$('soloup'),d=$('s
 function watchArrows(){if(!REPORT||!$('solopos'))return;
  /* the page writes the counter every time it opens a topic, and the top bar's buttons on every scroll */
  mSolo=new MutationObserver(()=>{grab();arrows()});mSolo.observe($('solopos'),{childList:true});
+ new MutationObserver(playBar).observe(document.body,{attributes:true,attributeFilter:['class']});
  let n=0;const bar=()=>{const a=$('gprev'),b=$('gnext');if(a&&b){mBar=new MutationObserver(()=>{if(deco)arrows()});[a,b].forEach(x=>mBar.observe(x,{attributes:true,attributeFilter:['disabled']}));arrows()}else if(++n<60)setTimeout(bar,150)};bar();
  if(curKey()){grab();arrows()}}
 /* true = the list has dealt with this arrow */
@@ -155,8 +164,15 @@ const css=document.createElement('style');css.textContent=`
 #gqtoast{position:fixed;z-index:9400;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 20px);background:#25273a;color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;font-size:14.5px;box-shadow:0 8px 26px rgba(0,0,0,.3)}#gqtoast[hidden]{display:none}
 #gqtoast button{all:unset;cursor:pointer;color:#ffe27a;font-weight:700;white-space:nowrap;padding:4px}#gqtoast button:focus-visible{outline:2px solid #ffe27a}
 #gqhome{background:#fff;border:1px solid #e8dcb2;border-radius:18px;padding:16px 20px}#gqhome h2{margin:0 0 6px;font-size:18px}#gqhome .gqrow{margin:10px 0 0}#gqhome .n{font-weight:700;font-size:16.5px;overflow-wrap:anywhere}
+#gqplay{position:fixed;z-index:47;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:2px;max-width:min(340px,calc(100vw - 104px));height:42px;box-sizing:border-box;padding:3px;border-radius:99px;background:#0b6b19;color:#fff;box-shadow:0 6px 20px rgba(20,22,40,.35);font:600 14px/1.2 Inter,"Noto Sans Devanagari",system-ui,sans-serif}#gqplay[hidden]{display:none}
+#gqplay button{all:unset;box-sizing:border-box;flex:none;height:36px;min-width:36px;border-radius:99px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
+#gqplay svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#gqplay [data-b=pv],#gqplay [data-b=nx]{background:#ffe27a;color:#3a2c00}#gqplay button:disabled{opacity:.4;cursor:default}
+#gqplay [data-b=list]{flex:0 1 auto;min-width:0;gap:7px;padding:0 10px}#gqplay span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gqplay b{white-space:nowrap}
+#gqplay [data-b=x]{min-width:30px;font-size:14px}#gqplay button:focus-visible{outline:3px solid #ffe27a;outline-offset:1px}
+@media(hover:hover){#gqplay [data-b=list]:hover,#gqplay [data-b=x]:hover{background:rgba(255,255,255,.18)}#gqplay [data-b=pv]:hover:not(:disabled),#gqplay [data-b=nx]:hover:not(:disabled){background:#fff}}
 #solonav.gqon .pos{background:#ffe27a;border-color:#e3bd3f;color:#3a2c00}
-@media print{.gqd,#gqbtn,#gqmenu,#gqpan,#gqveil,#gqnext,#gqtoast{display:none!important}}`;
+@media print{#gqplay,.gqd,#gqbtn,#gqmenu,#gqpan,#gqveil,#gqnext,#gqtoast{display:none!important}}`;
 document.head.appendChild(css);
 const mk=(t,id,h)=>{const e=document.createElement(t);e.id=id;e.hidden=!!h;document.body.appendChild(e);return e};
 
