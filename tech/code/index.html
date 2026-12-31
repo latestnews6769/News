@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code pad</title>
+<link rel="icon" type="image/svg+xml" href="../../globe.svg"><link rel="stylesheet" href="pad.css?v=1"></head><body>
+<div id="app">
+ <header><button id="bSide" class="ic" title="Files (Ctrl + B)" aria-label="Show or hide files"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9.5 5v14"/></svg></button>
+  <div id="tabs" role="tablist" aria-label="Open files"></div>
+  <a id="bFull" class="ic" href="./" target="_blank" title="Open in a full page" aria-label="Open in a full page"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8 8M10 5H5v14h14v-5"/></svg></a>
+  <button id="bX" class="ic" title="Close" aria-label="Close code pad"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+ <div id="bar"><button id="bRun" title="Ctrl + Enter"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg><span>Run</span></button><button id="bSave" title="Ctrl + S">Save</button><select id="lang" aria-label="Language"></select><span id="state" role="status"></span></div>
+ <div id="mid"><aside id="side"><div class="sh"><b>My files</b><button id="bNew" class="ic" title="New file" aria-label="New file"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="bOpen" class="ic" title="Open a file from this device" aria-label="Open a file from this device"><svg viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 19h14"/></svg></button></div><ul id="list"></ul><input id="pick" type="file" multiple hidden></aside><div id="veil"></div>
+  <main><div id="ed"><div id="hint" hidden></div></div>
+   <div id="grip" title="Drag to resize"></div>
+   <section id="pan"><div class="ph" role="tablist"><button data-p="out" role="tab">Output</button><button data-p="in" role="tab">Input</button><button data-p="web" role="tab">Preview</button><span></span><button id="bClr" class="tx">Clear</button><button id="bPan" class="ic" title="Hide the panel (Ctrl + `)" aria-label="Hide the panel"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <pre id="out" class="pp" aria-live="polite" tabindex="0"></pre><div id="inb" class="pp"><label for="in">What the program reads when it asks for input, one line each</label><textarea id="in" spellcheck="false"></textarea></div><div id="web" class="pp"></div></section></main></div>
+ <footer><button id="bPan2">Output</button><span id="sync"></span><span id="pos"></span></footer>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="dlg"><form method="dialog"><h2></h2><input id="dn" spellcheck="false" autocomplete="off" aria-label="File name"><p></p><div><button value="no" formnovalidate>Cancel</button><button value="ok" class="go"></button></div></form></dialog>
+<script src="pad.js?v=1"></script></body></html>

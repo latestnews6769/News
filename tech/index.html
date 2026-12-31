@@ -16312,5 +16312,35 @@ let since=0,was=null;setInterval(()=>{const x=document.activeElement,y=x&&x.clas
 })();
 </script>
 <!--/PVDOC-->
+<!--PAD-->
+<style>/*PAD*/
+#gcbtn svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#gcbtn[aria-expanded=true]{background:#ffe27a}
+#padp{position:fixed;top:0;right:0;bottom:0;width:var(--padw,50vw);z-index:120;background:#1b1f27;box-shadow:-6px 0 24px rgba(20,22,40,.18)}#padp[hidden]{display:none}#padp iframe{width:100%;height:100%;border:0;display:block}
+#padp .g{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:ew-resize;touch-action:none}#padp .g:hover,#padp .g.on{background:rgba(242,197,48,.6)}
+@media(min-width:900px){body.padon{margin-right:var(--padw,50vw)}body.padon #gtbar{right:var(--padw,50vw);width:auto}body.padon .story{grid-template-columns:minmax(0,1fr)!important;padding:24px 22px!important}body.padon .story aside.side{display:none}
+body.padon #sdock,body.padon .pgb,body.padon #gtotop,body.padon #gtobot,body.padon #solonav,body.padon #rdtm,body.padon #rdpct,body.padon #hlpen,body.padon #gqplay{display:none!important}}
+@media(max-width:899px){#padp{width:100%}#padp .g{display:none}}
+@media(max-width:480px){#gtbar .ib{width:36px!important;min-width:36px!important}#gtbar{gap:4px!important}}
+@media(max-width:379px){#gtbar #gttl{visibility:hidden}}
+@media print{#padp,#gcbtn{display:none!important}body.padon{margin-right:0}}
+</style>
+<script>/*PAD*/
+/* </> in the top bar: a blank code pad beside the topic. The pad itself is tech/code/ (also a page of its own). */
+(()=>{const K='tg-pad-w';let P=null,F=null,w=0;try{w=+localStorage.getItem(K)||0}catch(e){}
+const set=v=>{w=Math.max(420,Math.min(innerWidth-380,v));document.documentElement.style.setProperty('--padw',w+'px')};
+const open=()=>{const x=document.querySelector('#lab:not([hidden]) .l-x');if(x)x.click();
+ if(!P){P=document.createElement('section');P.id='padp';P.setAttribute('aria-label','Code pad');P.innerHTML='<iframe title="Code pad" src="code/?panel=1" allow="clipboard-read; clipboard-write"></iframe><div class="g" title="Drag to resize"></div>';document.body.appendChild(P);F=P.querySelector('iframe');
+  const g=P.querySelector('.g');g.onpointerdown=e=>{e.preventDefault();g.setPointerCapture(e.pointerId);g.classList.add('on');F.style.pointerEvents='none';g.onpointermove=v=>set(innerWidth-v.clientX);g.onpointerup=g.onpointercancel=()=>{g.onpointermove=null;g.classList.remove('on');F.style.pointerEvents='';try{localStorage.setItem(K,w)}catch(e){}}}}
+ P.hidden=false;set(w||innerWidth*.5);document.body.classList.add('padon');mark(true);F.focus()};
+const close=()=>{if(!P||P.hidden)return;P.hidden=true;document.body.classList.remove('padon');mark(false);const b=document.getElementById('gcbtn');if(b)b.focus({preventScroll:true})};
+const mark=v=>{const b=document.getElementById('gcbtn');if(b)b.setAttribute('aria-expanded',v)};
+window.PADCLOSE=close;addEventListener('resize',()=>{if(P&&!P.hidden)set(w)});
+if(window.LABOPEN){const o=LABOPEN;window.LABOPEN=(...a)=>{close();return o(...a)}}
+const put=()=>{const q=document.getElementById('gqbtn')||document.getElementById('gsbtn')||document.getElementById('ghome');let b=document.getElementById('gcbtn');if(!q)return;
+ if(!b){b=document.createElement('button');b.type='button';b.id='gcbtn';b.className='ib';b.title='Write and run code';b.setAttribute('aria-label','Write and run code');b.setAttribute('aria-expanded','false');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>';b.onclick=()=>P&&!P.hidden?close():open()}
+ if(q.nextSibling!==b)q.after(b)};
+put();let n=0;const t=setInterval(()=>{put();if(++n>20)clearInterval(t)},200);if(location.hash==='#code')addEventListener('load',()=>open())})();
+</script>
+<!--/PAD-->
 <!--QUEUE--><script src="../learn/queue.js?v=6" defer></script><!--/QUEUE-->
 </body></html>
